@@ -38,12 +38,12 @@ export default function FastingIconsSection({
 
     return (
       <View key={category} className="flex-1 px-2">
-        <View className="flex-row items-center justify-center mb-3">
+        <View className="items-center mb-3">
+          <Text className="text-white text-base font-semibold mb-2">{category}</Text>
           <View
-            className="w-1 h-6 rounded-full mr-2"
+            className="w-8 h-1 rounded-full"
             style={{ backgroundColor: getCategoryColor(category) }}
           />
-          <Text className="text-white text-base font-semibold">{category}</Text>
         </View>
         
         <ScrollView
@@ -78,13 +78,6 @@ export default function FastingIconsSection({
               >
                 {item.name}
               </Text>
-              {item.week === currentWeek && (
-                <View className="absolute -top-1 -right-1">
-                  <View className="w-4 h-4 bg-[#D1FF43] rounded-full items-center justify-center">
-                    <Text className="text-black text-xs font-bold">!</Text>
-                  </View>
-                </View>
-              )}
             </View>
           ))}
         </ScrollView>
@@ -106,7 +99,7 @@ export default function FastingIconsSection({
       </Text>
 
       {/* Three column layout with vertical scrolling */}
-      <View className="flex-row" style={{ height: 220 }}>
+      <View className="flex-row" style={{ height: 160 }}>
         {renderCategory("Food")}
         {renderCategory("Finances")}
         {renderCategory("Focus")}

@@ -119,7 +119,7 @@ export default function HomeScreen({ navigation }: any) {
 
         {/* Daily Devotional Section */}
         <View className="px-6 mb-8">
-          <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide text-center">
+          <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">
             TODAY&apos;S DEVOTIONAL
           </Text>
           <Pressable

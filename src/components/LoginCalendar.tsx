@@ -88,13 +88,11 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
   const hasPreviousLogins = pastLogins.length > 0;
 
   return (
-    <View className="mt-4">
+    <View className="mt-4 items-center">
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 0 }}
-        // If there are previous logins, scroll to show today near the end
-        // If no previous logins, start at the beginning
+        contentContainerStyle={{ paddingHorizontal: 0, justifyContent: 'center' }}
       >
         <View className="flex-row space-x-1 px-2">
           {calendarDays.map((day) => (

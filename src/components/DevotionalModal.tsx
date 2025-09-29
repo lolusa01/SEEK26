@@ -11,6 +11,13 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { DevotionalData } from "../state/appStore";
+import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
+import Animated, { 
+  useSharedValue, 
+  useAnimatedStyle, 
+  withSpring, 
+  runOnJS,
+} from "react-native-reanimated";
 
 const { width: screenWidth } = Dimensions.get("window");
 
@@ -28,6 +35,7 @@ export default function DevotionalModal({
   onJournalPress,
 }: DevotionalModalProps) {
   const [currentPage, setCurrentPage] = useState(0);
+  const translateX = useSharedValue(0);
 
   if (!devotional) return null;
 
@@ -48,6 +56,39 @@ export default function DevotionalModal({
     onJournalPress();
   };
 
+  const handleTap = () => {
+    if (currentPage < 2) {
+      handleNext();
+    }
+  };
+
+  // Gesture handler for swipe functionality
+  const panGesture = Gesture.Pan()
+    .onStart(() => {
+      // Gesture started
+    })
+    .onUpdate((event) => {
+      translateX.value = event.translationX;
+    })
+    .onEnd((event) => {
+      const shouldGoNext = event.translationX < -50 && event.velocityX < -500;
+      const shouldGoPrevious = event.translationX > 50 && event.velocityX > 500;
+      
+      if (shouldGoNext) {
+        runOnJS(handleNext)();
+      } else if (shouldGoPrevious) {
+        runOnJS(handlePrevious)();
+      }
+      
+      translateX.value = withSpring(0);
+    });
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateX: translateX.value }],
+    };
+  });
+
   const renderProgressBar = () => (
     <View className="flex-row justify-center space-x-2 mb-4">
       {[0, 1, 2].map((index) => (
@@ -63,57 +104,60 @@ export default function DevotionalModal({
     </View>
   );
 
+  const parseScripture = (scripture: string) => {
+    const parts = scripture.split(" - ");
+    const verse = parts[1] || scripture;
+    const reference = parts[0] || "";
+    return { verse, reference };
+  };
+
   const renderPage = () => {
+    const { verse, reference } = parseScripture(devotional.scripture);
+
     switch (currentPage) {
       case 0:
         return (
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 100 }}
+          <ImageBackground
+            source={{
+              uri: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop",
+            }}
+            className="flex-1"
+            imageStyle={{ opacity: 0.8 }}
+            resizeMode="cover"
           >
-            <ImageBackground
-              source={{
-                uri: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop",
-              }}
-              className="w-full h-64 mb-6 rounded-2xl overflow-hidden justify-end"
-              imageStyle={{ opacity: 0.8 }}
-            >
-              <View className="absolute inset-0 bg-black/50" />
-              <View className="p-6">
-                <Text className="text-white text-3xl font-bold mb-2">
-                  Day {devotional.day}
-                </Text>
-                <Text className="text-white text-xl font-semibold">
-                  {devotional.theme}
-                </Text>
-              </View>
-            </ImageBackground>
-
-            <View className="px-6">
-              <Text className="text-[#D1FF43] text-lg font-semibold mb-4">
-                Today&apos;s Scripture
+            <View className="absolute inset-0 bg-black/35" />
+            <View className="flex-1 items-center justify-center px-8">
+              <Text className="text-[#D1FF43] text-4xl font-bold mb-8 text-center">
+                Day {devotional.day}
               </Text>
-              <View className="bg-gray-900 rounded-2xl p-6">
-                <Text className="text-white text-lg leading-7">
-                  {devotional.scripture}
-                </Text>
-              </View>
+              
+              <Text 
+                className="text-white text-2xl text-center leading-9 mb-6"
+                style={{ fontFamily: 'Georgia' }}
+              >
+                "{verse}"
+              </Text>
+              
+              <Text className="text-white/80 text-base text-center font-medium">
+                {reference}
+              </Text>
             </View>
-          </ScrollView>
+            <View className="absolute bottom-8 left-0 right-0 items-center">
+              <Text className="text-white/60 text-sm">Tap to continue</Text>
+            </View>
+          </ImageBackground>
         );
 
       case 1:
         return (
           <ScrollView
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 100 }}
+            contentContainerStyle={{ paddingBottom: 100, paddingTop: 40 }}
+            className="flex-1"
           >
-            <View className="px-6">
-              <Text className="text-[#D1FF43] text-2xl font-bold mb-6">
-                Today&apos;s Devotional
-              </Text>
-              <View className="bg-gray-900 rounded-2xl p-6">
-                <Text className="text-white text-base leading-7">
+            <View className="px-8">
+              <View className="bg-gray-900/80 rounded-3xl p-8">
+                <Text className="text-white text-lg leading-8">
                   {devotional.content}
                 </Text>
               </View>
@@ -125,23 +169,25 @@ export default function DevotionalModal({
         return (
           <ScrollView
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 100 }}
+            contentContainerStyle={{ paddingBottom: 100, paddingTop: 40 }}
+            className="flex-1"
           >
-            <View className="px-6">
-              <Text className="text-[#D1FF43] text-2xl font-bold mb-6">
-                Journal Prompt
+            <View className="px-8">
+              <Text className="text-[#D1FF43] text-2xl font-bold mb-8 text-center uppercase tracking-wide">
+                JOURNAL PROMPT
               </Text>
-              <View className="bg-gray-900 rounded-2xl p-6 mb-6">
-                <Text className="text-white text-lg leading-7">
+              
+              <View className="bg-gray-900/80 rounded-3xl p-8 mb-8">
+                <Text className="text-white text-lg leading-8 text-center">
                   {devotional.journalPrompt}
                 </Text>
               </View>
 
               <Pressable
                 onPress={handleJournal}
-                className="bg-[#D1FF43] rounded-2xl p-4 items-center"
+                className="bg-[#D1FF43] rounded-2xl p-6 items-center"
               >
-                <Text className="text-black text-lg font-bold">
+                <Text className="text-black text-lg font-bold uppercase tracking-wide">
                   Open Journal
                 </Text>
               </Pressable>
@@ -160,35 +206,29 @@ export default function DevotionalModal({
       animationType="slide"
       presentationStyle="pageSheet"
     >
-      <View className="flex-1 bg-black">
-        <SafeAreaView className="flex-1">
-          <View className="px-6 pt-4 pb-2">
-            {renderProgressBar()}
-            
-            <View className="flex-row justify-between items-center mb-6">
-              <Pressable onPress={onClose} className="p-2">
-                <Ionicons name="close" size={24} color="#ffffff" />
-              </Pressable>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <View className="flex-1 bg-black">
+          <SafeAreaView className="flex-1">
+            <View className="px-6 pt-4 pb-2">
+              {renderProgressBar()}
               
-              <View className="flex-row space-x-4">
-                {currentPage > 0 && (
-                  <Pressable onPress={handlePrevious} className="p-2">
-                    <Ionicons name="chevron-back" size={24} color="#D1FF43" />
-                  </Pressable>
-                )}
-                
-                {currentPage < 2 && (
-                  <Pressable onPress={handleNext} className="p-2">
-                    <Ionicons name="chevron-forward" size={24} color="#D1FF43" />
-                  </Pressable>
-                )}
+              <View className="absolute top-16 right-6 z-10">
+                <Pressable onPress={onClose} className="p-2">
+                  <Ionicons name="close" size={24} color="#ffffff" />
+                </Pressable>
               </View>
             </View>
-          </View>
 
-          <View className="flex-1">{renderPage()}</View>
-        </SafeAreaView>
-      </View>
+            <GestureDetector gesture={panGesture}>
+              <Animated.View style={[{ flex: 1 }, animatedStyle]}>
+                <Pressable onPress={handleTap} style={{ flex: 1 }}>
+                  {renderPage()}
+                </Pressable>
+              </Animated.View>
+            </GestureDetector>
+          </SafeAreaView>
+        </View>
+      </GestureHandlerRootView>
     </Modal>
   );
 }

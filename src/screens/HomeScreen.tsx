@@ -93,8 +93,8 @@ export default function HomeScreen({ navigation }: any) {
 
           {/* Countdown Timer */}
           <View className="mt-6">
-            <Text className="text-white text-center text-lg font-medium mb-4">
-              Your SEEK Journey Ends In:
+            <Text className="text-white text-center text-base font-medium mb-4 uppercase tracking-wide">
+              YOUR SEEK JOURNEY ENDS IN:
             </Text>
             <CountdownTimer
               startDate={fastStartDate}
@@ -113,8 +113,8 @@ export default function HomeScreen({ navigation }: any) {
 
         {/* Daily Devotional Section */}
         <View className="px-6 mb-8">
-          <Text className="text-white text-xl font-bold mb-4">
-            Today&apos;s Devotional
+          <Text className="text-[#D1FF43] text-lg font-bold mb-4 uppercase tracking-wide">
+            TODAY&apos;S DEVOTIONAL
           </Text>
           <Pressable
             onPress={handleDevotionalPress}
@@ -132,8 +132,11 @@ export default function HomeScreen({ navigation }: any) {
                 <Text className="text-white text-2xl font-bold mb-2">
                   {currentDayDevotional?.theme}
                 </Text>
-                <Text className="text-white/90 text-sm leading-5">
-                  {currentDayDevotional?.scripture}
+                <Text className="text-white/90 text-sm leading-5 mb-1">
+                  {currentDayDevotional?.scripture?.split(" - ")[1] || currentDayDevotional?.scripture}
+                </Text>
+                <Text className="text-white/70 text-xs">
+                  {currentDayDevotional?.scripture?.split(" - ")[0] || ""}
                 </Text>
               </View>
             </ImageBackground>
@@ -142,7 +145,7 @@ export default function HomeScreen({ navigation }: any) {
 
         {/* Prayer Call Section */}
         <View className="px-6 mb-8">
-          <Text className="text-white text-xl font-bold mb-4">Prayer Call</Text>
+          <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">PRAYER CALL</Text>
           <View className="space-y-3">
             <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center justify-between">
               <View className="flex-row items-center">
@@ -178,26 +181,43 @@ export default function HomeScreen({ navigation }: any) {
 
         {/* Latest Resources Section */}
         <View className="px-6 mb-8">
-          <Text className="text-white text-xl font-bold mb-4">
-            Latest Resources
+          <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">
+            LATEST RESOURCES
           </Text>
           <View className="flex-row flex-wrap justify-between">
-            {[1, 2, 3, 4, 5, 6].map((item) => (
-              <Pressable
-                key={item}
-                className="w-[48%] bg-gray-900 rounded-xl p-4 mb-3"
-              >
-                <View className="w-full h-24 bg-gray-800 rounded-lg mb-3 items-center justify-center">
-                  <Ionicons name="document-text" size={32} color="#D1FF43" />
-                </View>
-                <Text className="text-white text-sm font-medium">
-                  Resource Title {item}
-                </Text>
-                <Text className="text-gray-400 text-xs mt-1">
-                  Brief description of the resource content...
-                </Text>
-              </Pressable>
-            ))}
+            {[1, 2, 3, 4, 5, 6].map((item) => {
+              const backgroundImages = [
+                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=200&fit=crop",
+                "https://images.unsplash.com/photo-1544273677-4c35a72e0d2a?w=300&h=200&fit=crop",
+                "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=300&h=200&fit=crop",
+                "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=300&h=200&fit=crop",
+                "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=300&h=200&fit=crop",
+                "https://images.unsplash.com/photo-1441260038675-7329ab4cc264?w=300&h=200&fit=crop",
+              ];
+              
+              return (
+                <Pressable
+                  key={item}
+                  className="w-[48%] rounded-xl mb-3 overflow-hidden"
+                >
+                  <ImageBackground
+                    source={{ uri: backgroundImages[item - 1] }}
+                    className="w-full h-32"
+                    imageStyle={{ opacity: 0.7 }}
+                  >
+                    <View className="absolute inset-0 bg-black/50" />
+                    <View className="flex-1 p-4 justify-end">
+                      <Text className="text-white text-sm font-medium">
+                        Resource Title {item}
+                      </Text>
+                      <Text className="text-white/80 text-xs mt-1">
+                        Brief description of the resource content...
+                      </Text>
+                    </View>
+                  </ImageBackground>
+                </Pressable>
+              );
+            })}
           </View>
           <Pressable className="bg-gray-800 rounded-xl p-4 items-center mt-4">
             <Text className="text-[#D1FF43] text-lg font-medium">

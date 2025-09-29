@@ -7,14 +7,32 @@ interface LoginCalendarProps {
 }
 
 export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
-  // Generate last 14 days for the calendar
+  // Generate calendar days starting with today
   const generateCalendarDays = () => {
     const days = [];
     const today = new Date();
     
-    for (let i = 13; i >= 0; i--) {
+    // Find how many consecutive days of logins we have
+    let dayCount = 0;
+    for (let i = 0; i < loginDates.length; i++) {
+      const checkDate = new Date(today);
+      checkDate.setDate(today.getDate() - i);
+      const checkDateString = checkDate.toISOString().split("T")[0];
+      
+      if (loginDates.includes(checkDateString)) {
+        dayCount++;
+      } else {
+        break;
+      }
+    }
+    
+    // Calculate how many days to show (minimum 7, maximum based on streak)
+    const daysToShow = Math.max(7, Math.min(dayCount + 1, 14));
+    
+    // Generate days from most recent backwards
+    for (let i = 0; i < daysToShow; i++) {
       const date = new Date(today);
-      date.setDate(date.getDate() - i);
+      date.setDate(today.getDate() - i);
       const dateString = date.toISOString().split("T")[0];
       
       // Format date as "Sep 29"
@@ -28,10 +46,11 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
         formattedDate,
         hasLogin: loginDates.includes(dateString),
         isToday: i === 0,
+        dayIndex: i,
       });
     }
     
-    return days;
+    return days.reverse(); // Show oldest first, newest last
   };
 
   const calendarDays = generateCalendarDays();

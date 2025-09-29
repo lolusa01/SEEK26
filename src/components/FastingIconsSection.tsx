@@ -58,13 +58,14 @@ export default function FastingIconsSection({
               className="mr-4 items-center"
               style={{ minWidth: 80 }}
             >
-              <View
-                className="w-16 h-16 rounded-full items-center justify-center mb-2"
-                style={{
-                  backgroundColor: getCategoryColor(category),
-                  opacity: item.week <= currentWeek ? 1 : 0.4,
-                }}
-              >
+               <View
+                 className="w-16 h-16 rounded-full items-center justify-center mb-2"
+                 style={{
+                   backgroundColor: getCategoryColor(category),
+                   opacity: item.week <= currentWeek ? 1 : 0.4,
+                   paddingTop: 3,
+                 }}
+               >
                 <Ionicons
                   name={item.icon as any}
                   size={28}
@@ -96,7 +97,7 @@ export default function FastingIconsSection({
   return (
     <View className="bg-gray-900 rounded-2xl p-6">
       <View className="flex-row items-center justify-between mb-4">
-        <Text className="text-white text-xl font-bold">Your Fast</Text>
+        <Text className="text-white text-lg font-bold uppercase tracking-wide">YOUR FAST</Text>
         <View className="bg-[#871A5B] rounded-full px-3 py-1">
           <Text className="text-white text-sm font-bold">Week {currentWeek}</Text>
         </View>

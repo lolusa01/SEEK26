@@ -46,47 +46,39 @@ export default function CountdownTimer({
 
   return (
     <View className="bg-gray-900 rounded-2xl p-6">
-      <View className="flex-row justify-center items-center space-x-4">
+      <View className="flex-row justify-center items-center space-x-2">
         <View className="items-center">
-          <View className="bg-[#D1FF43] rounded-lg px-4 py-2 min-w-[60px]">
-            <Text className="text-black text-2xl font-bold text-center">
-              {timeRemaining.days.toString().padStart(2, "0")}
-            </Text>
-          </View>
-          <Text className="text-gray-400 text-sm mt-2">Days</Text>
+          <Text className="text-white text-2xl font-bold text-center min-w-[60px]">
+            {timeRemaining.days.toString().padStart(2, "0")}
+          </Text>
+          <Text className="text-[#D1FF43] text-sm mt-1 font-semibold">DAYS</Text>
         </View>
 
         <Text className="text-white text-2xl font-bold">:</Text>
 
         <View className="items-center">
-          <View className="bg-[#E15F24] rounded-lg px-4 py-2 min-w-[60px]">
-            <Text className="text-white text-2xl font-bold text-center">
-              {timeRemaining.hours.toString().padStart(2, "0")}
-            </Text>
-          </View>
-          <Text className="text-gray-400 text-sm mt-2">Hours</Text>
+          <Text className="text-white text-2xl font-bold text-center min-w-[60px]">
+            {timeRemaining.hours.toString().padStart(2, "0")}
+          </Text>
+          <Text className="text-[#E15F24] text-sm mt-1 font-semibold">HOURS</Text>
         </View>
 
         <Text className="text-white text-2xl font-bold">:</Text>
 
         <View className="items-center">
-          <View className="bg-[#871A5B] rounded-lg px-4 py-2 min-w-[60px]">
-            <Text className="text-white text-2xl font-bold text-center">
-              {timeRemaining.minutes.toString().padStart(2, "0")}
-            </Text>
-          </View>
-          <Text className="text-gray-400 text-sm mt-2">Minutes</Text>
+          <Text className="text-white text-2xl font-bold text-center min-w-[60px]">
+            {timeRemaining.minutes.toString().padStart(2, "0")}
+          </Text>
+          <Text className="text-[#871A5B] text-sm mt-1 font-semibold">MINUTES</Text>
         </View>
 
         <Text className="text-white text-2xl font-bold">:</Text>
 
         <View className="items-center">
-          <View className="bg-[#3D83A2] rounded-lg px-4 py-2 min-w-[60px]">
-            <Text className="text-white text-2xl font-bold text-center">
-              {timeRemaining.seconds.toString().padStart(2, "0")}
-            </Text>
-          </View>
-          <Text className="text-gray-400 text-sm mt-2">Seconds</Text>
+          <Text className="text-white text-2xl font-bold text-center min-w-[60px]">
+            {timeRemaining.seconds.toString().padStart(2, "0")}
+          </Text>
+          <Text className="text-[#3D83A2] text-sm mt-1 font-semibold">SECONDS</Text>
         </View>
       </View>
     </View>

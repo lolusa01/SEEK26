@@ -30,11 +30,8 @@ function HomeStackNavigator() {
         name="Journal"
         component={JournalScreen}
         options={{
-          headerShown: true,
-          headerTitle: "Journal",
-          headerStyle: { backgroundColor: "#1a1a1a" },
-          headerTintColor: "#ffffff",
-          presentation: "modal",
+          headerShown: false,
+          presentation: "fullScreenModal",
         }}
       />
     </Stack.Navigator>

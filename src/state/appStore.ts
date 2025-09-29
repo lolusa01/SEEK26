@@ -159,23 +159,22 @@ const generateMockJournalEntries = (): JournalEntry[] => {
   ];
 };
 
-// Mock fasting items for different weeks
+// Mock fasting items for different weeks - 3 items per category for testing
 const mockFastingItems: FastingItem[] = [
-  // Week 1 items
-  { id: "1", name: "Social Media", category: "Focus", week: 1, icon: "phone-portrait-outline" },
-  { id: "2", name: "Sweets", category: "Food", week: 1, icon: "ice-cream-outline" },
-  { id: "3", name: "Coffee Shop Visits", category: "Finances", week: 1, icon: "cafe-outline" },
+  // Food items
+  { id: "1", name: "Sweets", category: "Food", week: 1, icon: "ice-cream-outline" },
+  { id: "2", name: "Fast Food", category: "Food", week: 1, icon: "fast-food-outline" },
+  { id: "3", name: "Snacking", category: "Food", week: 1, icon: "nutrition-outline" },
   
-  // Week 2 items (added to front)
-  { id: "4", name: "Entertainment", category: "Focus", week: 2, icon: "tv-outline" },
-  { id: "5", name: "Fast Food", category: "Food", week: 2, icon: "fast-food-outline" },
+  // Finances items
+  { id: "4", name: "Coffee Shops", category: "Finances", week: 1, icon: "cafe-outline" },
+  { id: "5", name: "Online Shopping", category: "Finances", week: 1, icon: "card-outline" },
+  { id: "6", name: "Impulse Buys", category: "Finances", week: 1, icon: "cart-outline" },
   
-  // Week 3 items
-  { id: "6", name: "Online Shopping", category: "Finances", week: 3, icon: "card-outline" },
-  { id: "7", name: "News/Media", category: "Focus", week: 3, icon: "newspaper-outline" },
-  
-  // Week 4 items
-  { id: "8", name: "Snacking", category: "Food", week: 4, icon: "nutrition-outline" },
+  // Focus items
+  { id: "7", name: "Social Media", category: "Focus", week: 1, icon: "phone-portrait-outline" },
+  { id: "8", name: "Entertainment", category: "Focus", week: 1, icon: "tv-outline" },
+  { id: "9", name: "News/Media", category: "Focus", week: 1, icon: "newspaper-outline" },
 ];
 
 // Generate test login dates (4 consecutive days)

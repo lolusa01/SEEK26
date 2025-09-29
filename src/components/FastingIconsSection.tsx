@@ -37,41 +37,39 @@ export default function FastingIconsSection({
     if (items.length === 0) return null;
 
     return (
-      <View key={category} className="mb-6">
-        <View className="flex-row items-center mb-3">
+      <View key={category} className="flex-1 px-2">
+        <View className="flex-row items-center justify-center mb-3">
           <View
-            className="w-1 h-6 rounded-full mr-3"
+            className="w-1 h-6 rounded-full mr-2"
             style={{ backgroundColor: getCategoryColor(category) }}
           />
-          <Text className="text-white text-lg font-semibold">{category}</Text>
+          <Text className="text-white text-base font-semibold">{category}</Text>
         </View>
         
         <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          className="flex-row"
-          contentContainerStyle={{ paddingHorizontal: 0 }}
+          showsVerticalScrollIndicator={false}
+          className="flex-1"
+          contentContainerStyle={{ paddingBottom: 10 }}
         >
           {items.map((item) => (
             <View
               key={item.id}
-              className="mr-4 items-center"
-              style={{ minWidth: 80 }}
+              className="mb-4 items-center"
             >
-               <View
-                 className="w-14 h-14 rounded-full items-center justify-center mb-2"
-                 style={{
-                   backgroundColor: getCategoryColor(category),
-                   opacity: item.week <= currentWeek ? 1 : 0.4,
-                   paddingTop: 3,
-                 }}
-               >
-                 <Ionicons
-                   name={item.icon as any}
-                   size={22}
-                   color={item.week <= currentWeek ? "white" : "#666666"}
-                 />
-               </View>
+              <View
+                className="w-14 h-14 rounded-full items-center justify-center mb-2"
+                style={{
+                  backgroundColor: getCategoryColor(category),
+                  opacity: item.week <= currentWeek ? 1 : 0.4,
+                  paddingTop: 3,
+                }}
+              >
+                <Ionicons
+                  name={item.icon as any}
+                  size={22}
+                  color={item.week <= currentWeek ? "white" : "#666666"}
+                />
+              </View>
               <Text
                 className="text-xs text-center font-medium"
                 style={{
@@ -107,9 +105,12 @@ export default function FastingIconsSection({
         Progressive fasting items you&apos;re giving up during your SEEK journey
       </Text>
 
-      {renderCategory("Focus")}
-      {renderCategory("Food")}
-      {renderCategory("Finances")}
+      {/* Three column layout with vertical scrolling */}
+      <View className="flex-row" style={{ height: 220 }}>
+        {renderCategory("Food")}
+        {renderCategory("Finances")}
+        {renderCategory("Focus")}
+      </View>
     </View>
   );
 }

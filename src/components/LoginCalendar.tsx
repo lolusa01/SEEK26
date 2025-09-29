@@ -7,39 +7,85 @@ interface LoginCalendarProps {
 }
 
 export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
-  // Generate calendar days starting with today
+  // Generate calendar days based on login history
   const generateCalendarDays = () => {
     const days = [];
     const today = new Date();
+    const todayString = today.toISOString().split("T")[0];
     
-    // Always show at least 7 days, starting with today
-    const daysToShow = 7;
+    // Check if user has any previous logins (excluding today)
+    const pastLogins = loginDates.filter(date => date < todayString);
+    const hasPreviousLogins = pastLogins.length > 0;
     
-    // Generate days starting with today (Sept 29) and going backwards
-    for (let i = 0; i < daysToShow; i++) {
-      const date = new Date(today);
-      date.setDate(today.getDate() - i);
-      const dateString = date.toISOString().split("T")[0];
+    if (hasPreviousLogins) {
+      // Show previous days + today
+      // Find how many consecutive past days have logins
+      let consecutiveDays = 0;
+      for (let i = 1; i <= 14; i++) {
+        const checkDate = new Date(today);
+        checkDate.setDate(today.getDate() - i);
+        const checkDateString = checkDate.toISOString().split("T")[0];
+        
+        if (loginDates.includes(checkDateString)) {
+          consecutiveDays++;
+        } else {
+          break;
+        }
+      }
       
-      // Format date as "Sep 29"
-      const formattedDate = date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-      });
+      // Show past days (for scrolling) + today
+      const totalDays = Math.max(7, consecutiveDays + 1);
       
-      days.push({
-        date: dateString,
-        formattedDate,
-        hasLogin: loginDates.includes(dateString),
-        isToday: i === 0,
-        dayIndex: i,
-      });
+      for (let i = totalDays - 1; i >= 0; i--) {
+        const date = new Date(today);
+        date.setDate(today.getDate() - i);
+        const dateString = date.toISOString().split("T")[0];
+        
+        const formattedDate = date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+        });
+        
+        days.push({
+          date: dateString,
+          formattedDate,
+          hasLogin: loginDates.includes(dateString),
+          isToday: i === 0,
+          dayIndex: i,
+        });
+      }
+    } else {
+      // No previous logins - show today + future days (left to right)
+      for (let i = 0; i < 7; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+        const dateString = date.toISOString().split("T")[0];
+        
+        const formattedDate = date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+        });
+        
+        days.push({
+          date: dateString,
+          formattedDate,
+          hasLogin: loginDates.includes(dateString),
+          isToday: i === 0,
+          dayIndex: i,
+          isFuture: i > 0,
+        });
+      }
     }
     
-    return days; // Keep in order: today first, then previous days
+    return days;
   };
 
   const calendarDays = generateCalendarDays();
+
+  const today = new Date();
+  const todayString = today.toISOString().split("T")[0];
+  const pastLogins = loginDates.filter(date => date < todayString);
+  const hasPreviousLogins = pastLogins.length > 0;
 
   return (
     <View className="mt-4">
@@ -47,6 +93,8 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: 0 }}
+        // If there are previous logins, scroll to show today near the end
+        // If no previous logins, start at the beginning
       >
         <View className="flex-row space-x-3 px-2">
           {calendarDays.map((day) => (
@@ -54,7 +102,7 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
               <Text
                 className="text-xs font-medium mb-2"
                 style={{
-                  color: day.isToday ? "#D1FF43" : "#666666",
+                  color: day.isToday ? "#D1FF43" : day.isFuture ? "#444444" : "#666666",
                 }}
               >
                 {day.formattedDate}
@@ -67,9 +115,9 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
                 />
               ) : (
                 <View
-                  className="w-6 h-6 rounded-full border-2 border-gray-600"
+                  className="w-6 h-6 rounded-full border-2"
                   style={{
-                    borderColor: day.isToday ? "#D1FF43" : "#666666",
+                    borderColor: day.isToday ? "#D1FF43" : day.isFuture ? "#333333" : "#666666",
                   }}
                 />
               )}

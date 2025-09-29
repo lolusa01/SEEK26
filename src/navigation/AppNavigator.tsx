@@ -1,0 +1,132 @@
+import React, { useState, useEffect } from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { Ionicons } from "@expo/vector-icons";
+import { useAppStore } from "../state/appStore";
+import StreakLoadingScreen from "../components/StreakLoadingScreen";
+
+// Import screens (we'll create these)
+import HomeScreen from "../screens/HomeScreen";
+import DevotionalScreen from "../screens/DevotionalScreen";
+import PrayerCallScreen from "../screens/PrayerCallScreen";
+import ResourcesScreen from "../screens/ResourcesScreen";
+import MyJourneyScreen from "../screens/MyJourneyScreen";
+import JournalScreen from "../screens/JournalScreen";
+
+const Tab = createBottomTabNavigator();
+const Stack = createNativeStackNavigator();
+
+// Stack navigator for Home tab (includes journal)
+function HomeStackNavigator() {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Stack.Screen name="HomeMain" component={HomeScreen} />
+      <Stack.Screen
+        name="Journal"
+        component={JournalScreen}
+        options={{
+          headerShown: true,
+          headerTitle: "Journal",
+          headerStyle: { backgroundColor: "#1a1a1a" },
+          headerTintColor: "#ffffff",
+          presentation: "modal",
+        }}
+      />
+    </Stack.Navigator>
+  );
+}
+
+// Main Tab Navigator
+function TabNavigator() {
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName: keyof typeof Ionicons.glyphMap;
+
+          switch (route.name) {
+            case "Home":
+              iconName = focused ? "home" : "home-outline";
+              break;
+            case "Devotional":
+              iconName = focused ? "book" : "book-outline";
+              break;
+            case "Prayer Call":
+              iconName = focused ? "people" : "people-outline";
+              break;
+            case "Resources":
+              iconName = focused ? "library" : "library-outline";
+              break;
+            case "My Journey":
+              iconName = focused ? "person" : "person-outline";
+              break;
+            default:
+              iconName = "home-outline";
+          }
+
+          return <Ionicons name={iconName} size={size} color={color} />;
+        },
+        tabBarActiveTintColor: "#D1FF43",
+        tabBarInactiveTintColor: "#666666",
+        tabBarStyle: {
+          backgroundColor: "#1a1a1a",
+          borderTopColor: "#333333",
+          borderTopWidth: 1,
+          height: 90,
+          paddingTop: 10,
+          paddingBottom: 30,
+        },
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: "500",
+        },
+        headerShown: false,
+      })}
+    >
+      <Tab.Screen name="Home" component={HomeStackNavigator} />
+      <Tab.Screen name="Devotional" component={DevotionalScreen} />
+      <Tab.Screen name="Prayer Call" component={PrayerCallScreen} />
+      <Tab.Screen name="Resources" component={ResourcesScreen} />
+      <Tab.Screen name="My Journey" component={MyJourneyScreen} />
+    </Tab.Navigator>
+  );
+}
+
+export default function AppNavigator() {
+  const [showLoadingScreen, setShowLoadingScreen] = useState(false);
+  const { currentStreak, lastLoginDate, updateLoginStreak } = useAppStore();
+
+  useEffect(() => {
+    const today = new Date().toISOString().split("T")[0];
+    
+    // Show loading screen if it's a new day
+    if (lastLoginDate !== today) {
+      setShowLoadingScreen(true);
+      updateLoginStreak();
+    }
+  }, [lastLoginDate, updateLoginStreak]);
+
+  const handleAnimationComplete = () => {
+    setShowLoadingScreen(false);
+  };
+
+  if (showLoadingScreen) {
+    return (
+      <StreakLoadingScreen
+        streakCount={currentStreak}
+        onAnimationComplete={handleAnimationComplete}
+      />
+    );
+  }
+
+  return (
+    <NavigationContainer>
+      <TabNavigator />
+    </NavigationContainer>
+  );
+}

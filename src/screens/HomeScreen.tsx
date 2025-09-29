@@ -68,7 +68,7 @@ export default function HomeScreen({ navigation }: any) {
             </View>
 
             {/* Right side - Streaks */}
-            <View className="items-end">
+            <View className="items-center">
               <Text className="text-gray-400 text-sm mb-1">Your Streaks</Text>
               <View className="flex-row items-center space-x-4">
                 <View className="flex-row items-center">
@@ -127,7 +127,7 @@ export default function HomeScreen({ navigation }: any) {
               className="flex-1 justify-end"
               imageStyle={{ opacity: 0.7 }}
             >
-              <View className="absolute inset-0 bg-black/40" />
+              <View className="absolute inset-0 bg-black/25" />
               <View className="p-6">
                 <Text className="text-white text-2xl font-bold mb-2">
                   {currentDayDevotional?.theme}
@@ -146,35 +146,26 @@ export default function HomeScreen({ navigation }: any) {
         {/* Prayer Call Section */}
         <View className="px-6 mb-8">
           <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">PRAYER CALL</Text>
-          <View className="space-y-3">
-            <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center justify-between">
-              <View className="flex-row items-center">
-                <Ionicons name="videocam" size={24} color="#3D83A2" />
-                <Text className="text-white text-lg font-medium ml-3">
-                  Join via Zoom
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#666666" />
+          <View className="flex-row space-x-3">
+            <Pressable className="flex-1 rounded-xl p-6 items-center" style={{ backgroundColor: "#3D83A2" }}>
+              <Ionicons name="videocam" size={32} color="white" />
+              <Text className="text-white text-sm font-semibold mt-3 text-center leading-5">
+                Join via{'\n'}Zoom
+              </Text>
             </Pressable>
 
-            <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center justify-between">
-              <View className="flex-row items-center">
-                <Ionicons name="call" size={24} color="#871A5B" />
-                <Text className="text-white text-lg font-medium ml-3">
-                  Join via Phone
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#666666" />
+            <Pressable className="flex-1 rounded-xl p-6 items-center" style={{ backgroundColor: "#871A5B" }}>
+              <Ionicons name="call" size={32} color="white" />
+              <Text className="text-white text-sm font-semibold mt-3 text-center leading-5">
+                Join via{'\n'}Phone
+              </Text>
             </Pressable>
 
-            <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center justify-between">
-              <View className="flex-row items-center">
-                <Ionicons name="archive" size={24} color="#EDC236" />
-                <Text className="text-white text-lg font-medium ml-3">
-                  View the Archive
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#666666" />
+            <Pressable className="flex-1 rounded-xl p-6 items-center" style={{ backgroundColor: "#EDC236" }}>
+              <Ionicons name="archive" size={32} color="white" />
+              <Text className="text-white text-sm font-semibold mt-3 text-center leading-5">
+                View the{'\n'}Archive
+              </Text>
             </Pressable>
           </View>
         </View>
@@ -202,10 +193,10 @@ export default function HomeScreen({ navigation }: any) {
                 >
                   <ImageBackground
                     source={{ uri: backgroundImages[item - 1] }}
-                    className="w-full h-32"
+                    className="w-full h-40"
                     imageStyle={{ opacity: 0.7 }}
                   >
-                    <View className="absolute inset-0 bg-black/50" />
+                    <View className="absolute inset-0 bg-black/35" />
                     <View className="flex-1 p-4 justify-end">
                       <Text className="text-white text-sm font-medium">
                         Resource Title {item}

@@ -59,19 +59,19 @@ export default function FastingIconsSection({
               style={{ minWidth: 80 }}
             >
                <View
-                 className="w-16 h-16 rounded-full items-center justify-center mb-2"
+                 className="w-14 h-14 rounded-full items-center justify-center mb-2"
                  style={{
                    backgroundColor: getCategoryColor(category),
                    opacity: item.week <= currentWeek ? 1 : 0.4,
                    paddingTop: 3,
                  }}
                >
-                <Ionicons
-                  name={item.icon as any}
-                  size={28}
-                  color={item.week <= currentWeek ? "white" : "#666666"}
-                />
-              </View>
+                 <Ionicons
+                   name={item.icon as any}
+                   size={22}
+                   color={item.week <= currentWeek ? "white" : "#666666"}
+                 />
+               </View>
               <Text
                 className="text-xs text-center font-medium"
                 style={{

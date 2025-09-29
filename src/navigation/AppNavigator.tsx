@@ -54,13 +54,13 @@ function TabNavigator() {
               iconName = focused ? "book" : "book-outline";
               break;
             case "Prayer Call":
-              iconName = focused ? "people" : "people-outline";
+              iconName = focused ? "phone-portrait" : "phone-portrait-outline";
               break;
             case "Resources":
               iconName = focused ? "library" : "library-outline";
               break;
             case "My Journey":
-              iconName = focused ? "person" : "person-outline";
+              iconName = focused ? "walk" : "walk-outline";
               break;
             default:
               iconName = "home-outline";

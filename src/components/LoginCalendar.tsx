@@ -96,9 +96,9 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
         // If there are previous logins, scroll to show today near the end
         // If no previous logins, start at the beginning
       >
-        <View className="flex-row space-x-3 px-2">
+        <View className="flex-row space-x-1 px-2">
           {calendarDays.map((day) => (
-            <View key={day.date} className="items-center min-w-[50px]">
+            <View key={day.date} className="items-center min-w-[40px]">
               <Text
                 className="text-xs font-medium mb-2"
                 style={{

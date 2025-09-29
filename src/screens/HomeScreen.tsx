@@ -58,7 +58,7 @@ export default function HomeScreen({ navigation }: any) {
           {/* Top Row - Profile and Streaks */}
           <View className="flex-row justify-between items-start mb-4">
             {/* Left side - Profile */}
-            <View className="flex-row items-center">
+            <View className="flex-row items-center justify-center">
               <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3">
                 <Ionicons name="person" size={24} color="#D1FF43" />
               </View>
@@ -98,8 +98,8 @@ export default function HomeScreen({ navigation }: any) {
           <LoginCalendar loginDates={loginDates} />
 
           {/* Countdown Timer */}
-          <View className="mt-6">
-            <Text className="text-white text-center text-base font-medium mb-4 uppercase tracking-wide">
+          <View className="mt-3">
+            <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
               YOUR SEEK JOURNEY ENDS IN:
             </Text>
             <CountdownTimer

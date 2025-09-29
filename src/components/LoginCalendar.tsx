@@ -12,24 +12,10 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
     const days = [];
     const today = new Date();
     
-    // Find how many consecutive days of logins we have
-    let dayCount = 0;
-    for (let i = 0; i < loginDates.length; i++) {
-      const checkDate = new Date(today);
-      checkDate.setDate(today.getDate() - i);
-      const checkDateString = checkDate.toISOString().split("T")[0];
-      
-      if (loginDates.includes(checkDateString)) {
-        dayCount++;
-      } else {
-        break;
-      }
-    }
+    // Always show at least 7 days, starting with today
+    const daysToShow = 7;
     
-    // Calculate how many days to show (minimum 7, maximum based on streak)
-    const daysToShow = Math.max(7, Math.min(dayCount + 1, 14));
-    
-    // Generate days from most recent backwards
+    // Generate days starting with today (Sept 29) and going backwards
     for (let i = 0; i < daysToShow; i++) {
       const date = new Date(today);
       date.setDate(today.getDate() - i);
@@ -50,7 +36,7 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
       });
     }
     
-    return days.reverse(); // Show oldest first, newest last
+    return days; // Keep in order: today first, then previous days
   };
 
   const calendarDays = generateCalendarDays();

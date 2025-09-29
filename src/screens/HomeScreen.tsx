@@ -5,6 +5,7 @@ import {
   ScrollView,
   Pressable,
   ImageBackground,
+  Linking,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -44,6 +45,18 @@ export default function HomeScreen({ navigation }: any) {
   const handleJournalNavigation = () => {
     setShowDevotionalModal(false);
     navigation.navigate("Journal");
+  };
+
+  const handleZoomCall = () => {
+    Linking.openURL("https://us02web.zoom.us/j/85159127697");
+  };
+
+  const handlePhoneCall = () => {
+    Linking.openURL("tel:+13017158592,,85159127697#");
+  };
+
+  const handleArchive = () => {
+    navigation.navigate("Prayer Call");
   };
 
   return (
@@ -153,21 +166,33 @@ export default function HomeScreen({ navigation }: any) {
         <View className="px-6 mb-8">
           <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">PRAYER CALL</Text>
           <View className="flex-row space-x-3">
-            <Pressable className="flex-1 rounded-xl p-6 items-center" style={{ backgroundColor: "#3D83A2" }}>
+            <Pressable 
+              onPress={handleZoomCall}
+              className="flex-1 rounded-xl p-6 items-center" 
+              style={{ backgroundColor: "#3D83A2" }}
+            >
               <Ionicons name="videocam" size={32} color="white" />
               <Text className="text-white text-sm font-semibold mt-3 text-center leading-5">
                 Join via{'\n'}Zoom
               </Text>
             </Pressable>
 
-            <Pressable className="flex-1 rounded-xl p-6 items-center" style={{ backgroundColor: "#871A5B" }}>
+            <Pressable 
+              onPress={handlePhoneCall}
+              className="flex-1 rounded-xl p-6 items-center" 
+              style={{ backgroundColor: "#871A5B" }}
+            >
               <Ionicons name="call" size={32} color="white" />
               <Text className="text-white text-sm font-semibold mt-3 text-center leading-5">
                 Join via{'\n'}Phone
               </Text>
             </Pressable>
 
-            <Pressable className="flex-1 rounded-xl p-6 items-center" style={{ backgroundColor: "#EDC236" }}>
+            <Pressable 
+              onPress={handleArchive}
+              className="flex-1 rounded-xl p-6 items-center" 
+              style={{ backgroundColor: "#EDC236" }}
+            >
               <Ionicons name="archive" size={32} color="white" />
               <Text className="text-white text-sm font-semibold mt-3 text-center leading-5">
                 View the{'\n'}Archive

@@ -178,7 +178,7 @@ export default function PrayerCallScreen() {
       <ScrollView
         className="flex-1"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 100 }}
+        contentContainerStyle={{ paddingBottom: 100, paddingTop: 20 }}
       >
         {/* Header with Background Image */}
         <View className="mb-8">

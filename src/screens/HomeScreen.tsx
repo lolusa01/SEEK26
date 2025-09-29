@@ -56,9 +56,9 @@ export default function HomeScreen({ navigation }: any) {
         {/* Header Section */}
         <View className="px-6 py-4">
           {/* Top Row - Profile and Streaks */}
-          <View className="flex-row justify-between items-start mb-4">
+          <View className="flex-row justify-between items-center mb-4">
             {/* Left side - Profile */}
-            <View className="flex-row items-center justify-center">
+            <View className="flex-row items-center justify-center mt-2">
               <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3">
                 <Ionicons name="person" size={24} color="#D1FF43" />
               </View>
@@ -177,7 +177,7 @@ export default function HomeScreen({ navigation }: any) {
         </View>
 
         {/* Latest Resources Section */}
-        <View className="px-6 mb-8">
+        <View className="px-6">
           <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">
             LATEST RESOURCES
           </Text>

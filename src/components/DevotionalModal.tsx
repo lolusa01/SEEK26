@@ -56,9 +56,20 @@ export default function DevotionalModal({
     onJournalPress();
   };
 
-  const handleTap = () => {
-    if (currentPage < 2) {
-      handleNext();
+  const handleTap = (event: any) => {
+    const tapX = event.nativeEvent.locationX;
+    const screenWidth = Dimensions.get('window').width;
+    
+    // If tapped on left half, go backward
+    if (tapX < screenWidth / 2) {
+      if (currentPage > 0) {
+        handlePrevious();
+      }
+    } else {
+      // If tapped on right half, go forward
+      if (currentPage < 2) {
+        handleNext();
+      }
     }
   };
 
@@ -150,49 +161,56 @@ export default function DevotionalModal({
 
       case 1:
         return (
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 100, paddingTop: 40 }}
-            className="flex-1"
-          >
-            <View className="px-8">
-              <View className="bg-gray-900/80 rounded-3xl p-8">
-                <Text className="text-white text-lg leading-8">
-                  {devotional.content}
+          <View className="flex-1">
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: 100, paddingTop: 40 }}
+              scrollEnabled={true}
+            >
+              <View className="px-8">
+                <Text className="text-[#D1FF43] text-3xl font-bold mb-8 text-center">
+                  {devotional.theme}
                 </Text>
+                <View className="bg-gray-900/80 rounded-3xl p-8">
+                  <Text className="text-white text-lg leading-8">
+                    {devotional.content}
+                  </Text>
+                </View>
               </View>
-            </View>
-          </ScrollView>
+            </ScrollView>
+          </View>
         );
 
       case 2:
         return (
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 100, paddingTop: 40 }}
-            className="flex-1"
-          >
-            <View className="px-8">
-              <Text className="text-[#D1FF43] text-2xl font-bold mb-8 text-center uppercase tracking-wide">
-                JOURNAL PROMPT
-              </Text>
-              
-              <View className="bg-gray-900/80 rounded-3xl p-8 mb-8">
-                <Text className="text-white text-lg leading-8 text-center">
-                  {devotional.journalPrompt}
+          <View className="flex-1">
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: 100, paddingTop: 40 }}
+              scrollEnabled={true}
+            >
+              <View className="px-8">
+                <Text className="text-[#D1FF43] text-2xl font-bold mb-8 text-center uppercase tracking-wide">
+                  JOURNAL PROMPT
                 </Text>
-              </View>
+                
+                <View className="bg-gray-900/80 rounded-3xl p-8 mb-8">
+                  <Text className="text-white text-lg leading-8 text-center">
+                    {devotional.journalPrompt}
+                  </Text>
+                </View>
 
-              <Pressable
-                onPress={handleJournal}
-                className="bg-[#D1FF43] rounded-2xl p-6 items-center"
-              >
-                <Text className="text-black text-lg font-bold uppercase tracking-wide">
-                  Open Journal
-                </Text>
-              </Pressable>
-            </View>
-          </ScrollView>
+                <Pressable
+                  onPress={handleJournal}
+                  className="bg-[#D1FF43] rounded-2xl p-6 items-center"
+                >
+                  <Text className="text-black text-lg font-bold uppercase tracking-wide">
+                    Open Journal
+                  </Text>
+                </Pressable>
+              </View>
+            </ScrollView>
+          </View>
         );
 
       default:

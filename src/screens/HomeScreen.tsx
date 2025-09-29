@@ -71,18 +71,24 @@ export default function HomeScreen({ navigation }: any) {
             <View className="items-center">
               <Text className="text-gray-400 text-sm mb-1">Your Streaks</Text>
               <View className="flex-row items-center space-x-4">
-                <View className="flex-row items-center">
-                  <Ionicons name="flame" size={20} color="#E15F24" />
-                  <Text className="text-white text-lg font-bold ml-1">
-                    {currentStreak}
-                  </Text>
+                <View className="items-center">
+                  <View className="flex-row items-center">
+                    <Ionicons name="flame" size={20} color="#E15F24" />
+                    <Text className="text-white text-lg font-bold ml-1">
+                      {currentStreak}
+                    </Text>
+                  </View>
+                  <Text className="text-gray-400 text-xs mt-1">current</Text>
                 </View>
                 <View className="w-px h-6 bg-gray-600" />
-                <View className="flex-row items-center">
-                  <Ionicons name="flame" size={20} color="#EDC236" />
-                  <Text className="text-white text-lg font-bold ml-1">
-                    {longestStreak}
-                  </Text>
+                <View className="items-center">
+                  <View className="flex-row items-center">
+                    <Ionicons name="flame" size={20} color="#EDC236" />
+                    <Text className="text-white text-lg font-bold ml-1">
+                      {longestStreak}
+                    </Text>
+                  </View>
+                  <Text className="text-gray-400 text-xs mt-1">longest</Text>
                 </View>
               </View>
             </View>
@@ -113,7 +119,7 @@ export default function HomeScreen({ navigation }: any) {
 
         {/* Daily Devotional Section */}
         <View className="px-6 mb-8">
-          <Text className="text-[#D1FF43] text-lg font-bold mb-4 uppercase tracking-wide">
+          <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide text-center">
             TODAY&apos;S DEVOTIONAL
           </Text>
           <Pressable
@@ -129,13 +135,13 @@ export default function HomeScreen({ navigation }: any) {
             >
               <View className="absolute inset-0 bg-black/25" />
               <View className="p-6">
-                <Text className="text-white text-2xl font-bold mb-2">
+                <Text className="text-white text-2xl font-bold mb-2 text-center">
                   {currentDayDevotional?.theme}
                 </Text>
-                <Text className="text-white/90 text-sm leading-5 mb-1">
+                <Text className="text-white/90 text-sm leading-5 mb-1 text-center">
                   {currentDayDevotional?.scripture?.split(" - ")[1] || currentDayDevotional?.scripture}
                 </Text>
-                <Text className="text-white/70 text-xs">
+                <Text className="text-white/70 text-xs text-center">
                   {currentDayDevotional?.scripture?.split(" - ")[0] || ""}
                 </Text>
               </View>

@@ -99,18 +99,19 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
             />
             
             <SafeAreaView className="flex-1">
-              {/* Back Button - Fixed at top */}
-              <View className="px-6 pt-4 pb-2">
+              {/* Back Button - Fixed at top with high z-index */}
+              <View className="px-6 pt-4 pb-2 mb-1" style={{ zIndex: 100 }}>
                 <Pressable
                   onPress={() => navigation.goBack()}
-                  className="w-10 h-10 rounded-full bg-black/50 items-center justify-center"
+                  className="w-10 h-10 rounded-full bg-black/70 items-center justify-center"
+                  style={{ zIndex: 101 }}
                 >
                   <Ionicons name="arrow-back" size={24} color="white" />
                 </Pressable>
               </View>
 
               {/* Content - Fixed at bottom with padding */}
-              <View className="flex-1 justify-end px-6 pb-12">
+              <View className="flex-1 justify-end px-6 pb-12" style={{ zIndex: 1 }}>
                 <Text className="text-[#D1FF43] text-4xl font-bold mb-6">
                   Day {devotional.day}
                 </Text>

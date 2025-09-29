@@ -1,5 +1,5 @@
 import React from "react";
-import { View, ScrollView } from "react-native";
+import { View, ScrollView, Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 interface LoginCalendarProps {
@@ -16,8 +16,16 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
       const date = new Date(today);
       date.setDate(date.getDate() - i);
       const dateString = date.toISOString().split("T")[0];
+      
+      // Format date as "Sep 29"
+      const formattedDate = date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+      });
+      
       days.push({
         date: dateString,
+        formattedDate,
         hasLogin: loginDates.includes(dateString),
         isToday: i === 0,
       });
@@ -37,7 +45,15 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
       >
         <View className="flex-row space-x-3 px-2">
           {calendarDays.map((day) => (
-            <View key={day.date} className="items-center">
+            <View key={day.date} className="items-center min-w-[50px]">
+              <Text
+                className="text-xs font-medium mb-2"
+                style={{
+                  color: day.isToday ? "#D1FF43" : "#666666",
+                }}
+              >
+                {day.formattedDate}
+              </Text>
               {day.hasLogin ? (
                 <Ionicons
                   name="flame"

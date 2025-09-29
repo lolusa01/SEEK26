@@ -31,6 +31,10 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
     }
     return lineArray.slice(0, lines).join("\n") + "...";
   };
+  
+  const shouldShowReadMore = (text: string, lines: number = 8) => {
+    return text.split("\n").length > lines;
+  };
 
   const handleAddReflection = () => {
     navigation.navigate("Journal", {
@@ -125,7 +129,7 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
               <Text className="text-white text-base leading-7">
                 {devotionalExpanded ? devotional.content : truncateText(devotional.content, 8)}
               </Text>
-              {devotional.content.split("\n").length > 8 && (
+              {shouldShowReadMore(devotional.content, 8) && (
                 <Pressable onPress={() => setDevotionalExpanded(!devotionalExpanded)} className="mt-4">
                   <Text className="text-[#D1FF43] text-sm font-semibold">
                     {devotionalExpanded ? "Read Less" : "Read More"}
@@ -157,7 +161,7 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
                   </View>
                   
                   <View className="flex-row items-center mt-4 space-x-4">
-                    {journalEntry.content.split("\n").length > 8 && (
+                    {shouldShowReadMore(journalEntry.content, 8) && (
                       <Pressable onPress={() => setReflectionExpanded(!reflectionExpanded)}>
                         <Text className="text-[#D1FF43] text-sm font-semibold">
                           {reflectionExpanded ? "Read Less" : "Read More"}
@@ -165,13 +169,11 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
                       </Pressable>
                     )}
                     
-                    {reflectionExpanded && (
-                      <Pressable onPress={handleEditReflection}>
-                        <Text className="text-[#D1FF43] text-sm font-semibold">
-                          Edit
-                        </Text>
-                      </Pressable>
-                    )}
+                    <Pressable onPress={handleEditReflection} className="ml-4">
+                      <Text className="text-[#D1FF43] text-sm font-semibold">
+                        Edit
+                      </Text>
+                    </Pressable>
                   </View>
                 </View>
               ) : (

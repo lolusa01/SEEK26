@@ -85,13 +85,13 @@ export default function DevotionalScreen({ navigation }: any) {
             >
               <View className="absolute inset-0 bg-black/25" />
               <View className="p-6">
-                <Text className="text-white text-2xl font-bold mb-2 text-center">
+                <Text className="text-white text-2xl font-bold mb-2">
                   {currentDayDevotional?.theme}
                 </Text>
-                <Text className="text-white/90 text-sm leading-5 mb-1 text-center">
+                <Text className="text-white/90 text-sm leading-5 mb-1">
                   {currentDayDevotional?.scripture?.split(" - ")[1] || currentDayDevotional?.scripture}
                 </Text>
-                <Text className="text-white/70 text-xs text-center">
+                <Text className="text-white/70 text-xs">
                   {currentDayDevotional?.scripture?.split(" - ")[0] || ""}
                 </Text>
               </View>
@@ -115,12 +115,13 @@ export default function DevotionalScreen({ navigation }: any) {
           </View>
 
           {/* Three column grid */}
-          <View className="flex-row flex-wrap justify-between">
-            {pastDevotionals.map((devotional) => (
+          <View className="flex-row flex-wrap">
+            {pastDevotionals.map((devotional, index) => (
               <Pressable
                 key={devotional.day}
                 onPress={() => handleDevotionalCardPress(devotional)}
                 className="w-[31%] mb-4"
+                style={{ marginRight: (index + 1) % 3 === 0 ? 0 : '3.5%' }}
               >
                 <ImageBackground
                   source={{

@@ -5,6 +5,7 @@ import {
   ScrollView,
   Pressable,
   Modal,
+  ImageBackground,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -12,48 +13,62 @@ import { Audio } from "expo-av";
 
 interface PrayerCallRecording {
   id: string;
+  day: number;
   date: string;
   title: string;
   duration: string;
   audioUrl: string;
 }
 
-// Mock prayer call recordings
+// Mock prayer call recordings - matching devotional days
 const mockPrayerCalls: PrayerCallRecording[] = [
   {
-    id: "1",
+    id: "6",
+    day: 6,
     date: new Date(new Date().getTime() - 0 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Morning Prayer & Reflection",
+    title: "Strength in Community",
     duration: "15:32",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", // Sample audio
+    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
   },
   {
-    id: "2",
+    id: "5",
+    day: 5,
     date: new Date(new Date().getTime() - 1 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Seeking God's Guidance",
+    title: "Living in Purpose",
     duration: "18:45",
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
   },
   {
-    id: "3",
+    id: "4",
+    day: 4,
     date: new Date(new Date().getTime() - 2 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Prayers for Strength",
+    title: "Surrendering Control",
     duration: "16:20",
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
   },
   {
-    id: "4",
+    id: "3",
+    day: 3,
     date: new Date(new Date().getTime() - 3 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Community Intercession",
+    title: "Embracing Gratitude",
     duration: "20:15",
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
   },
   {
-    id: "5",
+    id: "2",
+    day: 2,
     date: new Date(new Date().getTime() - 4 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Gratitude & Thanksgiving",
+    title: "The Power of Stillness",
     duration: "14:50",
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+  },
+  {
+    id: "1",
+    day: 1,
+    date: new Date(new Date().getTime() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+    title: "Begin with Faith",
+    duration: "17:30",
+    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
   },
 ];
 
@@ -63,15 +78,27 @@ export default function PrayerCallScreen() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
+      month: "short",
       day: "numeric",
     });
   };
+
+  const toggleSortOrder = () => {
+    setSortOrder(sortOrder === "newest" ? "oldest" : "newest");
+  };
+
+  const sortedCalls = [...mockPrayerCalls].sort((a, b) => {
+    if (sortOrder === "newest") {
+      return b.day - a.day;
+    } else {
+      return a.day - b.day;
+    }
+  });
 
   const handlePlayPause = async () => {
     if (!sound) return;
@@ -153,43 +180,77 @@ export default function PrayerCallScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        {/* Header */}
-        <View className="px-6 py-4">
-          <Text className="text-white text-3xl font-bold mb-4">
-            Daily Prayer Call Archive
-          </Text>
-          <Text className="text-gray-400 text-base leading-6">
-            Prayer calls are held every morning at 7am. Can&apos;t make the call? Turn on
-            your notifications to find out when it is available to listen to.
-          </Text>
+        {/* Header with Background Image */}
+        <View className="mb-8">
+          <ImageBackground
+            source={{
+              uri: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=400&fit=crop",
+            }}
+            className="h-48 justify-end"
+            imageStyle={{ opacity: 0.6 }}
+          >
+            <View className="absolute inset-0 bg-black/50" />
+            <View className="px-6 pb-6">
+              <Text className="text-white text-3xl font-bold mb-3">
+                Daily Prayer Call Archive
+              </Text>
+              <Text className="text-white/90 text-base leading-6">
+                Prayer calls are held every morning at 7am. Can&apos;t make the call? Turn on
+                your notifications to find out when it is available to listen to.
+              </Text>
+            </View>
+          </ImageBackground>
         </View>
 
-        {/* Prayer Call Cards */}
-        <View className="px-6">
-          {mockPrayerCalls.map((call) => (
-            <Pressable
-              key={call.id}
-              onPress={() => handleCardPress(call)}
-              className="bg-gray-900 rounded-xl p-5 mb-4 flex-row items-center"
-            >
-              <View className="w-12 h-12 rounded-full items-center justify-center mr-4" style={{ backgroundColor: "#3D83A2" }}>
-                <Ionicons name="play" size={24} color="white" />
-              </View>
-              
-              <View className="flex-1">
-                <Text className="text-white text-lg font-semibold mb-1">
-                  {call.title}
-                </Text>
-                <Text className="text-gray-400 text-sm">
-                  {formatDate(call.date)}
-                </Text>
-              </View>
-              
-              <Text className="text-gray-400 text-sm">
-                {call.duration}
-              </Text>
+        {/* Sort Control */}
+        <View className="px-6 mb-4">
+          <View className="flex-row justify-between items-center">
+            <Text className="text-white text-lg font-bold uppercase tracking-wide">
+              RECORDINGS
+            </Text>
+            <Pressable onPress={toggleSortOrder} className="p-2">
+              <Ionicons
+                name={sortOrder === "newest" ? "arrow-down" : "arrow-up"}
+                size={24}
+                color="#D1FF43"
+              />
             </Pressable>
-          ))}
+          </View>
+        </View>
+
+        {/* Three Column Grid */}
+        <View className="px-6">
+          <View className="flex-row flex-wrap">
+            {sortedCalls.map((call, index) => (
+              <Pressable
+                key={call.id}
+                onPress={() => handleCardPress(call)}
+                className="w-[31%] mb-4"
+                style={{ marginRight: (index + 1) % 3 === 0 ? 0 : '3.5%' }}
+              >
+                <View className="bg-gray-900 rounded-xl p-4 items-center">
+                  <View
+                    className="w-16 h-16 rounded-full items-center justify-center mb-3"
+                    style={{ backgroundColor: "#3D83A2" }}
+                  >
+                    <Ionicons name="play" size={28} color="white" />
+                  </View>
+                  
+                  <Text className="text-white text-lg font-bold mb-1">
+                    Day {call.day}
+                  </Text>
+                  
+                  <Text className="text-gray-400 text-xs mb-1">
+                    {formatDate(call.date)}
+                  </Text>
+                  
+                  <Text className="text-gray-400 text-xs">
+                    {call.duration}
+                  </Text>
+                </View>
+              </Pressable>
+            ))}
+          </View>
         </View>
       </ScrollView>
 
@@ -217,8 +278,11 @@ export default function PrayerCallScreen() {
                   <Ionicons name="headset" size={80} color="white" />
                 </View>
 
-                {/* Title and Date */}
-                <Text className="text-white text-2xl font-bold text-center mb-2">
+                {/* Day and Title */}
+                <Text className="text-[#D1FF43] text-3xl font-bold text-center mb-2">
+                  Day {selectedRecording?.day}
+                </Text>
+                <Text className="text-white text-xl font-semibold text-center mb-2">
                   {selectedRecording?.title}
                 </Text>
                 <Text className="text-gray-400 text-base text-center">

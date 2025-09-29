@@ -1,0 +1,193 @@
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  ScrollView,
+  Pressable,
+  ImageBackground,
+  Dimensions,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
+import { useAppStore } from "../state/appStore";
+
+const { height: screenHeight } = Dimensions.get("window");
+
+export default function DevotionalDetailScreen({ route, navigation }: any) {
+  const { devotional } = route.params;
+  const { getJournalEntry } = useAppStore();
+  
+  const [devotionalExpanded, setDevotionalExpanded] = useState(false);
+  const [reflectionExpanded, setReflectionExpanded] = useState(false);
+  
+  const journalEntry = getJournalEntry(devotional.day);
+  const hasJournalEntry = !!journalEntry;
+
+  const truncateText = (text: string, lines: number = 8) => {
+    const lineArray = text.split("\n");
+    if (lineArray.length <= lines) {
+      return text;
+    }
+    return lineArray.slice(0, lines).join("\n") + "...";
+  };
+
+  const handleAddReflection = () => {
+    navigation.navigate("Journal", {
+      devotionalDay: devotional.day,
+      journalPrompt: devotional.journalPrompt,
+    });
+  };
+
+  const handleEditReflection = () => {
+    navigation.navigate("Journal", {
+      devotionalDay: devotional.day,
+      journalPrompt: devotional.journalPrompt,
+      existingEntry: journalEntry?.content,
+    });
+  };
+
+  const parseScripture = (scripture: string) => {
+    const parts = scripture.split(" - ");
+    const verse = parts[1] || scripture;
+    const reference = parts[0] || "";
+    return { verse, reference };
+  };
+
+  const { verse, reference } = parseScripture(devotional.scripture);
+
+  return (
+    <View className="flex-1 bg-black">
+      <ScrollView
+        className="flex-1"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 100 }}
+      >
+        {/* Header with gradient background */}
+        <View style={{ height: screenHeight * 0.4 }}>
+          <ImageBackground
+            source={{
+              uri: devotional.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop",
+            }}
+            className="flex-1"
+            imageStyle={{ opacity: 0.8 }}
+          >
+            <View className="absolute inset-0 bg-black/30" />
+            <LinearGradient
+              colors={["transparent", "#000000"]}
+              style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: "50%",
+              }}
+            />
+            
+            <SafeAreaView className="flex-1">
+              <View className="flex-1 px-6 pt-4">
+                <Pressable
+                  onPress={() => navigation.goBack()}
+                  className="w-10 h-10 rounded-full bg-black/50 items-center justify-center mb-4"
+                >
+                  <Ionicons name="arrow-back" size={24} color="white" />
+                </Pressable>
+
+                <View className="flex-1 justify-end pb-8">
+                  <Text className="text-[#D1FF43] text-4xl font-bold mb-4">
+                    Day {devotional.day}
+                  </Text>
+                  
+                  <Text 
+                    className="text-white text-xl text-center leading-8 mb-4"
+                    style={{ fontFamily: 'Georgia' }}
+                  >
+                    "{verse}"
+                  </Text>
+                  
+                  <Text className="text-white/80 text-base text-center font-medium">
+                    {reference}
+                  </Text>
+                </View>
+              </View>
+            </SafeAreaView>
+          </ImageBackground>
+        </View>
+
+        {/* Content Section */}
+        <View className="bg-black px-6 py-8">
+          {/* Devotional Section */}
+          <View className="mb-8">
+            <Text className="text-[#D1FF43] text-2xl font-bold mb-4">
+              {devotional.theme}
+            </Text>
+            <View className="bg-gray-900 rounded-2xl p-6">
+              <Text className="text-white text-base leading-7">
+                {devotionalExpanded ? devotional.content : truncateText(devotional.content, 8)}
+              </Text>
+              {devotional.content.split("\n").length > 8 && (
+                <Pressable onPress={() => setDevotionalExpanded(!devotionalExpanded)} className="mt-4">
+                  <Text className="text-[#D1FF43] text-sm font-semibold">
+                    {devotionalExpanded ? "Read Less" : "Read More"}
+                  </Text>
+                </Pressable>
+              )}
+            </View>
+          </View>
+
+          {/* Reflection Section */}
+          <View>
+            <Text className="text-[#D1FF43] text-2xl font-bold mb-4 uppercase tracking-wide">
+              REFLECTION
+            </Text>
+            
+            <View className="bg-gray-900 rounded-2xl p-6">
+              {/* Journal Prompt */}
+              <Text className="text-gray-400 text-base leading-7 mb-6 italic">
+                {devotional.journalPrompt}
+              </Text>
+
+              {/* User's Journal Entry or Add Button */}
+              {hasJournalEntry ? (
+                <View>
+                  <View className="border-t border-gray-700 pt-6">
+                    <Text className="text-white text-base leading-7">
+                      {reflectionExpanded ? journalEntry.content : truncateText(journalEntry.content, 8)}
+                    </Text>
+                  </View>
+                  
+                  <View className="flex-row items-center mt-4 space-x-4">
+                    {journalEntry.content.split("\n").length > 8 && (
+                      <Pressable onPress={() => setReflectionExpanded(!reflectionExpanded)}>
+                        <Text className="text-[#D1FF43] text-sm font-semibold">
+                          {reflectionExpanded ? "Read Less" : "Read More"}
+                        </Text>
+                      </Pressable>
+                    )}
+                    
+                    {reflectionExpanded && (
+                      <Pressable onPress={handleEditReflection}>
+                        <Text className="text-[#D1FF43] text-sm font-semibold">
+                          Edit
+                        </Text>
+                      </Pressable>
+                    )}
+                  </View>
+                </View>
+              ) : (
+                <Pressable
+                  onPress={handleAddReflection}
+                  className="bg-[#D1FF43] rounded-xl p-4 items-center mt-4"
+                >
+                  <Text className="text-black text-base font-bold uppercase tracking-wide">
+                    Add a Reflection
+                  </Text>
+                </Pressable>
+              )}
+            </View>
+          </View>
+        </View>
+      </ScrollView>
+    </View>
+  );
+}

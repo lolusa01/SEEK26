@@ -9,6 +9,7 @@ import StreakLoadingScreen from "../components/StreakLoadingScreen";
 // Import screens (we'll create these)
 import HomeScreen from "../screens/HomeScreen";
 import DevotionalScreen from "../screens/DevotionalScreen";
+import DevotionalDetailScreen from "../screens/DevotionalDetailScreen";
 import PrayerCallScreen from "../screens/PrayerCallScreen";
 import ResourcesScreen from "../screens/ResourcesScreen";
 import MyJourneyScreen from "../screens/MyJourneyScreen";
@@ -26,6 +27,35 @@ function HomeStackNavigator() {
       }}
     >
       <Stack.Screen name="HomeMain" component={HomeScreen} />
+      <Stack.Screen
+        name="Journal"
+        component={JournalScreen}
+        options={{
+          headerShown: false,
+          presentation: "fullScreenModal",
+        }}
+      />
+    </Stack.Navigator>
+  );
+}
+
+// Stack navigator for Devotional tab (includes detail and journal)
+function DevotionalStackNavigator() {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Stack.Screen name="DevotionalMain" component={DevotionalScreen} />
+      <Stack.Screen
+        name="DevotionalDetail"
+        component={DevotionalDetailScreen}
+        options={{
+          headerShown: false,
+          presentation: "card",
+        }}
+      />
       <Stack.Screen
         name="Journal"
         component={JournalScreen}
@@ -86,7 +116,7 @@ function TabNavigator() {
       })}
     >
       <Tab.Screen name="Home" component={HomeStackNavigator} />
-      <Tab.Screen name="Devotional" component={DevotionalScreen} />
+      <Tab.Screen name="Devotional" component={DevotionalStackNavigator} />
       <Tab.Screen name="Prayer Call" component={PrayerCallScreen} />
       <Tab.Screen name="Resources" component={ResourcesScreen} />
       <Tab.Screen name="My Journey" component={MyJourneyScreen} />

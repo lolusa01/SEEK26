@@ -12,11 +12,19 @@ export interface FastingItem {
 
 export interface DevotionalData {
   day: number;
+  date: string; // Date the devotional was released
   theme: string;
   scripture: string;
   content: string;
   journalPrompt: string;
   backgroundImage?: string;
+}
+
+export interface JournalEntry {
+  devotionalDay: number;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface UserProfile {
@@ -42,8 +50,12 @@ export interface AppState {
   // Fasting items
   fastingItems: FastingItem[];
   
-  // Devotional
+  // Devotionals
+  devotionals: DevotionalData[];
   currentDayDevotional: DevotionalData | null;
+  
+  // Journal entries
+  journalEntries: JournalEntry[];
   
   // Actions
   updateLoginStreak: () => void;
@@ -51,18 +63,101 @@ export interface AppState {
   setFastingItems: (items: FastingItem[]) => void;
   setDevotional: (devotional: DevotionalData) => void;
   initializeFast: (startDate: string, duration?: number) => void;
+  addJournalEntry: (entry: JournalEntry) => void;
+  updateJournalEntry: (devotionalDay: number, content: string) => void;
+  getJournalEntry: (devotionalDay: number) => JournalEntry | undefined;
 }
 
-// Mock devotional data for development
-const mockDevotionals: DevotionalData[] = [
-  {
-    day: 1,
-    theme: "Begin with Faith",
-    scripture: "Matthew 17:20 - 'If you have faith as small as a mustard seed, you can say to this mountain, Move from here to there, and it will move. Nothing will be impossible for you.'",
-    content: "Welcome to your SEEK journey. Today marks the beginning of a transformative 30-day experience where we fast not just from physical things, but from distractions that keep us from drawing closer to God.\n\nFasting is an ancient spiritual discipline that creates space in our hearts and minds for God to work. As we begin this journey together, remember that every small step of faith matters.\n\nToday, we fast with intention - not just giving up something, but making room for something greater. Let this be a time of seeking God's presence, wisdom, and direction for your life.\n\nMay your faith grow stronger with each passing day of this journey.",
-    journalPrompt: "What are you hoping to discover about yourself and your relationship with God during these 30 days? Write about your intentions and prayers for this SEEK journey."
-  }
-];
+// Mock devotional data for development - 6 days
+const generateMockDevotionals = (): DevotionalData[] => {
+  const today = new Date();
+  
+  return [
+    {
+      day: 1,
+      date: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      theme: "Begin with Faith",
+      scripture: "Matthew 17:20 - If you have faith as small as a mustard seed, you can say to this mountain, Move from here to there, and it will move. Nothing will be impossible for you.",
+      content: "Welcome to your SEEK journey. Today marks the beginning of a transformative 30-day experience where we fast not just from physical things, but from distractions that keep us from drawing closer to God.\n\nFasting is an ancient spiritual discipline that creates space in our hearts and minds for God to work. As we begin this journey together, remember that every small step of faith matters.\n\nToday, we fast with intention - not just giving up something, but making room for something greater. Let this be a time of seeking God's presence, wisdom, and direction for your life.\n\nMay your faith grow stronger with each passing day of this journey.",
+      journalPrompt: "What are you hoping to discover about yourself and your relationship with God during these 30 days? Write about your intentions and prayers for this SEEK journey.",
+      backgroundImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop"
+    },
+    {
+      day: 2,
+      date: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      theme: "The Power of Stillness",
+      scripture: "Psalm 46:10 - Be still, and know that I am God; I will be exalted among the nations, I will be exalted in the earth.",
+      content: "In our fast-paced world, stillness has become a rare commodity. We fill every moment with noise, activity, and distraction. But God invites us to something different - to be still and know Him.\n\nStillness is not empty passivity. It is the active choice to quiet our minds and hearts before God. In the silence, we create space to hear His voice, to feel His presence, and to understand His will for our lives.\n\nAs you continue your fast today, practice moments of intentional stillness. Step away from the noise. Turn off the distractions. Sit quietly and simply be present with God.\n\nIn the stillness, you will discover a peace that surpasses understanding and a connection to the divine that transforms everything.",
+      journalPrompt: "When was the last time you experienced true stillness before God? What makes it difficult for you to be still? What would it look like to incorporate more stillness into your daily life?",
+      backgroundImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop"
+    },
+    {
+      day: 3,
+      date: new Date(today.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      theme: "Embracing Gratitude",
+      scripture: "1 Thessalonians 5:16-18 - Rejoice always, pray continually, give thanks in all circumstances; for this is God's will for you in Christ Jesus.",
+      content: "Gratitude is more than just saying thank you. It is a posture of the heart that recognizes every good gift comes from above. When we cultivate gratitude, we shift our focus from what we lack to the abundance we have been given.\n\nDuring this fast, as you set aside certain comforts and habits, you may become more aware of what you truly need versus what you simply want. This awareness can deepen your gratitude for the essentials - breath, life, relationships, and Gods unfailing love.\n\nToday, practice gratitude intentionally. Thank God for the obvious blessings, but also for the challenges that strengthen you and the trials that draw you closer to Him.\n\nA grateful heart is a magnet for Gods presence and peace.",
+      journalPrompt: "List 10 things you are grateful for today. How has fasting helped you see blessings you might have overlooked? How can you make gratitude a daily practice?",
+      backgroundImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop"
+    },
+    {
+      day: 4,
+      date: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      theme: "Surrendering Control",
+      scripture: "Proverbs 3:5-6 - Trust in the Lord with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.",
+      content: "Control is an illusion we desperately cling to. We plan, strategize, and try to manage every detail of our lives, believing we can secure our own future. But God calls us to something radical - complete surrender.\n\nSurrender does not mean giving up or being passive. It means actively trusting that Gods plans are better than our own. It means laying down our need to control outcomes and instead walking in faith, step by step.\n\nYour fast is a practice in surrender. Every time you resist something you want, you are declaring that God is enough. You are choosing to trust Him over your own desires.\n\nWhat areas of your life are you still holding tightly? Today, practice opening your hands and releasing control to the One who holds all things together.",
+      journalPrompt: "What areas of your life do you struggle to surrender to God? Why is it hard to let go of control? What would change if you fully trusted God with every aspect of your life?",
+      backgroundImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop"
+    },
+    {
+      day: 5,
+      date: new Date(today.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      theme: "Living in Purpose",
+      scripture: "Jeremiah 29:11 - For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.",
+      content: "You were not created by accident. Every breath you take has purpose. Every talent you possess was given for a reason. God has a unique plan for your life - one that only you can fulfill.\n\nBut discovering and walking in that purpose requires clarity, and clarity requires space. When our lives are cluttered with distractions and noise, we cannot hear the still, small voice of God guiding us toward our calling.\n\nThis fast is creating that space. As you remove unnecessary things, you make room for what truly matters. You begin to see more clearly who you are meant to be and what you are meant to do.\n\nToday, ask God to reveal His purpose for your life. Listen carefully. Write down what you sense. Then take one step in that direction.",
+      journalPrompt: "What do you believe God has called you to do? What gifts and passions has He placed in your heart? What is one step you can take today to move toward living in greater purpose?",
+      backgroundImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop"
+    },
+    {
+      day: 6,
+      date: today.toISOString().split("T")[0],
+      theme: "Strength in Community",
+      scripture: "Ecclesiastes 4:9-10 - Two are better than one, because they have a good return for their labor: If either of them falls down, one can help the other up. But pity anyone who falls and has no one to help them up.",
+      content: "We were never meant to walk this journey alone. God designed us for community, for connection, for relationship. When we try to go it alone, we miss out on the strength, encouragement, and wisdom that comes from doing life together.\n\nYour fast is more powerful when shared with others. When you gather with fellow seekers, you multiply the impact of your prayers and deepen your commitment. You inspire each other to keep going when the journey gets difficult.\n\nCommunity is not just about having people around you. It is about authentic relationship - being known, being vulnerable, being supported, and supporting others in return.\n\nToday, reach out to someone in your community. Share what God is teaching you. Ask how you can pray for them. Let them into your journey.",
+      journalPrompt: "Who is walking alongside you in this SEEK journey? How has community strengthened your faith? Who can you reach out to today to encourage and support?",
+      backgroundImage: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop"
+    }
+  ];
+};
+
+// Mock journal entries with varying completion levels
+const generateMockJournalEntries = (): JournalEntry[] => {
+  const today = new Date();
+  
+  return [
+    {
+      devotionalDay: 1,
+      content: "I am excited to begin this journey of faith. I hope to grow closer to God and understand His purpose for my life more clearly. I want to break free from the distractions that have kept me from experiencing His presence fully.",
+      createdAt: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+      updatedAt: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString()
+    },
+    {
+      devotionalDay: 2,
+      content: "Today I sat in silence for 15 minutes. It was harder than I expected. My mind kept wandering to my to-do list and worries. But in those brief moments when I was truly still, I felt a peace I have not experienced in a long time.",
+      createdAt: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+      updatedAt: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString()
+    },
+    // Day 3 - no entry (incomplete)
+    {
+      devotionalDay: 4,
+      content: "Surrendering control is so difficult for me. I like to have plans and know what is coming next. But today I practiced giving my worries to God. I wrote them down and then prayed over each one, releasing them into His hands.",
+      createdAt: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+      updatedAt: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString()
+    },
+    // Day 5 - no entry (incomplete)
+    // Day 6 (today) - no entry yet (incomplete)
+  ];
+};
 
 // Mock fasting items for different weeks
 const mockFastingItems: FastingItem[] = [
@@ -83,6 +178,19 @@ const mockFastingItems: FastingItem[] = [
   { id: "8", name: "Snacking", category: "Food", week: 4, icon: "nutrition-outline" },
 ];
 
+// Generate test login dates (4 consecutive days)
+const generateTestLoginDates = (): string[] => {
+  const today = new Date();
+  const dates: string[] = [];
+  
+  for (let i = 3; i >= 0; i--) {
+    const date = new Date(today.getTime() - i * 24 * 60 * 60 * 1000);
+    dates.push(date.toISOString().split("T")[0]);
+  }
+  
+  return dates;
+};
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -91,17 +199,22 @@ export const useAppStore = create<AppState>()(
         firstName: "Friend", // Default name until registration
       },
       
-      currentStreak: 1,
-      longestStreak: 1,
+      currentStreak: 4,
+      longestStreak: 4,
       lastLoginDate: new Date().toISOString().split("T")[0],
-      loginDates: [new Date().toISOString().split("T")[0]],
+      loginDates: generateTestLoginDates(),
       
-      fastStartDate: new Date().toISOString().split("T")[0],
+      // Set fast start date to 6 days ago
+      fastStartDate: new Date(new Date().getTime() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       fastDuration: 30,
       currentWeek: 1,
       
       fastingItems: mockFastingItems.filter(item => item.week <= 1),
-      currentDayDevotional: mockDevotionals[0],
+      
+      devotionals: generateMockDevotionals(),
+      currentDayDevotional: generateMockDevotionals()[5], // Day 6 (today)
+      
+      journalEntries: generateMockJournalEntries(),
       
       // Actions
       updateLoginStreak: () => {
@@ -165,6 +278,33 @@ export const useAppStore = create<AppState>()(
           fastingItems: weekItems,
         });
       },
+      
+      addJournalEntry: (entry) => {
+        set((state) => ({
+          journalEntries: [...state.journalEntries, entry],
+        }));
+      },
+      
+      updateJournalEntry: (devotionalDay, content) => {
+        set((state) => {
+          const entries = state.journalEntries.filter(e => e.devotionalDay !== devotionalDay);
+          const existingEntry = state.journalEntries.find(e => e.devotionalDay === devotionalDay);
+          
+          if (existingEntry) {
+            entries.push({
+              ...existingEntry,
+              content,
+              updatedAt: new Date().toISOString(),
+            });
+          }
+          
+          return { journalEntries: entries };
+        });
+      },
+      
+      getJournalEntry: (devotionalDay) => {
+        return get().journalEntries.find(e => e.devotionalDay === devotionalDay);
+      },
     }),
     {
       name: "app-storage",
@@ -178,6 +318,7 @@ export const useAppStore = create<AppState>()(
         fastStartDate: state.fastStartDate,
         fastDuration: state.fastDuration,
         currentWeek: state.currentWeek,
+        journalEntries: state.journalEntries,
       }),
     }
   )

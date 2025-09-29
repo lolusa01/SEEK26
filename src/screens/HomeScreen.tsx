@@ -216,7 +216,7 @@ export default function HomeScreen({ navigation }: any) {
               );
             })}
           </View>
-          <Pressable className="bg-gray-800 rounded-xl p-4 items-center mt-4">
+          <Pressable className="bg-gray-800 rounded-xl p-4 items-center mt-4 mb-4">
             <Text className="text-[#D1FF43] text-lg font-medium">
               View All Resources
             </Text>

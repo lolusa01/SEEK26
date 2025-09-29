@@ -45,7 +45,7 @@ export default function CountdownTimer({
   }, [startDate, duration]);
 
   return (
-    <View className="bg-gray-900 rounded-2xl p-6">
+    <View className="p-3">
       <View className="flex-row justify-center items-center space-x-2">
         <View className="items-center">
           <Text className="text-white text-2xl font-bold text-center min-w-[60px]">

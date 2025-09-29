@@ -16,13 +16,23 @@ const { height: screenHeight } = Dimensions.get("window");
 
 export default function DevotionalDetailScreen({ route, navigation }: any) {
   const { devotional } = route.params;
-  const { getJournalEntry } = useAppStore();
+  const { getJournalEntry, devotionals } = useAppStore();
   
   const [devotionalExpanded, setDevotionalExpanded] = useState(false);
   const [reflectionExpanded, setReflectionExpanded] = useState(false);
   
   const journalEntry = getJournalEntry(devotional.day);
   const hasJournalEntry = !!journalEntry;
+
+  // Find next devotional
+  const currentIndex = devotionals.findIndex(d => d.day === devotional.day);
+  const nextDevotional = currentIndex < devotionals.length - 1 ? devotionals[currentIndex + 1] : null;
+
+  const handleNextDevotional = () => {
+    if (nextDevotional) {
+      navigation.push("DevotionalDetail", { devotional: nextDevotional });
+    }
+  };
 
   const truncateText = (text: string, lines: number = 8) => {
     const lineArray = text.split("\n");
@@ -68,7 +78,7 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
         contentContainerStyle={{ paddingBottom: 100 }}
       >
         {/* Header with gradient background */}
-        <View style={{ height: screenHeight * 0.4 }}>
+        <View style={{ height: screenHeight * 0.45, minHeight: 400 }}>
           <ImageBackground
             source={{
               uri: devotional.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop",
@@ -89,30 +99,32 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
             />
             
             <SafeAreaView className="flex-1">
-              <View className="flex-1 px-6 pt-4">
+              {/* Back Button - Fixed at top */}
+              <View className="px-6 pt-4 pb-2">
                 <Pressable
                   onPress={() => navigation.goBack()}
-                  className="w-10 h-10 rounded-full bg-black/50 items-center justify-center mb-4"
+                  className="w-10 h-10 rounded-full bg-black/50 items-center justify-center"
                 >
                   <Ionicons name="arrow-back" size={24} color="white" />
                 </Pressable>
+              </View>
 
-                <View className="flex-1 justify-end pb-8">
-                  <Text className="text-[#D1FF43] text-4xl font-bold mb-4">
-                    Day {devotional.day}
-                  </Text>
-                  
-                  <Text 
-                    className="text-white text-xl text-center leading-8 mb-4"
-                    style={{ fontFamily: 'Georgia' }}
-                  >
-                    "{verse}"
-                  </Text>
-                  
-                  <Text className="text-white/80 text-base text-center font-medium">
-                    {reference}
-                  </Text>
-                </View>
+              {/* Content - Fixed at bottom with padding */}
+              <View className="flex-1 justify-end px-6 pb-12">
+                <Text className="text-[#D1FF43] text-4xl font-bold mb-6">
+                  Day {devotional.day}
+                </Text>
+                
+                <Text 
+                  className="text-white text-xl text-center leading-8 mb-4 px-4"
+                  style={{ fontFamily: 'Georgia' }}
+                >
+                  "{verse}"
+                </Text>
+                
+                <Text className="text-white/80 text-base text-center font-medium">
+                  {reference}
+                </Text>
               </View>
             </SafeAreaView>
           </ImageBackground>
@@ -188,6 +200,21 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
               )}
             </View>
           </View>
+
+          {/* Next Devotional Link */}
+          {nextDevotional && (
+            <View className="px-6 py-6 items-end">
+              <Pressable
+                onPress={handleNextDevotional}
+                className="flex-row items-center"
+              >
+                <Text className="text-[#D1FF43] text-base font-semibold mr-2">
+                  Next
+                </Text>
+                <Ionicons name="arrow-forward" size={20} color="#D1FF43" />
+              </Pressable>
+            </View>
+          )}
         </View>
       </ScrollView>
     </View>

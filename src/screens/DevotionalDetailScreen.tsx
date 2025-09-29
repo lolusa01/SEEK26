@@ -117,8 +117,8 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
                 </Text>
                 
                 <Text 
-                  className="text-white text-xl text-center leading-8 mb-4 px-4"
-                  style={{ fontFamily: 'Georgia' }}
+                  className="text-white text-xl text-center mb-4 px-4"
+                  style={{ fontFamily: 'Georgia', lineHeight: 28 }}
                 >
                   "{verse}"
                 </Text>

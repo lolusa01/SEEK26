@@ -131,8 +131,8 @@ export default function DevotionalScreen({ navigation }: any) {
                   imageStyle={{ opacity: 0.7 }}
                 >
                   <View className="absolute inset-0 bg-black/40" />
-                  <Text className="text-white text-3xl font-bold">
-                    {devotional.day}
+                  <Text className="text-white text-2xl font-bold text-center">
+                    Day {devotional.day}
                   </Text>
                 </ImageBackground>
                 <Text className="text-gray-400 text-xs mt-2 text-center">

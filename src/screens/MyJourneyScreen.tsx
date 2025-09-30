@@ -313,14 +313,9 @@ export default function MyJourneyScreen({ navigation }: any) {
           </View>
 
           <View>
-            {/* Journal Entry Cards - Three Columns with Horizontal Scroll */}
+            {/* Journal Entry Cards */}
             {sortedEntries.length > 0 ? (
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ paddingRight: 24 }}
-                className="mb-4"
-              >
+              <View className="mb-4">
                 {sortedEntries.slice(0, 9).map((entry) => {
                   const devotional = devotionals.find(d => d.day === entry.devotionalDay);
                   const isGeneral = entry.isGeneral;
@@ -329,9 +324,8 @@ export default function MyJourneyScreen({ navigation }: any) {
                     <Pressable
                       key={entry.id}
                       onPress={() => handleCardPress(entry)}
-                      className="rounded-xl p-4 mr-3"
+                      className="rounded-xl p-4 mb-3"
                       style={{ 
-                        width: 280,
                         backgroundColor: isGeneral ? "#1a1a1a" : "#1f2937",
                         borderWidth: isGeneral ? 2 : 0,
                         borderColor: isGeneral ? "#D1FF43" : "transparent",
@@ -367,7 +361,7 @@ export default function MyJourneyScreen({ navigation }: any) {
                     </Pressable>
                   );
                 })}
-              </ScrollView>
+              </View>
             ) : (
               <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">
                 <Ionicons name="book-outline" size={48} color="#666666" />

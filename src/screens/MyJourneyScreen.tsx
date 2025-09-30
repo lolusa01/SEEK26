@@ -35,6 +35,8 @@ export default function MyJourneyScreen({ navigation }: any) {
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
   const [isBold, setIsBold] = useState(false);
   const [isItalic, setIsItalic] = useState(false);
+  const [currentPage, setCurrentPage] = useState(0);
+  const entriesPerPage = 3;
 
   const handleCardPress = (entry: any) => {
     if (entry.isGeneral) {
@@ -408,7 +410,40 @@ export default function MyJourneyScreen({ navigation }: any) {
             {/* Journal Entry Cards */}
             {sortedEntries.length > 0 ? (
               <View style={{ marginBottom: 16 }}>
-                {sortedEntries.slice(0, 9).map(renderEntryCard)}
+                {sortedEntries
+                  .slice(currentPage * entriesPerPage, (currentPage + 1) * entriesPerPage)
+                  .map(renderEntryCard)}
+                
+                {/* Pagination Controls */}
+                {sortedEntries.length > entriesPerPage && (
+                  <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 16 }}>
+                    <Pressable
+                      onPress={() => setCurrentPage(Math.max(0, currentPage - 1))}
+                      disabled={currentPage === 0}
+                      style={{
+                        padding: 8,
+                        opacity: currentPage === 0 ? 0.3 : 1,
+                      }}
+                    >
+                      <Ionicons name="chevron-back" size={24} color="#D1FF43" />
+                    </Pressable>
+                    
+                    <Text style={{ color: "#D1FF43", fontSize: 14, fontWeight: "600", marginHorizontal: 16 }}>
+                      {currentPage + 1} / {Math.ceil(sortedEntries.length / entriesPerPage)}
+                    </Text>
+                    
+                    <Pressable
+                      onPress={() => setCurrentPage(Math.min(Math.ceil(sortedEntries.length / entriesPerPage) - 1, currentPage + 1))}
+                      disabled={currentPage >= Math.ceil(sortedEntries.length / entriesPerPage) - 1}
+                      style={{
+                        padding: 8,
+                        opacity: currentPage >= Math.ceil(sortedEntries.length / entriesPerPage) - 1 ? 0.3 : 1,
+                      }}
+                    >
+                      <Ionicons name="chevron-forward" size={24} color="#D1FF43" />
+                    </Pressable>
+                  </View>
+                )}
               </View>
             ) : (
               <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">
@@ -478,10 +513,13 @@ export default function MyJourneyScreen({ navigation }: any) {
                 {/* Journal Prompt */}
                 {selectedEntry?.journalPrompt && (
                   <View className="bg-gray-900 rounded-xl p-4 mb-6">
-                    <Text className="text-[#D1FF43] text-sm font-semibold mb-2 uppercase tracking-wide">
-                      Reflection Prompt
-                    </Text>
-                    <Text className="text-gray-300 text-base leading-6">
+                    <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 8 }}>
+                      <Ionicons name="book-outline" size={16} color="#FFFFFF" />
+                      <Text style={{ color: "#FFFFFF", fontSize: 12, fontWeight: "600", marginLeft: 4, textTransform: "uppercase", letterSpacing: 1 }}>
+                        Reflection Prompt
+                      </Text>
+                    </View>
+                    <Text className="text-white text-base leading-6">
                       {selectedEntry.journalPrompt}
                     </Text>
                   </View>

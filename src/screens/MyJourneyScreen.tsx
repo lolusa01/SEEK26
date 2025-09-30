@@ -102,8 +102,66 @@ export default function MyJourneyScreen({ navigation }: any) {
     });
   };
 
+  const renderEntryCard = (entry: any) => {
+    const devotional = devotionals.find(d => d.day === entry.devotionalDay);
+    const isGeneral = entry.isGeneral;
+    
+    return (
+      <Pressable
+        key={entry.id}
+        onPress={() => handleCardPress(entry)}
+        style={{ 
+          backgroundColor: isGeneral ? "#1a1a1a" : "#1f2937",
+          borderRadius: 12,
+          padding: 16,
+          marginBottom: 12,
+        }}
+      >
+        {/* Entry Type Badge */}
+        <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 8 }}>
+          <Ionicons 
+            name={isGeneral ? "create-outline" : "book-outline"} 
+            size={16} 
+            color={isGeneral ? "#D1FF43" : "#FFFFFF"} 
+          />
+          <Text 
+            style={{ 
+              color: isGeneral ? "#D1FF43" : "#FFFFFF",
+              fontSize: 12,
+              fontWeight: "600",
+              marginLeft: 4,
+              textTransform: "uppercase",
+              letterSpacing: 1,
+            }}
+          >
+            {isGeneral ? "PERSONAL" : "DEVOTIONAL"}
+          </Text>
+        </View>
+        
+        <Text 
+          style={{ color: "white", fontSize: 18, fontWeight: "600", marginBottom: 8 }}
+          numberOfLines={2}
+        >
+          {isGeneral 
+            ? (entry.title || "Personal Reflection")
+            : (devotional?.theme || `Day ${entry.devotionalDay}`)
+          }
+        </Text>
+        <Text style={{ color: "#9CA3AF", fontSize: 14 }} numberOfLines={3}>
+          {entry.content}
+        </Text>
+        <Text style={{ color: "#6B7280", fontSize: 12, marginTop: 12 }}>
+          {formatDate(entry.createdAt)}
+        </Text>
+      </Pressable>
+    );
+  };
+
+  // Filter out any entries without IDs (in case of manual additions)
+  const validEntries = journalEntries.filter(entry => entry.id);
+  
   // Sort journal entries
-  const sortedEntries = [...journalEntries].sort((a, b) => {
+  const sortedEntries = [...validEntries].sort((a, b) => {
     if (sortOrder === "newest") {
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     } else {
@@ -328,51 +386,7 @@ export default function MyJourneyScreen({ navigation }: any) {
             {/* Journal Entry Cards */}
             {sortedEntries.length > 0 ? (
               <View style={{ marginBottom: 16 }}>
-                {sortedEntries.slice(0, 9).map((entry) => {
-                  const devotional = devotionals.find(d => d.day === entry.devotionalDay);
-                  const isGeneral = entry.isGeneral;
-                  
-                  return (
-                    <Pressable
-                      key={entry.id}
-                      onPress={() => handleCardPress(entry)}
-                      style={{ 
-                        backgroundColor: isGeneral ? "#1a1a1a" : "#1f2937",
-                        borderRadius: 12,
-                        padding: 16,
-                        marginBottom: 12,
-                      }}
-                    >
-                      {/* Entry Type Badge */}
-                      <View className="flex-row items-center mb-2">
-                        <Ionicons 
-                          name={isGeneral ? "create-outline" : "book-outline"} 
-                          size={16} 
-                          color={isGeneral ? "#D1FF43" : "#FFFFFF"} 
-                        />
-                        <Text 
-                          className="text-xs font-semibold ml-1 uppercase tracking-wide"
-                          style={{ color: isGeneral ? "#D1FF43" : "#FFFFFF" }}
-                        >
-                          {isGeneral ? "Personal" : "Devotional"}
-                        </Text>
-                      </View>
-                      
-                      <Text className="text-white text-lg font-semibold mb-2" numberOfLines={2}>
-                        {isGeneral 
-                          ? (entry.title || "Personal Reflection")
-                          : (devotional?.theme || `Day ${entry.devotionalDay}`)
-                        }
-                      </Text>
-                      <Text className="text-gray-400 text-sm" numberOfLines={3}>
-                        {entry.content}
-                      </Text>
-                      <Text className="text-gray-500 text-xs mt-3">
-                        {formatDate(entry.createdAt)}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
+                {sortedEntries.slice(0, 9).map(renderEntryCard)}
               </View>
             ) : (
               <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">

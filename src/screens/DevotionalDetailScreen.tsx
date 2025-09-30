@@ -10,7 +10,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { GestureDetector, Gesture } from "react-native-gesture-handler";
 import { useAppStore } from "../state/appStore";
 
 const { height: screenHeight } = Dimensions.get("window");
@@ -30,46 +29,16 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
   );
   const hasJournalEntry = !!journalEntry;
 
-  // Find next and previous devotionals - exclude today's devotional
+  // Find next devotional - but don't show if it's today's devotional
   const currentIndex = devotionals.findIndex(d => d.day === devotional.day);
-  
   const potentialNext = currentIndex < devotionals.length - 1 ? devotionals[currentIndex + 1] : null;
   const nextDevotional = potentialNext?.day === currentDayDevotional?.day ? null : potentialNext;
-  
-  const potentialPrev = currentIndex > 0 ? devotionals[currentIndex - 1] : null;
-  const prevDevotional = potentialPrev?.day === currentDayDevotional?.day ? null : potentialPrev;
 
   const handleNextDevotional = () => {
     if (nextDevotional) {
       navigation.push("DevotionalDetail", { devotional: nextDevotional });
     }
   };
-
-  const handlePrevDevotional = () => {
-    if (prevDevotional) {
-      navigation.push("DevotionalDetail", { devotional: prevDevotional });
-    }
-  };
-
-  // Swipe gestures
-  const swipeGesture = Gesture.Pan()
-    .onEnd((event) => {
-      const swipeThreshold = 50; // Minimum swipe distance
-      if (event.translationX < -swipeThreshold && nextDevotional) {
-        // Swipe left - go to next
-        handleNextDevotional();
-      } else if (event.translationX > swipeThreshold && prevDevotional) {
-        // Swipe right - go to previous
-        handlePrevDevotional();
-      }
-    });
-
-  // Tap gesture for expanding/collapsing devotional content
-  const tapGesture = Gesture.Tap()
-    .numberOfTaps(2)
-    .onEnd(() => {
-      setDevotionalExpanded(!devotionalExpanded);
-    });
 
   const truncateText = (text: string, lines: number = 8) => {
     const lineArray = text.split("\n");
@@ -107,17 +76,13 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
 
   const { verse, reference } = parseScripture(devotional.scripture);
 
-  // Combine gestures
-  const composedGesture = Gesture.Simultaneous(swipeGesture, tapGesture);
-
   return (
-    <GestureDetector gesture={composedGesture}>
-      <View className="flex-1 bg-black">
-        <ScrollView
-          className="flex-1"
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: 100 }}
-        >
+    <View className="flex-1 bg-black">
+      <ScrollView
+        className="flex-1"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 100 }}
+      >
         {/* Header with gradient background */}
         <View style={{ height: screenHeight * 0.45, minHeight: 400 }}>
           <ImageBackground
@@ -150,40 +115,6 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
                   <Ionicons name="arrow-back" size={24} color="white" />
                 </Pressable>
               </View>
-
-              {/* Left Navigation Arrow */}
-              {prevDevotional && (
-                <Pressable
-                  onPress={handlePrevDevotional}
-                  style={{
-                    position: "absolute",
-                    left: 16,
-                    top: "50%",
-                    transform: [{ translateY: -20 }],
-                    zIndex: 100,
-                  }}
-                  className="w-10 h-10 rounded-full bg-black/70 items-center justify-center"
-                >
-                  <Ionicons name="chevron-back" size={28} color="white" />
-                </Pressable>
-              )}
-
-              {/* Right Navigation Arrow */}
-              {nextDevotional && (
-                <Pressable
-                  onPress={handleNextDevotional}
-                  style={{
-                    position: "absolute",
-                    right: 16,
-                    top: "50%",
-                    transform: [{ translateY: -20 }],
-                    zIndex: 100,
-                  }}
-                  className="w-10 h-10 rounded-full bg-black/70 items-center justify-center"
-                >
-                  <Ionicons name="chevron-forward" size={28} color="white" />
-                </Pressable>
-              )}
 
               {/* Content - Fixed at bottom with padding */}
               <View className="flex-1 justify-end px-6 pb-12" style={{ zIndex: 1 }}>
@@ -294,6 +225,5 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
         </View>
       </ScrollView>
     </View>
-    </GestureDetector>
   );
 }

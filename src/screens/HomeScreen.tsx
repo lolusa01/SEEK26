@@ -13,7 +13,6 @@ import { useAppStore } from "../state/appStore";
 
 // Components
 import CountdownTimer from "../components/CountdownTimer";
-import FastingIconsSection from "../components/FastingIconsSection";
 import LoginCalendar from "../components/LoginCalendar";
 import DevotionalModal from "../components/DevotionalModal";
 
@@ -25,8 +24,6 @@ export default function HomeScreen({ navigation }: any) {
     loginDates,
     fastStartDate,
     fastDuration,
-    currentWeek,
-    fastingItems,
     currentDayDevotional,
     updateLoginStreak,
   } = useAppStore();
@@ -120,14 +117,6 @@ export default function HomeScreen({ navigation }: any) {
               duration={fastDuration}
             />
           </View>
-        </View>
-
-        {/* Fasting Icons Section */}
-        <View className="px-6 mb-8">
-          <FastingIconsSection
-            currentWeek={currentWeek}
-            fastingItems={fastingItems}
-          />
         </View>
 
         {/* Daily Devotional Section */}

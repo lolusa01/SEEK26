@@ -65,6 +65,7 @@ export interface AppState {
   initializeFast: (startDate: string, duration?: number) => void;
   addJournalEntry: (entry: JournalEntry) => void;
   updateJournalEntry: (devotionalDay: number, content: string) => void;
+  deleteJournalEntry: (devotionalDay: number) => void;
   getJournalEntry: (devotionalDay: number) => JournalEntry | undefined;
 }
 
@@ -299,6 +300,12 @@ export const useAppStore = create<AppState>()(
           
           return { journalEntries: entries };
         });
+      },
+      
+      deleteJournalEntry: (devotionalDay) => {
+        set((state) => ({
+          journalEntries: state.journalEntries.filter(e => e.devotionalDay !== devotionalDay),
+        }));
       },
       
       getJournalEntry: (devotionalDay) => {

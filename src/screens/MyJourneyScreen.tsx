@@ -32,10 +32,16 @@ export default function MyJourneyScreen({ navigation }: any) {
   const [editedContent, setEditedContent] = useState("");
   const [isEditing, setIsEditing] = useState(false);
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
+  const [isBold, setIsBold] = useState(false);
+  const [isItalic, setIsItalic] = useState(false);
 
   const handleCardPress = (entry: any) => {
     const devotional = devotionals.find(d => d.day === entry.devotionalDay);
-    setSelectedEntry({ ...entry, theme: devotional?.theme || `Day ${entry.devotionalDay}` });
+    setSelectedEntry({ 
+      ...entry, 
+      theme: devotional?.theme || `Day ${entry.devotionalDay}`,
+      journalPrompt: devotional?.journalPrompt || "",
+    });
     setEditedContent(entry.content);
     setIsEditing(false);
   };
@@ -134,7 +140,7 @@ export default function MyJourneyScreen({ navigation }: any) {
         {/* Streak Cards */}
         <View className="px-6 mb-8">
           <View className="flex-row space-x-3">
-            <View className="flex-1 bg-gray-900 rounded-xl p-5 items-center">
+            <View className="flex-1 bg-gray-900 rounded-xl p-5 items-center border-2 border-white">
               <Ionicons name="flame" size={40} color="#E15F24" />
               <Text className="text-white text-4xl font-bold mt-3">
                 {currentStreak}
@@ -144,7 +150,7 @@ export default function MyJourneyScreen({ navigation }: any) {
               </Text>
             </View>
 
-            <View className="flex-1 bg-gray-900 rounded-xl p-5 items-center">
+            <View className="flex-1 bg-gray-900 rounded-xl p-5 items-center border-2 border-white">
               <Ionicons name="flame" size={40} color="#EDC236" />
               <Text className="text-white text-4xl font-bold mt-3">
                 {longestStreak}
@@ -296,46 +302,65 @@ export default function MyJourneyScreen({ navigation }: any) {
             </View>
           </View>
 
-          {/* Write Entry Button */}
-          <Pressable
-            onPress={handleWriteEntry}
-            className="bg-[#D1FF43] rounded-xl p-4 items-center mb-4"
-          >
-            <Text className="text-black text-base font-bold uppercase tracking-wide">
-              Write an Entry
-            </Text>
-          </Pressable>
-
-          {/* Journal Entry Cards */}
+          {/* Journal Entry Cards - Three Columns with Horizontal Scroll */}
           {sortedEntries.length > 0 ? (
             <View>
-              {sortedEntries.map((entry) => {
-                const devotional = devotionals.find(d => d.day === entry.devotionalDay);
-                return (
-                  <Pressable
-                    key={entry.devotionalDay}
-                    onPress={() => handleCardPress(entry)}
-                    className="bg-gray-900 rounded-xl p-5 mb-3"
-                  >
-                    <Text className="text-white text-lg font-semibold mb-2">
-                      {devotional?.theme || `Day ${entry.devotionalDay}`}
-                    </Text>
-                    <Text className="text-gray-400 text-sm" numberOfLines={2}>
-                      {entry.content}
-                    </Text>
-                    <Text className="text-gray-500 text-xs mt-2">
-                      {formatDate(entry.createdAt)}
-                    </Text>
-                  </Pressable>
-                );
-              })}
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ paddingRight: 24 }}
+              >
+                {sortedEntries.slice(0, 9).map((entry, index) => {
+                  const devotional = devotionals.find(d => d.day === entry.devotionalDay);
+                  return (
+                    <Pressable
+                      key={entry.devotionalDay}
+                      onPress={() => handleCardPress(entry)}
+                      className="bg-gray-900 rounded-xl p-4 mr-3"
+                      style={{ width: 280 }}
+                    >
+                      <Text className="text-white text-lg font-semibold mb-2" numberOfLines={2}>
+                        {devotional?.theme || `Day ${entry.devotionalDay}`}
+                      </Text>
+                      <Text className="text-gray-400 text-sm" numberOfLines={3}>
+                        {entry.content}
+                      </Text>
+                      <Text className="text-gray-500 text-xs mt-3">
+                        {formatDate(entry.createdAt)}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+              
+              {/* Write Entry Button - After entries */}
+              <Pressable
+                onPress={handleWriteEntry}
+                className="bg-[#D1FF43] rounded-xl p-4 items-center mt-4"
+              >
+                <Text className="text-black text-base font-bold uppercase tracking-wide">
+                  Write an Entry
+                </Text>
+              </Pressable>
             </View>
           ) : (
-            <View className="bg-gray-900 rounded-xl p-8 items-center">
-              <Ionicons name="book-outline" size={48} color="#666666" />
-              <Text className="text-gray-400 text-center mt-4">
-                No journal entries yet. Start writing to track your spiritual journey!
-              </Text>
+            <View>
+              <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">
+                <Ionicons name="book-outline" size={48} color="#666666" />
+                <Text className="text-gray-400 text-center mt-4">
+                  No journal entries yet. Start writing to track your spiritual journey!
+                </Text>
+              </View>
+              
+              {/* Write Entry Button */}
+              <Pressable
+                onPress={handleWriteEntry}
+                className="bg-[#D1FF43] rounded-xl p-4 items-center"
+              >
+                <Text className="text-black text-base font-bold uppercase tracking-wide">
+                  Write an Entry
+                </Text>
+              </Pressable>
             </View>
           )}
         </View>
@@ -384,19 +409,67 @@ export default function MyJourneyScreen({ navigation }: any) {
                   {selectedEntry && formatDate(selectedEntry.createdAt)}
                 </Text>
 
-                {isEditing ? (
+                {/* Journal Prompt */}
+                {selectedEntry?.journalPrompt && (
                   <View className="bg-gray-900 rounded-xl p-4 mb-6">
-                    <TextInput
-                      value={editedContent}
-                      onChangeText={setEditedContent}
-                      placeholder="Write your reflection..."
-                      placeholderTextColor="#666666"
-                      multiline
-                      numberOfLines={20}
-                      textAlignVertical="top"
-                      className="text-white text-base leading-7 min-h-[400px]"
-                      style={{ fontSize: 16, lineHeight: 24 }}
-                    />
+                    <Text className="text-[#D1FF43] text-sm font-semibold mb-2 uppercase tracking-wide">
+                      Reflection Prompt
+                    </Text>
+                    <Text className="text-gray-300 text-base leading-6">
+                      {selectedEntry.journalPrompt}
+                    </Text>
+                  </View>
+                )}
+
+                {isEditing ? (
+                  <View className="mb-6">
+                    {/* WYSIWYG Toolbar */}
+                    <View className="flex-row bg-gray-800 rounded-t-xl px-4 py-3 space-x-3 border-b border-gray-700">
+                      <Pressable
+                        onPress={() => setIsBold(!isBold)}
+                        className="px-3 py-2 rounded-lg"
+                        style={{ backgroundColor: isBold ? "#D1FF43" : "transparent" }}
+                      >
+                        <Text 
+                          className="font-bold text-base"
+                          style={{ color: isBold ? "#000" : "#D1FF43" }}
+                        >
+                          B
+                        </Text>
+                      </Pressable>
+                      <Pressable
+                        onPress={() => setIsItalic(!isItalic)}
+                        className="px-3 py-2 rounded-lg"
+                        style={{ backgroundColor: isItalic ? "#D1FF43" : "transparent" }}
+                      >
+                        <Text 
+                          className="italic text-base"
+                          style={{ color: isItalic ? "#000" : "#D1FF43" }}
+                        >
+                          I
+                        </Text>
+                      </Pressable>
+                    </View>
+                    
+                    {/* Text Input */}
+                    <View className="bg-gray-900 rounded-b-xl p-4">
+                      <TextInput
+                        value={editedContent}
+                        onChangeText={setEditedContent}
+                        placeholder="Write your reflection..."
+                        placeholderTextColor="#666666"
+                        multiline
+                        numberOfLines={20}
+                        textAlignVertical="top"
+                        className="text-white text-base leading-7 min-h-[400px]"
+                        style={{ 
+                          fontSize: 16, 
+                          lineHeight: 24,
+                          fontWeight: isBold ? "bold" : "normal",
+                          fontStyle: isItalic ? "italic" : "normal",
+                        }}
+                      />
+                    </View>
                   </View>
                 ) : (
                   <View className="bg-gray-900 rounded-xl p-6">

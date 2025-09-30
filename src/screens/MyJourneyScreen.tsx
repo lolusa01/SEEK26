@@ -314,14 +314,14 @@ export default function MyJourneyScreen({ navigation }: any) {
 
           <View>
             {/* Journal Entry Cards - Three Columns with Horizontal Scroll */}
-            {sortedEntries.length > 0 && (
+            {sortedEntries.length > 0 ? (
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={{ paddingRight: 24 }}
                 className="mb-4"
               >
-                {sortedEntries.slice(0, 9).map((entry, index) => {
+                {sortedEntries.slice(0, 9).map((entry) => {
                   const devotional = devotionals.find(d => d.day === entry.devotionalDay);
                   const isGeneral = entry.isGeneral;
                   
@@ -368,9 +368,7 @@ export default function MyJourneyScreen({ navigation }: any) {
                   );
                 })}
               </ScrollView>
-            )}
-            
-            {sortedEntries.length === 0 && (
+            ) : (
               <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">
                 <Ionicons name="book-outline" size={48} color="#666666" />
                 <Text className="text-gray-400 text-center mt-4">

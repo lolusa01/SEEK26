@@ -79,6 +79,8 @@ export default function PrayerCallScreen() {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
+  const [currentPage, setCurrentPage] = useState(0);
+  const callsPerPage = 6;
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -221,36 +223,69 @@ export default function PrayerCallScreen() {
         {/* Three Column Grid */}
         <View className="px-6">
           <View className="flex-row flex-wrap">
-            {sortedCalls.map((call, index) => (
-              <Pressable
-                key={call.id}
-                onPress={() => handleCardPress(call)}
-                className="w-[31%] mb-4"
-                style={{ marginRight: (index + 1) % 3 === 0 ? 0 : '3.5%' }}
-              >
-                <View className="bg-gray-900 rounded-xl p-4 items-center">
-                  <View
-                    className="w-16 h-16 rounded-full items-center justify-center mb-3"
-                    style={{ backgroundColor: "#3D83A2" }}
-                  >
-                    <Ionicons name="play" size={28} color="white" />
+            {sortedCalls
+              .slice(currentPage * callsPerPage, (currentPage + 1) * callsPerPage)
+              .map((call, index) => (
+                <Pressable
+                  key={call.id}
+                  onPress={() => handleCardPress(call)}
+                  className="w-[31%] mb-4"
+                  style={{ marginRight: (index + 1) % 3 === 0 ? 0 : '3.5%' }}
+                >
+                  <View className="bg-gray-900 rounded-xl p-4 items-center">
+                    <View
+                      className="w-16 h-16 rounded-full items-center justify-center mb-3"
+                      style={{ backgroundColor: "#3D83A2" }}
+                    >
+                      <Ionicons name="play" size={28} color="white" />
+                    </View>
+                    
+                    <Text className="text-white text-lg font-bold mb-1">
+                      Day {call.day}
+                    </Text>
+                    
+                    <Text className="text-gray-400 text-xs mb-1">
+                      {formatDate(call.date)}
+                    </Text>
+                    
+                    <Text className="text-gray-400 text-xs">
+                      {call.duration}
+                    </Text>
                   </View>
-                  
-                  <Text className="text-white text-lg font-bold mb-1">
-                    Day {call.day}
-                  </Text>
-                  
-                  <Text className="text-gray-400 text-xs mb-1">
-                    {formatDate(call.date)}
-                  </Text>
-                  
-                  <Text className="text-gray-400 text-xs">
-                    {call.duration}
-                  </Text>
-                </View>
-              </Pressable>
-            ))}
+                </Pressable>
+              ))}
           </View>
+
+          {/* Pagination Controls */}
+          {sortedCalls.length > callsPerPage && (
+            <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 16 }}>
+              <Pressable
+                onPress={() => setCurrentPage(Math.max(0, currentPage - 1))}
+                disabled={currentPage === 0}
+                style={{
+                  padding: 8,
+                  opacity: currentPage === 0 ? 0.3 : 1,
+                }}
+              >
+                <Ionicons name="chevron-back" size={24} color="#D1FF43" />
+              </Pressable>
+              
+              <Text style={{ color: "#D1FF43", fontSize: 14, fontWeight: "600", marginHorizontal: 16 }}>
+                {currentPage + 1} / {Math.ceil(sortedCalls.length / callsPerPage)}
+              </Text>
+              
+              <Pressable
+                onPress={() => setCurrentPage(Math.min(Math.ceil(sortedCalls.length / callsPerPage) - 1, currentPage + 1))}
+                disabled={currentPage >= Math.ceil(sortedCalls.length / callsPerPage) - 1}
+                style={{
+                  padding: 8,
+                  opacity: currentPage >= Math.ceil(sortedCalls.length / callsPerPage) - 1 ? 0.3 : 1,
+                }}
+              >
+                <Ionicons name="chevron-forward" size={24} color="#D1FF43" />
+              </Pressable>
+            </View>
+          )}
         </View>
       </ScrollView>
 

@@ -68,6 +68,27 @@ function DevotionalStackNavigator() {
   );
 }
 
+// Stack navigator for My Journey tab (includes journal)
+function MyJourneyStackNavigator() {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Stack.Screen name="MyJourneyMain" component={MyJourneyScreen} />
+      <Stack.Screen
+        name="Journal"
+        component={JournalScreen}
+        options={{
+          headerShown: false,
+          presentation: "fullScreenModal",
+        }}
+      />
+    </Stack.Navigator>
+  );
+}
+
 // Main Tab Navigator
 function TabNavigator() {
   return (
@@ -119,7 +140,7 @@ function TabNavigator() {
       <Tab.Screen name="Devotional" component={DevotionalStackNavigator} />
       <Tab.Screen name="Prayer Call" component={PrayerCallScreen} />
       <Tab.Screen name="Resources" component={ResourcesScreen} />
-      <Tab.Screen name="My Journey" component={MyJourneyScreen} />
+      <Tab.Screen name="My Journey" component={MyJourneyStackNavigator} />
     </Tab.Navigator>
   );
 }

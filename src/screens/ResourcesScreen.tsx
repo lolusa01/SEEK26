@@ -304,43 +304,44 @@ export default function ResourcesScreen() {
                 className="absolute inset-0"
               />
               <SafeAreaView className="flex-1">
-                <View className="flex-1 justify-between p-6">
-                  {/* Close Button */}
+                {/* Close Button - Positioned Absolutely */}
+                <View className="absolute top-0 right-0 z-50" style={{ paddingTop: 50, paddingRight: 24 }}>
                   <Pressable
                     onPress={() => setSelectedResource(null)}
-                    className="self-end bg-black/50 rounded-full p-2"
+                    className="bg-black/50 rounded-full p-3"
+                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                   >
                     <Ionicons name="close" size={28} color="white" />
                   </Pressable>
+                </View>
 
-                  {/* Title and Category */}
-                  <View>
-                    <View className="flex-row items-center mb-3">
-                      <View
-                        className="flex-row items-center px-3 py-1 rounded-full"
-                        style={{ backgroundColor: getCategoryColor(selectedResource.category) }}
-                      >
-                        <Ionicons
-                          name={getCategoryIcon(selectedResource.category) as any}
-                          size={14}
-                          color="white"
-                        />
-                        <Text className="text-white text-xs font-semibold ml-1 uppercase">
-                          {selectedResource.category}
+                {/* Title and Category - Positioned at Bottom */}
+                <View className="absolute bottom-0 left-0 right-0 p-6">
+                  <View className="flex-row items-center mb-3">
+                    <View
+                      className="flex-row items-center px-3 py-1 rounded-full"
+                      style={{ backgroundColor: getCategoryColor(selectedResource.category) }}
+                    >
+                      <Ionicons
+                        name={getCategoryIcon(selectedResource.category) as any}
+                        size={14}
+                        color="white"
+                      />
+                      <Text className="text-white text-xs font-semibold ml-1 uppercase">
+                        {selectedResource.category}
+                      </Text>
+                    </View>
+                    {selectedResource.duration && (
+                      <View className="bg-black/50 px-3 py-1 rounded-full ml-2">
+                        <Text className="text-white text-xs font-medium">
+                          {selectedResource.duration}
                         </Text>
                       </View>
-                      {selectedResource.duration && (
-                        <View className="bg-black/50 px-3 py-1 rounded-full ml-2">
-                          <Text className="text-white text-xs font-medium">
-                            {selectedResource.duration}
-                          </Text>
-                        </View>
-                      )}
-                    </View>
-                    <Text className="text-white text-3xl font-bold">
-                      {selectedResource.title}
-                    </Text>
+                    )}
                   </View>
+                  <Text className="text-white text-3xl font-bold">
+                    {selectedResource.title}
+                  </Text>
                 </View>
               </SafeAreaView>
             </ImageBackground>

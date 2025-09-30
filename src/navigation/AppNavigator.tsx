@@ -123,8 +123,8 @@ function TabNavigator() {
         tabBarInactiveTintColor: "#666666",
         tabBarStyle: {
           backgroundColor: "#1a1a1a",
-          borderTopColor: "#333333",
-          borderTopWidth: 1,
+          borderTopColor: "transparent",
+          borderTopWidth: 0,
           height: 90,
           paddingTop: 10,
           paddingBottom: 30,

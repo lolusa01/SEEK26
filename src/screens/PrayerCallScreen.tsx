@@ -80,7 +80,7 @@ export default function PrayerCallScreen() {
   const [duration, setDuration] = useState(0);
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
   const [currentPage, setCurrentPage] = useState(0);
-  const callsPerPage = 6;
+  const callsPerPage = 9;
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -189,12 +189,12 @@ export default function PrayerCallScreen() {
               uri: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=400&fit=crop",
             }}
             className="h-48 justify-end"
-            imageStyle={{ opacity: 0.6 }}
+            imageStyle={{ opacity: 0.5 }}
           >
             <View className="absolute inset-0 bg-black/50" />
             <View className="px-6 pb-6">
-              <Text className="text-white text-3xl font-bold mb-3">
-                Daily Prayer Call Archive
+              <Text className="text-white text-2xl font-bold mb-3">
+                Prayer Call Archive
               </Text>
               <Text className="text-white/90 text-base leading-6">
                 Prayer calls are held every morning at 7am. Can&apos;t make the call? Turn on
@@ -235,7 +235,7 @@ export default function PrayerCallScreen() {
                   <View className="bg-gray-900 rounded-xl p-4 items-center">
                     <View
                       className="w-16 h-16 rounded-full items-center justify-center mb-3"
-                      style={{ backgroundColor: "#3D83A2" }}
+                      style={{ backgroundColor: "#871A5B" }}
                     >
                       <Ionicons name="play" size={28} color="white" />
                     </View>

@@ -64,29 +64,21 @@ export default function DevotionalScreen({ navigation }: any) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        {/* Header */}
-        <View className="px-6 py-4">
-          <Text className="text-white text-3xl font-bold">Devotionals</Text>
-        </View>
-
-        {/* Today's Devotional Section */}
-        <View className="px-6 mb-8">
-          <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">
-            TODAY&apos;S DEVOTIONAL
-          </Text>
-          <Pressable
-            onPress={handleTodayDevotionalPress}
-            className="rounded-2xl overflow-hidden h-48"
+        {/* Today's Devotional Section with Background Header */}
+        <View className="mb-8">
+          <ImageBackground
+            source={{
+              uri: currentDayDevotional?.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop",
+            }}
+            className="h-64 justify-end"
+            imageStyle={{ opacity: 0.6 }}
           >
-            <ImageBackground
-              source={{
-                uri: currentDayDevotional?.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop",
-              }}
-              className="flex-1 justify-end"
-              imageStyle={{ opacity: 0.7 }}
-            >
-              <View className="absolute inset-0 bg-black/25" />
-              <View className="p-6">
+            <View className="absolute inset-0 bg-black/15" />
+            <View className="px-6 pb-6">
+              <Text className="text-white text-lg font-bold mb-2 uppercase tracking-wide">
+                TODAY&apos;S DEVOTIONAL
+              </Text>
+              <Pressable onPress={handleTodayDevotionalPress}>
                 <Text className="text-white text-2xl font-bold mb-2">
                   {currentDayDevotional?.theme}
                 </Text>
@@ -96,9 +88,9 @@ export default function DevotionalScreen({ navigation }: any) {
                 <Text className="text-white/70 text-xs">
                   {currentDayDevotional?.scripture?.split(" - ")[0] || ""}
                 </Text>
-              </View>
-            </ImageBackground>
-          </Pressable>
+              </Pressable>
+            </View>
+          </ImageBackground>
         </View>
 
         {/* Past Devotionals Section */}
@@ -132,9 +124,9 @@ export default function DevotionalScreen({ navigation }: any) {
                       uri: devotional.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=300&fit=crop",
                     }}
                     className="w-full h-32 rounded-xl overflow-hidden justify-center items-center"
-                    imageStyle={{ opacity: 0.7 }}
+                    imageStyle={{ opacity: 0.6 }}
                   >
-                    <View className="absolute inset-0 bg-black/40" />
+                    <View className="absolute inset-0 bg-black/30" />
                     <Text className="text-white text-2xl font-bold text-center">
                       Day {devotional.day}
                     </Text>

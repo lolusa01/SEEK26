@@ -210,30 +210,7 @@ export default function MyJourneyScreen({ navigation }: any) {
       >
         {/* Header */}
         <View className="px-6 py-4">
-          <View className="flex-row justify-between items-center">
-            <Text className="text-white text-3xl font-bold">My Journey</Text>
-            <Pressable 
-              onPress={async () => {
-                await AsyncStorage.clear();
-                Alert.alert(
-                  "Data Reset Required", 
-                  "Old data has been cleared. Please close and reopen the app in Vibecode to load fresh sample data with all 4 journal entries (3 devotional + 1 general).",
-                  [{ text: "OK" }]
-                );
-              }}
-              className="bg-[#D1FF43] rounded-lg px-4 py-2"
-            >
-              <Text className="text-black text-xs font-bold">RESET DATA</Text>
-            </Pressable>
-          </View>
-          {journalEntries.length === 0 && (
-            <View className="mt-3 bg-yellow-900/30 border border-[#D1FF43] rounded-lg p-3">
-              <Text className="text-[#D1FF43] text-sm font-semibold mb-1">⚠️ No entries found</Text>
-              <Text className="text-gray-300 text-xs">
-                Tap "RESET DATA" above, then restart the app to load sample entries.
-              </Text>
-            </View>
-          )}
+          <Text className="text-white text-2xl font-bold">My Journey</Text>
         </View>
 
         {/* Login Calendar */}
@@ -244,22 +221,22 @@ export default function MyJourneyScreen({ navigation }: any) {
         {/* Streak Cards */}
         <View className="px-6 mb-8">
           <View className="flex-row space-x-3">
-            <View className="flex-1 bg-gray-900 rounded-xl p-5 items-center border-2 border-white">
-              <Ionicons name="flame" size={40} color="#E15F24" />
-              <Text className="text-white text-4xl font-bold mt-3">
+            <View className="flex-1 bg-gray-900 rounded-xl p-4 items-center border-2 border-white">
+              <Ionicons name="flame" size={32} color="#E15F24" />
+              <Text className="text-white text-3xl font-bold mt-2">
                 {currentStreak}
               </Text>
-              <Text className="text-gray-400 text-sm mt-1 uppercase tracking-wide">
+              <Text className="text-gray-400 text-xs mt-1 uppercase tracking-wide">
                 Current Streak
               </Text>
             </View>
 
-            <View className="flex-1 bg-gray-900 rounded-xl p-5 items-center border-2 border-white">
-              <Ionicons name="flame" size={40} color="#EDC236" />
-              <Text className="text-white text-4xl font-bold mt-3">
+            <View className="flex-1 bg-gray-900 rounded-xl p-4 items-center border-2 border-white">
+              <Ionicons name="flame" size={32} color="#EDC236" />
+              <Text className="text-white text-3xl font-bold mt-2">
                 {longestStreak}
               </Text>
-              <Text className="text-gray-400 text-sm mt-1 uppercase tracking-wide">
+              <Text className="text-gray-400 text-xs mt-1 uppercase tracking-wide">
                 Longest Streak
               </Text>
             </View>

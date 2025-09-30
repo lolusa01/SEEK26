@@ -100,7 +100,7 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
               uri: devotional.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop",
             }}
             className="flex-1"
-            imageStyle={{ opacity: 0.8 }}
+            imageStyle={{ opacity: 0.7 }}
           >
             <View className="absolute inset-0 bg-black/30" />
             <LinearGradient

@@ -36,16 +36,14 @@ export default function DevotionalScreen({ navigation }: any) {
     setSortOrder(sortOrder === "newest" ? "oldest" : "newest");
   };
 
-  // Filter out today's devotional from the list
-  const pastDevotionals = devotionals
-    .filter(d => d.day !== currentDayDevotional?.day)
-    .sort((a, b) => {
-      if (sortOrder === "newest") {
-        return b.day - a.day; // Most recent first
-      } else {
-        return a.day - b.day; // Oldest first
-      }
-    });
+  // Sort all devotionals
+  const sortedDevotionals = [...devotionals].sort((a, b) => {
+    if (sortOrder === "newest") {
+      return b.day - a.day; // Most recent first
+    } else {
+      return a.day - b.day; // Oldest first
+    }
+  });
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -99,11 +97,11 @@ export default function DevotionalScreen({ navigation }: any) {
           </Pressable>
         </View>
 
-        {/* Past Devotionals Section */}
+        {/* All Devotionals Section */}
         <View className="px-6 mb-8">
           <View className="flex-row justify-between items-center mb-4">
             <Text className="text-white text-lg font-bold uppercase tracking-wide">
-              PAST DEVOTIONALS
+              ALL DEVOTIONALS
             </Text>
             <Pressable onPress={toggleSortOrder} className="p-2">
               <Ionicons
@@ -116,7 +114,7 @@ export default function DevotionalScreen({ navigation }: any) {
 
           {/* Three column grid */}
           <View className="flex-row flex-wrap">
-            {pastDevotionals.map((devotional, index) => (
+            {sortedDevotionals.map((devotional, index) => (
               <Pressable
                 key={devotional.day}
                 onPress={() => handleDevotionalCardPress(devotional)}

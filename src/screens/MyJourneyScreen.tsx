@@ -314,7 +314,7 @@ export default function MyJourneyScreen({ navigation }: any) {
 
           {/* Journal Entry Cards - Three Columns with Horizontal Scroll */}
           {sortedEntries.length > 0 ? (
-            <View>
+            <>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -377,9 +377,9 @@ export default function MyJourneyScreen({ navigation }: any) {
                   Write an Entry
                 </Text>
               </Pressable>
-            </View>
+            </>
           ) : (
-            <View>
+            <>
               <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">
                 <Ionicons name="book-outline" size={48} color="#666666" />
                 <Text className="text-gray-400 text-center mt-4">
@@ -396,7 +396,7 @@ export default function MyJourneyScreen({ navigation }: any) {
                   Write an Entry
                 </Text>
               </Pressable>
-            </View>
+            </>
           )}
         </View>
       </ScrollView>

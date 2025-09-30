@@ -157,8 +157,18 @@ export default function MyJourneyScreen({ navigation }: any) {
     );
   };
 
-  // Filter out any entries without IDs (in case of manual additions)
-  const validEntries = journalEntries.filter(entry => entry.id);
+  // Filter and add missing IDs to legacy entries
+  const validEntries = journalEntries.map(entry => {
+    // If entry doesn't have an ID, generate one from devotionalDay or timestamp
+    if (!entry.id) {
+      return {
+        ...entry,
+        id: entry.devotionalDay ? `legacy-day-${entry.devotionalDay}` : `legacy-${Date.now()}-${Math.random()}`,
+        isGeneral: entry.isGeneral ?? false, // Default to false if undefined
+      };
+    }
+    return entry;
+  });
   
   // Sort journal entries
   const sortedEntries = [...validEntries].sort((a, b) => {
@@ -203,13 +213,25 @@ export default function MyJourneyScreen({ navigation }: any) {
             <Pressable 
               onPress={async () => {
                 await AsyncStorage.clear();
-                Alert.alert("Data Cleared", "Please restart the app to see fresh mock data with the sample general entry.");
+                Alert.alert(
+                  "Data Reset Required", 
+                  "Old data has been cleared. Please close and reopen the app in Vibecode to load fresh sample data with all 4 journal entries (3 devotional + 1 general).",
+                  [{ text: "OK" }]
+                );
               }}
-              className="bg-red-900 rounded-lg px-3 py-2"
+              className="bg-[#D1FF43] rounded-lg px-4 py-2"
             >
-              <Text className="text-white text-xs font-semibold">Reset Data</Text>
+              <Text className="text-black text-xs font-bold">RESET DATA</Text>
             </Pressable>
           </View>
+          {journalEntries.length === 0 && (
+            <View className="mt-3 bg-yellow-900/30 border border-[#D1FF43] rounded-lg p-3">
+              <Text className="text-[#D1FF43] text-sm font-semibold mb-1">⚠️ No entries found</Text>
+              <Text className="text-gray-300 text-xs">
+                Tap "RESET DATA" above, then restart the app to load sample entries.
+              </Text>
+            </View>
+          )}
         </View>
 
         {/* Login Calendar */}

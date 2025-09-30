@@ -22,7 +22,11 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
   const [reflectionExpanded, setReflectionExpanded] = useState(false);
   
   // Find journal entry for this devotional day
-  const journalEntry = journalEntries.find(e => !e.isGeneral && e.devotionalDay === devotional.day);
+  // Handle legacy entries that might not have isGeneral or id fields
+  const journalEntry = journalEntries.find(e => 
+    (e.isGeneral === false || e.isGeneral === undefined) && 
+    e.devotionalDay === devotional.day
+  );
   const hasJournalEntry = !!journalEntry;
 
   // Find next devotional

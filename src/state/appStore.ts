@@ -21,10 +21,13 @@ export interface DevotionalData {
 }
 
 export interface JournalEntry {
-  devotionalDay: number;
+  id: string;
+  devotionalDay?: number; // Optional - only for devotional-related entries
+  title?: string; // For general entries
   content: string;
   createdAt: string;
   updatedAt: string;
+  isGeneral: boolean; // true for general entries, false for devotional entries
 }
 
 export interface UserProfile {
@@ -64,9 +67,9 @@ export interface AppState {
   setDevotional: (devotional: DevotionalData) => void;
   initializeFast: (startDate: string, duration?: number) => void;
   addJournalEntry: (entry: JournalEntry) => void;
-  updateJournalEntry: (devotionalDay: number, content: string) => void;
-  deleteJournalEntry: (devotionalDay: number) => void;
-  getJournalEntry: (devotionalDay: number) => JournalEntry | undefined;
+  updateJournalEntry: (id: string, content: string, title?: string) => void;
+  deleteJournalEntry: (id: string) => void;
+  getJournalEntry: (id: string) => JournalEntry | undefined;
 }
 
 // Mock devotional data for development - 6 days
@@ -137,26 +140,41 @@ const generateMockJournalEntries = (): JournalEntry[] => {
   
   return [
     {
+      id: "entry-1",
       devotionalDay: 1,
       content: "I am excited to begin this journey of faith. I hope to grow closer to God and understand His purpose for my life more clearly. I want to break free from the distractions that have kept me from experiencing His presence fully.",
       createdAt: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-      updatedAt: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString()
+      updatedAt: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+      isGeneral: false
     },
     {
+      id: "entry-2",
       devotionalDay: 2,
       content: "Today I sat in silence for 15 minutes. It was harder than I expected. My mind kept wandering to my to-do list and worries. But in those brief moments when I was truly still, I felt a peace I have not experienced in a long time.",
       createdAt: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString(),
-      updatedAt: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString()
+      updatedAt: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+      isGeneral: false
     },
     // Day 3 - no entry (incomplete)
     {
+      id: "entry-3",
       devotionalDay: 4,
       content: "Surrendering control is so difficult for me. I like to have plans and know what is coming next. But today I practiced giving my worries to God. I wrote them down and then prayed over each one, releasing them into His hands.",
       createdAt: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-      updatedAt: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString()
+      updatedAt: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+      isGeneral: false
     },
     // Day 5 - no entry (incomplete)
     // Day 6 (today) - no entry yet (incomplete)
+    // General entry (not tied to a devotional)
+    {
+      id: "entry-general-1",
+      title: "Unexpected Blessings",
+      content: "Today something amazing happened that I did not expect. I ran into an old friend at the coffee shop and we talked for over an hour. It reminded me how God places people in our lives at just the right moment. Sometimes the best prayers are the ones He answers before we even ask.",
+      createdAt: new Date(today.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+      updatedAt: new Date(today.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+      isGeneral: true
+    },
   ];
 };
 
@@ -285,15 +303,16 @@ export const useAppStore = create<AppState>()(
         }));
       },
       
-      updateJournalEntry: (devotionalDay, content) => {
+      updateJournalEntry: (id, content, title) => {
         set((state) => {
-          const entries = state.journalEntries.filter(e => e.devotionalDay !== devotionalDay);
-          const existingEntry = state.journalEntries.find(e => e.devotionalDay === devotionalDay);
+          const entries = state.journalEntries.filter(e => e.id !== id);
+          const existingEntry = state.journalEntries.find(e => e.id === id);
           
           if (existingEntry) {
             entries.push({
               ...existingEntry,
               content,
+              title: title !== undefined ? title : existingEntry.title,
               updatedAt: new Date().toISOString(),
             });
           }
@@ -302,14 +321,14 @@ export const useAppStore = create<AppState>()(
         });
       },
       
-      deleteJournalEntry: (devotionalDay) => {
+      deleteJournalEntry: (id) => {
         set((state) => ({
-          journalEntries: state.journalEntries.filter(e => e.devotionalDay !== devotionalDay),
+          journalEntries: state.journalEntries.filter(e => e.id !== id),
         }));
       },
       
-      getJournalEntry: (devotionalDay) => {
-        return get().journalEntries.find(e => e.devotionalDay === devotionalDay);
+      getJournalEntry: (id) => {
+        return get().journalEntries.find(e => e.id === id);
       },
     }),
     {

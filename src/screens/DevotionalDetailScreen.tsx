@@ -16,12 +16,13 @@ const { height: screenHeight } = Dimensions.get("window");
 
 export default function DevotionalDetailScreen({ route, navigation }: any) {
   const { devotional } = route.params;
-  const { getJournalEntry, devotionals } = useAppStore();
+  const { journalEntries, devotionals } = useAppStore();
   
   const [devotionalExpanded, setDevotionalExpanded] = useState(false);
   const [reflectionExpanded, setReflectionExpanded] = useState(false);
   
-  const journalEntry = getJournalEntry(devotional.day);
+  // Find journal entry for this devotional day
+  const journalEntry = journalEntries.find(e => !e.isGeneral && e.devotionalDay === devotional.day);
   const hasJournalEntry = !!journalEntry;
 
   // Find next devotional
@@ -57,7 +58,7 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
     navigation.navigate("Journal", {
       devotionalDay: devotional.day,
       journalPrompt: devotional.journalPrompt,
-      existingEntry: journalEntry?.content,
+      existingEntry: journalEntry,
     });
   };
 

@@ -36,19 +36,29 @@ export default function MyJourneyScreen({ navigation }: any) {
   const [isItalic, setIsItalic] = useState(false);
 
   const handleCardPress = (entry: any) => {
-    const devotional = devotionals.find(d => d.day === entry.devotionalDay);
-    setSelectedEntry({ 
-      ...entry, 
-      theme: devotional?.theme || `Day ${entry.devotionalDay}`,
-      journalPrompt: devotional?.journalPrompt || "",
-    });
+    if (entry.isGeneral) {
+      // General entry
+      setSelectedEntry({ 
+        ...entry, 
+        theme: entry.title || "Personal Reflection",
+        journalPrompt: null, // No prompt for general entries
+      });
+    } else {
+      // Devotional entry
+      const devotional = devotionals.find(d => d.day === entry.devotionalDay);
+      setSelectedEntry({ 
+        ...entry, 
+        theme: devotional?.theme || `Day ${entry.devotionalDay}`,
+        journalPrompt: devotional?.journalPrompt || "",
+      });
+    }
     setEditedContent(entry.content);
     setIsEditing(false);
   };
 
   const handleSaveEdit = () => {
     if (selectedEntry) {
-      updateJournalEntry(selectedEntry.devotionalDay, editedContent);
+      updateJournalEntry(selectedEntry.id, editedContent, selectedEntry.title);
       setSelectedEntry({ ...selectedEntry, content: editedContent });
       setIsEditing(false);
     }
@@ -65,7 +75,7 @@ export default function MyJourneyScreen({ navigation }: any) {
           style: "destructive",
           onPress: () => {
             if (selectedEntry) {
-              deleteJournalEntry(selectedEntry.devotionalDay);
+              deleteJournalEntry(selectedEntry.id);
               setSelectedEntry(null);
             }
           },
@@ -312,15 +322,40 @@ export default function MyJourneyScreen({ navigation }: any) {
               >
                 {sortedEntries.slice(0, 9).map((entry, index) => {
                   const devotional = devotionals.find(d => d.day === entry.devotionalDay);
+                  const isGeneral = entry.isGeneral;
+                  
                   return (
                     <Pressable
-                      key={entry.devotionalDay}
+                      key={entry.id}
                       onPress={() => handleCardPress(entry)}
-                      className="bg-gray-900 rounded-xl p-4 mr-3"
-                      style={{ width: 280 }}
+                      className="rounded-xl p-4 mr-3"
+                      style={{ 
+                        width: 280,
+                        backgroundColor: isGeneral ? "#1a1a1a" : "#1f2937",
+                        borderWidth: isGeneral ? 2 : 0,
+                        borderColor: isGeneral ? "#D1FF43" : "transparent",
+                      }}
                     >
+                      {/* Entry Type Badge */}
+                      <View className="flex-row items-center mb-2">
+                        <Ionicons 
+                          name={isGeneral ? "create-outline" : "book-outline"} 
+                          size={16} 
+                          color={isGeneral ? "#D1FF43" : "#871A5B"} 
+                        />
+                        <Text 
+                          className="text-xs font-semibold ml-1 uppercase tracking-wide"
+                          style={{ color: isGeneral ? "#D1FF43" : "#871A5B" }}
+                        >
+                          {isGeneral ? "Personal" : "Devotional"}
+                        </Text>
+                      </View>
+                      
                       <Text className="text-white text-lg font-semibold mb-2" numberOfLines={2}>
-                        {devotional?.theme || `Day ${entry.devotionalDay}`}
+                        {isGeneral 
+                          ? (entry.title || "Personal Reflection")
+                          : (devotional?.theme || `Day ${entry.devotionalDay}`)
+                        }
                       </Text>
                       <Text className="text-gray-400 text-sm" numberOfLines={3}>
                         {entry.content}

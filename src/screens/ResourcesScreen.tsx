@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, Pressable, ImageBackground, Modal, Dimensions } from "react-native";
+import { View, Text, ScrollView, Pressable, ImageBackground, Modal, Dimensions, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useAppStore } from "../state/appStore";
 import { WebView } from "react-native-webview";
+import * as Haptics from "expo-haptics";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -113,6 +114,7 @@ const mockResources: Resource[] = [
 export default function ResourcesScreen() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedResource, setSelectedResource] = useState<Resource | null>(null);
+  const [showSavedMessage, setShowSavedMessage] = useState(false);
   const saveResource = useAppStore((s) => s.saveResource);
   const unsaveResource = useAppStore((s) => s.unsaveResource);
   const isResourceSaved = useAppStore((s) => s.isResourceSaved);
@@ -156,12 +158,14 @@ export default function ResourcesScreen() {
     setSelectedResource(resource);
   };
 
-  const handleSaveToggle = () => {
+  const handleSaveToggle = async () => {
     if (!selectedResource) return;
     
     if (isResourceSaved(selectedResource.id)) {
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       unsaveResource(selectedResource.id);
     } else {
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       saveResource({
         id: selectedResource.id,
         title: selectedResource.title,
@@ -170,6 +174,12 @@ export default function ResourcesScreen() {
         imageUrl: selectedResource.imageUrl,
         savedAt: new Date().toISOString(),
       });
+      
+      // Show saved message
+      setShowSavedMessage(true);
+      setTimeout(() => {
+        setShowSavedMessage(false);
+      }, 2000);
     }
   };
 
@@ -294,6 +304,24 @@ export default function ResourcesScreen() {
       >
         {selectedResource && (
           <View className="flex-1 bg-black">
+            {/* Saved Toast Notification */}
+            {showSavedMessage && (
+              <View 
+                className="absolute top-0 left-0 right-0 z-50"
+                style={{ paddingTop: 60 }}
+              >
+                <View className="mx-6 bg-[#D1FF43] rounded-2xl p-4 flex-row items-center shadow-lg">
+                  <View className="bg-black/10 rounded-full p-2 mr-3">
+                    <Ionicons name="checkmark-circle" size={24} color="#000000" />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-black text-base font-bold">Saved to My Journey!</Text>
+                    <Text className="text-black/70 text-sm">Find it in the My Journey section</Text>
+                  </View>
+                </View>
+              </View>
+            )}
+
             {/* Header Image */}
             <ImageBackground
               source={{ uri: selectedResource.imageUrl }}

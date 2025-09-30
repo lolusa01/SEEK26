@@ -19,6 +19,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAppStore } from "../state/appStore";
 import LoginCalendar from "../components/LoginCalendar";
 import { WebView } from "react-native-webview";
+import * as Haptics from "expo-haptics";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -130,6 +131,7 @@ export default function MyJourneyScreen({ navigation }: any) {
   const [currentPage, setCurrentPage] = useState(0);
   const entriesPerPage = 3;
   const [selectedResource, setSelectedResource] = useState<any>(null);
+  const [showSavedMessage, setShowSavedMessage] = useState(false);
 
   const handleCardPress = (entry: any) => {
     if (entry.isGeneral) {
@@ -331,13 +333,15 @@ export default function MyJourneyScreen({ navigation }: any) {
     }
   };
 
-  const handleSaveToggle = () => {
+  const handleSaveToggle = async () => {
     if (!selectedResource) return;
     
     if (isResourceSaved(selectedResource.id)) {
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       unsaveResource(selectedResource.id);
       setSelectedResource(null); // Close modal after unsaving
     } else {
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       saveResource({
         id: selectedResource.id,
         title: selectedResource.title,
@@ -346,6 +350,12 @@ export default function MyJourneyScreen({ navigation }: any) {
         imageUrl: selectedResource.imageUrl,
         savedAt: new Date().toISOString(),
       });
+      
+      // Show saved message
+      setShowSavedMessage(true);
+      setTimeout(() => {
+        setShowSavedMessage(false);
+      }, 2000);
     }
   };
 
@@ -766,6 +776,24 @@ export default function MyJourneyScreen({ navigation }: any) {
       >
         {selectedResource && (
           <View className="flex-1 bg-black">
+            {/* Saved Toast Notification */}
+            {showSavedMessage && (
+              <View 
+                className="absolute top-0 left-0 right-0 z-50"
+                style={{ paddingTop: 60 }}
+              >
+                <View className="mx-6 bg-[#D1FF43] rounded-2xl p-4 flex-row items-center shadow-lg">
+                  <View className="bg-black/10 rounded-full p-2 mr-3">
+                    <Ionicons name="checkmark-circle" size={24} color="#000000" />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-black text-base font-bold">Saved to My Journey!</Text>
+                    <Text className="text-black/70 text-sm">Find it in the My Journey section</Text>
+                  </View>
+                </View>
+              </View>
+            )}
+
             {/* Header Image */}
             <ImageBackground
               source={{ uri: selectedResource.imageUrl }}

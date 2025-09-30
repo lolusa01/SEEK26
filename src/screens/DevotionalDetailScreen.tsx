@@ -16,7 +16,7 @@ const { height: screenHeight } = Dimensions.get("window");
 
 export default function DevotionalDetailScreen({ route, navigation }: any) {
   const { devotional } = route.params;
-  const { journalEntries, devotionals } = useAppStore();
+  const { journalEntries, devotionals, currentDayDevotional } = useAppStore();
   
   const [devotionalExpanded, setDevotionalExpanded] = useState(false);
   const [reflectionExpanded, setReflectionExpanded] = useState(false);
@@ -29,9 +29,10 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
   );
   const hasJournalEntry = !!journalEntry;
 
-  // Find next devotional
+  // Find next devotional - but don't show if it's today's devotional
   const currentIndex = devotionals.findIndex(d => d.day === devotional.day);
-  const nextDevotional = currentIndex < devotionals.length - 1 ? devotionals[currentIndex + 1] : null;
+  const potentialNext = currentIndex < devotionals.length - 1 ? devotionals[currentIndex + 1] : null;
+  const nextDevotional = potentialNext?.day === currentDayDevotional?.day ? null : potentialNext;
 
   const handleNextDevotional = () => {
     if (nextDevotional) {

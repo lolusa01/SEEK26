@@ -9,12 +9,65 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import { useAppStore } from "../state/appStore";
 
 // Components
 import CountdownTimer from "../components/CountdownTimer";
 import LoginCalendar from "../components/LoginCalendar";
 import DevotionalModal from "../components/DevotionalModal";
+
+// Mock resources - matching ResourcesScreen
+const mockResources = [
+  {
+    id: "1",
+    title: "The Spiritual Discipline of Fasting",
+    category: "Article",
+    description: "Understanding the biblical foundations and practical applications of fasting in modern life.",
+    imageUrl: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=400&h=300&fit=crop",
+    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "2",
+    title: "Prayer and Meditation Guide",
+    category: "Guide",
+    description: "A comprehensive guide to deepening your prayer life and developing a meditation practice.",
+    imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop",
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "3",
+    title: "Breaking Free from Distractions",
+    category: "Media",
+    description: "Learn practical strategies to minimize distractions and create space for spiritual growth.",
+    imageUrl: "https://images.unsplash.com/photo-1544273677-4c35a72e0d2a?w=400&h=300&fit=crop",
+    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "4",
+    title: "Healthy Fasting Smoothie Bowl",
+    category: "Recipe",
+    description: "A nutrient-dense breakfast to break your fast gently and nourish your body.",
+    imageUrl: "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=400&h=300&fit=crop",
+    createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "5",
+    title: "Gratitude: Transforming Your Perspective",
+    category: "Media",
+    description: "A conversation about cultivating gratitude and how it changes the way we see the world.",
+    imageUrl: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400&h=300&fit=crop",
+    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: "6",
+    title: "Simple Quinoa and Vegetable Bowl",
+    category: "Recipe",
+    description: "A light, nourishing meal perfect for your fasting season.",
+    imageUrl: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
+    createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+];
 
 export default function HomeScreen({ navigation }: any) {
   const {
@@ -58,6 +111,21 @@ export default function HomeScreen({ navigation }: any) {
 
   const handleMerchPress = () => {
     Linking.openURL("https://seek25.myspreadshop.com/");
+  };
+
+  const getCategoryColor = (category: string) => {
+    switch (category) {
+      case "Article":
+        return "#E15F24";
+      case "Media":
+        return "#871A5B";
+      case "Guide":
+        return "#EDC236";
+      case "Recipe":
+        return "#3D83A2";
+      default:
+        return "#D1FF43";
+    }
   };
 
   return (
@@ -251,41 +319,45 @@ export default function HomeScreen({ navigation }: any) {
             LATEST RESOURCES
           </Text>
           <View className="flex-row flex-wrap justify-between">
-            {[1, 2, 3, 4, 5, 6].map((item) => {
-              const backgroundImages = [
-                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=200&fit=crop",
-                "https://images.unsplash.com/photo-1544273677-4c35a72e0d2a?w=300&h=200&fit=crop",
-                "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=300&h=200&fit=crop",
-                "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=300&h=200&fit=crop",
-                "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=300&h=200&fit=crop",
-                "https://images.unsplash.com/photo-1441260038675-7329ab4cc264?w=300&h=200&fit=crop",
-              ];
-              
-              return (
-                <Pressable
-                  key={item}
-                  className="w-[48%] rounded-xl mb-3 overflow-hidden"
+            {mockResources.map((resource) => (
+              <Pressable
+                key={resource.id}
+                onPress={() => navigation.navigate("Resources")}
+                className="w-[48%] rounded-xl mb-3 overflow-hidden"
+              >
+                <ImageBackground
+                  source={{ uri: resource.imageUrl }}
+                  className="w-full h-40"
                 >
-                  <ImageBackground
-                    source={{ uri: backgroundImages[item - 1] }}
-                    className="w-full h-40"
-                    imageStyle={{ opacity: 0.7 }}
-                  >
-                    <View className="absolute inset-0 bg-black/35" />
-                    <View className="flex-1 p-4 justify-end">
-                      <Text className="text-white text-sm font-medium">
-                        Resource Title {item}
-                      </Text>
-                      <Text className="text-white/80 text-xs mt-1">
-                        Brief description of the resource content...
+                  <LinearGradient
+                    colors={["transparent", "rgba(0,0,0,0.85)"]}
+                    className="absolute inset-0"
+                    start={{ x: 0.5, y: 0 }}
+                    end={{ x: 0.5, y: 1 }}
+                  />
+                  <View className="flex-1 p-4 justify-between">
+                    <View 
+                      className="self-start px-2 py-1 rounded-full" 
+                      style={{ backgroundColor: getCategoryColor(resource.category) }}
+                    >
+                      <Text className="text-white text-xs font-semibold uppercase">
+                        {resource.category}
                       </Text>
                     </View>
-                  </ImageBackground>
-                </Pressable>
-              );
-            })}
+                    <View>
+                      <Text className="text-white text-sm font-bold" numberOfLines={2}>
+                        {resource.title}
+                      </Text>
+                    </View>
+                  </View>
+                </ImageBackground>
+              </Pressable>
+            ))}
           </View>
-          <Pressable className="bg-gray-800 rounded-xl p-4 items-center mt-4 mb-4">
+          <Pressable 
+            onPress={() => navigation.navigate("Resources")}
+            className="bg-gray-800 rounded-xl p-4 items-center mt-4 mb-4"
+          >
             <Text className="text-[#D1FF43] text-lg font-medium">
               View All Resources
             </Text>

@@ -35,6 +35,15 @@ export interface UserProfile {
   profileImage?: string;
 }
 
+export interface SavedResource {
+  id: string;
+  title: string;
+  category: "Guide" | "Article" | "Media" | "Recipe";
+  description: string;
+  imageUrl: string;
+  savedAt: string;
+}
+
 export interface AppState {
   // User data
   user: UserProfile;
@@ -60,6 +69,9 @@ export interface AppState {
   // Journal entries
   journalEntries: JournalEntry[];
   
+  // Saved resources
+  savedResources: SavedResource[];
+  
   // Actions
   updateLoginStreak: () => void;
   setUser: (user: Partial<UserProfile>) => void;
@@ -70,6 +82,9 @@ export interface AppState {
   updateJournalEntry: (id: string, content: string, title?: string) => void;
   deleteJournalEntry: (id: string) => void;
   getJournalEntry: (id: string) => JournalEntry | undefined;
+  saveResource: (resource: SavedResource) => void;
+  unsaveResource: (id: string) => void;
+  isResourceSaved: (id: string) => boolean;
 }
 
 // Mock devotional data for development - 6 days
@@ -234,6 +249,8 @@ export const useAppStore = create<AppState>()(
       
       journalEntries: generateMockJournalEntries(),
       
+      savedResources: [],
+      
       // Actions
       updateLoginStreak: () => {
         const today = new Date().toISOString().split("T")[0];
@@ -330,6 +347,22 @@ export const useAppStore = create<AppState>()(
       getJournalEntry: (id) => {
         return get().journalEntries.find(e => e.id === id);
       },
+      
+      saveResource: (resource) => {
+        set((state) => ({
+          savedResources: [...state.savedResources, resource],
+        }));
+      },
+      
+      unsaveResource: (id) => {
+        set((state) => ({
+          savedResources: state.savedResources.filter(r => r.id !== id),
+        }));
+      },
+      
+      isResourceSaved: (id) => {
+        return get().savedResources.some(r => r.id === id);
+      },
     }),
     {
       name: "app-storage",
@@ -344,6 +377,7 @@ export const useAppStore = create<AppState>()(
         fastDuration: state.fastDuration,
         currentWeek: state.currentWeek,
         journalEntries: state.journalEntries,
+        savedResources: state.savedResources,
       }),
     }
   )

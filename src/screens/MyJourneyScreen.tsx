@@ -9,9 +9,11 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  ImageBackground,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAppStore } from "../state/appStore";
 import LoginCalendar from "../components/LoginCalendar";
@@ -25,8 +27,10 @@ export default function MyJourneyScreen({ navigation }: any) {
     fastingItems,
     journalEntries,
     devotionals,
+    savedResources,
     updateJournalEntry,
     deleteJournalEntry,
+    unsaveResource,
   } = useAppStore();
 
   const [selectedEntry, setSelectedEntry] = useState<any>(null);
@@ -195,6 +199,21 @@ export default function MyJourneyScreen({ navigation }: any) {
       case "Finances":
         return "#EDC236";
       case "Focus":
+        return "#3D83A2";
+      default:
+        return "#D1FF43";
+    }
+  };
+
+  const getResourceCategoryColor = (category: string) => {
+    switch (category) {
+      case "Article":
+        return "#E15F24";
+      case "Media":
+        return "#871A5B";
+      case "Guide":
+        return "#EDC236";
+      case "Recipe":
         return "#3D83A2";
       default:
         return "#D1FF43";
@@ -442,6 +461,59 @@ export default function MyJourneyScreen({ navigation }: any) {
             </Pressable>
           </View>
         </View>
+
+        {/* My Resources Section */}
+        {savedResources.length > 0 && (
+          <View className="px-6 mb-8">
+            <Text className="text-white text-lg font-bold uppercase tracking-wide mb-4">
+              MY RESOURCES
+            </Text>
+            <View>
+              {savedResources.map((resource) => (
+                <Pressable
+                  key={resource.id}
+                  onPress={() => navigation.navigate("Resources")}
+                  className="mb-3 rounded-2xl overflow-hidden"
+                >
+                  <ImageBackground
+                    source={{ uri: resource.imageUrl }}
+                    className="h-32"
+                  >
+                    <LinearGradient
+                      colors={["transparent", "rgba(0,0,0,0.8)"]}
+                      className="absolute inset-0"
+                      start={{ x: 0.5, y: 0 }}
+                      end={{ x: 0.5, y: 1 }}
+                    />
+                    <View className="flex-1 p-4 justify-between">
+                      <View className="self-start px-2 py-1 rounded-full" style={{ backgroundColor: getResourceCategoryColor(resource.category) }}>
+                        <Text className="text-white text-xs font-semibold uppercase">
+                          {resource.category}
+                        </Text>
+                      </View>
+                      <View className="flex-row justify-between items-end">
+                        <View className="flex-1 mr-2">
+                          <Text className="text-white text-lg font-bold" numberOfLines={2}>
+                            {resource.title}
+                          </Text>
+                        </View>
+                        <Pressable
+                          onPress={(e) => {
+                            e.stopPropagation();
+                            unsaveResource(resource.id);
+                          }}
+                          className="bg-black/50 rounded-full p-2"
+                        >
+                          <Ionicons name="trash-outline" size={18} color="#E15F24" />
+                        </Pressable>
+                      </View>
+                    </View>
+                  </ImageBackground>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        )}
       </ScrollView>
 
       {/* Journal Entry Modal */}

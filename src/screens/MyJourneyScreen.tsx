@@ -313,91 +313,80 @@ export default function MyJourneyScreen({ navigation }: any) {
           </View>
 
           {/* Journal Entry Cards - Three Columns with Horizontal Scroll */}
-          {sortedEntries.length > 0 ? (
-            <>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ paddingRight: 24 }}
-              >
-                {sortedEntries.slice(0, 9).map((entry, index) => {
-                  const devotional = devotionals.find(d => d.day === entry.devotionalDay);
-                  const isGeneral = entry.isGeneral;
-                  
-                  return (
-                    <Pressable
-                      key={entry.id}
-                      onPress={() => handleCardPress(entry)}
-                      className="rounded-xl p-4 mr-3"
-                      style={{ 
-                        width: 280,
-                        backgroundColor: isGeneral ? "#1a1a1a" : "#1f2937",
-                        borderWidth: isGeneral ? 2 : 0,
-                        borderColor: isGeneral ? "#D1FF43" : "transparent",
-                      }}
-                    >
-                      {/* Entry Type Badge */}
-                      <View className="flex-row items-center mb-2">
-                        <Ionicons 
-                          name={isGeneral ? "create-outline" : "book-outline"} 
-                          size={16} 
-                          color={isGeneral ? "#D1FF43" : "#871A5B"} 
-                        />
-                        <Text 
-                          className="text-xs font-semibold ml-1 uppercase tracking-wide"
-                          style={{ color: isGeneral ? "#D1FF43" : "#871A5B" }}
-                        >
-                          {isGeneral ? "Personal" : "Devotional"}
-                        </Text>
-                      </View>
-                      
-                      <Text className="text-white text-lg font-semibold mb-2" numberOfLines={2}>
-                        {isGeneral 
-                          ? (entry.title || "Personal Reflection")
-                          : (devotional?.theme || `Day ${entry.devotionalDay}`)
-                        }
+          {sortedEntries.length > 0 && (
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{ paddingRight: 24 }}
+              className="mb-4"
+            >
+              {sortedEntries.slice(0, 9).map((entry, index) => {
+                const devotional = devotionals.find(d => d.day === entry.devotionalDay);
+                const isGeneral = entry.isGeneral;
+                
+                return (
+                  <Pressable
+                    key={entry.id}
+                    onPress={() => handleCardPress(entry)}
+                    className="rounded-xl p-4 mr-3"
+                    style={{ 
+                      width: 280,
+                      backgroundColor: isGeneral ? "#1a1a1a" : "#1f2937",
+                      borderWidth: isGeneral ? 2 : 0,
+                      borderColor: isGeneral ? "#D1FF43" : "transparent",
+                    }}
+                  >
+                    {/* Entry Type Badge */}
+                    <View className="flex-row items-center mb-2">
+                      <Ionicons 
+                        name={isGeneral ? "create-outline" : "book-outline"} 
+                        size={16} 
+                        color={isGeneral ? "#D1FF43" : "#871A5B"} 
+                      />
+                      <Text 
+                        className="text-xs font-semibold ml-1 uppercase tracking-wide"
+                        style={{ color: isGeneral ? "#D1FF43" : "#871A5B" }}
+                      >
+                        {isGeneral ? "Personal" : "Devotional"}
                       </Text>
-                      <Text className="text-gray-400 text-sm" numberOfLines={3}>
-                        {entry.content}
-                      </Text>
-                      <Text className="text-gray-500 text-xs mt-3">
-                        {formatDate(entry.createdAt)}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </ScrollView>
-              
-              {/* Write Entry Button - After entries */}
-              <Pressable
-                onPress={handleWriteEntry}
-                className="bg-[#D1FF43] rounded-xl p-4 items-center mt-4"
-              >
-                <Text className="text-black text-base font-bold uppercase tracking-wide">
-                  Write an Entry
-                </Text>
-              </Pressable>
-            </>
-          ) : (
-            <>
-              <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">
-                <Ionicons name="book-outline" size={48} color="#666666" />
-                <Text className="text-gray-400 text-center mt-4">
-                  No journal entries yet. Start writing to track your spiritual journey!
-                </Text>
-              </View>
-              
-              {/* Write Entry Button */}
-              <Pressable
-                onPress={handleWriteEntry}
-                className="bg-[#D1FF43] rounded-xl p-4 items-center"
-              >
-                <Text className="text-black text-base font-bold uppercase tracking-wide">
-                  Write an Entry
-                </Text>
-              </Pressable>
-            </>
+                    </View>
+                    
+                    <Text className="text-white text-lg font-semibold mb-2" numberOfLines={2}>
+                      {isGeneral 
+                        ? (entry.title || "Personal Reflection")
+                        : (devotional?.theme || `Day ${entry.devotionalDay}`)
+                      }
+                    </Text>
+                    <Text className="text-gray-400 text-sm" numberOfLines={3}>
+                      {entry.content}
+                    </Text>
+                    <Text className="text-gray-500 text-xs mt-3">
+                      {formatDate(entry.createdAt)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
           )}
+          
+          {sortedEntries.length === 0 && (
+            <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">
+              <Ionicons name="book-outline" size={48} color="#666666" />
+              <Text className="text-gray-400 text-center mt-4">
+                No journal entries yet. Start writing to track your spiritual journey!
+              </Text>
+            </View>
+          )}
+          
+          {/* Write Entry Button */}
+          <Pressable
+            onPress={handleWriteEntry}
+            className="bg-[#D1FF43] rounded-xl p-4 items-center"
+          >
+            <Text className="text-black text-base font-bold uppercase tracking-wide">
+              Write an Entry
+            </Text>
+          </Pressable>
         </View>
       </ScrollView>
 

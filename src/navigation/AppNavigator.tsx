@@ -125,6 +125,13 @@ function TabNavigator() {
           backgroundColor: "#1a1a1a",
           borderTopColor: "transparent",
           borderTopWidth: 0,
+          elevation: 0,
+          shadowOpacity: 0,
+          shadowOffset: {
+            width: 0,
+            height: 0,
+          },
+          shadowRadius: 0,
           height: 90,
           paddingTop: 10,
           paddingBottom: 30,

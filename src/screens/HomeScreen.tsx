@@ -56,6 +56,10 @@ export default function HomeScreen({ navigation }: any) {
     navigation.navigate("Prayer Call");
   };
 
+  const handleMerchPress = () => {
+    Linking.openURL("https://seek25.myspreadshop.com/");
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-black">
       <ScrollView
@@ -188,6 +192,57 @@ export default function HomeScreen({ navigation }: any) {
               </Text>
             </Pressable>
           </View>
+        </View>
+
+        {/* SEEK Merch Card */}
+        <View className="px-6 mb-8">
+          <Pressable
+            onPress={handleMerchPress}
+            className="rounded-2xl overflow-hidden"
+            style={{
+              backgroundColor: "#D1FF43",
+            }}
+          >
+            <View className="flex-row items-center justify-between p-6">
+              <View className="flex-1">
+                <Text className="text-black text-2xl font-bold mb-1">
+                  Get Your SEEK Merch! 🛍️
+                </Text>
+                <Text className="text-black/70 text-sm font-medium">
+                  Shop exclusive SEEK apparel and gear
+                </Text>
+              </View>
+              <Ionicons name="arrow-forward-circle" size={48} color="#000000" />
+            </View>
+            
+            {/* Decorative gradient accent */}
+            <View 
+              style={{
+                position: "absolute",
+                top: 0,
+                right: 0,
+                width: 150,
+                height: 150,
+                backgroundColor: "#871A5B",
+                opacity: 0.15,
+                borderRadius: 1000,
+                transform: [{ translateX: 50 }, { translateY: -50 }],
+              }}
+            />
+            <View 
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                width: 100,
+                height: 100,
+                backgroundColor: "#E15F24",
+                opacity: 0.15,
+                borderRadius: 1000,
+                transform: [{ translateX: -30 }, { translateY: 30 }],
+              }}
+            />
+          </Pressable>
         </View>
 
         {/* Latest Resources Section */}

@@ -16,6 +16,8 @@ export default function DevotionalScreen({ navigation }: any) {
   const [showDevotionalModal, setShowDevotionalModal] = useState(false);
   const [selectedDevotional, setSelectedDevotional] = useState(currentDayDevotional);
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
+  const [currentPage, setCurrentPage] = useState(0);
+  const devotionalsPerPage = 6;
 
   const handleTodayDevotionalPress = () => {
     setSelectedDevotional(currentDayDevotional);
@@ -116,31 +118,64 @@ export default function DevotionalScreen({ navigation }: any) {
 
           {/* Three column grid */}
           <View className="flex-row flex-wrap">
-            {pastDevotionals.map((devotional, index) => (
-              <Pressable
-                key={devotional.day}
-                onPress={() => handleDevotionalCardPress(devotional)}
-                className="w-[31%] mb-4"
-                style={{ marginRight: (index + 1) % 3 === 0 ? 0 : '3.5%' }}
-              >
-                <ImageBackground
-                  source={{
-                    uri: devotional.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=300&fit=crop",
-                  }}
-                  className="w-full h-32 rounded-xl overflow-hidden justify-center items-center"
-                  imageStyle={{ opacity: 0.7 }}
+            {pastDevotionals
+              .slice(currentPage * devotionalsPerPage, (currentPage + 1) * devotionalsPerPage)
+              .map((devotional, index) => (
+                <Pressable
+                  key={devotional.day}
+                  onPress={() => handleDevotionalCardPress(devotional)}
+                  className="w-[31%] mb-4"
+                  style={{ marginRight: (index + 1) % 3 === 0 ? 0 : '3.5%' }}
                 >
-                  <View className="absolute inset-0 bg-black/40" />
-                  <Text className="text-white text-2xl font-bold text-center">
-                    Day {devotional.day}
+                  <ImageBackground
+                    source={{
+                      uri: devotional.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=300&fit=crop",
+                    }}
+                    className="w-full h-32 rounded-xl overflow-hidden justify-center items-center"
+                    imageStyle={{ opacity: 0.7 }}
+                  >
+                    <View className="absolute inset-0 bg-black/40" />
+                    <Text className="text-white text-2xl font-bold text-center">
+                      Day {devotional.day}
+                    </Text>
+                  </ImageBackground>
+                  <Text className="text-gray-400 text-xs mt-2 text-center">
+                    {formatDate(devotional.date)}
                   </Text>
-                </ImageBackground>
-                <Text className="text-gray-400 text-xs mt-2 text-center">
-                  {formatDate(devotional.date)}
-                </Text>
-              </Pressable>
-            ))}
+                </Pressable>
+              ))}
           </View>
+
+          {/* Pagination Controls */}
+          {pastDevotionals.length > devotionalsPerPage && (
+            <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 16 }}>
+              <Pressable
+                onPress={() => setCurrentPage(Math.max(0, currentPage - 1))}
+                disabled={currentPage === 0}
+                style={{
+                  padding: 8,
+                  opacity: currentPage === 0 ? 0.3 : 1,
+                }}
+              >
+                <Ionicons name="chevron-back" size={24} color="#D1FF43" />
+              </Pressable>
+              
+              <Text style={{ color: "#D1FF43", fontSize: 14, fontWeight: "600", marginHorizontal: 16 }}>
+                {currentPage + 1} / {Math.ceil(pastDevotionals.length / devotionalsPerPage)}
+              </Text>
+              
+              <Pressable
+                onPress={() => setCurrentPage(Math.min(Math.ceil(pastDevotionals.length / devotionalsPerPage) - 1, currentPage + 1))}
+                disabled={currentPage >= Math.ceil(pastDevotionals.length / devotionalsPerPage) - 1}
+                style={{
+                  padding: 8,
+                  opacity: currentPage >= Math.ceil(pastDevotionals.length / devotionalsPerPage) - 1 ? 0.3 : 1,
+                }}
+              >
+                <Ionicons name="chevron-forward" size={24} color="#D1FF43" />
+              </Pressable>
+            </View>
+          )}
         </View>
       </ScrollView>
 

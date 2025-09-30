@@ -29,14 +29,24 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
   );
   const hasJournalEntry = !!journalEntry;
 
-  // Find next devotional - but don't show if it's today's devotional
+  // Find next and previous devotionals - but don't show if it's today's devotional
   const currentIndex = devotionals.findIndex(d => d.day === devotional.day);
+  
   const potentialNext = currentIndex < devotionals.length - 1 ? devotionals[currentIndex + 1] : null;
   const nextDevotional = potentialNext?.day === currentDayDevotional?.day ? null : potentialNext;
+  
+  const potentialPrev = currentIndex > 0 ? devotionals[currentIndex - 1] : null;
+  const prevDevotional = potentialPrev?.day === currentDayDevotional?.day ? null : potentialPrev;
 
   const handleNextDevotional = () => {
     if (nextDevotional) {
       navigation.push("DevotionalDetail", { devotional: nextDevotional });
+    }
+  };
+
+  const handlePrevDevotional = () => {
+    if (prevDevotional) {
+      navigation.push("DevotionalDetail", { devotional: prevDevotional });
     }
   };
 
@@ -208,18 +218,38 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
             </View>
           </View>
 
-          {/* Next Devotional Link */}
-          {nextDevotional && (
-            <View className="px-6 py-6 items-end">
-              <Pressable
-                onPress={handleNextDevotional}
-                className="flex-row items-center"
-              >
-                <Text className="text-[#D1FF43] text-base font-semibold mr-2">
-                  Next
-                </Text>
-                <Ionicons name="arrow-forward" size={20} color="#D1FF43" />
-              </Pressable>
+          {/* Navigation Links */}
+          {(prevDevotional || nextDevotional) && (
+            <View className="px-6 py-6 flex-row justify-between items-center">
+              {/* Previous Devotional Link */}
+              {prevDevotional ? (
+                <Pressable
+                  onPress={handlePrevDevotional}
+                  className="flex-row items-center"
+                >
+                  <Ionicons name="arrow-back" size={20} color="#D1FF43" />
+                  <Text className="text-[#D1FF43] text-base font-semibold ml-2">
+                    Previous
+                  </Text>
+                </Pressable>
+              ) : (
+                <View />
+              )}
+
+              {/* Next Devotional Link */}
+              {nextDevotional ? (
+                <Pressable
+                  onPress={handleNextDevotional}
+                  className="flex-row items-center"
+                >
+                  <Text className="text-[#D1FF43] text-base font-semibold mr-2">
+                    Next
+                  </Text>
+                  <Ionicons name="arrow-forward" size={20} color="#D1FF43" />
+                </Pressable>
+              ) : (
+                <View />
+              )}
             </View>
           )}
         </View>

@@ -12,6 +12,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAppStore } from "../state/appStore";
 import LoginCalendar from "../components/LoginCalendar";
 
@@ -139,7 +140,18 @@ export default function MyJourneyScreen({ navigation }: any) {
       >
         {/* Header */}
         <View className="px-6 py-4">
-          <Text className="text-white text-3xl font-bold">My Journey</Text>
+          <View className="flex-row justify-between items-center">
+            <Text className="text-white text-3xl font-bold">My Journey</Text>
+            <Pressable 
+              onPress={async () => {
+                await AsyncStorage.clear();
+                Alert.alert("Data Cleared", "Please restart the app to see fresh mock data with the sample general entry.");
+              }}
+              className="bg-red-900 rounded-lg px-3 py-2"
+            >
+              <Text className="text-white text-xs font-semibold">Reset Data</Text>
+            </Pressable>
+          </View>
         </View>
 
         {/* Login Calendar */}
@@ -315,7 +327,7 @@ export default function MyJourneyScreen({ navigation }: any) {
           <View>
             {/* Journal Entry Cards */}
             {sortedEntries.length > 0 ? (
-              <View className="mb-4">
+              <View style={{ marginBottom: 16 }}>
                 {sortedEntries.slice(0, 9).map((entry) => {
                   const devotional = devotionals.find(d => d.day === entry.devotionalDay);
                   const isGeneral = entry.isGeneral;
@@ -324,11 +336,11 @@ export default function MyJourneyScreen({ navigation }: any) {
                     <Pressable
                       key={entry.id}
                       onPress={() => handleCardPress(entry)}
-                      className="rounded-xl p-4 mb-3"
                       style={{ 
                         backgroundColor: isGeneral ? "#1a1a1a" : "#1f2937",
-                        borderWidth: isGeneral ? 2 : 0,
-                        borderColor: isGeneral ? "#D1FF43" : "transparent",
+                        borderRadius: 12,
+                        padding: 16,
+                        marginBottom: 12,
                       }}
                     >
                       {/* Entry Type Badge */}
@@ -336,11 +348,11 @@ export default function MyJourneyScreen({ navigation }: any) {
                         <Ionicons 
                           name={isGeneral ? "create-outline" : "book-outline"} 
                           size={16} 
-                          color={isGeneral ? "#D1FF43" : "#871A5B"} 
+                          color={isGeneral ? "#D1FF43" : "#FFFFFF"} 
                         />
                         <Text 
                           className="text-xs font-semibold ml-1 uppercase tracking-wide"
-                          style={{ color: isGeneral ? "#D1FF43" : "#871A5B" }}
+                          style={{ color: isGeneral ? "#D1FF43" : "#FFFFFF" }}
                         >
                           {isGeneral ? "Personal" : "Devotional"}
                         </Text>

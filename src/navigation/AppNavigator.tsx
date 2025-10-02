@@ -5,8 +5,10 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Ionicons } from "@expo/vector-icons";
 import { useAppStore } from "../state/appStore";
 import StreakLoadingScreen from "../components/StreakLoadingScreen";
+import { supabase } from "../api/supabase";
+import { ActivityIndicator, View } from "react-native";
 
-// Import screens (we'll create these)
+// Import screens
 import HomeScreen from "../screens/HomeScreen";
 import DevotionalScreen from "../screens/DevotionalScreen";
 import DevotionalDetailScreen from "../screens/DevotionalDetailScreen";
@@ -14,9 +16,28 @@ import PrayerCallScreen from "../screens/PrayerCallScreen";
 import ResourcesScreen from "../screens/ResourcesScreen";
 import MyJourneyScreen from "../screens/MyJourneyScreen";
 import JournalScreen from "../screens/JournalScreen";
+import LoginScreen from "../screens/LoginScreen";
+import RegisterScreen from "../screens/RegisterScreen";
+import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
+const AuthStack = createNativeStackNavigator();
+
+// Auth Stack Navigator
+function AuthStackNavigator() {
+  return (
+    <AuthStack.Navigator
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <AuthStack.Screen name="Login" component={LoginScreen} />
+      <AuthStack.Screen name="Register" component={RegisterScreen} />
+      <AuthStack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+    </AuthStack.Navigator>
+  );
+}
 
 // Stack navigator for Home tab (includes journal)
 function HomeStackNavigator() {
@@ -154,21 +175,63 @@ function TabNavigator() {
 
 export default function AppNavigator() {
   const [showLoadingScreen, setShowLoadingScreen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const { currentStreak, lastLoginDate, updateLoginStreak } = useAppStore();
 
+  // Check authentication state
   useEffect(() => {
-    const today = new Date().toISOString().split("T")[0];
-    
-    // Show loading screen if it's a new day
-    if (lastLoginDate !== today) {
-      setShowLoadingScreen(true);
-      updateLoginStreak();
+    const checkAuth = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setIsAuthenticated(!!session);
+    };
+
+    checkAuth();
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (_event, session) => {
+        setIsAuthenticated(!!session);
+      }
+    );
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      const today = new Date().toISOString().split("T")[0];
+      
+      // Show loading screen if it's a new day
+      if (lastLoginDate !== today) {
+        setShowLoadingScreen(true);
+        updateLoginStreak();
+      }
     }
-  }, [lastLoginDate, updateLoginStreak]);
+  }, [lastLoginDate, updateLoginStreak, isAuthenticated]);
 
   const handleAnimationComplete = () => {
     setShowLoadingScreen(false);
   };
+
+  // Show loading indicator while checking auth
+  if (isAuthenticated === null) {
+    return (
+      <View style={{ flex: 1, backgroundColor: "#000000", justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" color="#D1FF43" />
+      </View>
+    );
+  }
+
+  // Show auth screens if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <NavigationContainer>
+        <AuthStackNavigator />
+      </NavigationContainer>
+    );
+  }
 
   if (showLoadingScreen) {
     return (

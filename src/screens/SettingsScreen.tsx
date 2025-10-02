@@ -172,13 +172,27 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
 
             <Pressable
               onPress={handleTerms}
-              className="flex-row items-center justify-between px-4 py-4"
+              className="flex-row items-center justify-between px-4 py-4 border-b border-gray-800"
             >
               <View className="flex-row items-center">
                 <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
                   <Ionicons name="document-text-outline" size={20} color="#D1FF43" />
                 </View>
                 <Text className="text-white text-base ml-3">Terms of Service</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#6b7280" />
+            </Pressable>
+
+            {/* Developer/Debug Option */}
+            <Pressable
+              onPress={() => navigation.navigate("DataViewer")}
+              className="flex-row items-center justify-between px-4 py-4"
+            >
+              <View className="flex-row items-center">
+                <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
+                  <Ionicons name="code-outline" size={20} color="#D1FF43" />
+                </View>
+                <Text className="text-white text-base ml-3">View App Data</Text>
               </View>
               <Ionicons name="chevron-forward" size={20} color="#6b7280" />
             </Pressable>

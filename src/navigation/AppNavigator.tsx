@@ -21,6 +21,7 @@ import RegisterScreen from "../screens/RegisterScreen";
 import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 import ProfileEditScreen from "../screens/ProfileEditScreen";
+import DataViewerScreen from "../screens/DataViewerScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -191,6 +192,13 @@ function RootStackNavigator() {
       <RootStack.Screen
         name="ProfileEdit"
         component={ProfileEditScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="DataViewer"
+        component={DataViewerScreen}
         options={{
           presentation: "card",
         }}

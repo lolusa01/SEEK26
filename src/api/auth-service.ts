@@ -22,7 +22,8 @@ export interface AuthResult {
 export const signUpWithEmail = async (
   email: string,
   password: string,
-  firstName: string
+  firstName: string,
+  lastName?: string
 ): Promise<AuthResult> => {
   try {
     const { data, error } = await supabase.auth.signUp({
@@ -31,6 +32,7 @@ export const signUpWithEmail = async (
       options: {
         data: {
           first_name: firstName,
+          last_name: lastName || "",
         },
       },
     });
@@ -45,6 +47,7 @@ export const signUpWithEmail = async (
         id: data.user.id,
         email: data.user.email,
         first_name: firstName,
+        last_name: lastName || "",
       });
 
       if (profileError) {

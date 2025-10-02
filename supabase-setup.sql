@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS public.users (
   id uuid REFERENCES auth.users ON DELETE CASCADE PRIMARY KEY,
   email text UNIQUE NOT NULL,
   first_name text,
+  last_name text,
   profile_image_url text,
   created_at timestamp with time zone DEFAULT timezone('utc'::text, now()) NOT NULL,
   updated_at timestamp with time zone DEFAULT timezone('utc'::text, now()) NOT NULL

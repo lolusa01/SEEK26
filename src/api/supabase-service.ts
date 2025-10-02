@@ -29,7 +29,7 @@ export const getUserProfile = async (userId: string) => {
  */
 export const updateUserProfile = async (
   userId: string,
-  updates: { first_name?: string; profile_image_url?: string }
+  updates: { first_name?: string; last_name?: string; profile_image_url?: string }
 ) => {
   try {
     const { data, error } = await supabase

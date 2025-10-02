@@ -33,6 +33,7 @@ export interface JournalEntry {
 
 export interface UserProfile {
   firstName: string;
+  lastName?: string;
   profileImage?: string;
 }
 
@@ -230,7 +231,8 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       // Initial state
       user: {
-        firstName: "Friend", // Default name until registration
+        firstName: "", // Will be set after registration/login
+        lastName: "",
       },
       
       currentStreak: 4,

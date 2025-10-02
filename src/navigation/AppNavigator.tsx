@@ -202,6 +202,7 @@ function RootStackNavigator() {
 export default function AppNavigator() {
   const [showLoadingScreen, setShowLoadingScreen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [hasCheckedToday, setHasCheckedToday] = useState(false);
   const { currentStreak, lastLoginDate, updateLoginStreak } = useAppStore();
 
   // Check authentication state
@@ -226,16 +227,17 @@ export default function AppNavigator() {
   }, []);
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (isAuthenticated && !hasCheckedToday) {
       const today = new Date().toISOString().split("T")[0];
       
-      // Show loading screen if it's a new day
+      // Show loading screen if it's a new calendar day
       if (lastLoginDate !== today) {
         setShowLoadingScreen(true);
         updateLoginStreak();
+        setHasCheckedToday(true);
       }
     }
-  }, [lastLoginDate, updateLoginStreak, isAuthenticated]);
+  }, [lastLoginDate, updateLoginStreak, isAuthenticated, hasCheckedToday]);
 
   const handleAnimationComplete = () => {
     setShowLoadingScreen(false);

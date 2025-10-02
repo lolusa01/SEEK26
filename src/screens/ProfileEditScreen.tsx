@@ -25,6 +25,7 @@ interface ProfileEditScreenProps {
 export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps) {
   const { user, setUser } = useAppStore();
   const [firstName, setFirstName] = useState(user.firstName || "");
+  const [lastName, setLastName] = useState(user.lastName || "");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -45,12 +46,17 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
 
   useEffect(() => {
     // Track if there are unsaved changes
-    setHasChanges(firstName !== user.firstName);
-  }, [firstName, user.firstName]);
+    setHasChanges(firstName !== user.firstName || lastName !== user.lastName);
+  }, [firstName, lastName, user.firstName, user.lastName]);
 
   const handleSave = async () => {
     if (!firstName.trim()) {
       Alert.alert("Error", "Please enter your first name");
+      return;
+    }
+
+    if (!lastName.trim()) {
+      Alert.alert("Error", "Please enter your last name");
       return;
     }
 
@@ -67,6 +73,7 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
 
     const { error } = await updateUserProfile(authUser.id, {
       first_name: firstName.trim(),
+      last_name: lastName.trim(),
     });
 
     setSaving(false);
@@ -75,7 +82,7 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
       Alert.alert("Error", "Failed to update profile. Please try again.");
     } else {
       // Update local state
-      setUser({ firstName: firstName.trim() });
+      setUser({ firstName: firstName.trim(), lastName: lastName.trim() });
       setHasChanges(false);
       Alert.alert("Success", "Profile updated successfully", [
         {
@@ -254,6 +261,24 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
                   placeholderTextColor="#6b7280"
                   value={firstName}
                   onChangeText={setFirstName}
+                  autoCapitalize="words"
+                  editable={!saving}
+                />
+              </View>
+            </View>
+
+            {/* Last Name */}
+            <View className="mb-6">
+              <Text className="text-gray-400 text-sm mb-2 font-medium">
+                Last Name
+              </Text>
+              <View className="bg-gray-900 rounded-xl border border-gray-800">
+                <TextInput
+                  className="text-white px-4 py-4 text-base"
+                  placeholder="Enter your last name"
+                  placeholderTextColor="#6b7280"
+                  value={lastName}
+                  onChangeText={setLastName}
                   autoCapitalize="words"
                   editable={!saving}
                 />

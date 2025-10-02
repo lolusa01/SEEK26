@@ -22,6 +22,7 @@ interface RegisterScreenProps {
 
 export default function RegisterScreen({ navigation, onRegisterSuccess }: RegisterScreenProps) {
   const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -43,6 +44,11 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
   const validateForm = (): boolean => {
     if (!firstName.trim()) {
       setError("Please enter your first name");
+      return false;
+    }
+
+    if (!lastName.trim()) {
+      setError("Please enter your last name");
       return false;
     }
 
@@ -85,7 +91,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
     setLoading(true);
     setError("");
 
-    const { data, error: authError } = await signUpWithEmail(email, password, firstName);
+    const { data, error: authError } = await signUpWithEmail(email, password, firstName, lastName);
 
     setLoading(false);
 
@@ -203,6 +209,24 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
                   placeholderTextColor="#6b7280"
                   value={firstName}
                   onChangeText={setFirstName}
+                  autoCapitalize="words"
+                  editable={!loading}
+                />
+              </View>
+            </View>
+
+            {/* Last Name Input */}
+            <View className="mb-4">
+              <Text className="text-gray-400 text-sm mb-2 font-medium">
+                Last Name
+              </Text>
+              <View className="bg-gray-900 rounded-xl border border-gray-800">
+                <TextInput
+                  className="text-white px-4 py-4 text-base"
+                  placeholder="Enter your last name"
+                  placeholderTextColor="#6b7280"
+                  value={lastName}
+                  onChangeText={setLastName}
                   autoCapitalize="words"
                   editable={!loading}
                 />

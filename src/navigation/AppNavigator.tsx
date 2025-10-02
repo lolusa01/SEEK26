@@ -19,6 +19,8 @@ import JournalScreen from "../screens/JournalScreen";
 import LoginScreen from "../screens/LoginScreen";
 import RegisterScreen from "../screens/RegisterScreen";
 import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
+import SettingsScreen from "../screens/SettingsScreen";
+import ProfileEditScreen from "../screens/ProfileEditScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -89,21 +91,29 @@ function DevotionalStackNavigator() {
   );
 }
 
-// Stack navigator for My Journey tab (includes journal)
-function MyJourneyStackNavigator() {
+// Stack navigator for Settings tab (includes profile edit and my journey)
+function SettingsStackNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
       }}
     >
-      <Stack.Screen name="MyJourneyMain" component={MyJourneyScreen} />
+      <Stack.Screen name="SettingsMain" component={SettingsScreen} />
       <Stack.Screen
-        name="Journal"
-        component={JournalScreen}
+        name="ProfileEdit"
+        component={ProfileEditScreen}
         options={{
           headerShown: false,
-          presentation: "fullScreenModal",
+          presentation: "card",
+        }}
+      />
+      <Stack.Screen
+        name="MyJourney"
+        component={MyJourneyScreen}
+        options={{
+          headerShown: false,
+          presentation: "card",
         }}
       />
     </Stack.Navigator>
@@ -131,8 +141,8 @@ function TabNavigator() {
             case "Resources":
               iconName = focused ? "library" : "library-outline";
               break;
-            case "My Journey":
-              iconName = focused ? "walk" : "walk-outline";
+            case "Settings":
+              iconName = focused ? "settings" : "settings-outline";
               break;
             default:
               iconName = "home-outline";
@@ -168,7 +178,7 @@ function TabNavigator() {
       <Tab.Screen name="Devotional" component={DevotionalStackNavigator} />
       <Tab.Screen name="Prayer Call" component={PrayerCallScreen} />
       <Tab.Screen name="Resources" component={ResourcesScreen} />
-      <Tab.Screen name="My Journey" component={MyJourneyStackNavigator} />
+      <Tab.Screen name="Settings" component={SettingsStackNavigator} />
     </Tab.Navigator>
   );
 }

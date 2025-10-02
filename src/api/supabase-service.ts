@@ -108,6 +108,77 @@ export const addLoginDate = async (loginDate: string) => {
 };
 
 // ===========================
+// DEVOTIONALS OPERATIONS
+// ===========================
+
+export const getAllDevotionals = async () => {
+  const { data, error } = await supabase
+    .from('devotionals')
+    .select('*')
+    .order('day', { ascending: true });
+
+  return { data: data || [], error };
+};
+
+export const getDevotionalByDay = async (day: number) => {
+  const { data, error } = await supabase
+    .from('devotionals')
+    .select('*')
+    .eq('day', day)
+    .single();
+
+  return { data, error };
+};
+
+export const getTodaysDevotional = async (fastStartDate: string) => {
+  // Calculate which day of the fast we're on
+  const start = new Date(fastStartDate);
+  const today = new Date();
+  const diffTime = Math.abs(today.getTime() - start.getTime());
+  const dayNumber = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+  return getDevotionalByDay(dayNumber);
+};
+
+export const addDevotional = async (devotional: {
+  day: number;
+  date: string;
+  theme: string;
+  scripture: string;
+  content: string;
+  journal_prompt: string;
+  background_image?: string;
+}) => {
+  const { data, error } = await supabase
+    .from('devotionals')
+    .insert(devotional)
+    .select()
+    .single();
+
+  return { data, error };
+};
+
+export const updateDevotional = async (day: number, updates: Partial<{
+  theme: string;
+  scripture: string;
+  content: string;
+  journal_prompt: string;
+  background_image: string;
+}>) => {
+  const { data, error } = await supabase
+    .from('devotionals')
+    .update({
+      ...updates,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('day', day)
+    .select()
+    .single();
+
+  return { data, error };
+};
+
+// ===========================
 // FAST TRACKING OPERATIONS
 // ===========================
 

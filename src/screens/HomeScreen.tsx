@@ -21,6 +21,7 @@ import CountdownTimer from "../components/CountdownTimer";
 import LoginCalendar from "../components/LoginCalendar";
 import DevotionalModal from "../components/DevotionalModal";
 import ProfileDrawer from "../components/ProfileDrawer";
+import ProfileDrawerSimple from "../components/ProfileDrawerSimple";
 import { supabase } from "../api/supabase";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
@@ -229,14 +230,30 @@ export default function HomeScreen({ navigation }: any) {
 
   return (
     <SafeAreaView className="flex-1 bg-black">
-      {/* Debug Panel - TEMPORARY */}
-      <View className="absolute top-16 left-4 right-4 z-50 bg-gray-900 border-2 border-[#D1FF43] rounded-lg p-3">
-        <Text className="text-[#D1FF43] font-bold mb-2">DEBUG INFO:</Text>
-        <Text className="text-white text-sm">Drawer State: {showProfileDrawer ? "OPEN" : "CLOSED"}</Text>
-        <Text className="text-white text-sm">User: {user.firstName || "Not Set"}</Text>
-        {debugLogs.slice(-3).map((log, i) => (
-          <Text key={i} className="text-gray-400 text-xs mt-1">{log}</Text>
-        ))}
+      {/* Debug Panel - TEMPORARY - VERY VISIBLE */}
+      <View className="absolute top-20 left-4 right-4 z-[100] bg-red-600 rounded-lg p-4 shadow-lg">
+        <Text className="text-white font-bold text-lg mb-2">🔧 DEBUG PANEL 🔧</Text>
+        <Text className="text-white text-base mb-1">Drawer: {showProfileDrawer ? "✅ OPEN" : "❌ CLOSED"}</Text>
+        <Text className="text-white text-base mb-2">User: {user.firstName || "Not Set"}</Text>
+        
+        {/* Test Button */}
+        <Pressable 
+          onPress={() => {
+            addDebugLog("TEST BUTTON pressed");
+            setShowProfileDrawer(!showProfileDrawer);
+          }}
+          className="bg-white rounded-lg py-3 mt-2"
+        >
+          <Text className="text-black text-center font-bold">
+            TAP TO TOGGLE DRAWER
+          </Text>
+        </Pressable>
+        
+        <View className="mt-2 border-t border-white pt-2">
+          {debugLogs.slice(-3).map((log, i) => (
+            <Text key={i} className="text-white text-xs mt-1">• {log}</Text>
+          ))}
+        </View>
       </View>
       
       <ScrollView
@@ -627,7 +644,18 @@ export default function HomeScreen({ navigation }: any) {
         )}
       </Modal>
 
-      {/* Profile Drawer */}
+      {/* Profile Drawer - SIMPLE TEST VERSION */}
+      <ProfileDrawerSimple
+        visible={showProfileDrawer}
+        onClose={() => {
+          addDebugLog("Drawer CLOSED");
+          setShowProfileDrawer(false);
+        }}
+        userName={user.firstName || "Friend"}
+        userEmail={userEmail}
+      />
+      
+      {/* Original Profile Drawer - DISABLED FOR TESTING
       <ProfileDrawer
         visible={showProfileDrawer}
         onClose={() => {
@@ -653,6 +681,7 @@ export default function HomeScreen({ navigation }: any) {
           navigation.navigate("Settings");
         }}
       />
+      */}
     </SafeAreaView>
   );
 }

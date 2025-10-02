@@ -73,9 +73,8 @@ export default function ProfileDrawer({
       }
     });
 
+  // Simple test - render without animation first
   if (!visible) return null;
-
-  console.log("ProfileDrawer rendering with visible=true");
 
   return (
     <Modal
@@ -84,21 +83,25 @@ export default function ProfileDrawer({
       animationType="none"
       onRequestClose={onClose}
     >
-      <View style={{ flex: 1 }}>
-        {/* Overlay */}
-        <Pressable onPress={onClose} style={{ flex: 1 }}>
-          <Animated.View
-            style={[
-              {
-                flex: 1,
-                backgroundColor: "rgba(0, 0, 0, 0.5)",
-              },
-              overlayStyle,
-            ]}
-          />
-        </Pressable>
+      <View style={{ flex: 1, backgroundColor: "transparent" }}>
+        {/* Overlay - Behind drawer */}
+        <Animated.View
+          style={[
+            {
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: "rgba(0, 0, 0, 0.5)",
+            },
+            overlayStyle,
+          ]}
+        >
+          <Pressable onPress={onClose} style={{ flex: 1 }} />
+        </Animated.View>
 
-        {/* Drawer */}
+        {/* Drawer - On top */}
         <GestureDetector gesture={panGesture}>
           <Animated.View
             style={[
@@ -114,6 +117,7 @@ export default function ProfileDrawer({
                 shadowOpacity: 0.25,
                 shadowRadius: 8,
                 elevation: 5,
+                zIndex: 10,
               },
               drawerStyle,
             ]}

@@ -8,6 +8,7 @@ import {
   Linking,
   Modal,
   Dimensions,
+  Image,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -112,6 +113,7 @@ export default function HomeScreen({ navigation }: any) {
     saveResource,
     unsaveResource,
     isResourceSaved,
+    setUser,
   } = useAppStore();
 
   const [showDevotionalModal, setShowDevotionalModal] = useState(false);
@@ -193,6 +195,19 @@ export default function HomeScreen({ navigation }: any) {
     setSelectedResource(resource);
   };
 
+  const handleLogout = async () => {
+    try {
+      await supabase.auth.signOut();
+      // Navigation will be handled by AppNavigator auth state listener
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+  };
+
+  const handleProfileImageChange = (imageUri: string) => {
+    setUser({ profileImage: imageUri });
+  };
+
   const handleSaveToggle = async () => {
     if (!selectedResource) return;
     
@@ -234,8 +249,15 @@ export default function HomeScreen({ navigation }: any) {
               onPress={() => setShowProfileDrawer(true)}
               className="flex-row items-center justify-center mt-2"
             >
-              <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3">
-                <Ionicons name="person" size={24} color="#D1FF43" />
+              <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3 overflow-hidden">
+                {user.profileImage ? (
+                  <Image 
+                    source={{ uri: user.profileImage }} 
+                    style={{ width: 48, height: 48 }}
+                  />
+                ) : (
+                  <Ionicons name="person" size={24} color="#D1FF43" />
+                )}
               </View>
               <Text className="text-white text-lg font-medium">
                 Welcome {user.firstName || "Friend"}
@@ -613,6 +635,7 @@ export default function HomeScreen({ navigation }: any) {
         }}
         userName={user.firstName || "Friend"}
         userEmail={userEmail}
+        profileImage={user.profileImage}
         onMyFastPress={() => {
           setShowProfileDrawer(false);
           navigation.navigate("Fast Setup");
@@ -629,6 +652,8 @@ export default function HomeScreen({ navigation }: any) {
           setShowProfileDrawer(false);
           navigation.navigate("Settings");
         }}
+        onLogoutPress={handleLogout}
+        onProfileImageChange={handleProfileImageChange}
       />
     </SafeAreaView>
   );

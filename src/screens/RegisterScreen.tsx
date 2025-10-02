@@ -233,7 +233,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
               <Text className="text-gray-400 text-sm mb-2 font-medium">
                 Password
               </Text>
-              <View className="bg-gray-900 rounded-xl border border-gray-800 flex-row items-center">
+              <View className="bg-gray-800 rounded-xl border border-gray-700 flex-row items-center">
                 <TextInput
                   className="text-white px-4 py-4 text-base flex-1"
                   placeholder="Create a password"
@@ -243,6 +243,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
                   editable={!loading}
+                  style={{ color: '#ffffff' }}
                 />
                 <Pressable
                   onPress={() => setShowPassword(!showPassword)}
@@ -252,7 +253,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
                   <Ionicons
                     name={showPassword ? "eye-off" : "eye"}
                     size={22}
-                    color="#6b7280"
+                    color="#9ca3af"
                   />
                 </Pressable>
               </View>
@@ -263,7 +264,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
               <Text className="text-gray-400 text-sm mb-2 font-medium">
                 Confirm Password
               </Text>
-              <View className="bg-gray-900 rounded-xl border border-gray-800 flex-row items-center">
+              <View className="bg-gray-800 rounded-xl border border-gray-700 flex-row items-center">
                 <TextInput
                   className="text-white px-4 py-4 text-base flex-1"
                   placeholder="Confirm your password"
@@ -273,6 +274,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
                   secureTextEntry={!showConfirmPassword}
                   autoCapitalize="none"
                   editable={!loading}
+                  style={{ color: '#ffffff' }}
                 />
                 <Pressable
                   onPress={() => setShowConfirmPassword(!showConfirmPassword)}
@@ -282,7 +284,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
                   <Ionicons
                     name={showConfirmPassword ? "eye-off" : "eye"}
                     size={22}
-                    color="#6b7280"
+                    color="#9ca3af"
                   />
                 </Pressable>
               </View>

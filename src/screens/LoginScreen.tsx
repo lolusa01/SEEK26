@@ -158,7 +158,7 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
               <Text className="text-gray-400 text-sm mb-2 font-medium">
                 Password
               </Text>
-              <View className="bg-gray-900 rounded-xl border border-gray-800 flex-row items-center">
+              <View className="bg-gray-800 rounded-xl border border-gray-700 flex-row items-center">
                 <TextInput
                   className="text-white px-4 py-4 text-base flex-1"
                   placeholder="Enter your password"
@@ -168,6 +168,7 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
                   editable={!loading}
+                  style={{ color: '#ffffff' }}
                 />
                 <Pressable
                   onPress={() => setShowPassword(!showPassword)}
@@ -177,7 +178,7 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
                   <Ionicons
                     name={showPassword ? "eye-off" : "eye"}
                     size={22}
-                    color="#6b7280"
+                    color="#9ca3af"
                   />
                 </Pressable>
               </View>

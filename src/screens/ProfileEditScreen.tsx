@@ -265,11 +265,12 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
               <Text className="text-gray-400 text-sm mb-2 font-medium">
                 Email
               </Text>
-              <View className="bg-gray-900 rounded-xl border border-gray-800">
+              <View className="bg-gray-800 rounded-xl border border-gray-700">
                 <TextInput
-                  className="text-gray-500 px-4 py-4 text-base"
+                  className="text-gray-400 px-4 py-4 text-base"
                   value={email}
                   editable={false}
+                  style={{ color: '#9ca3af' }}
                 />
               </View>
               <Text className="text-gray-600 text-xs mt-2">

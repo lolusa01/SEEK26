@@ -49,6 +49,15 @@ export const signUpWithEmail = async (
 
       if (profileError) {
         console.error("Error creating user profile:", profileError);
+        
+        // If RLS error, return helpful message
+        if (profileError.code === "42501") {
+          return { 
+            error: { 
+              message: "Database configuration error. Please contact support or run the database setup script." 
+            } 
+          };
+        }
       }
 
       // Initialize streak data
@@ -61,6 +70,7 @@ export const signUpWithEmail = async (
 
       if (streakError) {
         console.error("Error creating streak data:", streakError);
+        // Don't fail registration if streak creation fails
       }
     }
 

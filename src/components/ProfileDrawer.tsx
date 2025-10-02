@@ -35,15 +35,16 @@ export default function ProfileDrawer({
   onEditProfilePress,
   onSettingsPress,
 }: ProfileDrawerProps) {
-  const translateX = useSharedValue(DRAWER_WIDTH);
+  const translateX = useSharedValue(-DRAWER_WIDTH);
   const overlayOpacity = useSharedValue(0);
 
   React.useEffect(() => {
+    console.log("ProfileDrawer visible state changed:", visible);
     if (visible) {
       translateX.value = withSpring(0, { damping: 20, stiffness: 90 });
       overlayOpacity.value = withTiming(1, { duration: 200 });
     } else {
-      translateX.value = withTiming(DRAWER_WIDTH, { duration: 200 });
+      translateX.value = withTiming(-DRAWER_WIDTH, { duration: 200 });
       overlayOpacity.value = withTiming(0, { duration: 200 });
     }
   }, [visible]);
@@ -58,13 +59,13 @@ export default function ProfileDrawer({
 
   const panGesture = Gesture.Pan()
     .onUpdate((event) => {
-      if (event.translationX > 0) {
+      if (event.translationX < 0) {
         translateX.value = event.translationX;
       }
     })
     .onEnd((event) => {
-      if (event.translationX > DRAWER_WIDTH * 0.3 || event.velocityX > 500) {
-        translateX.value = withTiming(DRAWER_WIDTH, { duration: 200 });
+      if (event.translationX < -DRAWER_WIDTH * 0.3 || event.velocityX < -500) {
+        translateX.value = withTiming(-DRAWER_WIDTH, { duration: 200 });
         overlayOpacity.value = withTiming(0, { duration: 200 });
         runOnJS(onClose)();
       } else {
@@ -73,6 +74,8 @@ export default function ProfileDrawer({
     });
 
   if (!visible) return null;
+
+  console.log("ProfileDrawer rendering with visible=true");
 
   return (
     <Modal
@@ -102,12 +105,12 @@ export default function ProfileDrawer({
               {
                 position: "absolute",
                 top: 0,
-                right: 0,
+                left: 0,
                 bottom: 0,
                 width: DRAWER_WIDTH,
                 backgroundColor: "#1a1a1a",
                 shadowColor: "#000",
-                shadowOffset: { width: -2, height: 0 },
+                shadowOffset: { width: 2, height: 0 },
                 shadowOpacity: 0.25,
                 shadowRadius: 8,
                 elevation: 5,

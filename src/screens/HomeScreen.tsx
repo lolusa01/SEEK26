@@ -119,6 +119,11 @@ export default function HomeScreen({ navigation }: any) {
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
   const [userEmail, setUserEmail] = useState("");
+  const [debugLogs, setDebugLogs] = useState<string[]>([]);
+
+  const addDebugLog = (message: string) => {
+    setDebugLogs(prev => [...prev.slice(-4), `${new Date().toLocaleTimeString()}: ${message}`]);
+  };
 
   useEffect(() => {
     // Update streak when component mounts
@@ -133,6 +138,10 @@ export default function HomeScreen({ navigation }: any) {
     };
     getUserEmail();
   }, [updateLoginStreak]);
+
+  useEffect(() => {
+    addDebugLog(`Drawer state changed: ${showProfileDrawer ? "OPEN" : "CLOSED"}`);
+  }, [showProfileDrawer]);
 
   const handleDevotionalPress = () => {
     setShowDevotionalModal(true);
@@ -220,6 +229,16 @@ export default function HomeScreen({ navigation }: any) {
 
   return (
     <SafeAreaView className="flex-1 bg-black">
+      {/* Debug Panel - TEMPORARY */}
+      <View className="absolute top-16 left-4 right-4 z-50 bg-gray-900 border-2 border-[#D1FF43] rounded-lg p-3">
+        <Text className="text-[#D1FF43] font-bold mb-2">DEBUG INFO:</Text>
+        <Text className="text-white text-sm">Drawer State: {showProfileDrawer ? "OPEN" : "CLOSED"}</Text>
+        <Text className="text-white text-sm">User: {user.firstName || "Not Set"}</Text>
+        {debugLogs.slice(-3).map((log, i) => (
+          <Text key={i} className="text-gray-400 text-xs mt-1">{log}</Text>
+        ))}
+      </View>
+      
       <ScrollView
         className="flex-1"
         showsVerticalScrollIndicator={false}
@@ -231,14 +250,17 @@ export default function HomeScreen({ navigation }: any) {
           <View className="flex-row justify-between items-center mb-4">
             {/* Left side - Profile */}
             <Pressable 
-              onPress={() => setShowProfileDrawer(true)}
+              onPress={() => {
+                addDebugLog("Profile icon TAPPED");
+                setShowProfileDrawer(true);
+              }}
               className="flex-row items-center justify-center mt-2"
             >
               <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3">
                 <Ionicons name="person" size={24} color="#D1FF43" />
               </View>
               <Text className="text-white text-lg font-medium">
-                Welcome {user.firstName}
+                Welcome {user.firstName || "Friend"}
               </Text>
             </Pressable>
 
@@ -608,21 +630,26 @@ export default function HomeScreen({ navigation }: any) {
       {/* Profile Drawer */}
       <ProfileDrawer
         visible={showProfileDrawer}
-        onClose={() => setShowProfileDrawer(false)}
-        userName={user.firstName}
+        onClose={() => {
+          console.log("Closing profile drawer");
+          setShowProfileDrawer(false);
+        }}
+        userName={user.firstName || "Friend"}
         userEmail={userEmail}
         onMyFastPress={() => {
-          // Navigate to Fast Setup or Fast screen
-          console.log("My Fast pressed");
+          setShowProfileDrawer(false);
+          navigation.navigate("Fast Setup");
         }}
         onNotificationsPress={() => {
-          // Navigate to Notifications
-          console.log("Notifications pressed");
+          setShowProfileDrawer(false);
+          // TODO: Navigate to Notifications screen when created
         }}
         onEditProfilePress={() => {
+          setShowProfileDrawer(false);
           navigation.navigate("ProfileEdit");
         }}
         onSettingsPress={() => {
+          setShowProfileDrawer(false);
           navigation.navigate("Settings");
         }}
       />

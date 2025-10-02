@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getCurrentFastDay, getCurrentWeek } from "../utils/fastDayCalculations";
 
 export interface FastingItem {
   id: string;
@@ -306,11 +307,17 @@ export const useAppStore = create<AppState>()(
         // Get appropriate fasting items for current week
         const weekItems = mockFastingItems.filter(item => item.week <= currentWeek);
         
+        // Get the current day devotional based on start date
+        const currentDay = getCurrentFastDay(startDate);
+        const devotionals = generateMockDevotionals();
+        const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
+        
         set({
           fastStartDate: startDate,
           fastDuration: duration,
           currentWeek,
           fastingItems: weekItems,
+          currentDayDevotional: todayDevotional,
         });
       },
       

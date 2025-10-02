@@ -25,6 +25,7 @@ import ProfileEditScreen from "../screens/ProfileEditScreen";
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 const AuthStack = createNativeStackNavigator();
+const RootStack = createNativeStackNavigator();
 
 // Auth Stack Navigator
 function AuthStackNavigator() {
@@ -91,29 +92,21 @@ function DevotionalStackNavigator() {
   );
 }
 
-// Stack navigator for Settings tab (includes profile edit and my journey)
-function SettingsStackNavigator() {
+// Stack navigator for My Journey tab (includes journal)
+function MyJourneyStackNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
       }}
     >
-      <Stack.Screen name="SettingsMain" component={SettingsScreen} />
+      <Stack.Screen name="MyJourneyMain" component={MyJourneyScreen} />
       <Stack.Screen
-        name="ProfileEdit"
-        component={ProfileEditScreen}
+        name="Journal"
+        component={JournalScreen}
         options={{
           headerShown: false,
-          presentation: "card",
-        }}
-      />
-      <Stack.Screen
-        name="MyJourney"
-        component={MyJourneyScreen}
-        options={{
-          headerShown: false,
-          presentation: "card",
+          presentation: "fullScreenModal",
         }}
       />
     </Stack.Navigator>
@@ -141,8 +134,8 @@ function TabNavigator() {
             case "Resources":
               iconName = focused ? "library" : "library-outline";
               break;
-            case "Settings":
-              iconName = focused ? "settings" : "settings-outline";
+            case "My Journey":
+              iconName = focused ? "walk" : "walk-outline";
               break;
             default:
               iconName = "home-outline";
@@ -178,8 +171,31 @@ function TabNavigator() {
       <Tab.Screen name="Devotional" component={DevotionalStackNavigator} />
       <Tab.Screen name="Prayer Call" component={PrayerCallScreen} />
       <Tab.Screen name="Resources" component={ResourcesScreen} />
-      <Tab.Screen name="Settings" component={SettingsStackNavigator} />
+      <Tab.Screen name="My Journey" component={MyJourneyStackNavigator} />
     </Tab.Navigator>
+  );
+}
+
+// Root Stack with Tabs + Modal Screens
+function RootStackNavigator() {
+  return (
+    <RootStack.Navigator screenOptions={{ headerShown: false }}>
+      <RootStack.Screen name="MainTabs" component={TabNavigator} />
+      <RootStack.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="ProfileEdit"
+        component={ProfileEditScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+    </RootStack.Navigator>
   );
 }
 
@@ -254,7 +270,7 @@ export default function AppNavigator() {
 
   return (
     <NavigationContainer>
-      <TabNavigator />
+      <RootStackNavigator />
     </NavigationContainer>
   );
 }

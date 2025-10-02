@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -10,28 +10,14 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { signOut } from "../api/auth-service";
-import { useAppStore } from "../state/appStore";
-import { supabase } from "../api/supabase";
 
 interface SettingsScreenProps {
   navigation: any;
 }
 
 export default function SettingsScreen({ navigation }: SettingsScreenProps) {
-  const { user, currentStreak, longestStreak } = useAppStore();
   const [loading, setLoading] = useState(false);
-  const [userEmail, setUserEmail] = useState("");
-
-  useEffect(() => {
-    // Get user email from Supabase
-    const getUserEmail = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user?.email) {
-        setUserEmail(user.email);
-      }
-    };
-    getUserEmail();
-  }, []);
+  const [error, setError] = useState("");
 
   const handleLogout = () => {
     Alert.alert(
@@ -58,15 +44,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
         },
       ]
     );
-  };
-
-  const handleEditProfile = () => {
-    navigation.navigate("ProfileEdit");
-  };
-
-  const handleMyJourney = () => {
-    // Navigate to My Journey screen
-    navigation.navigate("MyJourney");
   };
 
   const handleAbout = () => {
@@ -124,58 +101,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
           <Text className="text-white text-4xl font-bold">Settings</Text>
         </View>
 
-        {/* Profile Section */}
-        <View className="px-6 mb-8">
-          <View className="bg-gray-900 rounded-2xl p-6">
-            <View className="flex-row items-center mb-4">
-              <View className="w-16 h-16 rounded-full bg-gray-700 items-center justify-center">
-                <Ionicons name="person" size={32} color="#D1FF43" />
-              </View>
-              <View className="ml-4 flex-1">
-                <Text className="text-white text-xl font-bold">
-                  {user.firstName}
-                </Text>
-                <Text className="text-gray-400 text-sm mt-1">
-                  {userEmail}
-                </Text>
-              </View>
-            </View>
-
-            {/* Stats */}
-            <View className="flex-row border-t border-gray-800 pt-4">
-              <View className="flex-1 items-center">
-                <View className="flex-row items-center mb-1">
-                  <Ionicons name="flame" size={18} color="#E15F24" />
-                  <Text className="text-white text-2xl font-bold ml-2">
-                    {currentStreak}
-                  </Text>
-                </View>
-                <Text className="text-gray-400 text-xs">Current Streak</Text>
-              </View>
-              <View className="w-px bg-gray-800" />
-              <View className="flex-1 items-center">
-                <View className="flex-row items-center mb-1">
-                  <Ionicons name="flame" size={18} color="#EDC236" />
-                  <Text className="text-white text-2xl font-bold ml-2">
-                    {longestStreak}
-                  </Text>
-                </View>
-                <Text className="text-gray-400 text-xs">Longest Streak</Text>
-              </View>
-            </View>
-
-            {/* Edit Profile Button */}
-            <Pressable
-              onPress={handleEditProfile}
-              className="bg-[#D1FF43] rounded-full py-3 mt-4"
-            >
-              <Text className="text-black text-center text-base font-bold">
-                Edit Profile
-              </Text>
-            </Pressable>
-          </View>
-        </View>
-
         {/* Settings Sections */}
         <View className="px-6 mb-8">
           <Text className="text-gray-400 text-sm font-semibold mb-3 uppercase tracking-wide">
@@ -184,32 +109,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
           
           {/* Account Settings */}
           <View className="bg-gray-900 rounded-2xl overflow-hidden">
-            <Pressable
-              onPress={handleEditProfile}
-              className="flex-row items-center justify-between px-4 py-4 border-b border-gray-800"
-            >
-              <View className="flex-row items-center">
-                <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
-                  <Ionicons name="person-outline" size={20} color="#D1FF43" />
-                </View>
-                <Text className="text-white text-base ml-3">Edit Profile</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#6b7280" />
-            </Pressable>
-
-            <Pressable
-              onPress={handleMyJourney}
-              className="flex-row items-center justify-between px-4 py-4 border-b border-gray-800"
-            >
-              <View className="flex-row items-center">
-                <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
-                  <Ionicons name="walk-outline" size={20} color="#D1FF43" />
-                </View>
-                <Text className="text-white text-base ml-3">My Journey</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#6b7280" />
-            </Pressable>
-
             <Pressable
               onPress={() => Alert.alert("Coming Soon", "Notification settings will be available in a future update.")}
               className="flex-row items-center justify-between px-4 py-4"

@@ -20,6 +20,8 @@ import * as Haptics from "expo-haptics";
 import CountdownTimer from "../components/CountdownTimer";
 import LoginCalendar from "../components/LoginCalendar";
 import DevotionalModal from "../components/DevotionalModal";
+import ProfileDrawer from "../components/ProfileDrawer";
+import { supabase } from "../api/supabase";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -115,10 +117,21 @@ export default function HomeScreen({ navigation }: any) {
   const [showDevotionalModal, setShowDevotionalModal] = useState(false);
   const [selectedResource, setSelectedResource] = useState<Resource | null>(null);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
+  const [showProfileDrawer, setShowProfileDrawer] = useState(false);
+  const [userEmail, setUserEmail] = useState("");
 
   useEffect(() => {
     // Update streak when component mounts
     updateLoginStreak();
+    
+    // Get user email
+    const getUserEmail = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user?.email) {
+        setUserEmail(user.email);
+      }
+    };
+    getUserEmail();
   }, [updateLoginStreak]);
 
   const handleDevotionalPress = () => {
@@ -217,14 +230,17 @@ export default function HomeScreen({ navigation }: any) {
           {/* Top Row - Profile and Streaks */}
           <View className="flex-row justify-between items-center mb-4">
             {/* Left side - Profile */}
-            <View className="flex-row items-center justify-center mt-2">
+            <Pressable 
+              onPress={() => setShowProfileDrawer(true)}
+              className="flex-row items-center justify-center mt-2"
+            >
               <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3">
                 <Ionicons name="person" size={24} color="#D1FF43" />
               </View>
               <Text className="text-white text-lg font-medium">
                 Welcome {user.firstName}
               </Text>
-            </View>
+            </Pressable>
 
             {/* Right side - Streaks */}
             <View className="items-center">
@@ -588,6 +604,28 @@ export default function HomeScreen({ navigation }: any) {
           </View>
         )}
       </Modal>
+
+      {/* Profile Drawer */}
+      <ProfileDrawer
+        visible={showProfileDrawer}
+        onClose={() => setShowProfileDrawer(false)}
+        userName={user.firstName}
+        userEmail={userEmail}
+        onMyFastPress={() => {
+          // Navigate to Fast Setup or Fast screen
+          console.log("My Fast pressed");
+        }}
+        onNotificationsPress={() => {
+          // Navigate to Notifications
+          console.log("Notifications pressed");
+        }}
+        onEditProfilePress={() => {
+          navigation.navigate("ProfileEdit");
+        }}
+        onSettingsPress={() => {
+          navigation.navigate("Settings");
+        }}
+      />
     </SafeAreaView>
   );
 }

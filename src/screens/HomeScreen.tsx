@@ -21,7 +21,6 @@ import CountdownTimer from "../components/CountdownTimer";
 import LoginCalendar from "../components/LoginCalendar";
 import DevotionalModal from "../components/DevotionalModal";
 import ProfileDrawer from "../components/ProfileDrawer";
-import ProfileDrawerSimple from "../components/ProfileDrawerSimple";
 import { supabase } from "../api/supabase";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
@@ -120,11 +119,6 @@ export default function HomeScreen({ navigation }: any) {
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
   const [userEmail, setUserEmail] = useState("");
-  const [debugLogs, setDebugLogs] = useState<string[]>([]);
-
-  const addDebugLog = (message: string) => {
-    setDebugLogs(prev => [...prev.slice(-4), `${new Date().toLocaleTimeString()}: ${message}`]);
-  };
 
   useEffect(() => {
     // Update streak when component mounts
@@ -139,10 +133,6 @@ export default function HomeScreen({ navigation }: any) {
     };
     getUserEmail();
   }, [updateLoginStreak]);
-
-  useEffect(() => {
-    addDebugLog(`Drawer state changed: ${showProfileDrawer ? "OPEN" : "CLOSED"}`);
-  }, [showProfileDrawer]);
 
   const handleDevotionalPress = () => {
     setShowDevotionalModal(true);
@@ -230,32 +220,6 @@ export default function HomeScreen({ navigation }: any) {
 
   return (
     <SafeAreaView className="flex-1 bg-black">
-      {/* Debug Panel - TEMPORARY - VERY VISIBLE */}
-      <View className="absolute top-20 left-4 right-4 z-[100] bg-red-600 rounded-lg p-4 shadow-lg">
-        <Text className="text-white font-bold text-lg mb-2">🔧 DEBUG PANEL 🔧</Text>
-        <Text className="text-white text-base mb-1">Drawer: {showProfileDrawer ? "✅ OPEN" : "❌ CLOSED"}</Text>
-        <Text className="text-white text-base mb-2">User: {user.firstName || "Not Set"}</Text>
-        
-        {/* Test Button */}
-        <Pressable 
-          onPress={() => {
-            addDebugLog("TEST BUTTON pressed");
-            setShowProfileDrawer(!showProfileDrawer);
-          }}
-          className="bg-white rounded-lg py-3 mt-2"
-        >
-          <Text className="text-black text-center font-bold">
-            TAP TO TOGGLE DRAWER
-          </Text>
-        </Pressable>
-        
-        <View className="mt-2 border-t border-white pt-2">
-          {debugLogs.slice(-3).map((log, i) => (
-            <Text key={i} className="text-white text-xs mt-1">• {log}</Text>
-          ))}
-        </View>
-      </View>
-      
       <ScrollView
         className="flex-1"
         showsVerticalScrollIndicator={false}
@@ -267,10 +231,7 @@ export default function HomeScreen({ navigation }: any) {
           <View className="flex-row justify-between items-center mb-4">
             {/* Left side - Profile */}
             <Pressable 
-              onPress={() => {
-                addDebugLog("Profile icon TAPPED");
-                setShowProfileDrawer(true);
-              }}
+              onPress={() => setShowProfileDrawer(true)}
               className="flex-row items-center justify-center mt-2"
             >
               <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3">
@@ -644,22 +605,10 @@ export default function HomeScreen({ navigation }: any) {
         )}
       </Modal>
 
-      {/* Profile Drawer - SIMPLE TEST VERSION */}
-      <ProfileDrawerSimple
-        visible={showProfileDrawer}
-        onClose={() => {
-          addDebugLog("Drawer CLOSED");
-          setShowProfileDrawer(false);
-        }}
-        userName={user.firstName || "Friend"}
-        userEmail={userEmail}
-      />
-      
-      {/* Original Profile Drawer - DISABLED FOR TESTING
+      {/* Profile Drawer */}
       <ProfileDrawer
         visible={showProfileDrawer}
         onClose={() => {
-          console.log("Closing profile drawer");
           setShowProfileDrawer(false);
         }}
         userName={user.firstName || "Friend"}
@@ -681,7 +630,6 @@ export default function HomeScreen({ navigation }: any) {
           navigation.navigate("Settings");
         }}
       />
-      */}
     </SafeAreaView>
   );
 }

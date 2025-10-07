@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -12,8 +12,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import * as AppleAuthentication from "expo-apple-authentication";
-import { signInWithEmail, signInWithGoogle, signInWithApple, signInWithFacebook } from "../api/auth-service";
+import { signInWithEmail, signInWithGoogle } from "../api/auth-service";
 
 interface LoginScreenProps {
   navigation: any;
@@ -26,16 +25,6 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [appleAuthAvailable, setAppleAuthAvailable] = useState(false);
-
-  useEffect(() => {
-    // Check if Apple Authentication is available
-    const checkAppleAuth = async () => {
-      const isAvailable = await AppleAuthentication.isAvailableAsync();
-      setAppleAuthAvailable(isAvailable);
-    };
-    checkAppleAuth();
-  }, []);
 
   const handleEmailLogin = async () => {
     if (!email.trim() || !password.trim()) {
@@ -63,36 +52,6 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
     setError("");
 
     const { data, error: authError } = await signInWithGoogle();
-
-    setLoading(false);
-
-    if (authError) {
-      setError(authError.message);
-    } else if (data) {
-      onLoginSuccess?.();
-    }
-  };
-
-  const handleAppleLogin = async () => {
-    setLoading(true);
-    setError("");
-
-    const { data, error: authError } = await signInWithApple();
-
-    setLoading(false);
-
-    if (authError) {
-      setError(authError.message);
-    } else if (data) {
-      onLoginSuccess?.();
-    }
-  };
-
-  const handleFacebookLogin = async () => {
-    setLoading(true);
-    setError("");
-
-    const { data, error: authError } = await signInWithFacebook();
 
     setLoading(false);
 
@@ -220,44 +179,16 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
 
           {/* Social Login Buttons */}
           <View className="px-6 mb-8">
-            {/* Apple Sign In */}
-            {appleAuthAvailable && (
-              <Pressable
-                onPress={handleAppleLogin}
-                disabled={loading}
-                className="bg-white rounded-full py-4 mb-3 flex-row items-center justify-center"
-                style={{ opacity: loading ? 0.6 : 1 }}
-              >
-                <Ionicons name="logo-apple" size={20} color="#000000" />
-                <Text className="text-black text-base font-semibold ml-2">
-                  Continue with Apple
-                </Text>
-              </Pressable>
-            )}
-
             {/* Google Sign In */}
             <Pressable
               onPress={handleGoogleLogin}
               disabled={loading}
-              className="bg-gray-900 border border-gray-800 rounded-full py-4 mb-3 flex-row items-center justify-center"
+              className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center"
               style={{ opacity: loading ? 0.6 : 1 }}
             >
               <Ionicons name="logo-google" size={20} color="#EA4335" />
               <Text className="text-white text-base font-semibold ml-2">
                 Continue with Google
-              </Text>
-            </Pressable>
-
-            {/* Facebook Sign In */}
-            <Pressable
-              onPress={handleFacebookLogin}
-              disabled={loading}
-              className="bg-[#1877F2] rounded-full py-4 flex-row items-center justify-center"
-              style={{ opacity: loading ? 0.6 : 1 }}
-            >
-              <Ionicons name="logo-facebook" size={20} color="#FFFFFF" />
-              <Text className="text-white text-base font-semibold ml-2">
-                Continue with Facebook
               </Text>
             </Pressable>
           </View>

@@ -41,42 +41,9 @@ export const signUpWithEmail = async (
       return { error: { message: error.message } };
     }
 
-    // Create user profile in public.users table
-    if (data.user) {
-      const { error: profileError } = await supabase.from("users").insert({
-        id: data.user.id,
-        email: data.user.email,
-        first_name: firstName,
-        last_name: lastName || "",
-      });
-
-      if (profileError) {
-        console.error("Error creating user profile:", profileError);
-        
-        // If RLS error, return helpful message
-        if (profileError.code === "42501") {
-          return { 
-            error: { 
-              message: "Database configuration error. Please contact support or run the database setup script." 
-            } 
-          };
-        }
-      }
-
-      // Initialize streak data
-      const { error: streakError } = await supabase.from("streaks").insert({
-        user_id: data.user.id,
-        current_streak: 0,
-        longest_streak: 0,
-        last_login_date: new Date().toISOString().split("T")[0],
-      });
-
-      if (streakError) {
-        console.error("Error creating streak data:", streakError);
-        // Don't fail registration if streak creation fails
-      }
-    }
-
+    // User profile and streak data are automatically created by database trigger
+    // No manual insertion needed here
+    
     return { data };
   } catch (error: any) {
     return { error: { message: error.message || "An unexpected error occurred" } };
@@ -327,11 +294,13 @@ export const resetPassword = async (email: string): Promise<AuthResult> => {
 };
 
 /**
- * Helper function to create user profile if it doesn't exist
+ * Helper function to verify user profile exists
+ * Note: For new signups, the database trigger handles profile creation automatically
+ * This is mainly for OAuth logins where we need to ensure profile exists
  */
 const createUserProfileIfNeeded = async (
   user: any,
-  options?: { firstName?: string }
+  _options?: { firstName?: string }
 ) => {
   if (!user) return;
 
@@ -343,26 +312,21 @@ const createUserProfileIfNeeded = async (
     .single();
 
   if (!existingProfile) {
-    // Create profile
-    const firstName =
-      options?.firstName ||
-      user.user_metadata?.first_name ||
-      user.user_metadata?.full_name?.split(" ")[0] ||
-      "Friend";
-
-    await supabase.from("users").insert({
-      id: user.id,
-      email: user.email,
-      first_name: firstName,
-    });
-
-    // Initialize streak data
-    await supabase.from("streaks").insert({
-      user_id: user.id,
-      current_streak: 0,
-      longest_streak: 0,
-      last_login_date: new Date().toISOString().split("T")[0],
-    });
+    // For OAuth, the trigger should have created the profile
+    // But if it didn't (edge case), we wait a moment and check again
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    const { data: retryProfile } = await supabase
+      .from("users")
+      .select("id")
+      .eq("id", user.id)
+      .single();
+    
+    if (!retryProfile) {
+      // Still no profile - this shouldn't happen with the trigger
+      // but we'll log it for debugging
+      console.error("Profile was not created by database trigger for user:", user.id);
+    }
   }
 };
 

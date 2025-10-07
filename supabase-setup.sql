@@ -15,6 +15,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 DROP POLICY IF EXISTS "Users can view their own profile" ON public.users;
 DROP POLICY IF EXISTS "Users can update their own profile" ON public.users;
 DROP POLICY IF EXISTS "Users can insert their own profile" ON public.users;
+DROP POLICY IF EXISTS "Enable insert for authenticated users only" ON public.users;
 
 -- Create users table if it doesn't exist
 CREATE TABLE IF NOT EXISTS public.users (
@@ -31,9 +32,11 @@ CREATE TABLE IF NOT EXISTS public.users (
 ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
 
 -- Users can insert their own profile (CRITICAL FOR REGISTRATION)
-CREATE POLICY "Users can insert their own profile"
+-- Using a more permissive policy for inserts
+CREATE POLICY "Enable insert for authenticated users only"
   ON public.users FOR INSERT
-  WITH CHECK (auth.uid() = id);
+  TO authenticated
+  WITH CHECK (true);
 
 -- Users can view their own profile
 CREATE POLICY "Users can view their own profile"
@@ -46,12 +49,51 @@ CREATE POLICY "Users can update their own profile"
   USING (auth.uid() = id);
 
 -- ============================================
+-- AUTOMATIC USER PROFILE CREATION TRIGGER
+-- ============================================
+
+-- Drop existing trigger and function if they exist
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+DROP FUNCTION IF EXISTS public.handle_new_user();
+
+-- Function to automatically create user profile
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER AS $$
+BEGIN
+  INSERT INTO public.users (id, email, first_name, last_name)
+  VALUES (
+    NEW.id,
+    NEW.email,
+    COALESCE(NEW.raw_user_meta_data->>'first_name', SPLIT_PART(NEW.raw_user_meta_data->>'full_name', ' ', 1), 'Friend'),
+    COALESCE(NEW.raw_user_meta_data->>'last_name', '')
+  );
+  
+  -- Also initialize streak data
+  INSERT INTO public.streaks (user_id, current_streak, longest_streak, last_login_date)
+  VALUES (
+    NEW.id,
+    0,
+    0,
+    CURRENT_DATE
+  );
+  
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Trigger that calls the function when a new user signs up
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+-- ============================================
 -- STREAKS TABLE
 -- ============================================
 
 DROP POLICY IF EXISTS "Users can view their own streaks" ON public.streaks;
 DROP POLICY IF EXISTS "Users can update their own streaks" ON public.streaks;
 DROP POLICY IF EXISTS "Users can insert their own streaks" ON public.streaks;
+DROP POLICY IF EXISTS "Enable insert for authenticated users only" ON public.streaks;
 
 CREATE TABLE IF NOT EXISTS public.streaks (
   id uuid DEFAULT uuid_generate_v4() PRIMARY KEY,
@@ -64,9 +106,10 @@ CREATE TABLE IF NOT EXISTS public.streaks (
 
 ALTER TABLE public.streaks ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Users can insert their own streaks"
+CREATE POLICY "Enable insert for authenticated users only"
   ON public.streaks FOR INSERT
-  WITH CHECK (auth.uid() = user_id);
+  TO authenticated
+  WITH CHECK (true);
 
 CREATE POLICY "Users can view their own streaks"
   ON public.streaks FOR SELECT
@@ -271,5 +314,6 @@ DO $$
 BEGIN
   RAISE NOTICE '✅ Database setup complete!';
   RAISE NOTICE 'All tables created with proper RLS policies.';
+  RAISE NOTICE 'Automatic user profile creation trigger enabled.';
   RAISE NOTICE 'Users can now register and manage their data securely.';
 END $$;

@@ -111,7 +111,10 @@ export const signInWithEmail = async (
  */
 export const signInWithGoogle = async (): Promise<AuthResult> => {
   try {
-    const redirectUrl = Linking.createURL("/");
+    // Use the app's custom URL scheme for redirect
+    const redirectUrl = Linking.createURL("auth/callback");
+    
+    console.log("Redirect URL:", redirectUrl);
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
@@ -132,11 +135,26 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
         redirectUrl
       );
 
-      if (result.type === "success") {
+      if (result.type === "success" && result.url) {
+        // Parse the URL to extract tokens
         const url = result.url;
-        const params = new URLSearchParams(url.split("#")[1]);
-        const accessToken = params.get("access_token");
-        const refreshToken = params.get("refresh_token");
+        
+        // Tokens can be in URL hash (#) or query (?)
+        const hashParams = url.includes("#") 
+          ? new URLSearchParams(url.split("#")[1]) 
+          : null;
+        const queryParams = url.includes("?") 
+          ? new URLSearchParams(url.split("?")[1]) 
+          : null;
+
+        const accessToken = 
+          hashParams?.get("access_token") || 
+          queryParams?.get("access_token");
+        const refreshToken = 
+          hashParams?.get("refresh_token") || 
+          queryParams?.get("refresh_token");
+
+        console.log("OAuth result:", { hasAccessToken: !!accessToken, hasRefreshToken: !!refreshToken });
 
         if (accessToken && refreshToken) {
           const { data: sessionData, error: sessionError } =
@@ -150,17 +168,26 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
           }
 
           // Create user profile if it doesn't exist
-          await createUserProfileIfNeeded(sessionData.user);
+          if (sessionData.user) {
+            await createUserProfileIfNeeded(sessionData.user);
+          }
 
           return { data: sessionData };
         }
+        
+        return { error: { message: "Could not extract authentication tokens from redirect" } };
       }
 
-      return { error: { message: "Authentication was cancelled or failed" } };
+      if (result.type === "cancel") {
+        return { error: { message: "Authentication was cancelled" } };
+      }
+
+      return { error: { message: "Authentication failed or was cancelled" } };
     }
 
-    return { error: { message: "Failed to get OAuth URL" } };
+    return { error: { message: "Failed to get OAuth URL from Supabase" } };
   } catch (error: any) {
+    console.error("Google OAuth error:", error);
     return { error: { message: error.message || "An unexpected error occurred" } };
   }
 };

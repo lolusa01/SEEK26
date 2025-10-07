@@ -7,6 +7,7 @@ import { useAppStore } from "../state/appStore";
 import StreakLoadingScreen from "../components/StreakLoadingScreen";
 import { supabase } from "../api/supabase";
 import { ActivityIndicator, View } from "react-native";
+import * as Linking from "expo-linking";
 
 // Import screens
 import HomeScreen from "../screens/HomeScreen";
@@ -213,6 +214,45 @@ export default function AppNavigator() {
   const [hasCheckedToday, setHasCheckedToday] = useState(false);
   const { currentStreak, lastLoginDate, updateLoginStreak } = useAppStore();
 
+  // Handle deep links for OAuth callbacks
+  useEffect(() => {
+    const handleDeepLink = async (event: { url: string }) => {
+      const { url } = event;
+      
+      // Handle OAuth callback
+      if (url.includes("auth/callback") || url.includes("#access_token")) {
+        const parsedUrl = Linking.parse(url);
+        const queryParams = parsedUrl.queryParams || {};
+        const fragment = url.split("#")[1];
+        const fragmentParams = fragment ? Object.fromEntries(new URLSearchParams(fragment)) : {};
+        
+        const accessToken = fragmentParams.access_token || queryParams.access_token;
+        const refreshToken = fragmentParams.refresh_token || queryParams.refresh_token;
+
+        if (accessToken && refreshToken) {
+          await supabase.auth.setSession({
+            access_token: accessToken as string,
+            refresh_token: refreshToken as string,
+          });
+        }
+      }
+    };
+
+    // Handle initial URL (app opened from link)
+    Linking.getInitialURL().then((url) => {
+      if (url) {
+        handleDeepLink({ url });
+      }
+    });
+
+    // Handle subsequent deep links (app already open)
+    const subscription = Linking.addEventListener("url", handleDeepLink);
+
+    return () => {
+      subscription.remove();
+    };
+  }, []);
+
   // Check authentication state
   useEffect(() => {
     const checkAuth = async () => {
@@ -251,6 +291,19 @@ export default function AppNavigator() {
     setShowLoadingScreen(false);
   };
 
+  // Linking configuration for deep links
+  const linking = {
+    prefixes: ["seekapp://", "https://seekapp.com"],
+    config: {
+      screens: {
+        MainTabs: "app",
+        Settings: "settings",
+        ProfileEdit: "profile",
+        DataViewer: "data",
+      },
+    },
+  };
+
   // Show loading indicator while checking auth
   if (isAuthenticated === null) {
     return (
@@ -263,7 +316,7 @@ export default function AppNavigator() {
   // Show auth screens if not authenticated
   if (!isAuthenticated) {
     return (
-      <NavigationContainer>
+      <NavigationContainer linking={linking}>
         <AuthStackNavigator />
       </NavigationContainer>
     );
@@ -279,7 +332,7 @@ export default function AppNavigator() {
   }
 
   return (
-    <NavigationContainer>
+    <NavigationContainer linking={linking}>
       <RootStackNavigator />
     </NavigationContainer>
   );

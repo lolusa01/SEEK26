@@ -9,11 +9,23 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.seekapp.seek"
+      "bundleIdentifier": "com.seekapp.seek",
+      "associatedDomains": ["applinks:seekapp.com"]
     },
     "android": {
       "edgeToEdgeEnabled": true,
-      "package": "com.seekapp.seek"
+      "package": "com.seekapp.seek",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "seekapp"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
     }
   }
 }

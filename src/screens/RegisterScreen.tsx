@@ -226,7 +226,9 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
                   editable={!loading}
-                  style={{ color: '#ffffff' }}
+                  style={{ color: "#000000" }}
+                  textContentType="newPassword"
+                  autoComplete="password-new"
                 />
                 <Pressable
                   onPress={() => setShowPassword(!showPassword)}
@@ -257,7 +259,9 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
                   secureTextEntry={!showConfirmPassword}
                   autoCapitalize="none"
                   editable={!loading}
-                  style={{ color: '#ffffff' }}
+                  style={{ color: "#000000" }}
+                  textContentType="newPassword"
+                  autoComplete="password-new"
                 />
                 <Pressable
                   onPress={() => setShowConfirmPassword(!showConfirmPassword)}

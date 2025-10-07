@@ -127,7 +127,9 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
                   editable={!loading}
-                  style={{ color: '#ffffff' }}
+                  style={{ color: "#000000" }}
+                  textContentType="password"
+                  autoComplete="password"
                 />
                 <Pressable
                   onPress={() => setShowPassword(!showPassword)}

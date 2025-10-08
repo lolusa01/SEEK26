@@ -406,45 +406,58 @@ export const useAppStore = create<AppState>()(
       },
       
       updateLoginStreak: async () => {
-        const today = new Date().toISOString().split("T")[0];
-        const state = get();
-        
-        if (state.lastLoginDate !== today) {
-          const yesterday = new Date();
-          yesterday.setDate(yesterday.getDate() - 1);
-          const yesterdayStr = yesterday.toISOString().split("T")[0];
-          
-          let newStreak = 1;
-          let newLoginDates = [...state.loginDates];
-          
-          if (state.lastLoginDate === yesterdayStr) {
-            // Consecutive day
-            newStreak = state.currentStreak + 1;
+        try {
+          // Check if user is authenticated first
+          const { data: { user: authUser } } = await supabase.auth.getUser();
+          if (!authUser) {
+            console.log("No authenticated user, skipping streak update");
+            return;
           }
           
-          if (!newLoginDates.includes(today)) {
-            newLoginDates.push(today);
+          const today = new Date().toISOString().split("T")[0];
+          const state = get();
+          
+          // Only update if it's a new day
+          if (state.lastLoginDate !== today) {
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayStr = yesterday.toISOString().split("T")[0];
+            
+            let newStreak = 1;
+            let newLoginDates = [...state.loginDates];
+            
+            if (state.lastLoginDate === yesterdayStr) {
+              // Consecutive day
+              newStreak = state.currentStreak + 1;
+            }
+            
+            if (!newLoginDates.includes(today)) {
+              newLoginDates.push(today);
+            }
+            
+            const newLongestStreak = Math.max(state.longestStreak, newStreak);
+            
+            // Update streak data in Supabase
+            await UserService.updateStreakData({
+              currentStreak: newStreak,
+              longestStreak: newLongestStreak,
+              lastLoginDate: today,
+            });
+            
+            // Add today's login date to Supabase
+            await UserService.addLoginDate(today);
+            
+            // Update local state
+            set({
+              currentStreak: newStreak,
+              longestStreak: newLongestStreak,
+              lastLoginDate: today,
+              loginDates: newLoginDates,
+            });
           }
-          
-          const newLongestStreak = Math.max(state.longestStreak, newStreak);
-          
-          // Update streak data in Supabase
-          await UserService.updateStreakData({
-            currentStreak: newStreak,
-            longestStreak: newLongestStreak,
-            lastLoginDate: today,
-          });
-          
-          // Add today's login date to Supabase
-          await UserService.addLoginDate(today);
-          
-          // Update local state
-          set({
-            currentStreak: newStreak,
-            longestStreak: newLongestStreak,
-            lastLoginDate: today,
-            loginDates: newLoginDates,
-          });
+        } catch (error) {
+          console.error("Error updating login streak:", error);
+          // Silently fail - don't break the app
         }
       },
       

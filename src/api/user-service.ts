@@ -22,7 +22,7 @@ export const fetchUserProfile = async (): Promise<UserData | null> => {
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
-      console.error("No authenticated user");
+      // No error log - this is expected during logout
       return null;
     }
 
@@ -58,7 +58,7 @@ export const fetchStreakData = async (): Promise<StreakData | null> => {
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
-      console.error("No authenticated user");
+      // No error log - this is expected during logout
       return null;
     }
 
@@ -137,7 +137,7 @@ export const updateStreakData = async (streakData: {
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
-      console.error("No authenticated user");
+      // No error log - this is expected during logout
       return false;
     }
 
@@ -174,7 +174,7 @@ export const fetchLoginDates = async (): Promise<string[]> => {
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
-      console.error("No authenticated user");
+      // No error log - this is expected during logout
       return [];
     }
 
@@ -204,7 +204,7 @@ export const addLoginDate = async (date: string): Promise<boolean> => {
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
-      console.error("No authenticated user");
+      // No error log - this is expected during logout
       return false;
     }
 

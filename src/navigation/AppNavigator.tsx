@@ -317,15 +317,24 @@ export default function AppNavigator() {
   }, [loadUserData, isAuthenticated]);
 
   useEffect(() => {
+    // Only update streak if authenticated and it's a new day
     if (isAuthenticated && !hasCheckedToday) {
       const today = new Date().toISOString().split("T")[0];
       
-      // Show loading screen if it's a new calendar day
-      if (lastLoginDate !== today) {
+      // Show loading screen if it's a new calendar day and user is logged in
+      if (lastLoginDate && lastLoginDate !== today) {
         setShowLoadingScreen(true);
-        updateLoginStreak();
+        // Call updateLoginStreak which now has auth guards
+        updateLoginStreak().catch(err => {
+          console.error("Error updating streak:", err);
+          // Still hide loading screen even if update fails
+          setShowLoadingScreen(false);
+        });
         setHasCheckedToday(true);
       }
+    } else if (!isAuthenticated) {
+      // Reset the flag when user logs out
+      setHasCheckedToday(false);
     }
   }, [lastLoginDate, updateLoginStreak, isAuthenticated, hasCheckedToday]);
 

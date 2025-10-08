@@ -214,13 +214,15 @@ export default function AppNavigator() {
   const [hasCheckedToday, setHasCheckedToday] = useState(false);
   const { currentStreak, lastLoginDate, updateLoginStreak, loadUserData } = useAppStore();
 
-  // Handle deep links for OAuth callbacks
+  // Handle deep links for OAuth callbacks and password reset
   useEffect(() => {
     const handleDeepLink = async (event: { url: string }) => {
       const { url } = event;
       
-      // Handle OAuth callback
-      if (url.includes("auth/callback") || url.includes("#access_token")) {
+      console.log("Deep link received:", url);
+      
+      // Handle OAuth callback or password reset
+      if (url.includes("auth/callback") || url.includes("reset-password") || url.includes("#access_token") || url.includes("type=recovery")) {
         const parsedUrl = Linking.parse(url);
         const queryParams = parsedUrl.queryParams || {};
         const fragment = url.split("#")[1];
@@ -228,12 +230,27 @@ export default function AppNavigator() {
         
         const accessToken = fragmentParams.access_token || queryParams.access_token;
         const refreshToken = fragmentParams.refresh_token || queryParams.refresh_token;
+        const type = fragmentParams.type || queryParams.type;
+
+        console.log("Link type:", type, "Has tokens:", !!accessToken, !!refreshToken);
 
         if (accessToken && refreshToken) {
-          await supabase.auth.setSession({
+          const { error } = await supabase.auth.setSession({
             access_token: accessToken as string,
             refresh_token: refreshToken as string,
           });
+          
+          if (error) {
+            console.error("Error setting session:", error);
+          } else {
+            console.log("Session set successfully");
+            
+            // If it's a password recovery, you could navigate to a password reset screen here
+            if (type === "recovery") {
+              console.log("Password recovery link - user is now authenticated");
+              // You could navigate to a password change screen here if you have one
+            }
+          }
         }
       }
     };
@@ -241,6 +258,7 @@ export default function AppNavigator() {
     // Handle initial URL (app opened from link)
     Linking.getInitialURL().then((url) => {
       if (url) {
+        console.log("Initial URL:", url);
         handleDeepLink({ url });
       }
     });

@@ -4,6 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getCurrentFastDay } from "../utils/fastDayCalculations";
 import * as JournalService from "../api/journal-service";
 import * as ResourcesService from "../api/resources-service";
+import * as UserService from "../api/user-service";
 
 export interface FastingItem {
   id: string;
@@ -83,8 +84,8 @@ export interface AppState {
   setUserId: (userId: string | null) => void;
   clearUserData: () => void;
   loadUserData: () => Promise<void>;
-  updateLoginStreak: () => void;
-  setUser: (user: Partial<UserProfile>) => void;
+  updateLoginStreak: () => Promise<void>;
+  setUser: (user: Partial<UserProfile>) => Promise<void>;
   setFastingItems: (items: FastingItem[]) => void;
   setDevotional: (devotional: DevotionalData) => void;
   initializeFast: (startDate: string, duration?: number) => void;
@@ -288,6 +289,12 @@ export const useAppStore = create<AppState>()(
       },
       
       loadUserData: async () => {
+        // Load user profile from Supabase
+        const userProfile = await UserService.fetchUserProfile();
+        
+        // Load streak data from Supabase
+        const streakData = await UserService.fetchStreakData();
+        
         // Load journal entries from Supabase
         const journalEntries = await JournalService.fetchJournalEntries();
         
@@ -296,12 +303,20 @@ export const useAppStore = create<AppState>()(
         
         // Update local state with fetched data
         set({
+          user: {
+            firstName: userProfile?.firstName || "",
+            lastName: userProfile?.lastName || "",
+            profileImage: userProfile?.profileImageUrl,
+          },
+          currentStreak: streakData?.currentStreak || 0,
+          longestStreak: streakData?.longestStreak || 0,
+          lastLoginDate: streakData?.lastLoginDate || new Date().toISOString().split("T")[0],
           journalEntries,
           savedResources,
         });
       },
       
-      updateLoginStreak: () => {
+      updateLoginStreak: async () => {
         const today = new Date().toISOString().split("T")[0];
         const state = get();
         
@@ -322,16 +337,34 @@ export const useAppStore = create<AppState>()(
             newLoginDates.push(today);
           }
           
+          const newLongestStreak = Math.max(state.longestStreak, newStreak);
+          
+          // Update in Supabase
+          await UserService.updateStreakData({
+            currentStreak: newStreak,
+            longestStreak: newLongestStreak,
+            lastLoginDate: today,
+          });
+          
+          // Update local state
           set({
             currentStreak: newStreak,
-            longestStreak: Math.max(state.longestStreak, newStreak),
+            longestStreak: newLongestStreak,
             lastLoginDate: today,
             loginDates: newLoginDates,
           });
         }
       },
       
-      setUser: (user) => {
+      setUser: async (user) => {
+        // Update in Supabase first
+        await UserService.updateUserProfile({
+          firstName: user.firstName,
+          lastName: user.lastName,
+          profileImageUrl: user.profileImage,
+        });
+        
+        // Update local state
         set((state) => ({
           user: { ...state.user, ...user },
         }));

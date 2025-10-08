@@ -198,10 +198,13 @@ export default function HomeScreen({ navigation }: any) {
 
   const handleLogout = async () => {
     try {
+      // Clear user data from store FIRST
+      useAppStore.getState().clearUserData();
+      
       // Sign out from Supabase
       await supabase.auth.signOut();
       
-      // CRITICAL FIX: Clear all local storage to prevent data leaking between users
+      // Clear all local storage to prevent data leaking between users
       await AsyncStorage.clear();
       console.log("User logged out and storage cleared");
       

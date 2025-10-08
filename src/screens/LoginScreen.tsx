@@ -127,7 +127,7 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
                   editable={!loading}
-                  style={{ color: "#1f2937" }}
+                  style={{ color: "#ffffff" }}
                   textContentType="password"
                   autoComplete="password"
                 />

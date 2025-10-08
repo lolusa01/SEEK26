@@ -16,6 +16,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useAppStore } from "../state/appStore";
 import { WebView } from "react-native-webview";
 import * as Haptics from "expo-haptics";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Components
 import CountdownTimer from "../components/CountdownTimer";
@@ -197,7 +198,13 @@ export default function HomeScreen({ navigation }: any) {
 
   const handleLogout = async () => {
     try {
+      // Sign out from Supabase
       await supabase.auth.signOut();
+      
+      // CRITICAL FIX: Clear all local storage to prevent data leaking between users
+      await AsyncStorage.clear();
+      console.log("User logged out and storage cleared");
+      
       // Navigation will be handled by AppNavigator auth state listener
     } catch (error) {
       console.error("Logout error:", error);

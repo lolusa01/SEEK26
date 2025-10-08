@@ -275,11 +275,17 @@ export default function AppNavigator() {
   useEffect(() => {
     const checkAuth = async () => {
       const { data: { session } } = await supabase.auth.getSession();
+      const wasAuthenticated = isAuthenticated;
       setIsAuthenticated(!!session);
       
       // Load user data from Supabase if authenticated
       if (session) {
+        // Set userId first to ensure proper persistence
+        useAppStore.getState().setUserId(session.user.id);
         await loadUserData();
+      } else if (wasAuthenticated === true && !session) {
+        // User just logged out - clear store
+        useAppStore.getState().clearUserData();
       }
     };
 
@@ -288,11 +294,19 @@ export default function AppNavigator() {
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
+        const prevAuth = isAuthenticated;
         setIsAuthenticated(!!session);
         
-        // Load user data when user logs in
-        if (session && _event === "SIGNED_IN") {
+        // Handle login
+        if (session && (_event === "SIGNED_IN" || _event === "TOKEN_REFRESHED")) {
+          // Set userId first to ensure proper persistence
+          useAppStore.getState().setUserId(session.user.id);
           await loadUserData();
+        }
+        
+        // Handle logout
+        if (!session && prevAuth) {
+          useAppStore.getState().clearUserData();
         }
       }
     );
@@ -300,7 +314,7 @@ export default function AppNavigator() {
     return () => {
       subscription.unsubscribe();
     };
-  }, [loadUserData]);
+  }, [loadUserData, isAuthenticated]);
 
   useEffect(() => {
     if (isAuthenticated && !hasCheckedToday) {

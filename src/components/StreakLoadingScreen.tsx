@@ -19,8 +19,11 @@ export default function StreakLoadingScreen({
   const rotateAnim = useRef(new Animated.Value(0)).current;
   const textFadeAnim = useRef(new Animated.Value(0)).current;
   const numberScaleAnim = useRef(new Animated.Value(0)).current;
+  const isMounted = useRef(true);
 
   useEffect(() => {
+    isMounted.current = true;
+    
     const animationSequence = Animated.sequence([
       // Initial fade in
       Animated.timing(fadeAnim, {
@@ -72,11 +75,15 @@ export default function StreakLoadingScreen({
       ]),
     ]);
 
-    animationSequence.start(() => {
-      onAnimationComplete();
+    animationSequence.start(({ finished }) => {
+      // Only call onAnimationComplete if component is still mounted and animation finished naturally
+      if (isMounted.current && finished) {
+        onAnimationComplete();
+      }
     });
 
     return () => {
+      isMounted.current = false;
       animationSequence.stop();
     };
   }, [

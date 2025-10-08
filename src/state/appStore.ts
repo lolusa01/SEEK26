@@ -5,6 +5,7 @@ import { getCurrentFastDay } from "../utils/fastDayCalculations";
 import * as JournalService from "../api/journal-service";
 import * as ResourcesService from "../api/resources-service";
 import * as UserService from "../api/user-service";
+import { supabase } from "../api/supabase";
 
 export interface FastingItem {
   id: string;
@@ -292,6 +293,17 @@ export const useAppStore = create<AppState>()(
         try {
           console.log("Loading user data from Supabase...");
           
+          // Get the current user ID
+          const { data: { user: authUser } } = await supabase.auth.getUser();
+          if (!authUser) {
+            console.error("No authenticated user found");
+            return;
+          }
+          
+          // Set userId first to ensure proper persistence
+          set({ userId: authUser.id });
+          console.log("User ID set:", authUser.id);
+          
           // For new OAuth users, wait briefly for database trigger to complete
           await new Promise(resolve => setTimeout(resolve, 500));
           
@@ -309,6 +321,7 @@ export const useAppStore = create<AppState>()(
               console.error("Profile still not found after retry");
               // Set minimal default data so app doesn't hang
               set({
+                userId: authUser.id,
                 user: { firstName: "Friend", lastName: "" },
                 currentStreak: 0,
                 longestStreak: 0,
@@ -327,6 +340,7 @@ export const useAppStore = create<AppState>()(
             const savedResources = await ResourcesService.fetchSavedResources();
             
             set({
+              userId: authUser.id,
               user: {
                 firstName: retryProfile.firstName || "Friend",
                 lastName: retryProfile.lastName || "",
@@ -361,6 +375,7 @@ export const useAppStore = create<AppState>()(
           
           // Update local state with fetched data
           set({
+            userId: authUser.id,
             user: {
               firstName: userProfile.firstName || "Friend",
               lastName: userProfile.lastName || "",

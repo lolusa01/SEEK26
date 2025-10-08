@@ -201,12 +201,13 @@ export default function HomeScreen({ navigation }: any) {
       // Clear user data from store FIRST
       useAppStore.getState().clearUserData();
       
-      // Sign out from Supabase
-      await supabase.auth.signOut();
-      
       // Clear all local storage to prevent data leaking between users
       await AsyncStorage.clear();
-      console.log("User logged out and storage cleared");
+      console.log("Storage cleared");
+      
+      // Sign out from Supabase
+      await supabase.auth.signOut();
+      console.log("User logged out successfully");
       
       // Navigation will be handled by AppNavigator auth state listener
     } catch (error) {

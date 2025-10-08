@@ -39,9 +39,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
             // Clear user data from Zustand store FIRST
             useAppStore.getState().clearUserData();
             
-            // Sign out from Supabase
-            const { error } = await signOut();
-            
             // Clear all local storage to prevent data leaking between users
             try {
               await AsyncStorage.clear();
@@ -49,6 +46,9 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
             } catch (storageError) {
               console.error("Error clearing storage:", storageError);
             }
+            
+            // Sign out from Supabase
+            const { error } = await signOut();
             
             setLoading(false);
 

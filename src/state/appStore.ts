@@ -47,6 +47,9 @@ export interface SavedResource {
 }
 
 export interface AppState {
+  // User identification
+  userId: string | null;
+  
   // User data
   user: UserProfile;
   
@@ -75,6 +78,8 @@ export interface AppState {
   savedResources: SavedResource[];
   
   // Actions
+  setUserId: (userId: string | null) => void;
+  clearUserData: () => void;
   updateLoginStreak: () => void;
   setUser: (user: Partial<UserProfile>) => void;
   setFastingItems: (items: FastingItem[]) => void;
@@ -230,6 +235,8 @@ export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
       // Initial state
+      userId: null,
+      
       user: {
         firstName: "", // Will be set after registration/login
         lastName: "",
@@ -255,6 +262,28 @@ export const useAppStore = create<AppState>()(
       savedResources: [],
       
       // Actions
+      setUserId: (userId) => {
+        set({ userId });
+      },
+      
+      clearUserData: () => {
+        set({
+          userId: null,
+          user: { firstName: "", lastName: "" },
+          currentStreak: 0,
+          longestStreak: 0,
+          lastLoginDate: "",
+          loginDates: [],
+          fastStartDate: "",
+          fastDuration: 30,
+          currentWeek: 1,
+          fastingItems: [],
+          currentDayDevotional: null,
+          journalEntries: [],
+          savedResources: [],
+        });
+      },
+      
       updateLoginStreak: () => {
         const today = new Date().toISOString().split("T")[0];
         const state = get();
@@ -376,18 +405,26 @@ export const useAppStore = create<AppState>()(
     {
       name: "app-storage",
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (state) => ({
-        user: state.user,
-        currentStreak: state.currentStreak,
-        longestStreak: state.longestStreak,
-        lastLoginDate: state.lastLoginDate,
-        loginDates: state.loginDates,
-        fastStartDate: state.fastStartDate,
-        fastDuration: state.fastDuration,
-        currentWeek: state.currentWeek,
-        journalEntries: state.journalEntries,
-        savedResources: state.savedResources,
-      }),
+      partialize: (state) => {
+        // Only persist if there's a userId
+        if (!state.userId) {
+          return { userId: null };
+        }
+        
+        return {
+          userId: state.userId,
+          user: state.user,
+          currentStreak: state.currentStreak,
+          longestStreak: state.longestStreak,
+          lastLoginDate: state.lastLoginDate,
+          loginDates: state.loginDates,
+          fastStartDate: state.fastStartDate,
+          fastDuration: state.fastDuration,
+          currentWeek: state.currentWeek,
+          journalEntries: state.journalEntries,
+          savedResources: state.savedResources,
+        };
+      },
     }
   )
 );

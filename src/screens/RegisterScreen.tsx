@@ -226,7 +226,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
                   secureTextEntry={!showPassword}
                   autoCapitalize="none"
                   editable={!loading}
-                  style={{ color: "#000000" }}
+                  style={{ color: "#1f2937" }}
                   textContentType="newPassword"
                   autoComplete="password-new"
                 />
@@ -259,7 +259,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
                   secureTextEntry={!showConfirmPassword}
                   autoCapitalize="none"
                   editable={!loading}
-                  style={{ color: "#000000" }}
+                  style={{ color: "#1f2937" }}
                   textContentType="newPassword"
                   autoComplete="password-new"
                 />

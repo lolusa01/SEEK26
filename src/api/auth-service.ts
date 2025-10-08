@@ -1,7 +1,6 @@
 import { supabase } from "./supabase";
 import * as AppleAuthentication from "expo-apple-authentication";
 import * as WebBrowser from "expo-web-browser";
-import * as Linking from "expo-linking";
 
 // Complete the web authentication flow
 WebBrowser.maybeCompleteAuthSession();
@@ -280,7 +279,7 @@ export const signOut = async (): Promise<AuthResult> => {
 export const resetPassword = async (email: string): Promise<AuthResult> => {
   try {
     const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: Linking.createURL("/reset-password"),
+      redirectTo: "seekapp://reset-password",
     });
 
     if (error) {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, Pressable, ScrollView, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -6,14 +6,25 @@ import { useAppStore } from '../state/appStore';
 
 interface FastSetupScreenProps {
   navigation: any;
+  route?: any;
 }
 
 type JourneyType = 'walker' | 'trekker' | 'hiker' | 'custom' | null;
 
-export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
-  const { initializeFast } = useAppStore();
+export default function FastSetupScreen({ navigation, route }: FastSetupScreenProps) {
+  const { initializeFast, fastConfig, fastStartDate, setCustomFastItems } = useAppStore();
   const [selectedJourney, setSelectedJourney] = useState<JourneyType>(null);
   const [showErrorModal, setShowErrorModal] = useState(false);
+  
+  // Check if this is edit mode (user already has a configuration)
+  const isEditMode = fastConfig?.hasCompletedSetup;
+  
+  // Pre-select current journey if in edit mode
+  useEffect(() => {
+    if (isEditMode && fastConfig?.journeyType) {
+      setSelectedJourney(fastConfig.journeyType);
+    }
+  }, [isEditMode, fastConfig]);
 
   const handleContinue = () => {
     if (!selectedJourney) {
@@ -25,11 +36,16 @@ export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
       // Navigate to custom setup screen
       navigation.navigate('CustomFastSetup');
     } else {
-      // Initialize fast with selected journey type
-      const startDate = new Date().toISOString().split('T')[0];
+      // Initialize or update fast with selected journey type
+      const startDate = isEditMode ? fastStartDate : new Date().toISOString().split('T')[0];
       initializeFast(startDate, 30, selectedJourney);
       
-      navigation.navigate('Home');
+      // Clear custom items if switching away from custom
+      if (fastConfig?.journeyType === 'custom' && selectedJourney !== 'custom') {
+        setCustomFastItems([]);
+      }
+      
+      navigation.goBack();
     }
   };
 
@@ -102,11 +118,21 @@ export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
       >
         {/* Header */}
         <View className="px-6 pt-8 pb-6">
+          {/* Back Button (only show in edit mode) */}
+          {isEditMode && (
+            <Pressable onPress={() => navigation.goBack()} className="mb-4">
+              <Ionicons name="arrow-back" size={28} color="#FFFFFF" />
+            </Pressable>
+          )}
+          
           <Text className="text-white text-3xl font-bold mb-2">
-            Choose Your Journey
+            {isEditMode ? 'Update Your Journey' : 'Choose Your Journey'}
           </Text>
           <Text className="text-gray-400 text-base leading-6">
-            Select a fasting path that matches your commitment level and spiritual goals
+            {isEditMode 
+              ? 'Change your fasting path or adjust your commitment level' 
+              : 'Select a fasting path that matches your commitment level and spiritual goals'
+            }
           </Text>
         </View>
 
@@ -231,7 +257,10 @@ export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
               className="text-lg font-bold"
               style={{ color: selectedJourney ? '#000000' : '#6B7280' }}
             >
-              {selectedJourney === 'custom' ? 'Customize Your Journey' : 'Begin Your Journey'}
+              {selectedJourney === 'custom' 
+                ? (isEditMode ? 'Update Custom Journey' : 'Customize Your Journey')
+                : (isEditMode ? 'Save Changes' : 'Begin Your Journey')
+              }
             </Text>
           </Pressable>
         </View>

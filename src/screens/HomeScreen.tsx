@@ -114,6 +114,7 @@ export default function HomeScreen({ navigation }: any) {
     unsaveResource,
     isResourceSaved,
     setUser,
+    fastConfig,
   } = useAppStore();
 
   const [showDevotionalModal, setShowDevotionalModal] = useState(false);
@@ -646,7 +647,14 @@ export default function HomeScreen({ navigation }: any) {
         profileImage={user.profileImage}
         onMyFastPress={() => {
           setShowProfileDrawer(false);
-          navigation.navigate("Fast Setup");
+          // Check if user has completed fast setup
+          if (fastConfig?.hasCompletedSetup) {
+            // Navigate to edit/manage fast screen (FastSetup in edit mode)
+            navigation.navigate("FastSetup");
+          } else {
+            // New user - send through setup flow
+            navigation.navigate("FastSetup");
+          }
         }}
         onNotificationsPress={() => {
           setShowProfileDrawer(false);

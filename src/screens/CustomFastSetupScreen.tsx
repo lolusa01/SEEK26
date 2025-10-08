@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, Pressable, ScrollView, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -42,9 +42,20 @@ const availableFastingItems = {
 };
 
 export default function CustomFastSetupScreen({ navigation }: CustomFastSetupScreenProps) {
-  const { initializeFast, setCustomFastItems } = useAppStore();
+  const { initializeFast, setCustomFastItems, fastConfig, fastingItems, fastStartDate } = useAppStore();
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [showErrorModal, setShowErrorModal] = useState(false);
+  
+  // Check if this is edit mode
+  const isEditMode = fastConfig?.hasCompletedSetup && fastConfig?.journeyType === 'custom';
+  
+  // Pre-select existing items if in edit mode
+  useEffect(() => {
+    if (isEditMode && fastingItems.length > 0) {
+      const existingIds = fastingItems.map(item => item.id);
+      setSelectedItems(existingIds);
+    }
+  }, [isEditMode, fastingItems]);
 
   const toggleItem = (itemId: string) => {
     if (selectedItems.includes(itemId)) {
@@ -77,14 +88,14 @@ export default function CustomFastSetupScreen({ navigation }: CustomFastSetupScr
       });
     });
 
-    // Initialize fast with custom journey type
-    const startDate = new Date().toISOString().split('T')[0];
+    // Initialize or update fast with custom journey type
+    const startDate = isEditMode ? fastStartDate : new Date().toISOString().split('T')[0];
     initializeFast(startDate, 30, 'custom');
     
     // Set the custom items
     setCustomFastItems(customFastingItems);
     
-    navigation.navigate('Home');
+    navigation.goBack();
   };
 
   const getCategoryCount = (category: keyof typeof availableFastingItems) => {
@@ -112,10 +123,13 @@ export default function CustomFastSetupScreen({ navigation }: CustomFastSetupScr
             <Ionicons name="arrow-back" size={28} color="#FFFFFF" />
           </Pressable>
           <Text className="text-white text-3xl font-bold mb-2">
-            Customize Your Fast
+            {isEditMode ? 'Update Your Custom Fast' : 'Customize Your Fast'}
           </Text>
           <Text className="text-gray-400 text-base leading-6">
-            Select the items you want to fast from during your journey
+            {isEditMode 
+              ? 'Adjust the items you want to fast from during your journey'
+              : 'Select the items you want to fast from during your journey'
+            }
           </Text>
           
           {/* Selection Counter */}
@@ -325,7 +339,7 @@ export default function CustomFastSetupScreen({ navigation }: CustomFastSetupScr
               className="text-lg font-bold"
               style={{ color: selectedItems.length > 0 ? '#000000' : '#6B7280' }}
             >
-              Begin My Custom Journey
+              {isEditMode ? 'Save Changes' : 'Begin My Custom Journey'}
             </Text>
           </Pressable>
         </View>

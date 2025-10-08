@@ -280,8 +280,11 @@ export default function AppNavigator() {
       
       // Load user data from Supabase if authenticated
       if (session) {
+        console.log("Session detected, loading user data...");
         // Set userId first to ensure proper persistence
         useAppStore.getState().setUserId(session.user.id);
+        // Wait a bit longer for OAuth users (database trigger delay)
+        await new Promise(resolve => setTimeout(resolve, 1000));
         await loadUserData();
       } else if (wasAuthenticated === true && !session) {
         // User just logged out - clear store
@@ -294,18 +297,26 @@ export default function AppNavigator() {
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
+        console.log("Auth state changed:", _event);
         const prevAuth = isAuthenticated;
         setIsAuthenticated(!!session);
         
         // Handle login
         if (session && (_event === "SIGNED_IN" || _event === "TOKEN_REFRESHED")) {
+          console.log("Sign in detected, loading user data...");
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
+          // Wait longer for OAuth users to ensure database trigger completes
+          if (_event === "SIGNED_IN") {
+            console.log("Waiting for database trigger to complete...");
+            await new Promise(resolve => setTimeout(resolve, 1500));
+          }
           await loadUserData();
         }
         
         // Handle logout
         if (!session && prevAuth) {
+          console.log("Sign out detected, clearing data");
           useAppStore.getState().clearUserData();
         }
       }

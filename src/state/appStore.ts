@@ -311,17 +311,20 @@ export const useAppStore = create<AppState>()(
           set({ userId: authUser.id });
           console.log("User ID set to:", authUser.id);
           
-          // For new OAuth users, wait briefly for database trigger to complete
-          await new Promise(resolve => setTimeout(resolve, 500));
+          // For OAuth users (Google, etc.), database trigger takes longer
+          // Wait to ensure trigger completes before fetching data
+          console.log("Waiting for database operations...");
+          await new Promise(resolve => setTimeout(resolve, 800));
           
           // Load user profile from Supabase
           const userProfile = await UserService.fetchUserProfile();
           console.log("User profile loaded:", userProfile);
           
-          //  If profile doesn't exist yet, wait a bit longer and retry
+          //  If profile doesn't exist yet, wait longer and retry (OAuth trigger delay)
           if (!userProfile) {
-            console.log("Profile not found, waiting for trigger...");
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            console.log("Profile not found, waiting longer for database trigger...");
+            // OAuth users need more time for trigger to complete
+            await new Promise(resolve => setTimeout(resolve, 2000));
             const retryProfile = await UserService.fetchUserProfile();
             
             if (!retryProfile) {

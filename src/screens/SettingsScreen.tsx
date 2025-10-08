@@ -10,7 +10,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { signOut } from "../api/auth-service";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAppStore } from "../state/appStore";
 
 interface SettingsScreenProps {
@@ -36,16 +35,9 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
           onPress: async () => {
             setLoading(true);
             
-            // Clear user data from Zustand store FIRST
+            // Clear user data from Zustand store - this will also clear persisted storage
             useAppStore.getState().clearUserData();
-            
-            // Clear all local storage to prevent data leaking between users
-            try {
-              await AsyncStorage.clear();
-              console.log("Local storage cleared successfully");
-            } catch (storageError) {
-              console.error("Error clearing storage:", storageError);
-            }
+            console.log("User data cleared from store");
             
             // Sign out from Supabase
             const { error } = await signOut();
@@ -54,6 +46,8 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
 
             if (error) {
               Alert.alert("Error", error.message);
+            } else {
+              console.log("User logged out successfully");
             }
             // AppNavigator will automatically handle redirect to login
           },

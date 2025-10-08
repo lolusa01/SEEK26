@@ -291,7 +291,7 @@ export const useAppStore = create<AppState>()(
       
       loadUserData: async () => {
         try {
-          console.log("Loading user data from Supabase...");
+          console.log("=== START loadUserData ===");
           
           // Get the current user ID
           const { data: { user: authUser } } = await supabase.auth.getUser();
@@ -300,16 +300,23 @@ export const useAppStore = create<AppState>()(
             return;
           }
           
+          console.log("Auth user ID:", authUser.id);
+          
+          // Get current state before loading
+          const currentState = get();
+          console.log("Current state userId:", currentState.userId);
+          console.log("Current state firstName:", currentState.user.firstName);
+          
           // Set userId first to ensure proper persistence
           set({ userId: authUser.id });
-          console.log("User ID set:", authUser.id);
+          console.log("User ID set to:", authUser.id);
           
           // For new OAuth users, wait briefly for database trigger to complete
           await new Promise(resolve => setTimeout(resolve, 500));
           
           // Load user profile from Supabase
           const userProfile = await UserService.fetchUserProfile();
-          console.log("User profile loaded:", !!userProfile);
+          console.log("User profile loaded:", userProfile);
           
           //  If profile doesn't exist yet, wait a bit longer and retry
           if (!userProfile) {
@@ -354,12 +361,13 @@ export const useAppStore = create<AppState>()(
               savedResources,
             });
             console.log("User data loaded successfully after retry");
+            console.log("=== END loadUserData ===");
             return;
           }
           
           // Load streak data from Supabase
           const streakData = await UserService.fetchStreakData();
-          console.log("Streak data loaded:", !!streakData);
+          console.log("Streak data loaded:", streakData);
           
           // Load login dates from Supabase
           const loginDates = await UserService.fetchLoginDates();
@@ -374,7 +382,7 @@ export const useAppStore = create<AppState>()(
           console.log("Saved resources loaded:", savedResources.length);
           
           // Update local state with fetched data
-          set({
+          const newState = {
             userId: authUser.id,
             user: {
               firstName: userProfile.firstName || "Friend",
@@ -387,9 +395,17 @@ export const useAppStore = create<AppState>()(
             loginDates,
             journalEntries,
             savedResources,
-          });
+          };
           
-          console.log("User data loaded successfully");
+          console.log("Setting new state:", newState);
+          set(newState);
+          
+          // Verify state was set
+          const verifyState = get();
+          console.log("State after set - firstName:", verifyState.user.firstName);
+          console.log("State after set - userId:", verifyState.userId);
+          
+          console.log("=== END loadUserData ===");
         } catch (error) {
           console.error("Error loading user data:", error);
           // Set default values on error so the app doesn't hang

@@ -33,6 +33,7 @@ export const signUpWithEmail = async (
           first_name: firstName,
           last_name: lastName || "",
         },
+        emailRedirectTo: "seekapp://auth/callback",
       },
     });
 

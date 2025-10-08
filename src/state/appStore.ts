@@ -7,12 +7,20 @@ import * as ResourcesService from "../api/resources-service";
 import * as UserService from "../api/user-service";
 import { supabase } from "../api/supabase";
 
+export type JourneyType = 'walker' | 'trekker' | 'hiker' | 'custom';
+
 export interface FastingItem {
   id: string;
   name: string;
   category: "Food" | "Finances" | "Focus";
   week: number;
   icon: string;
+}
+
+export interface FastConfig {
+  journeyType: JourneyType | null;
+  hasCompletedSetup: boolean;
+  customItems?: FastingItem[];
 }
 
 export interface DevotionalData {
@@ -67,6 +75,7 @@ export interface AppState {
   fastStartDate: string;
   fastDuration: number; // in days
   currentWeek: number;
+  fastConfig: FastConfig;
   
   // Fasting items
   fastingItems: FastingItem[];
@@ -89,7 +98,8 @@ export interface AppState {
   setUser: (user: Partial<UserProfile>) => Promise<void>;
   setFastingItems: (items: FastingItem[]) => void;
   setDevotional: (devotional: DevotionalData) => void;
-  initializeFast: (startDate: string, duration?: number) => void;
+  initializeFast: (startDate: string, duration?: number, journeyType?: JourneyType) => void;
+  setCustomFastItems: (items: FastingItem[]) => void;
   addJournalEntry: (entry: Omit<JournalEntry, "id" | "createdAt" | "updatedAt">) => Promise<void>;
   updateJournalEntry: (id: string, content: string, title?: string) => Promise<void>;
   deleteJournalEntry: (id: string) => Promise<void>;
@@ -205,7 +215,30 @@ const generateMockJournalEntries = (): JournalEntry[] => {
   ];
 };
 
-// Mock fasting items for different weeks - 3 items per category for testing
+// Progressive fast items for Hiker/Journeyman journey (traditional SEEK)
+const hikerFastingItems: FastingItem[] = [
+  // Week 1 - Food restrictions
+  { id: "h1", name: "Sweets & Desserts", category: "Food", week: 1, icon: "ice-cream-outline" },
+  { id: "h2", name: "Fast Food", category: "Food", week: 1, icon: "fast-food-outline" },
+  { id: "h3", name: "Snacking Between Meals", category: "Food", week: 1, icon: "nutrition-outline" },
+  
+  // Week 2 - Financial restrictions
+  { id: "h4", name: "Coffee Shops & Cafes", category: "Finances", week: 2, icon: "cafe-outline" },
+  { id: "h5", name: "Online Shopping", category: "Finances", week: 2, icon: "card-outline" },
+  { id: "h6", name: "Impulse Purchases", category: "Finances", week: 2, icon: "cart-outline" },
+  
+  // Week 3 - Focus restrictions
+  { id: "h7", name: "Social Media Scrolling", category: "Focus", week: 3, icon: "phone-portrait-outline" },
+  { id: "h8", name: "Entertainment & TV", category: "Focus", week: 3, icon: "tv-outline" },
+  { id: "h9", name: "News & Media", category: "Focus", week: 3, icon: "newspaper-outline" },
+  
+  // Week 4 - Intensified (all combined)
+  { id: "h10", name: "Eating Out", category: "Food", week: 4, icon: "restaurant-outline" },
+  { id: "h11", name: "Non-Essential Spending", category: "Finances", week: 4, icon: "wallet-outline" },
+  { id: "h12", name: "Gossip & Negativity", category: "Focus", week: 4, icon: "chatbubbles-outline" },
+];
+
+// Mock fasting items for testing - light restrictions (Walker/Trekker default)
 const mockFastingItems: FastingItem[] = [
   // Food items
   { id: "1", name: "Sweets", category: "Food", week: 1, icon: "ice-cream-outline" },
@@ -256,6 +289,11 @@ export const useAppStore = create<AppState>()(
       fastStartDate: new Date(new Date().getTime() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
       fastDuration: 30,
       currentWeek: 1,
+      fastConfig: {
+        journeyType: null,
+        hasCompletedSetup: false,
+        customItems: undefined,
+      },
       
       fastingItems: mockFastingItems.filter(item => item.week <= 1),
       
@@ -282,6 +320,11 @@ export const useAppStore = create<AppState>()(
           fastStartDate: "",
           fastDuration: 30,
           currentWeek: 1,
+          fastConfig: {
+            journeyType: null,
+            hasCompletedSetup: false,
+            customItems: undefined,
+          },
           fastingItems: [],
           currentDayDevotional: null,
           journalEntries: [],
@@ -502,15 +545,26 @@ export const useAppStore = create<AppState>()(
         set({ currentDayDevotional: devotional });
       },
       
-      initializeFast: (startDate, duration = 30) => {
+      initializeFast: (startDate, duration = 30, journeyType = 'walker') => {
         const start = new Date(startDate);
         const today = new Date();
         const diffTime = Math.abs(today.getTime() - start.getTime());
         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
         const currentWeek = Math.ceil(diffDays / 7);
         
-        // Get appropriate fasting items for current week
-        const weekItems = mockFastingItems.filter(item => item.week <= currentWeek);
+        // Get appropriate fasting items based on journey type
+        let weekItems: FastingItem[] = [];
+        
+        if (journeyType === 'hiker') {
+          // Progressive fast: only show items up to current week
+          weekItems = hikerFastingItems.filter(item => item.week <= currentWeek);
+        } else if (journeyType === 'custom') {
+          // Custom items will be set separately via setCustomFastItems
+          weekItems = [];
+        } else {
+          // Walker/Trekker: use default items (all week 1)
+          weekItems = mockFastingItems;
+        }
         
         // Get the current day devotional based on start date
         const currentDay = getCurrentFastDay(startDate);
@@ -523,7 +577,23 @@ export const useAppStore = create<AppState>()(
           currentWeek,
           fastingItems: weekItems,
           currentDayDevotional: todayDevotional,
+          fastConfig: {
+            journeyType,
+            hasCompletedSetup: true,
+            customItems: undefined,
+          },
         });
+      },
+      
+      setCustomFastItems: (items) => {
+        set((state) => ({
+          fastingItems: items,
+          fastConfig: {
+            ...state.fastConfig,
+            customItems: items,
+            hasCompletedSetup: true,
+          },
+        }));
       },
       
       addJournalEntry: async (entry) => {
@@ -633,6 +703,7 @@ export const useAppStore = create<AppState>()(
           fastStartDate: state.fastStartDate,
           fastDuration: state.fastDuration,
           currentWeek: state.currentWeek,
+          fastConfig: state.fastConfig,
           journalEntries: state.journalEntries,
           savedResources: state.savedResources,
         };

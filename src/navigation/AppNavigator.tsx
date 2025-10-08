@@ -23,6 +23,8 @@ import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 import ProfileEditScreen from "../screens/ProfileEditScreen";
 import DataViewerScreen from "../screens/DataViewerScreen";
+import FastSetupScreen from "../screens/FastSetupScreen";
+import CustomFastSetupScreen from "../screens/CustomFastSetupScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -184,6 +186,20 @@ function RootStackNavigator() {
     <RootStack.Navigator screenOptions={{ headerShown: false }}>
       <RootStack.Screen name="MainTabs" component={TabNavigator} />
       <RootStack.Screen
+        name="FastSetup"
+        component={FastSetupScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomFastSetup"
+        component={CustomFastSetupScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
         name="Settings"
         component={SettingsScreen}
         options={{
@@ -212,7 +228,8 @@ export default function AppNavigator() {
   const [showLoadingScreen, setShowLoadingScreen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [hasCheckedToday, setHasCheckedToday] = useState(false);
-  const { currentStreak, lastLoginDate, updateLoginStreak, loadUserData } = useAppStore();
+  const [shouldShowFastSetup, setShouldShowFastSetup] = useState(false);
+  const { currentStreak, lastLoginDate, updateLoginStreak, loadUserData, fastConfig } = useAppStore();
 
   // Handle deep links for OAuth callbacks and password reset
   useEffect(() => {
@@ -327,6 +344,15 @@ export default function AppNavigator() {
     };
   }, [loadUserData, isAuthenticated]);
 
+  // Check if user needs to complete fast setup
+  useEffect(() => {
+    if (isAuthenticated && fastConfig) {
+      setShouldShowFastSetup(!fastConfig.hasCompletedSetup);
+    } else if (!isAuthenticated) {
+      setShouldShowFastSetup(false);
+    }
+  }, [isAuthenticated, fastConfig]);
+
   useEffect(() => {
     // Only update streak if authenticated and it's a new day
     if (isAuthenticated && !hasCheckedToday) {
@@ -390,6 +416,31 @@ export default function AppNavigator() {
         streakCount={currentStreak}
         onAnimationComplete={handleAnimationComplete}
       />
+    );
+  }
+
+  // Show Fast Setup if user hasn't completed it
+  if (shouldShowFastSetup) {
+    return (
+      <NavigationContainer linking={linking}>
+        <RootStack.Navigator screenOptions={{ headerShown: false }}>
+          <RootStack.Screen 
+            name="FastSetup" 
+            component={FastSetupScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomFastSetup" 
+            component={CustomFastSetupScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="Home" 
+            component={TabNavigator}
+            options={{ headerShown: false }}
+          />
+        </RootStack.Navigator>
+      </NavigationContainer>
     );
   }
 

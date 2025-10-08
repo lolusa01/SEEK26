@@ -276,7 +276,20 @@ export default function MyJourneyScreen({ navigation }: any) {
     }
   });
 
-  // Group fasting items by category
+  // Group fasting items by week (newest first), then by category
+  const itemsByWeek: { [week: number]: { Food: any[], Finances: any[], Focus: any[] } } = {};
+  
+  fastingItems.forEach((item) => {
+    if (!itemsByWeek[item.week]) {
+      itemsByWeek[item.week] = { Food: [], Finances: [], Focus: [] };
+    }
+    itemsByWeek[item.week][item.category].push(item);
+  });
+  
+  // Get weeks in descending order (newest first)
+  const weeks = Object.keys(itemsByWeek).map(Number).sort((a, b) => b - a);
+  
+  // For backward compatibility with existing code, keep groupedItems for all items
   const groupedItems = {
     Food: fastingItems.filter((item) => item.category === "Food"),
     Finances: fastingItems.filter((item) => item.category === "Finances"),
@@ -401,7 +414,7 @@ export default function MyJourneyScreen({ navigation }: any) {
           </View>
         </View>
 
-        {/* Your Fast Section */}
+        {/* Your Fast Section - Organized by Week */}
         <View className="px-6 mb-8">
           <View className="bg-gray-900 rounded-2xl p-6">
             <View className="flex-row items-center justify-between mb-4">
@@ -414,112 +427,142 @@ export default function MyJourneyScreen({ navigation }: any) {
             </View>
 
             <Text className="text-gray-400 text-sm mb-6">
-              Progressive fasting items you&apos;re giving up during your SEEK journey
+              Progressive fasting items you{"'"}re giving up during your SEEK journey
             </Text>
 
-            {/* Food Category */}
-            {groupedItems.Food.length > 0 && (
-              <View className="mb-6">
-                <View className="flex-row items-center mb-3">
-                  <View
-                    className="w-1 h-6 rounded-full mr-3"
-                    style={{ backgroundColor: getCategoryColor("Food") }}
-                  />
-                  <Text className="text-white text-lg font-semibold">Food</Text>
-                </View>
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={{ paddingHorizontal: 0 }}
-                >
-                  {groupedItems.Food.map((item) => (
-                    <View key={item.id} className="mr-4 items-center" style={{ minWidth: 80 }}>
-                      <View
-                        className="w-14 h-14 rounded-full items-center justify-center mb-2"
-                        style={{
-                          backgroundColor: getCategoryColor("Food"),
-                          paddingTop: 3,
-                        }}
-                      >
-                        <Ionicons name={item.icon as any} size={22} color="white" />
-                      </View>
-                      <Text className="text-xs text-center font-medium text-white">
-                        {item.name}
+            {/* Display items by week (newest first) */}
+            {weeks.length === 0 ? (
+              <Text className="text-gray-500 text-center py-8">
+                No fasting items yet. Complete your fast setup to begin.
+              </Text>
+            ) : (
+              weeks.map((week) => {
+                const weekItems = itemsByWeek[week];
+                const hasItems = weekItems.Food.length > 0 || weekItems.Finances.length > 0 || weekItems.Focus.length > 0;
+                
+                if (!hasItems) return null;
+                
+                return (
+                  <View key={week} className={week !== weeks[weeks.length - 1] ? "mb-6" : ""}>
+                    {/* Week Header */}
+                    <View className="flex-row items-center justify-between mb-4 pb-2 border-b border-gray-700">
+                      <Text className="text-[#D1FF43] text-sm font-bold uppercase tracking-wide">
+                        Week {week}
                       </Text>
+                      {week === currentWeek && (
+                        <View className="bg-[#D1FF43]/20 rounded-full px-2 py-1">
+                          <Text className="text-[#D1FF43] text-xs font-semibold">Current</Text>
+                        </View>
+                      )}
                     </View>
-                  ))}
-                </ScrollView>
-              </View>
-            )}
 
-            {/* Finances Category */}
-            {groupedItems.Finances.length > 0 && (
-              <View className="mb-6">
-                <View className="flex-row items-center mb-3">
-                  <View
-                    className="w-1 h-6 rounded-full mr-3"
-                    style={{ backgroundColor: getCategoryColor("Finances") }}
-                  />
-                  <Text className="text-white text-lg font-semibold">Finances</Text>
-                </View>
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={{ paddingHorizontal: 0 }}
-                >
-                  {groupedItems.Finances.map((item) => (
-                    <View key={item.id} className="mr-4 items-center" style={{ minWidth: 80 }}>
-                      <View
-                        className="w-14 h-14 rounded-full items-center justify-center mb-2"
-                        style={{
-                          backgroundColor: getCategoryColor("Finances"),
-                          paddingTop: 3,
-                        }}
-                      >
-                        <Ionicons name={item.icon as any} size={22} color="white" />
+                    {/* Food Category */}
+                    {weekItems.Food.length > 0 && (
+                      <View className="mb-5">
+                        <View className="flex-row items-center mb-3">
+                          <View
+                            className="w-1 h-5 rounded-full mr-2"
+                            style={{ backgroundColor: getCategoryColor("Food") }}
+                          />
+                          <Text className="text-white text-base font-semibold">Food</Text>
+                        </View>
+                        <ScrollView
+                          horizontal
+                          showsHorizontalScrollIndicator={false}
+                          contentContainerStyle={{ paddingHorizontal: 0 }}
+                        >
+                          {weekItems.Food.map((item) => (
+                            <View key={item.id} className="mr-4 items-center" style={{ minWidth: 75 }}>
+                              <View
+                                className="w-12 h-12 rounded-full items-center justify-center mb-2"
+                                style={{
+                                  backgroundColor: getCategoryColor("Food"),
+                                  paddingTop: 2,
+                                }}
+                              >
+                                <Ionicons name={item.icon as any} size={20} color="white" />
+                              </View>
+                              <Text className="text-xs text-center font-medium text-white" numberOfLines={2}>
+                                {item.name}
+                              </Text>
+                            </View>
+                          ))}
+                        </ScrollView>
                       </View>
-                      <Text className="text-xs text-center font-medium text-white">
-                        {item.name}
-                      </Text>
-                    </View>
-                  ))}
-                </ScrollView>
-              </View>
-            )}
+                    )}
 
-            {/* Focus Category */}
-            {groupedItems.Focus.length > 0 && (
-              <View>
-                <View className="flex-row items-center mb-3">
-                  <View
-                    className="w-1 h-6 rounded-full mr-3"
-                    style={{ backgroundColor: getCategoryColor("Focus") }}
-                  />
-                  <Text className="text-white text-lg font-semibold">Focus</Text>
-                </View>
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={{ paddingHorizontal: 0 }}
-                >
-                  {groupedItems.Focus.map((item) => (
-                    <View key={item.id} className="mr-4 items-center" style={{ minWidth: 80 }}>
-                      <View
-                        className="w-14 h-14 rounded-full items-center justify-center mb-2"
-                        style={{
-                          backgroundColor: getCategoryColor("Focus"),
-                          paddingTop: 3,
-                        }}
-                      >
-                        <Ionicons name={item.icon as any} size={22} color="white" />
+                    {/* Finances Category */}
+                    {weekItems.Finances.length > 0 && (
+                      <View className="mb-5">
+                        <View className="flex-row items-center mb-3">
+                          <View
+                            className="w-1 h-5 rounded-full mr-2"
+                            style={{ backgroundColor: getCategoryColor("Finances") }}
+                          />
+                          <Text className="text-white text-base font-semibold">Finances</Text>
+                        </View>
+                        <ScrollView
+                          horizontal
+                          showsHorizontalScrollIndicator={false}
+                          contentContainerStyle={{ paddingHorizontal: 0 }}
+                        >
+                          {weekItems.Finances.map((item) => (
+                            <View key={item.id} className="mr-4 items-center" style={{ minWidth: 75 }}>
+                              <View
+                                className="w-12 h-12 rounded-full items-center justify-center mb-2"
+                                style={{
+                                  backgroundColor: getCategoryColor("Finances"),
+                                  paddingTop: 2,
+                                }}
+                              >
+                                <Ionicons name={item.icon as any} size={20} color="white" />
+                              </View>
+                              <Text className="text-xs text-center font-medium text-white" numberOfLines={2}>
+                                {item.name}
+                              </Text>
+                            </View>
+                          ))}
+                        </ScrollView>
                       </View>
-                      <Text className="text-xs text-center font-medium text-white">
-                        {item.name}
-                      </Text>
-                    </View>
-                  ))}
-                </ScrollView>
-              </View>
+                    )}
+
+                    {/* Focus Category */}
+                    {weekItems.Focus.length > 0 && (
+                      <View>
+                        <View className="flex-row items-center mb-3">
+                          <View
+                            className="w-1 h-5 rounded-full mr-2"
+                            style={{ backgroundColor: getCategoryColor("Focus") }}
+                          />
+                          <Text className="text-white text-base font-semibold">Focus</Text>
+                        </View>
+                        <ScrollView
+                          horizontal
+                          showsHorizontalScrollIndicator={false}
+                          contentContainerStyle={{ paddingHorizontal: 0 }}
+                        >
+                          {weekItems.Focus.map((item) => (
+                            <View key={item.id} className="mr-4 items-center" style={{ minWidth: 75 }}>
+                              <View
+                                className="w-12 h-12 rounded-full items-center justify-center mb-2"
+                                style={{
+                                  backgroundColor: getCategoryColor("Focus"),
+                                  paddingTop: 2,
+                                }}
+                              >
+                                <Ionicons name={item.icon as any} size={20} color="white" />
+                              </View>
+                              <Text className="text-xs text-center font-medium text-white" numberOfLines={2}>
+                                {item.name}
+                              </Text>
+                            </View>
+                          ))}
+                        </ScrollView>
+                      </View>
+                    )}
+                  </View>
+                );
+              })
             )}
           </View>
         </View>

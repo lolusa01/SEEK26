@@ -46,7 +46,26 @@ export default function ForgotPasswordScreen({ navigation }: ForgotPasswordScree
     setLoading(false);
 
     if (authError) {
-      setError(authError.message);
+      // Handle different error types
+      let errorMessage = authError.message;
+      
+      // Check if it's a JSON string or object
+      if (typeof errorMessage === 'string' && errorMessage.includes('{')) {
+        // Try to parse JSON errors
+        try {
+          const parsed = JSON.parse(errorMessage);
+          if (parsed.status === 504) {
+            errorMessage = "Request timed out. Please check your email configuration in Supabase and try again.";
+          } else {
+            errorMessage = "Failed to send reset email. Please try again later.";
+          }
+        } catch {
+          // If parsing fails, show a user-friendly message
+          errorMessage = "Failed to send reset email. Please check your SMTP settings in Supabase.";
+        }
+      }
+      
+      setError(errorMessage);
     } else {
       setSuccess(true);
     }

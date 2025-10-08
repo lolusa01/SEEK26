@@ -283,12 +283,32 @@ export const resetPassword = async (email: string): Promise<AuthResult> => {
     });
 
     if (error) {
-      return { error: { message: error.message } };
+      // Handle specific error types
+      let errorMessage = error.message;
+      
+      if (error.message.includes("504") || error.message.includes("timeout")) {
+        errorMessage = "Email service is not responding. Please check your SMTP configuration in Supabase.";
+      } else if (error.message.includes("SMTP")) {
+        errorMessage = "Email service error. Please verify your SMTP settings in Supabase.";
+      }
+      
+      return { error: { message: errorMessage } };
     }
 
     return { data };
   } catch (error: any) {
-    return { error: { message: error.message || "An unexpected error occurred" } };
+    // Handle network or unexpected errors
+    let errorMessage = "Failed to send reset email. Please try again later.";
+    
+    if (error.message) {
+      if (error.message.includes("network") || error.message.includes("fetch")) {
+        errorMessage = "Network error. Please check your internet connection.";
+      } else if (error.message.includes("504") || error.message.includes("timeout")) {
+        errorMessage = "Request timed out. Your SMTP service may not be configured correctly.";
+      }
+    }
+    
+    return { error: { message: errorMessage } };
   }
 };
 

@@ -78,8 +78,8 @@ export const signInWithEmail = async (
  */
 export const signInWithGoogle = async (): Promise<AuthResult> => {
   try {
-    // Use the app's custom URL scheme for redirect
-    const redirectUrl = Linking.createURL("auth/callback");
+    // Use explicit URL scheme for redirect
+    const redirectUrl = "seekapp://auth/callback";
     
     console.log("Redirect URL:", redirectUrl);
 
@@ -203,7 +203,7 @@ export const signInWithApple = async (): Promise<AuthResult> => {
  */
 export const signInWithFacebook = async (): Promise<AuthResult> => {
   try {
-    const redirectUrl = Linking.createURL("/");
+    const redirectUrl = "seekapp://auth/callback";
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "facebook",

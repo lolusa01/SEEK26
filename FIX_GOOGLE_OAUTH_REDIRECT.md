@@ -1,127 +1,171 @@
-# 🔧 Fix: Google OAuth Localhost Error
+# Fix Google OAuth Redirect Issue
 
-## Problem
-Getting "Safari can't open the page" with localhost URL after Google sign-in.
+## The Problem
 
-## Solution Applied
+When you click "Sign in with Google", it shows:
+> "Continue to: shnnvfvxltmameujbnam.supabase.co"
 
-### ✅ Code Fix (Already Done)
-I've updated `src/api/auth-service.ts` to use the correct redirect URL format:
-- **Before:** `Linking.createURL("/")`  → Creates `http://localhost:19000/`
-- **After:** `Linking.createURL("auth/callback")` → Creates `seekapp://auth/callback`
+And then either gets stuck or shows "can't connect to server".
 
-### 🔧 Supabase Configuration (You Need to Do This)
+---
 
-**Step 1: Update Redirect URLs in Supabase**
+## ✅ CRITICAL FIX: Configure Supabase Redirect URL
 
-1. Go to [Supabase Dashboard](https://supabase.com/dashboard/project/shnnvfvxltmameujbnam)
-2. Click **Authentication** → **URL Configuration** (left sidebar)
-3. Find **Redirect URLs** section
-4. Add these URLs (one per line):
+### STEP 1: Add Redirect URL in Supabase Dashboard
+
+This is the **MOST IMPORTANT** step:
+
+1. Go to your Supabase Dashboard: https://supabase.com/dashboard
+2. Select your project (shnnvfvxltmameujbnam)
+3. Go to **Authentication** → **URL Configuration** (in the left sidebar)
+4. Scroll to **Redirect URLs** section
+5. Add this URL:
    ```
-   seekapp://*
    seekapp://auth/callback
-   exp://192.168.*:8081
-   exp://localhost:8081
    ```
-5. Click **Save**
+6. Click **Save** or **Add URL**
 
-**Step 2: Verify Site URL**
+**⚠️ Without this step, OAuth will NOT work!**
 
-Still in Supabase:
-1. In the same **URL Configuration** page
-2. Find **Site URL** field
-3. Make sure it's set to:
+---
+
+### STEP 2: Verify Google Cloud Console Setup
+
+1. Go to https://console.cloud.google.com
+2. Select your project
+3. Go to **APIs & Services** → **Credentials**
+4. Click on your OAuth 2.0 Client ID (for iOS or Web)
+5. Under **Authorized redirect URIs**, make sure you have:
    ```
-   seekapp://
+   https://shnnvfvxltmameujbnam.supabase.co/auth/v1/callback
    ```
-4. Click **Save**
+   
+   (This is your Supabase callback URL - it should already be there)
 
 ---
 
-## 🧪 Test Again
+## What I Changed in the Code
 
-1. **Restart Expo Dev Server:**
-   ```bash
-   # Stop current server (Ctrl+C)
-   # Then restart
-   npm start
-   ```
+**File: `src/api/auth-service.ts`**
 
-2. **Reload App in Expo Go:**
-   - Shake device
-   - Tap "Reload"
-
-3. **Try Google Sign In:**
-   - Tap "Continue with Google"
-   - Sign in with Google
-   - Should redirect back to app successfully! ✅
-
----
-
-## 🔍 What Changed
-
-### Before (Broken):
-```
-User → Google Sign In → Supabase → localhost:19000 ❌
-                                    ↓
-                                  Can't connect
+### Google OAuth
+Changed from:
+```typescript
+const redirectUrl = Linking.createURL("auth/callback");
 ```
 
-### After (Fixed):
+To:
+```typescript
+const redirectUrl = "seekapp://auth/callback";
 ```
-User → Google Sign In → Supabase → seekapp://auth/callback ✅
-                                    ↓
-                                  App opens!
+
+### Facebook OAuth (same fix)
+Changed from:
+```typescript
+const redirectUrl = Linking.createURL("/");
+```
+
+To:
+```typescript
+const redirectUrl = "seekapp://auth/callback";
 ```
 
 ---
 
-## 🐛 If Still Not Working
+## How OAuth Flow Works
 
-### Check 1: App Scheme
-Verify `app.json` has correct scheme:
-```json
-{
-  "expo": {
-    "scheme": "seekapp"
-  }
-}
 ```
-
-### Check 2: Supabase Redirect URLs
-Must include:
-- `seekapp://*`
-- `exp://192.168.*:8081` (for Expo Go)
-- `exp://localhost:8081` (for Expo Go)
-
-### Check 3: Google Console
-Make sure Google OAuth redirect URI is still:
-```
-https://shnnvfvxltmameujbnam.supabase.co/auth/v1/callback
-```
-
-### Check 4: Clear Expo Cache
-```bash
-npx expo start -c
+1. User clicks "Sign in with Google"
+      ↓
+2. Safari opens Google login page
+      ↓
+3. User authenticates with Google
+      ↓
+4. Google redirects to: https://shnnvfvxltmameujbnam.supabase.co/auth/v1/callback
+      ↓
+5. Supabase processes authentication
+      ↓
+6. Supabase redirects to: seekapp://auth/callback
+      ↓
+7. iOS opens your app with the deep link
+      ↓
+8. App extracts tokens and logs user in! ✅
 ```
 
 ---
 
-## ✅ Summary
+## Testing Steps
 
-**What I Fixed:**
-- ✅ Changed redirect URL from `"/"` to `"auth/callback"`
-- ✅ Added better error handling
-- ✅ Added console logs for debugging
-- ✅ Parse tokens from both hash (#) and query (?) parameters
-
-**What You Need to Do:**
-1. Update Supabase Redirect URLs (add `seekapp://*`)
-2. Verify Site URL is `seekapp://`
-3. Restart Expo server
-4. Test Google Sign In again
+1. ✅ **Add redirect URL in Supabase** (step 1 above - CRITICAL!)
+2. **Restart your app completely** (kill and reopen)
+3. Click "Sign in with Google"
+4. You'll see: "Continue to: shnnvfvxltmameujbnam.supabase.co" ← **This is CORRECT!**
+5. Click Continue
+6. Sign in with Google
+7. App should automatically open and log you in! 🎉
 
 ---
 
-**After these changes, Google OAuth should work perfectly!** 🎉
+## Important Notes
+
+### "Continue to supabase.co" is NORMAL ✅
+Don't worry about seeing the Supabase URL in the browser prompt. This is the expected OAuth flow:
+- Google → Supabase (processes auth) → Your App
+
+### Why it wasn't working before:
+- The redirect URL `seekapp://auth/callback` wasn't registered in Supabase
+- Supabase didn't know where to send users after authentication
+- It defaulted to localhost, which doesn't work on physical devices
+
+---
+
+## Troubleshooting
+
+### ❌ "Invalid redirect URL" error
+**Problem:** You haven't added `seekapp://auth/callback` to Supabase
+**Fix:** Go back to Step 1 and add the redirect URL
+
+### ❌ Gets stuck on Google screen
+**Problem:** Google Cloud Console doesn't have the Supabase callback
+**Fix:** Add `https://shnnvfvxltmameujbnam.supabase.co/auth/v1/callback` to Google Console
+
+### ❌ Shows localhost error
+**Problem:** Old code still cached
+**Fix:** 
+- Kill the app completely
+- Restart Metro bundler
+- Reopen app
+
+### ✅ Auth works but no profile in database
+**Problem:** Database trigger not installed
+**Fix:** Run `supabase-setup-fixed.sql` script
+
+---
+
+## Complete Checklist
+
+- [ ] Added `seekapp://auth/callback` to Supabase → Authentication → URL Configuration
+- [ ] Clicked Save in Supabase
+- [ ] Verified Google Cloud Console has Supabase callback URL
+- [ ] Killed and restarted the app
+- [ ] Tested Google sign-in
+- [ ] User appears in both auth.users AND public.users tables
+
+---
+
+## Why This Message Appears
+
+When you click "Continue with Google", Safari shows:
+> "Continue to: shnnvfvxltmameujbnam.supabase.co"
+
+**This is iOS's security feature** - it's telling you where the authentication will happen. This is:
+- ✅ Expected behavior
+- ✅ Secure
+- ✅ Required for OAuth to work
+
+After clicking "Continue", Google handles the auth, then redirects back to your app via the deep link.
+
+---
+
+After completing Step 1 (adding the redirect URL in Supabase), everything should work! 🚀
+

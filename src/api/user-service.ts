@@ -165,3 +165,77 @@ export const updateStreakData = async (streakData: {
     return false;
   }
 };
+
+/**
+ * Fetch user login dates from Supabase
+ */
+export const fetchLoginDates = async (): Promise<string[]> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      console.error("No authenticated user");
+      return [];
+    }
+
+    const { data, error } = await supabase
+      .from("login_dates")
+      .select("login_date")
+      .eq("user_id", user.id)
+      .order("login_date", { ascending: true });
+
+    if (error) {
+      console.error("Error fetching login dates:", error);
+      return [];
+    }
+
+    return data?.map(row => row.login_date) || [];
+  } catch (error) {
+    console.error("Error in fetchLoginDates:", error);
+    return [];
+  }
+};
+
+/**
+ * Add a login date to Supabase
+ */
+export const addLoginDate = async (date: string): Promise<boolean> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      console.error("No authenticated user");
+      return false;
+    }
+
+    // Check if the date already exists
+    const { data: existing } = await supabase
+      .from("login_dates")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("login_date", date)
+      .single();
+
+    if (existing) {
+      // Date already exists, no need to insert
+      return true;
+    }
+
+    const { error } = await supabase
+      .from("login_dates")
+      .insert({
+        user_id: user.id,
+        login_date: date,
+      });
+
+    if (error) {
+      console.error("Error adding login date:", error);
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error("Error in addLoginDate:", error);
+    return false;
+  }
+};

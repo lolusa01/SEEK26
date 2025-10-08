@@ -10,6 +10,8 @@ import {
   ActivityIndicator,
   Keyboard,
   Alert,
+  Image,
+  Modal,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -30,6 +32,10 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordLoading, setPasswordLoading] = useState(false);
 
   useEffect(() => {
     // Get user email from Supabase
@@ -94,30 +100,45 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
   };
 
   const handleChangePassword = () => {
-    Alert.alert(
-      "Change Password",
-      `We will send a password reset email to ${email}. Continue?`,
-      [
-        {
-          text: "Cancel",
-          style: "cancel",
-        },
-        {
-          text: "Send Email",
-          onPress: async () => {
-            const { error } = await supabase.auth.resetPasswordForEmail(email);
-            if (error) {
-              Alert.alert("Error", error.message);
-            } else {
-              Alert.alert(
-                "Email Sent",
-                "Check your email for password reset instructions."
-              );
-            }
-          },
-        },
-      ]
-    );
+    setShowPasswordModal(true);
+  };
+
+  const handlePasswordSubmit = async () => {
+    if (!newPassword || !confirmPassword) {
+      Alert.alert("Error", "Please fill in both password fields");
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      Alert.alert("Error", "Password must be at least 6 characters long");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      Alert.alert("Error", "Passwords do not match");
+      return;
+    }
+
+    setPasswordLoading(true);
+
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (error) {
+        Alert.alert("Error", error.message);
+      } else {
+        setShowPasswordModal(false);
+        setNewPassword("");
+        setConfirmPassword("");
+        Alert.alert("Success", "Your password has been updated successfully!");
+      }
+    } catch (error: any) {
+      Alert.alert("Error", error.message || "Failed to update password");
+    } finally {
+      setPasswordLoading(false);
+    }
   };
 
   const handleChangeProfilePhoto = async () => {
@@ -141,12 +162,19 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
     });
 
     if (!result.canceled && result.assets[0]) {
-      // TODO: Implement image upload to Supabase Storage
-      // For now, just show a coming soon message
-      Alert.alert(
-        "Coming Soon",
-        "Profile photo upload will be available in a future update. For now, your profile will use the default avatar."
-      );
+      setSaving(true);
+      const imageUri = result.assets[0].uri;
+      
+      try {
+        // Update profile image using Zustand store (which syncs with Supabase)
+        await setUser({ profileImage: imageUri });
+        
+        Alert.alert("Success", "Profile photo updated successfully!");
+      } catch (error) {
+        Alert.alert("Error", "Failed to update profile photo. Please try again.");
+      } finally {
+        setSaving(false);
+      }
     }
   };
 
@@ -225,8 +253,15 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
           {/* Profile Photo Section */}
           <View className="items-center py-8">
             <View className="relative">
-              <View className="w-24 h-24 rounded-full bg-gray-700 items-center justify-center">
-                <Ionicons name="person" size={48} color="#D1FF43" />
+              <View className="w-24 h-24 rounded-full bg-gray-700 items-center justify-center overflow-hidden">
+                {user.profileImage ? (
+                  <Image 
+                    source={{ uri: user.profileImage }} 
+                    style={{ width: 96, height: 96, borderRadius: 48 }}
+                  />
+                ) : (
+                  <Ionicons name="person" size={48} color="#D1FF43" />
+                )}
               </View>
               <Pressable
                 onPress={handleChangeProfilePhoto}
@@ -353,6 +388,174 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
           </View>
         )}
       </KeyboardAvoidingView>
+
+      {/* Password Change Modal */}
+      <Modal
+        visible={showPasswordModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowPasswordModal(false)}
+      >
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: "rgba(0, 0, 0, 0.8)",
+            justifyContent: "center",
+            alignItems: "center",
+            padding: 20,
+          }}
+        >
+          <View
+            style={{
+              backgroundColor: "#1a1a1a",
+              borderRadius: 20,
+              padding: 24,
+              width: "100%",
+              maxWidth: 400,
+            }}
+          >
+            <Text
+              style={{
+                color: "#ffffff",
+                fontSize: 24,
+                fontWeight: "bold",
+                marginBottom: 20,
+                textAlign: "center",
+              }}
+            >
+              Change Password
+            </Text>
+
+            <Text
+              style={{
+                color: "#9ca3af",
+                fontSize: 14,
+                marginBottom: 20,
+                textAlign: "center",
+              }}
+            >
+              Enter your new password below. Password must be at least 6 characters long.
+            </Text>
+
+            <View style={{ marginBottom: 16 }}>
+              <Text
+                style={{
+                  color: "#9ca3af",
+                  fontSize: 14,
+                  marginBottom: 8,
+                  fontWeight: "500",
+                }}
+              >
+                New Password
+              </Text>
+              <View
+                style={{
+                  backgroundColor: "#2a2a2a",
+                  borderRadius: 12,
+                  borderWidth: 1,
+                  borderColor: "#3a3a3a",
+                }}
+              >
+                <TextInput
+                  style={{
+                    color: "#ffffff",
+                    paddingHorizontal: 16,
+                    paddingVertical: 16,
+                    fontSize: 16,
+                  }}
+                  placeholder="Enter new password"
+                  placeholderTextColor="#6b7280"
+                  secureTextEntry
+                  value={newPassword}
+                  onChangeText={setNewPassword}
+                  editable={!passwordLoading}
+                  autoCapitalize="none"
+                />
+              </View>
+            </View>
+
+            <View style={{ marginBottom: 24 }}>
+              <Text
+                style={{
+                  color: "#9ca3af",
+                  fontSize: 14,
+                  marginBottom: 8,
+                  fontWeight: "500",
+                }}
+              >
+                Confirm Password
+              </Text>
+              <View
+                style={{
+                  backgroundColor: "#2a2a2a",
+                  borderRadius: 12,
+                  borderWidth: 1,
+                  borderColor: "#3a3a3a",
+                }}
+              >
+                <TextInput
+                  style={{
+                    color: "#ffffff",
+                    paddingHorizontal: 16,
+                    paddingVertical: 16,
+                    fontSize: 16,
+                  }}
+                  placeholder="Confirm new password"
+                  placeholderTextColor="#6b7280"
+                  secureTextEntry
+                  value={confirmPassword}
+                  onChangeText={setConfirmPassword}
+                  editable={!passwordLoading}
+                  autoCapitalize="none"
+                />
+              </View>
+            </View>
+
+            <View style={{ flexDirection: "row", gap: 12 }}>
+              <Pressable
+                onPress={() => {
+                  setShowPasswordModal(false);
+                  setNewPassword("");
+                  setConfirmPassword("");
+                }}
+                disabled={passwordLoading}
+                style={{
+                  flex: 1,
+                  backgroundColor: "#2a2a2a",
+                  borderRadius: 12,
+                  paddingVertical: 16,
+                  alignItems: "center",
+                }}
+              >
+                <Text style={{ color: "#ffffff", fontSize: 16, fontWeight: "600" }}>
+                  Cancel
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={handlePasswordSubmit}
+                disabled={passwordLoading}
+                style={{
+                  flex: 1,
+                  backgroundColor: "#D1FF43",
+                  borderRadius: 12,
+                  paddingVertical: 16,
+                  alignItems: "center",
+                  opacity: passwordLoading ? 0.6 : 1,
+                }}
+              >
+                {passwordLoading ? (
+                  <ActivityIndicator color="#000000" />
+                ) : (
+                  <Text style={{ color: "#000000", fontSize: 16, fontWeight: "bold" }}>
+                    Update
+                  </Text>
+                )}
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }

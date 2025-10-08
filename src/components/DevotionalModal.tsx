@@ -37,8 +37,6 @@ export default function DevotionalModal({
   const [currentPage, setCurrentPage] = useState(0);
   const translateX = useSharedValue(0);
 
-  if (!devotional) return null;
-
   const handleNext = () => {
     if (currentPage < 2) {
       setCurrentPage(currentPage + 1);
@@ -123,6 +121,8 @@ export default function DevotionalModal({
   };
 
   const renderPage = () => {
+    if (!devotional) return null;
+    
     const { verse, reference } = parseScripture(devotional.scripture);
 
     switch (currentPage) {
@@ -217,6 +217,11 @@ export default function DevotionalModal({
         return null;
     }
   };
+
+  // Don't render the modal if there's no devotional data
+  if (!devotional) {
+    return null;
+  }
 
   return (
     <Modal

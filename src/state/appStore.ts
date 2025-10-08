@@ -295,6 +295,9 @@ export const useAppStore = create<AppState>()(
         // Load streak data from Supabase
         const streakData = await UserService.fetchStreakData();
         
+        // Load login dates from Supabase
+        const loginDates = await UserService.fetchLoginDates();
+        
         // Load journal entries from Supabase
         const journalEntries = await JournalService.fetchJournalEntries();
         
@@ -311,6 +314,7 @@ export const useAppStore = create<AppState>()(
           currentStreak: streakData?.currentStreak || 0,
           longestStreak: streakData?.longestStreak || 0,
           lastLoginDate: streakData?.lastLoginDate || new Date().toISOString().split("T")[0],
+          loginDates,
           journalEntries,
           savedResources,
         });
@@ -339,12 +343,15 @@ export const useAppStore = create<AppState>()(
           
           const newLongestStreak = Math.max(state.longestStreak, newStreak);
           
-          // Update in Supabase
+          // Update streak data in Supabase
           await UserService.updateStreakData({
             currentStreak: newStreak,
             longestStreak: newLongestStreak,
             lastLoginDate: today,
           });
+          
+          // Add today's login date to Supabase
+          await UserService.addLoginDate(today);
           
           // Update local state
           set({

@@ -43,6 +43,8 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
     if (authError) {
       setError(authError.message);
     } else if (data) {
+      // Auth state change will handle navigation automatically
+      // onLoginSuccess is optional for manual handling
       onLoginSuccess?.();
     }
   };
@@ -53,13 +55,15 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
 
     const { data, error: authError } = await signInWithGoogle();
 
-    setLoading(false);
-
+    // Keep loading state active while auth state propagates
+    // Don't set loading to false immediately - let the auth listener handle it
+    
     if (authError) {
+      setLoading(false);
       setError(authError.message);
-    } else if (data) {
-      onLoginSuccess?.();
     }
+    // If successful, the onAuthStateChange listener in AppNavigator will handle navigation
+    // We keep loading=true to show the spinner while the app transitions
   };
 
   return (

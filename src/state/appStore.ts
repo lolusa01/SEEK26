@@ -289,35 +289,105 @@ export const useAppStore = create<AppState>()(
       },
       
       loadUserData: async () => {
-        // Load user profile from Supabase
-        const userProfile = await UserService.fetchUserProfile();
-        
-        // Load streak data from Supabase
-        const streakData = await UserService.fetchStreakData();
-        
-        // Load login dates from Supabase
-        const loginDates = await UserService.fetchLoginDates();
-        
-        // Load journal entries from Supabase
-        const journalEntries = await JournalService.fetchJournalEntries();
-        
-        // Load saved resources from Supabase
-        const savedResources = await ResourcesService.fetchSavedResources();
-        
-        // Update local state with fetched data
-        set({
-          user: {
-            firstName: userProfile?.firstName || "",
-            lastName: userProfile?.lastName || "",
-            profileImage: userProfile?.profileImageUrl,
-          },
-          currentStreak: streakData?.currentStreak || 0,
-          longestStreak: streakData?.longestStreak || 0,
-          lastLoginDate: streakData?.lastLoginDate || new Date().toISOString().split("T")[0],
-          loginDates,
-          journalEntries,
-          savedResources,
-        });
+        try {
+          console.log("Loading user data from Supabase...");
+          
+          // For new OAuth users, wait briefly for database trigger to complete
+          await new Promise(resolve => setTimeout(resolve, 500));
+          
+          // Load user profile from Supabase
+          const userProfile = await UserService.fetchUserProfile();
+          console.log("User profile loaded:", !!userProfile);
+          
+          //  If profile doesn't exist yet, wait a bit longer and retry
+          if (!userProfile) {
+            console.log("Profile not found, waiting for trigger...");
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            const retryProfile = await UserService.fetchUserProfile();
+            
+            if (!retryProfile) {
+              console.error("Profile still not found after retry");
+              // Set minimal default data so app doesn't hang
+              set({
+                user: { firstName: "Friend", lastName: "" },
+                currentStreak: 0,
+                longestStreak: 0,
+                lastLoginDate: new Date().toISOString().split("T")[0],
+                loginDates: [],
+                journalEntries: [],
+                savedResources: [],
+              });
+              return;
+            }
+            
+            // Continue with retry profile
+            const streakData = await UserService.fetchStreakData();
+            const loginDates = await UserService.fetchLoginDates();
+            const journalEntries = await JournalService.fetchJournalEntries();
+            const savedResources = await ResourcesService.fetchSavedResources();
+            
+            set({
+              user: {
+                firstName: retryProfile.firstName || "Friend",
+                lastName: retryProfile.lastName || "",
+                profileImage: retryProfile.profileImageUrl,
+              },
+              currentStreak: streakData?.currentStreak || 0,
+              longestStreak: streakData?.longestStreak || 0,
+              lastLoginDate: streakData?.lastLoginDate || new Date().toISOString().split("T")[0],
+              loginDates,
+              journalEntries,
+              savedResources,
+            });
+            console.log("User data loaded successfully after retry");
+            return;
+          }
+          
+          // Load streak data from Supabase
+          const streakData = await UserService.fetchStreakData();
+          console.log("Streak data loaded:", !!streakData);
+          
+          // Load login dates from Supabase
+          const loginDates = await UserService.fetchLoginDates();
+          console.log("Login dates loaded:", loginDates.length);
+          
+          // Load journal entries from Supabase
+          const journalEntries = await JournalService.fetchJournalEntries();
+          console.log("Journal entries loaded:", journalEntries.length);
+          
+          // Load saved resources from Supabase
+          const savedResources = await ResourcesService.fetchSavedResources();
+          console.log("Saved resources loaded:", savedResources.length);
+          
+          // Update local state with fetched data
+          set({
+            user: {
+              firstName: userProfile.firstName || "Friend",
+              lastName: userProfile.lastName || "",
+              profileImage: userProfile.profileImageUrl,
+            },
+            currentStreak: streakData?.currentStreak || 0,
+            longestStreak: streakData?.longestStreak || 0,
+            lastLoginDate: streakData?.lastLoginDate || new Date().toISOString().split("T")[0],
+            loginDates,
+            journalEntries,
+            savedResources,
+          });
+          
+          console.log("User data loaded successfully");
+        } catch (error) {
+          console.error("Error loading user data:", error);
+          // Set default values on error so the app doesn't hang
+          set({
+            user: { firstName: "Friend", lastName: "" },
+            currentStreak: 0,
+            longestStreak: 0,
+            lastLoginDate: new Date().toISOString().split("T")[0],
+            loginDates: [],
+            journalEntries: [],
+            savedResources: [],
+          });
+        }
       },
       
       updateLoginStreak: async () => {

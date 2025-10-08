@@ -212,7 +212,7 @@ export default function AppNavigator() {
   const [showLoadingScreen, setShowLoadingScreen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [hasCheckedToday, setHasCheckedToday] = useState(false);
-  const { currentStreak, lastLoginDate, updateLoginStreak } = useAppStore();
+  const { currentStreak, lastLoginDate, updateLoginStreak, loadUserData } = useAppStore();
 
   // Handle deep links for OAuth callbacks
   useEffect(() => {
@@ -258,6 +258,11 @@ export default function AppNavigator() {
     const checkAuth = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       setIsAuthenticated(!!session);
+      
+      // Load user data from Supabase if authenticated
+      if (session) {
+        await loadUserData();
+      }
     };
 
     checkAuth();
@@ -266,13 +271,18 @@ export default function AppNavigator() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         setIsAuthenticated(!!session);
+        
+        // Load user data when user logs in
+        if (session && _event === "SIGNED_IN") {
+          await loadUserData();
+        }
       }
     );
 
     return () => {
       subscription.unsubscribe();
     };
-  }, []);
+  }, [loadUserData]);
 
   useEffect(() => {
     if (isAuthenticated && !hasCheckedToday) {

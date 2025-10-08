@@ -1,0 +1,146 @@
+import { supabase } from "./supabase";
+import { SavedResource } from "../state/appStore";
+
+/**
+ * Fetch all saved resources for the current user
+ */
+export const fetchSavedResources = async (): Promise<SavedResource[]> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      console.error("No authenticated user");
+      return [];
+    }
+
+    const { data, error } = await supabase
+      .from("saved_resources")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("saved_at", { ascending: false });
+
+    if (error) {
+      console.error("Error fetching saved resources:", error);
+      return [];
+    }
+
+    // Transform database format to app format
+    return (data || []).map((resource) => ({
+      id: resource.id,
+      title: resource.title,
+      category: resource.category as "Guide" | "Article" | "Media" | "Recipe",
+      description: resource.description,
+      imageUrl: resource.image_url,
+      savedAt: resource.saved_at,
+    }));
+  } catch (error) {
+    console.error("Error in fetchSavedResources:", error);
+    return [];
+  }
+};
+
+/**
+ * Save a new resource
+ */
+export const saveResource = async (
+  resource: SavedResource
+): Promise<boolean> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      console.error("No authenticated user");
+      return false;
+    }
+
+    const { error } = await supabase
+      .from("saved_resources")
+      .insert({
+        id: resource.id,
+        user_id: user.id,
+        title: resource.title,
+        category: resource.category,
+        description: resource.description,
+        image_url: resource.imageUrl,
+      });
+
+    if (error) {
+      // Check if it's a duplicate error (resource already saved)
+      if (error.code === "23505") {
+        console.log("Resource already saved");
+        return true;
+      }
+      console.error("Error saving resource:", error);
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error("Error in saveResource:", error);
+    return false;
+  }
+};
+
+/**
+ * Remove a saved resource
+ */
+export const unsaveResource = async (resourceId: string): Promise<boolean> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      console.error("No authenticated user");
+      return false;
+    }
+
+    const { error } = await supabase
+      .from("saved_resources")
+      .delete()
+      .eq("id", resourceId)
+      .eq("user_id", user.id);
+
+    if (error) {
+      console.error("Error unsaving resource:", error);
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error("Error in unsaveResource:", error);
+    return false;
+  }
+};
+
+/**
+ * Check if a resource is saved
+ */
+export const isResourceSaved = async (resourceId: string): Promise<boolean> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      return false;
+    }
+
+    const { data, error } = await supabase
+      .from("saved_resources")
+      .select("id")
+      .eq("id", resourceId)
+      .eq("user_id", user.id)
+      .single();
+
+    if (error) {
+      // Not found is not an error in this case
+      if (error.code === "PGRST116") {
+        return false;
+      }
+      console.error("Error checking saved resource:", error);
+      return false;
+    }
+
+    return !!data;
+  } catch (error) {
+    console.error("Error in isResourceSaved:", error);
+    return false;
+  }
+};

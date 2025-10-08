@@ -1,7 +1,9 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getCurrentFastDay, getCurrentWeek } from "../utils/fastDayCalculations";
+import { getCurrentFastDay } from "../utils/fastDayCalculations";
+import * as JournalService from "../api/journal-service";
+import * as ResourcesService from "../api/resources-service";
 
 export interface FastingItem {
   id: string;
@@ -80,17 +82,18 @@ export interface AppState {
   // Actions
   setUserId: (userId: string | null) => void;
   clearUserData: () => void;
+  loadUserData: () => Promise<void>;
   updateLoginStreak: () => void;
   setUser: (user: Partial<UserProfile>) => void;
   setFastingItems: (items: FastingItem[]) => void;
   setDevotional: (devotional: DevotionalData) => void;
   initializeFast: (startDate: string, duration?: number) => void;
-  addJournalEntry: (entry: JournalEntry) => void;
-  updateJournalEntry: (id: string, content: string, title?: string) => void;
-  deleteJournalEntry: (id: string) => void;
+  addJournalEntry: (entry: Omit<JournalEntry, "id" | "createdAt" | "updatedAt">) => Promise<void>;
+  updateJournalEntry: (id: string, content: string, title?: string) => Promise<void>;
+  deleteJournalEntry: (id: string) => Promise<void>;
   getJournalEntry: (id: string) => JournalEntry | undefined;
-  saveResource: (resource: SavedResource) => void;
-  unsaveResource: (id: string) => void;
+  saveResource: (resource: SavedResource) => Promise<void>;
+  unsaveResource: (id: string) => Promise<void>;
   isResourceSaved: (id: string) => boolean;
 }
 
@@ -284,6 +287,20 @@ export const useAppStore = create<AppState>()(
         });
       },
       
+      loadUserData: async () => {
+        // Load journal entries from Supabase
+        const journalEntries = await JournalService.fetchJournalEntries();
+        
+        // Load saved resources from Supabase
+        const savedResources = await ResourcesService.fetchSavedResources();
+        
+        // Update local state with fetched data
+        set({
+          journalEntries,
+          savedResources,
+        });
+      },
+      
       updateLoginStreak: () => {
         const today = new Date().toISOString().split("T")[0];
         const state = get();
@@ -352,50 +369,88 @@ export const useAppStore = create<AppState>()(
         });
       },
       
-      addJournalEntry: (entry) => {
-        set((state) => ({
-          journalEntries: [...state.journalEntries, entry],
-        }));
-      },
-      
-      updateJournalEntry: (id, content, title) => {
-        set((state) => {
-          const entries = state.journalEntries.filter(e => e.id !== id);
-          const existingEntry = state.journalEntries.find(e => e.id === id);
-          
-          if (existingEntry) {
-            entries.push({
-              ...existingEntry,
-              content,
-              title: title !== undefined ? title : existingEntry.title,
+      addJournalEntry: async (entry) => {
+        // Save to Supabase first
+        const savedEntry = await JournalService.createJournalEntry(entry);
+        
+        if (savedEntry) {
+          // Update local state with the saved entry (includes ID from database)
+          set((state) => ({
+            journalEntries: [...state.journalEntries, savedEntry],
+          }));
+        } else {
+          // Fallback: save locally if Supabase fails (offline mode)
+          set((state) => ({
+            journalEntries: [...state.journalEntries, {
+              ...entry,
+              id: `local-${Date.now()}`,
+              createdAt: new Date().toISOString(),
               updatedAt: new Date().toISOString(),
-            });
-          }
-          
-          return { journalEntries: entries };
-        });
+            }],
+          }));
+        }
       },
       
-      deleteJournalEntry: (id) => {
-        set((state) => ({
-          journalEntries: state.journalEntries.filter(e => e.id !== id),
-        }));
+      updateJournalEntry: async (id, content, title) => {
+        // Update in Supabase first
+        const success = await JournalService.updateJournalEntry(id, content, title);
+        
+        if (success) {
+          // Update local state
+          set((state) => {
+            const entries = state.journalEntries.map(e => 
+              e.id === id 
+                ? {
+                    ...e,
+                    content,
+                    title: title !== undefined ? title : e.title,
+                    updatedAt: new Date().toISOString(),
+                  }
+                : e
+            );
+            return { journalEntries: entries };
+          });
+        }
+      },
+      
+      deleteJournalEntry: async (id) => {
+        // Delete from Supabase first
+        const success = await JournalService.deleteJournalEntry(id);
+        
+        if (success) {
+          // Update local state
+          set((state) => ({
+            journalEntries: state.journalEntries.filter(e => e.id !== id),
+          }));
+        }
       },
       
       getJournalEntry: (id) => {
         return get().journalEntries.find(e => e.id === id);
       },
       
-      saveResource: (resource) => {
-        set((state) => ({
-          savedResources: [...state.savedResources, resource],
-        }));
+      saveResource: async (resource) => {
+        // Save to Supabase first
+        const success = await ResourcesService.saveResource(resource);
+        
+        if (success) {
+          // Update local state
+          set((state) => ({
+            savedResources: [...state.savedResources, resource],
+          }));
+        }
       },
       
-      unsaveResource: (id) => {
-        set((state) => ({
-          savedResources: state.savedResources.filter(r => r.id !== id),
-        }));
+      unsaveResource: async (id) => {
+        // Remove from Supabase first
+        const success = await ResourcesService.unsaveResource(id);
+        
+        if (success) {
+          // Update local state
+          set((state) => ({
+            savedResources: state.savedResources.filter(r => r.id !== id),
+          }));
+        }
       },
       
       isResourceSaved: (id) => {

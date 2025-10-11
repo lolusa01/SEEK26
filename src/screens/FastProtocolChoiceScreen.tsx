@@ -10,7 +10,8 @@ interface FastProtocolChoiceScreenProps {
 }
 
 export default function FastProtocolChoiceScreen({ navigation, route }: FastProtocolChoiceScreenProps) {
-  const { journeyType } = route.params;
+  // Journey type is no longer required - default to 'walker' if not provided
+  const journeyType = route?.params?.journeyType || 'walker';
   const [protocolType, setProtocolType] = useState<'preset' | 'custom' | null>(null);
   const [startDateOption, setStartDateOption] = useState<'seek26' | 'custom' | null>(null);
   const [customDate, setCustomDate] = useState(new Date());

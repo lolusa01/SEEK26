@@ -39,8 +39,8 @@ export default function FastAreaSelectionScreen({ navigation, route }: FastAreaS
         areas: selectedAreas,
       });
     } else {
-      // Show intensity selection for custom
-      navigation.navigate('FastIntensitySelection', {
+      // Go directly to custom fast setup where users can select individual items
+      navigation.navigate('CustomFastSetup', {
         journeyType,
         startDate,
         areas: selectedAreas,

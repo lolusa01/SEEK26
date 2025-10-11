@@ -6,6 +6,7 @@ import { useAppStore, FastingItem } from '../state/appStore';
 
 interface CustomFastSetupScreenProps {
   navigation: any;
+  route?: any;
 }
 
 // Available items to choose from in each category
@@ -41,13 +42,25 @@ const availableFastingItems = {
   ],
 };
 
-export default function CustomFastSetupScreen({ navigation }: CustomFastSetupScreenProps) {
+export default function CustomFastSetupScreen({ navigation, route }: CustomFastSetupScreenProps) {
   const { initializeFast, setCustomFastItems, fastConfig, fastingItems, fastStartDate } = useAppStore();
+  
+  // Get route params if coming from setup flow
+  const routeParams = route?.params || {};
+  const journeyTypeFromRoute = routeParams.journeyType;
+  const startDateFromRoute = routeParams.startDate;
+  const selectedAreasFromRoute = routeParams.areas || ['food', 'financial', 'focus'];
+  
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [showErrorModal, setShowErrorModal] = useState(false);
   
   // Check if this is edit mode
   const isEditMode = fastConfig?.hasCompletedSetup && fastConfig?.journeyType === 'custom';
+  
+  // Determine which categories to show based on selected areas
+  const showFood = selectedAreasFromRoute.includes('food');
+  const showFinancial = selectedAreasFromRoute.includes('financial');
+  const showFocus = selectedAreasFromRoute.includes('focus');
   
   // Pre-select existing items if in edit mode
   useEffect(() => {
@@ -89,13 +102,20 @@ export default function CustomFastSetupScreen({ navigation }: CustomFastSetupScr
     });
 
     // Initialize or update fast with custom journey type
-    const startDate = isEditMode ? fastStartDate : new Date().toISOString().split('T')[0];
-    initializeFast(startDate, 30, 'custom');
+    const startDate = startDateFromRoute || (isEditMode ? fastStartDate : new Date().toISOString().split('T')[0]);
+    const journeyType = journeyTypeFromRoute || 'custom';
+    
+    initializeFast(startDate, 30, journeyType, selectedAreasFromRoute, false);
     
     // Set the custom items
     setCustomFastItems(customFastingItems);
     
-    navigation.goBack();
+    // If coming from setup flow, navigate to home, otherwise go back
+    if (startDateFromRoute) {
+      navigation.navigate('Home');
+    } else {
+      navigation.goBack();
+    }
   };
 
   const getCategoryCount = (category: keyof typeof availableFastingItems) => {
@@ -143,169 +163,175 @@ export default function CustomFastSetupScreen({ navigation }: CustomFastSetupScr
         </View>
 
         {/* Food Section */}
-        <View className="px-6 mb-6">
-          <View className="flex-row items-center justify-between mb-3">
-            <View className="flex-row items-center">
-              <View 
-                className="w-10 h-10 rounded-full items-center justify-center mr-3"
-                style={{ backgroundColor: `${categoryColors.Food}30` }}
-              >
-                <Ionicons name="nutrition" size={20} color={categoryColors.Food} />
-              </View>
-              <Text className="text-white text-xl font-bold">Food</Text>
-            </View>
-            {getCategoryCount('Food') > 0 && (
-              <View 
-                className="px-3 py-1 rounded-full"
-                style={{ backgroundColor: `${categoryColors.Food}30` }}
-              >
-                <Text className="text-xs font-bold" style={{ color: categoryColors.Food }}>
-                  {getCategoryCount('Food')} selected
-                </Text>
-              </View>
-            )}
-          </View>
-          
-          <View className="space-y-2">
-            {availableFastingItems.Food.map(item => (
-              <Pressable
-                key={item.id}
-                onPress={() => toggleItem(item.id)}
-                className="flex-row items-center bg-gray-900 rounded-xl p-4 border-2"
-                style={{
-                  borderColor: selectedItems.includes(item.id) ? categoryColors.Food : '#374151',
-                  backgroundColor: selectedItems.includes(item.id) ? `${categoryColors.Food}15` : '#1f2937',
-                }}
-              >
+        {showFood && (
+          <View className="px-6 mb-6">
+            <View className="flex-row items-center justify-between mb-3">
+              <View className="flex-row items-center">
                 <View 
                   className="w-10 h-10 rounded-full items-center justify-center mr-3"
-                  style={{ backgroundColor: `${categoryColors.Food}20` }}
+                  style={{ backgroundColor: `${categoryColors.Food}30` }}
                 >
-                  <Ionicons name={item.icon as any} size={20} color={categoryColors.Food} />
+                  <Ionicons name="nutrition" size={20} color={categoryColors.Food} />
                 </View>
-                <Text className="text-white flex-1 font-medium">{item.name}</Text>
+                <Text className="text-white text-xl font-bold">Food</Text>
+              </View>
+              {getCategoryCount('Food') > 0 && (
                 <View 
-                  className="w-6 h-6 rounded-full border-2 items-center justify-center"
-                  style={{ borderColor: selectedItems.includes(item.id) ? categoryColors.Food : '#6B7280' }}
+                  className="px-3 py-1 rounded-full"
+                  style={{ backgroundColor: `${categoryColors.Food}30` }}
                 >
-                  {selectedItems.includes(item.id) && (
-                    <View className="w-3 h-3 rounded-full" style={{ backgroundColor: categoryColors.Food }} />
-                  )}
+                  <Text className="text-xs font-bold" style={{ color: categoryColors.Food }}>
+                    {getCategoryCount('Food')} selected
+                  </Text>
                 </View>
-              </Pressable>
-            ))}
+              )}
+            </View>
+            
+            <View className="space-y-2">
+              {availableFastingItems.Food.map(item => (
+                <Pressable
+                  key={item.id}
+                  onPress={() => toggleItem(item.id)}
+                  className="flex-row items-center bg-gray-900 rounded-xl p-4 mb-2 border-2"
+                  style={{
+                    borderColor: selectedItems.includes(item.id) ? categoryColors.Food : '#374151',
+                    backgroundColor: selectedItems.includes(item.id) ? `${categoryColors.Food}15` : '#1f2937',
+                  }}
+                >
+                  <View 
+                    className="w-10 h-10 rounded-full items-center justify-center mr-3"
+                    style={{ backgroundColor: `${categoryColors.Food}20` }}
+                  >
+                    <Ionicons name={item.icon as any} size={20} color={categoryColors.Food} />
+                  </View>
+                  <Text className="text-white flex-1 font-medium">{item.name}</Text>
+                  <View 
+                    className="w-6 h-6 rounded-full border-2 items-center justify-center"
+                    style={{ borderColor: selectedItems.includes(item.id) ? categoryColors.Food : '#6B7280' }}
+                  >
+                    {selectedItems.includes(item.id) && (
+                      <View className="w-3 h-3 rounded-full" style={{ backgroundColor: categoryColors.Food }} />
+                    )}
+                  </View>
+                </Pressable>
+              ))}
+            </View>
           </View>
-        </View>
+        )}
 
         {/* Finances Section */}
-        <View className="px-6 mb-6">
-          <View className="flex-row items-center justify-between mb-3">
-            <View className="flex-row items-center">
-              <View 
-                className="w-10 h-10 rounded-full items-center justify-center mr-3"
-                style={{ backgroundColor: `${categoryColors.Finances}30` }}
-              >
-                <Ionicons name="cash" size={20} color={categoryColors.Finances} />
-              </View>
-              <Text className="text-white text-xl font-bold">Finances</Text>
-            </View>
-            {getCategoryCount('Finances') > 0 && (
-              <View 
-                className="px-3 py-1 rounded-full"
-                style={{ backgroundColor: `${categoryColors.Finances}30` }}
-              >
-                <Text className="text-xs font-bold" style={{ color: categoryColors.Finances }}>
-                  {getCategoryCount('Finances')} selected
-                </Text>
-              </View>
-            )}
-          </View>
-          
-          <View className="space-y-2">
-            {availableFastingItems.Finances.map(item => (
-              <Pressable
-                key={item.id}
-                onPress={() => toggleItem(item.id)}
-                className="flex-row items-center bg-gray-900 rounded-xl p-4 border-2"
-                style={{
-                  borderColor: selectedItems.includes(item.id) ? categoryColors.Finances : '#374151',
-                  backgroundColor: selectedItems.includes(item.id) ? `${categoryColors.Finances}15` : '#1f2937',
-                }}
-              >
+        {showFinancial && (
+          <View className="px-6 mb-6">
+            <View className="flex-row items-center justify-between mb-3">
+              <View className="flex-row items-center">
                 <View 
                   className="w-10 h-10 rounded-full items-center justify-center mr-3"
-                  style={{ backgroundColor: `${categoryColors.Finances}20` }}
+                  style={{ backgroundColor: `${categoryColors.Finances}30` }}
                 >
-                  <Ionicons name={item.icon as any} size={20} color={categoryColors.Finances} />
+                  <Ionicons name="cash" size={20} color={categoryColors.Finances} />
                 </View>
-                <Text className="text-white flex-1 font-medium">{item.name}</Text>
+                <Text className="text-white text-xl font-bold">Finances</Text>
+              </View>
+              {getCategoryCount('Finances') > 0 && (
                 <View 
-                  className="w-6 h-6 rounded-full border-2 items-center justify-center"
-                  style={{ borderColor: selectedItems.includes(item.id) ? categoryColors.Finances : '#6B7280' }}
+                  className="px-3 py-1 rounded-full"
+                  style={{ backgroundColor: `${categoryColors.Finances}30` }}
                 >
-                  {selectedItems.includes(item.id) && (
-                    <View className="w-3 h-3 rounded-full" style={{ backgroundColor: categoryColors.Finances }} />
-                  )}
+                  <Text className="text-xs font-bold" style={{ color: categoryColors.Finances }}>
+                    {getCategoryCount('Finances')} selected
+                  </Text>
                 </View>
-              </Pressable>
-            ))}
+              )}
+            </View>
+            
+            <View className="space-y-2">
+              {availableFastingItems.Finances.map(item => (
+                <Pressable
+                  key={item.id}
+                  onPress={() => toggleItem(item.id)}
+                  className="flex-row items-center bg-gray-900 rounded-xl p-4 mb-2 border-2"
+                  style={{
+                    borderColor: selectedItems.includes(item.id) ? categoryColors.Finances : '#374151',
+                    backgroundColor: selectedItems.includes(item.id) ? `${categoryColors.Finances}15` : '#1f2937',
+                  }}
+                >
+                  <View 
+                    className="w-10 h-10 rounded-full items-center justify-center mr-3"
+                    style={{ backgroundColor: `${categoryColors.Finances}20` }}
+                  >
+                    <Ionicons name={item.icon as any} size={20} color={categoryColors.Finances} />
+                  </View>
+                  <Text className="text-white flex-1 font-medium">{item.name}</Text>
+                  <View 
+                    className="w-6 h-6 rounded-full border-2 items-center justify-center"
+                    style={{ borderColor: selectedItems.includes(item.id) ? categoryColors.Finances : '#6B7280' }}
+                  >
+                    {selectedItems.includes(item.id) && (
+                      <View className="w-3 h-3 rounded-full" style={{ backgroundColor: categoryColors.Finances }} />
+                    )}
+                  </View>
+                </Pressable>
+              ))}
+            </View>
           </View>
-        </View>
+        )}
 
         {/* Focus Section */}
-        <View className="px-6 mb-6">
-          <View className="flex-row items-center justify-between mb-3">
-            <View className="flex-row items-center">
-              <View 
-                className="w-10 h-10 rounded-full items-center justify-center mr-3"
-                style={{ backgroundColor: `${categoryColors.Focus}30` }}
-              >
-                <Ionicons name="eye" size={20} color={categoryColors.Focus} />
-              </View>
-              <Text className="text-white text-xl font-bold">Focus</Text>
-            </View>
-            {getCategoryCount('Focus') > 0 && (
-              <View 
-                className="px-3 py-1 rounded-full"
-                style={{ backgroundColor: `${categoryColors.Focus}30` }}
-              >
-                <Text className="text-xs font-bold" style={{ color: categoryColors.Focus }}>
-                  {getCategoryCount('Focus')} selected
-                </Text>
-              </View>
-            )}
-          </View>
-          
-          <View className="space-y-2">
-            {availableFastingItems.Focus.map(item => (
-              <Pressable
-                key={item.id}
-                onPress={() => toggleItem(item.id)}
-                className="flex-row items-center bg-gray-900 rounded-xl p-4 border-2"
-                style={{
-                  borderColor: selectedItems.includes(item.id) ? categoryColors.Focus : '#374151',
-                  backgroundColor: selectedItems.includes(item.id) ? `${categoryColors.Focus}15` : '#1f2937',
-                }}
-              >
+        {showFocus && (
+          <View className="px-6 mb-6">
+            <View className="flex-row items-center justify-between mb-3">
+              <View className="flex-row items-center">
                 <View 
                   className="w-10 h-10 rounded-full items-center justify-center mr-3"
-                  style={{ backgroundColor: `${categoryColors.Focus}20` }}
+                  style={{ backgroundColor: `${categoryColors.Focus}30` }}
                 >
-                  <Ionicons name={item.icon as any} size={20} color={categoryColors.Focus} />
+                  <Ionicons name="eye" size={20} color={categoryColors.Focus} />
                 </View>
-                <Text className="text-white flex-1 font-medium">{item.name}</Text>
+                <Text className="text-white text-xl font-bold">Focus</Text>
+              </View>
+              {getCategoryCount('Focus') > 0 && (
                 <View 
-                  className="w-6 h-6 rounded-full border-2 items-center justify-center"
-                  style={{ borderColor: selectedItems.includes(item.id) ? categoryColors.Focus : '#6B7280' }}
+                  className="px-3 py-1 rounded-full"
+                  style={{ backgroundColor: `${categoryColors.Focus}30` }}
                 >
-                  {selectedItems.includes(item.id) && (
-                    <View className="w-3 h-3 rounded-full" style={{ backgroundColor: categoryColors.Focus }} />
-                  )}
+                  <Text className="text-xs font-bold" style={{ color: categoryColors.Focus }}>
+                    {getCategoryCount('Focus')} selected
+                  </Text>
                 </View>
-              </Pressable>
-            ))}
+              )}
+            </View>
+            
+            <View className="space-y-2">
+              {availableFastingItems.Focus.map(item => (
+                <Pressable
+                  key={item.id}
+                  onPress={() => toggleItem(item.id)}
+                  className="flex-row items-center bg-gray-900 rounded-xl p-4 mb-2 border-2"
+                  style={{
+                    borderColor: selectedItems.includes(item.id) ? categoryColors.Focus : '#374151',
+                    backgroundColor: selectedItems.includes(item.id) ? `${categoryColors.Focus}15` : '#1f2937',
+                  }}
+                >
+                  <View 
+                    className="w-10 h-10 rounded-full items-center justify-center mr-3"
+                    style={{ backgroundColor: `${categoryColors.Focus}20` }}
+                  >
+                    <Ionicons name={item.icon as any} size={20} color={categoryColors.Focus} />
+                  </View>
+                  <Text className="text-white flex-1 font-medium">{item.name}</Text>
+                  <View 
+                    className="w-6 h-6 rounded-full border-2 items-center justify-center"
+                    style={{ borderColor: selectedItems.includes(item.id) ? categoryColors.Focus : '#6B7280' }}
+                  >
+                    {selectedItems.includes(item.id) && (
+                      <View className="w-3 h-3 rounded-full" style={{ backgroundColor: categoryColors.Focus }} />
+                    )}
+                  </View>
+                </Pressable>
+              ))}
+            </View>
           </View>
-        </View>
+        )}
 
         {/* Info Box */}
         <View className="px-6 mb-6">

@@ -20,6 +20,8 @@ export interface FastingItem {
 export interface FastConfig {
   journeyType: JourneyType | null;
   hasCompletedSetup: boolean;
+  areas?: string[]; // ['food', 'financial', 'focus']
+  isPreset?: boolean; // true for preset protocol, false for custom
   customItems?: FastingItem[];
 }
 
@@ -98,7 +100,7 @@ export interface AppState {
   setUser: (user: Partial<UserProfile>) => Promise<void>;
   setFastingItems: (items: FastingItem[]) => void;
   setDevotional: (devotional: DevotionalData) => void;
-  initializeFast: (startDate: string, duration?: number, journeyType?: JourneyType) => void;
+  initializeFast: (startDate: string, duration?: number, journeyType?: JourneyType, areas?: string[], isPreset?: boolean) => void;
   setCustomFastItems: (items: FastingItem[]) => void;
   addJournalEntry: (entry: Omit<JournalEntry, "id" | "createdAt" | "updatedAt">) => Promise<void>;
   updateJournalEntry: (id: string, content: string, title?: string) => Promise<void>;
@@ -292,6 +294,8 @@ export const useAppStore = create<AppState>()(
       fastConfig: {
         journeyType: null,
         hasCompletedSetup: false,
+        areas: [],
+        isPreset: false,
         customItems: undefined,
       },
       
@@ -323,6 +327,8 @@ export const useAppStore = create<AppState>()(
           fastConfig: {
             journeyType: null,
             hasCompletedSetup: false,
+            areas: [],
+            isPreset: false,
             customItems: undefined,
           },
           fastingItems: [],
@@ -545,7 +551,7 @@ export const useAppStore = create<AppState>()(
         set({ currentDayDevotional: devotional });
       },
       
-      initializeFast: (startDate, duration = 30, journeyType = 'walker') => {
+      initializeFast: (startDate, duration = 30, journeyType = 'walker', areas = [], isPreset = false) => {
         const start = new Date(startDate);
         const today = new Date();
         const diffTime = Math.abs(today.getTime() - start.getTime());
@@ -555,10 +561,10 @@ export const useAppStore = create<AppState>()(
         // Get appropriate fasting items based on journey type
         let weekItems: FastingItem[] = [];
         
-        if (journeyType === 'hiker') {
+        if (journeyType === 'hiker' && isPreset) {
           // Progressive fast: only show items up to current week
           weekItems = hikerFastingItems.filter(item => item.week <= currentWeek);
-        } else if (journeyType === 'custom') {
+        } else if (journeyType === 'custom' || !isPreset) {
           // Custom items will be set separately via setCustomFastItems
           weekItems = [];
         } else {
@@ -580,6 +586,8 @@ export const useAppStore = create<AppState>()(
           fastConfig: {
             journeyType,
             hasCompletedSetup: true,
+            areas,
+            isPreset,
             customItems: undefined,
           },
         });

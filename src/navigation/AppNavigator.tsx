@@ -23,6 +23,13 @@ import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 import ProfileEditScreen from "../screens/ProfileEditScreen";
 import DataViewerScreen from "../screens/DataViewerScreen";
+import FastWelcomeScreen from "../screens/FastWelcomeScreen";
+import FastJourneyChoiceScreen from "../screens/FastJourneyChoiceScreen";
+import FastProtocolChoiceScreen from "../screens/FastProtocolChoiceScreen";
+import FastAreaSelectionScreen from "../screens/FastAreaSelectionScreen";
+import FastPresetProtocolScreen from "../screens/FastPresetProtocolScreen";
+import FastIntensitySelectionScreen from "../screens/FastIntensitySelectionScreen";
+import FastSummaryScreen from "../screens/FastSummaryScreen";
 import FastSetupScreen from "../screens/FastSetupScreen";
 import CustomFastSetupScreen from "../screens/CustomFastSetupScreen";
 
@@ -185,6 +192,55 @@ function RootStackNavigator() {
   return (
     <RootStack.Navigator screenOptions={{ headerShown: false }}>
       <RootStack.Screen name="MainTabs" component={TabNavigator} />
+      <RootStack.Screen
+        name="FastWelcome"
+        component={FastWelcomeScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="FastJourneyChoice"
+        component={FastJourneyChoiceScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="FastProtocolChoice"
+        component={FastProtocolChoiceScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="FastAreaSelection"
+        component={FastAreaSelectionScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="FastPresetProtocol"
+        component={FastPresetProtocolScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="FastIntensitySelection"
+        component={FastIntensitySelectionScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="FastSummary"
+        component={FastSummaryScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
       <RootStack.Screen
         name="FastSetup"
         component={FastSetupScreen}
@@ -424,6 +480,41 @@ export default function AppNavigator() {
     return (
       <NavigationContainer linking={linking}>
         <RootStack.Navigator screenOptions={{ headerShown: false }}>
+          <RootStack.Screen 
+            name="FastWelcome" 
+            component={FastWelcomeScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="FastJourneyChoice" 
+            component={FastJourneyChoiceScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="FastProtocolChoice" 
+            component={FastProtocolChoiceScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="FastAreaSelection" 
+            component={FastAreaSelectionScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="FastPresetProtocol" 
+            component={FastPresetProtocolScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="FastIntensitySelection" 
+            component={FastIntensitySelectionScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="FastSummary" 
+            component={FastSummaryScreen}
+            options={{ headerShown: false }}
+          />
           <RootStack.Screen 
             name="FastSetup" 
             component={FastSetupScreen}

@@ -652,8 +652,8 @@ export default function HomeScreen({ navigation }: any) {
             // Navigate to edit/manage fast screen (FastSetup in edit mode)
             navigation.navigate("FastSetup");
           } else {
-            // New user - send through setup flow
-            navigation.navigate("FastSetup");
+            // New user - send through setup flow starting with welcome screen
+            navigation.navigate("FastWelcome");
           }
         }}
         onNotificationsPress={() => {

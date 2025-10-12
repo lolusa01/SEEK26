@@ -9,6 +9,7 @@ import {
   ScrollView,
   ActivityIndicator,
   Keyboard,
+  Modal,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -25,6 +26,8 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [detailedError, setDetailedError] = useState("");
 
   const handleEmailLogin = async () => {
     if (!email.trim() || !password.trim()) {
@@ -52,18 +55,30 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
   const handleGoogleLogin = async () => {
     setLoading(true);
     setError("");
+    setDetailedError("");
 
-    const { data, error: authError } = await signInWithGoogle();
+    try {
+      console.log("Starting Google login...");
+      const { data, error: authError } = await signInWithGoogle();
 
-    // Keep loading state active while auth state propagates
-    // Don't set loading to false immediately - let the auth listener handle it
-    
-    if (authError) {
+      if (authError) {
+        console.error("Google auth error:", authError);
+        setLoading(false);
+        setError("Google Sign In Failed");
+        setDetailedError(authError.message);
+        setShowErrorModal(true);
+      } else if (data) {
+        console.log("Google login successful");
+      }
+      // If successful, the onAuthStateChange listener in AppNavigator will handle navigation
+      // We keep loading=true to show the spinner while the app transitions
+    } catch (err: any) {
+      console.error("Unexpected Google login error:", err);
       setLoading(false);
-      setError(authError.message);
+      setError("Google Sign In Failed");
+      setDetailedError(err.message || "An unexpected error occurred during Google sign in");
+      setShowErrorModal(true);
     }
-    // If successful, the onAuthStateChange listener in AppNavigator will handle navigation
-    // We keep loading=true to show the spinner while the app transitions
   };
 
   return (
@@ -215,6 +230,63 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      {/* Error Details Modal */}
+      <Modal
+        visible={showErrorModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowErrorModal(false)}
+      >
+        <View className="flex-1 bg-black/80 justify-center items-center px-6">
+          <View className="bg-gray-900 rounded-2xl p-6 w-full max-w-sm border border-red-500/50">
+            <View className="items-center mb-4">
+              <View className="w-16 h-16 rounded-full bg-red-500/20 items-center justify-center mb-4">
+                <Ionicons name="alert-circle" size={40} color="#EF4444" />
+              </View>
+              <Text className="text-white text-xl font-bold mb-2 text-center">
+                Google Sign In Failed
+              </Text>
+            </View>
+
+            {/* Error Details */}
+            <View className="bg-gray-800 rounded-xl p-4 mb-4">
+              <Text className="text-gray-300 text-sm leading-6">
+                {detailedError}
+              </Text>
+            </View>
+
+            {/* Troubleshooting Tips */}
+            <View className="bg-gray-800/50 rounded-xl p-4 mb-4">
+              <Text className="text-white text-sm font-semibold mb-2">
+                Troubleshooting Tips:
+              </Text>
+              <Text className="text-gray-400 text-xs leading-5 mb-2">
+                • Check your internet connection
+              </Text>
+              <Text className="text-gray-400 text-xs leading-5 mb-2">
+                • Make sure Google OAuth is configured in Supabase
+              </Text>
+              <Text className="text-gray-400 text-xs leading-5 mb-2">
+                • Try email/password login instead
+              </Text>
+              <Text className="text-gray-400 text-xs leading-5">
+                • Contact support if the issue persists
+              </Text>
+            </View>
+
+            {/* Close Button */}
+            <Pressable
+              onPress={() => setShowErrorModal(false)}
+              className="bg-red-500 rounded-xl py-3 items-center"
+            >
+              <Text className="text-white text-base font-bold">
+                Close
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }

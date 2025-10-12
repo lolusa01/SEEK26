@@ -81,6 +81,7 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
     // Use explicit URL scheme for redirect
     const redirectUrl = "seekapp://auth/callback";
     
+    console.log("Starting Google OAuth flow...");
     console.log("Redirect URL:", redirectUrl);
 
     const { data, error } = await supabase.auth.signInWithOAuth({
@@ -92,70 +93,106 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
     });
 
     if (error) {
+      console.error("OAuth initialization error:", error);
       return { error: { message: error.message } };
     }
 
     // Open the OAuth URL
     if (data.url) {
-      const result = await WebBrowser.openAuthSessionAsync(
-        data.url,
-        redirectUrl
-      );
+      console.log("Opening OAuth URL in browser...");
+      
+      try {
+        const result = await WebBrowser.openAuthSessionAsync(
+          data.url,
+          redirectUrl
+        );
 
-      if (result.type === "success" && result.url) {
-        // Parse the URL to extract tokens
-        const url = result.url;
-        
-        // Tokens can be in URL hash (#) or query (?)
-        const hashParams = url.includes("#") 
-          ? new URLSearchParams(url.split("#")[1]) 
-          : null;
-        const queryParams = url.includes("?") 
-          ? new URLSearchParams(url.split("?")[1]) 
-          : null;
+        console.log("WebBrowser result type:", result.type);
 
-        const accessToken = 
-          hashParams?.get("access_token") || 
-          queryParams?.get("access_token");
-        const refreshToken = 
-          hashParams?.get("refresh_token") || 
-          queryParams?.get("refresh_token");
+        if (result.type === "success" && result.url) {
+          console.log("OAuth success, parsing URL...");
+          // Parse the URL to extract tokens
+          const url = result.url;
+          
+          // Tokens can be in URL hash (#) or query (?)
+          const hashParams = url.includes("#") 
+            ? new URLSearchParams(url.split("#")[1]) 
+            : null;
+          const queryParams = url.includes("?") 
+            ? new URLSearchParams(url.split("?")[1]) 
+            : null;
 
-        console.log("OAuth result:", { hasAccessToken: !!accessToken, hasRefreshToken: !!refreshToken });
+          const accessToken = 
+            hashParams?.get("access_token") || 
+            queryParams?.get("access_token");
+          const refreshToken = 
+            hashParams?.get("refresh_token") || 
+            queryParams?.get("refresh_token");
 
-        if (accessToken && refreshToken) {
-          const { data: sessionData, error: sessionError } =
-            await supabase.auth.setSession({
-              access_token: accessToken,
-              refresh_token: refreshToken,
-            });
+          console.log("OAuth result:", { hasAccessToken: !!accessToken, hasRefreshToken: !!refreshToken });
 
-          if (sessionError) {
-            return { error: { message: sessionError.message } };
+          if (accessToken && refreshToken) {
+            console.log("Setting session with tokens...");
+            const { data: sessionData, error: sessionError } =
+              await supabase.auth.setSession({
+                access_token: accessToken,
+                refresh_token: refreshToken,
+              });
+
+            if (sessionError) {
+              console.error("Session error:", sessionError);
+              return { error: { message: sessionError.message } };
+            }
+
+            // Create user profile if it doesn't exist
+            if (sessionData.user) {
+              console.log("Creating user profile if needed...");
+              await createUserProfileIfNeeded(sessionData.user);
+            }
+
+            console.log("Google OAuth login successful!");
+            return { data: sessionData };
           }
-
-          // Create user profile if it doesn't exist
-          if (sessionData.user) {
-            await createUserProfileIfNeeded(sessionData.user);
-          }
-
-          return { data: sessionData };
+          
+          return { error: { message: "Could not extract authentication tokens from redirect" } };
         }
-        
-        return { error: { message: "Could not extract authentication tokens from redirect" } };
-      }
 
-      if (result.type === "cancel") {
-        return { error: { message: "Authentication was cancelled" } };
-      }
+        if (result.type === "cancel") {
+          console.log("User cancelled OAuth");
+          return { error: { message: "Authentication was cancelled" } };
+        }
 
-      return { error: { message: "Authentication failed or was cancelled" } };
+        if (result.type === "dismiss") {
+          console.log("OAuth browser dismissed");
+          return { error: { message: "Authentication was cancelled" } };
+        }
+
+        console.log("Unknown OAuth result type:", result.type);
+        return { error: { message: "Authentication failed or was cancelled" } };
+      } catch (browserError: any) {
+        console.error("WebBrowser error:", browserError);
+        return { error: { message: `Browser error: ${browserError.message || "Failed to open authentication browser"}` } };
+      }
     }
 
-    return { error: { message: "Failed to get OAuth URL from Supabase" } };
+    return { error: { message: "Failed to get OAuth URL from Supabase. Please check your Supabase Google OAuth configuration." } };
   } catch (error: any) {
     console.error("Google OAuth error:", error);
-    return { error: { message: error.message || "An unexpected error occurred" } };
+    
+    // Provide more specific error messages
+    let errorMessage = "An unexpected error occurred during Google sign in";
+    
+    if (error.message) {
+      if (error.message.includes("network")) {
+        errorMessage = "Network error. Please check your internet connection.";
+      } else if (error.message.includes("Invalid redirect URL")) {
+        errorMessage = "Configuration error. Please contact support.";
+      } else {
+        errorMessage = error.message;
+      }
+    }
+    
+    return { error: { message: errorMessage } };
   }
 };
 

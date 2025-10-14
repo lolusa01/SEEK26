@@ -22,6 +22,7 @@ import CountdownTimer from "../components/CountdownTimer";
 import LoginCalendar from "../components/LoginCalendar";
 import DevotionalModal from "../components/DevotionalModal";
 import ProfileDrawer from "../components/ProfileDrawer";
+import PreFastCountdown from "../components/PreFastCountdown";
 import { supabase } from "../api/supabase";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
@@ -305,13 +306,24 @@ export default function HomeScreen({ navigation }: any) {
 
           {/* Countdown Timer */}
           <View className="mt-3">
-            <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
-              YOUR SEEK JOURNEY ENDS IN:
-            </Text>
-            <CountdownTimer
-              startDate={fastStartDate}
-              duration={fastDuration}
-            />
+            {new Date(fastStartDate) > new Date() ? (
+              <>
+                <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
+                  YOUR SEEK JOURNEY BEGINS IN:
+                </Text>
+                <PreFastCountdown startDate={fastStartDate} />
+              </>
+            ) : (
+              <>
+                <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
+                  YOUR SEEK JOURNEY ENDS IN:
+                </Text>
+                <CountdownTimer
+                  startDate={fastStartDate}
+                  duration={fastDuration}
+                />
+              </>
+            )}
           </View>
         </View>
 

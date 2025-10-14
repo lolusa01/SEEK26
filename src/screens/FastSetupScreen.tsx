@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Pressable, ScrollView, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { useAppStore } from '../state/appStore';
 
 interface FastSetupScreenProps {
@@ -15,16 +16,21 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
   const { initializeFast, fastConfig, fastStartDate, setCustomFastItems } = useAppStore();
   const [selectedJourney, setSelectedJourney] = useState<JourneyType>(null);
   const [showErrorModal, setShowErrorModal] = useState(false);
+  const [customStartDate, setCustomStartDate] = useState(new Date());
+  const [showDatePicker, setShowDatePicker] = useState(false);
   
   // Check if this is edit mode (user already has a configuration)
   const isEditMode = fastConfig?.hasCompletedSetup;
   
-  // Pre-select current journey if in edit mode
+  // Pre-select current journey and date if in edit mode
   useEffect(() => {
     if (isEditMode && fastConfig?.journeyType) {
       setSelectedJourney(fastConfig.journeyType);
     }
-  }, [isEditMode, fastConfig]);
+    if (fastStartDate) {
+      setCustomStartDate(new Date(fastStartDate));
+    }
+  }, [isEditMode, fastConfig, fastStartDate]);
 
   const handleContinue = () => {
     if (!selectedJourney) {
@@ -32,12 +38,13 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
       return;
     }
 
+    const startDate = customStartDate.toISOString().split('T')[0];
+
     if (selectedJourney === 'custom') {
       // Navigate to custom setup screen
       navigation.navigate('CustomFastSetup');
     } else {
-      // Initialize or update fast with selected journey type
-      const startDate = isEditMode ? fastStartDate : new Date().toISOString().split('T')[0];
+      // Initialize or update fast with selected journey type and date
       initializeFast(startDate, 30, selectedJourney);
       
       // Clear custom items if switching away from custom
@@ -47,6 +54,22 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
       
       navigation.goBack();
     }
+  };
+
+  const onDateChange = (event: any, selectedDate?: Date) => {
+    setShowDatePicker(false);
+    if (selectedDate) {
+      setCustomStartDate(selectedDate);
+    }
+  };
+
+  const formatDate = (date: Date) => {
+    return date.toLocaleDateString('en-US', { 
+      weekday: 'short',
+      month: 'short', 
+      day: 'numeric', 
+      year: 'numeric' 
+    });
   };
 
   const journeyOptions = [
@@ -134,6 +157,32 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
               : 'Select a fasting path that matches your commitment level and spiritual goals'
             }
           </Text>
+        </View>
+
+        {/* Start Date Selection */}
+        <View className="px-6 mb-6">
+          <Text className="text-white text-lg font-bold mb-3">
+            When would you like your fast to begin?
+          </Text>
+          <Pressable
+            onPress={() => setShowDatePicker(true)}
+            className="bg-gray-900 rounded-xl p-5 border-2 border-gray-700"
+          >
+            <View className="flex-row items-center justify-between">
+              <View className="flex-row items-center flex-1">
+                <Ionicons name="calendar" size={24} color="#D1FF43" />
+                <View className="ml-4">
+                  <Text className="text-white text-base font-semibold mb-1">
+                    {formatDate(customStartDate)}
+                  </Text>
+                  <Text className="text-gray-400 text-xs">
+                    Tap to change start date
+                  </Text>
+                </View>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#6B7280" />
+            </View>
+          </Pressable>
         </View>
 
         {/* Journey Cards */}
@@ -304,6 +353,41 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
           </Pressable>
         </Pressable>
       </Modal>
+
+      {/* Date Picker Modal */}
+      {showDatePicker && (
+        <Modal
+          visible={showDatePicker}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setShowDatePicker(false)}
+        >
+          <Pressable 
+            className="flex-1 bg-black/70 justify-center items-center"
+            onPress={() => setShowDatePicker(false)}
+          >
+            <View className="bg-gray-900 rounded-2xl p-6 mx-6">
+              <Text className="text-white text-xl font-bold mb-4">Choose Start Date</Text>
+              <DateTimePicker
+                value={customStartDate}
+                mode="date"
+                display="spinner"
+                onChange={onDateChange}
+                textColor="#FFFFFF"
+                minimumDate={new Date()}
+              />
+              <Pressable
+                onPress={() => setShowDatePicker(false)}
+                className="bg-[#D1FF43] rounded-xl py-3 mt-4"
+              >
+                <Text className="text-black text-center text-base font-bold">
+                  Confirm
+                </Text>
+              </Pressable>
+            </View>
+          </Pressable>
+        </Modal>
+      )}
     </SafeAreaView>
   );
 }

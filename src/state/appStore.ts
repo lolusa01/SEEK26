@@ -101,6 +101,7 @@ export interface AppState {
   setFastingItems: (items: FastingItem[]) => void;
   setDevotional: (devotional: DevotionalData) => void;
   initializeFast: (startDate: string, duration?: number, journeyType?: JourneyType, areas?: string[], isPreset?: boolean) => void;
+  updateFastStartDate: (startDate: string) => void;
   setCustomFastItems: (items: FastingItem[]) => void;
   addJournalEntry: (entry: Omit<JournalEntry, "id" | "createdAt" | "updatedAt">) => Promise<void>;
   updateJournalEntry: (id: string, content: string, title?: string) => Promise<void>;

@@ -32,6 +32,16 @@ import FastIntensitySelectionScreen from "../screens/FastIntensitySelectionScree
 import FastSummaryScreen from "../screens/FastSummaryScreen";
 import FastSetupScreen from "../screens/FastSetupScreen";
 import CustomFastSetupScreen from "../screens/CustomFastSetupScreen";
+import CustomFoodSelection from "../screens/CustomFoodSelection";
+import CustomFoodWeekAssignment from "../screens/CustomFoodWeekAssignment";
+import CustomFinancialSelection from "../screens/CustomFinancialSelection";
+import CustomFinancialWeekAssignment from "../screens/CustomFinancialWeekAssignment";
+import CustomFocusSelection from "../screens/CustomFocusSelection";
+import CustomFocusWeekAssignment from "../screens/CustomFocusWeekAssignment";
+import CustomPrayerSelection from "../screens/CustomPrayerSelection";
+import CustomBibleStudySelection from "../screens/CustomBibleStudySelection";
+import CustomJournalingSelection from "../screens/CustomJournalingSelection";
+import CustomFastSummary from "../screens/CustomFastSummary";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -251,6 +261,76 @@ function RootStackNavigator() {
       <RootStack.Screen
         name="CustomFastSetup"
         component={CustomFastSetupScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomFoodSelection"
+        component={CustomFoodSelection}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomFoodWeekAssignment"
+        component={CustomFoodWeekAssignment}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomFinancialSelection"
+        component={CustomFinancialSelection}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomFinancialWeekAssignment"
+        component={CustomFinancialWeekAssignment}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomFocusSelection"
+        component={CustomFocusSelection}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomFocusWeekAssignment"
+        component={CustomFocusWeekAssignment}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomPrayerSelection"
+        component={CustomPrayerSelection}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomBibleStudySelection"
+        component={CustomBibleStudySelection}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomJournalingSelection"
+        component={CustomJournalingSelection}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="CustomFastSummary"
+        component={CustomFastSummary}
         options={{
           presentation: "card",
         }}
@@ -523,6 +603,56 @@ export default function AppNavigator() {
           <RootStack.Screen 
             name="CustomFastSetup" 
             component={CustomFastSetupScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomFoodSelection" 
+            component={CustomFoodSelection}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomFoodWeekAssignment" 
+            component={CustomFoodWeekAssignment}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomFinancialSelection" 
+            component={CustomFinancialSelection}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomFinancialWeekAssignment" 
+            component={CustomFinancialWeekAssignment}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomFocusSelection" 
+            component={CustomFocusSelection}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomFocusWeekAssignment" 
+            component={CustomFocusWeekAssignment}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomPrayerSelection" 
+            component={CustomPrayerSelection}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomBibleStudySelection" 
+            component={CustomBibleStudySelection}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomJournalingSelection" 
+            component={CustomJournalingSelection}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen 
+            name="CustomFastSummary" 
+            component={CustomFastSummary}
             options={{ headerShown: false }}
           />
           <RootStack.Screen 

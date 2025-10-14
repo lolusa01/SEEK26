@@ -220,43 +220,92 @@ const generateMockJournalEntries = (): JournalEntry[] => {
 
 // Progressive fast items for Hiker/Journeyman journey (traditional SEEK)
 const hikerFastingItems: FastingItem[] = [
-  // Week 1 - Food restrictions
-  { id: "h1", name: "Sweets & Desserts", category: "Food", week: 1, icon: "ice-cream-outline" },
-  { id: "h2", name: "Fast Food", category: "Food", week: 1, icon: "fast-food-outline" },
-  { id: "h3", name: "Snacking Between Meals", category: "Food", week: 1, icon: "nutrition-outline" },
+  // Week 1 - Food
+  { id: "h1", name: "Caffeine", category: "Food", week: 1, icon: "cafe-outline" },
+  { id: "h2", name: "Sugar", category: "Food", week: 1, icon: "ice-cream-outline" },
+  { id: "h3", name: "Alcohol", category: "Food", week: 1, icon: "beer-outline" },
   
-  // Week 2 - Financial restrictions
-  { id: "h4", name: "Coffee Shops & Cafes", category: "Finances", week: 2, icon: "cafe-outline" },
-  { id: "h5", name: "Online Shopping", category: "Finances", week: 2, icon: "card-outline" },
-  { id: "h6", name: "Impulse Purchases", category: "Finances", week: 2, icon: "cart-outline" },
+  // Week 2 - Food
+  { id: "h4", name: "Dairy", category: "Food", week: 2, icon: "water-outline" },
+  { id: "h5", name: "Red Meat", category: "Food", week: 2, icon: "restaurant-outline" },
+  { id: "h6", name: "Fried Foods", category: "Food", week: 2, icon: "fast-food-outline" },
   
-  // Week 3 - Focus restrictions
-  { id: "h7", name: "Social Media Scrolling", category: "Focus", week: 3, icon: "phone-portrait-outline" },
-  { id: "h8", name: "Entertainment & TV", category: "Focus", week: 3, icon: "tv-outline" },
-  { id: "h9", name: "News & Media", category: "Focus", week: 3, icon: "newspaper-outline" },
+  // Week 3 - Food
+  { id: "h7", name: "Fish", category: "Food", week: 3, icon: "fish-outline" },
+  { id: "h8", name: "Chicken", category: "Food", week: 3, icon: "egg-outline" },
+  { id: "h9", name: "Pork", category: "Food", week: 3, icon: "restaurant-outline" },
+  { id: "h10", name: "Processed Foods", category: "Food", week: 3, icon: "pizza-outline" },
   
-  // Week 4 - Intensified (all combined)
-  { id: "h10", name: "Eating Out", category: "Food", week: 4, icon: "restaurant-outline" },
-  { id: "h11", name: "Non-Essential Spending", category: "Finances", week: 4, icon: "wallet-outline" },
-  { id: "h12", name: "Gossip & Negativity", category: "Focus", week: 4, icon: "chatbubbles-outline" },
+  // Week 4 - Food
+  { id: "h11", name: "White Bread", category: "Food", week: 4, icon: "basket-outline" },
+  { id: "h12", name: "Potatoes", category: "Food", week: 4, icon: "leaf-outline" },
+  { id: "h13", name: "Pasta", category: "Food", week: 4, icon: "restaurant-outline" },
+  
+  // Financial - Week 1
+  { id: "h14", name: "Food Deliveries", category: "Finances", week: 1, icon: "bicycle-outline" },
+  { id: "h15", name: "Dining Out", category: "Finances", week: 1, icon: "storefront-outline" },
+  
+  // Financial - Week 2
+  { id: "h16", name: "Credit Card", category: "Finances", week: 2, icon: "card-outline" },
+  { id: "h17", name: "Online Shopping", category: "Finances", week: 2, icon: "laptop-outline" },
+  
+  // Financial - Week 3
+  { id: "h18", name: "In-Person Shopping", category: "Finances", week: 3, icon: "storefront-outline" },
+  
+  // Financial - Week 4
+  { id: "h19", name: "Non-Essential Spending", category: "Finances", week: 4, icon: "wallet-outline" },
+  
+  // Focus - Week 1
+  { id: "h20", name: "Gaming", category: "Focus", week: 1, icon: "game-controller-outline" },
+  { id: "h21", name: "Social Media", category: "Focus", week: 1, icon: "logo-instagram" },
+  
+  // Focus - Week 2
+  { id: "h22", name: "Digital Entertainment", category: "Focus", week: 2, icon: "tv-outline" },
+  
+  // Focus - Week 3
+  { id: "h23", name: "Technology", category: "Focus", week: 3, icon: "laptop-outline" },
+  { id: "h24", name: "Texting", category: "Focus", week: 3, icon: "chatbox-ellipses-outline" },
+  
+  // Focus - Week 4
+  { id: "h25", name: "Talking", category: "Focus", week: 4, icon: "chatbubbles-outline" },
+  { id: "h26", name: "Cell Phone", category: "Focus", week: 4, icon: "phone-portrait-outline" },
 ];
 
-// Mock fasting items for testing - light restrictions (Walker/Trekker default)
+// Mock fasting items for testing - comprehensive list
 const mockFastingItems: FastingItem[] = [
   // Food items
-  { id: "1", name: "Sweets", category: "Food", week: 1, icon: "ice-cream-outline" },
-  { id: "2", name: "Fast Food", category: "Food", week: 1, icon: "fast-food-outline" },
-  { id: "3", name: "Snacking", category: "Food", week: 1, icon: "nutrition-outline" },
+  { id: "1", name: "Caffeine", category: "Food", week: 1, icon: "cafe-outline" },
+  { id: "2", name: "Sugar", category: "Food", week: 1, icon: "ice-cream-outline" },
+  { id: "3", name: "Alcohol", category: "Food", week: 1, icon: "beer-outline" },
+  { id: "4", name: "Dairy", category: "Food", week: 1, icon: "water-outline" },
+  { id: "5", name: "Red Meat", category: "Food", week: 1, icon: "restaurant-outline" },
+  { id: "6", name: "Fried Foods", category: "Food", week: 1, icon: "fast-food-outline" },
+  { id: "7", name: "Fish", category: "Food", week: 1, icon: "fish-outline" },
+  { id: "8", name: "Chicken", category: "Food", week: 1, icon: "egg-outline" },
+  { id: "9", name: "Pork", category: "Food", week: 1, icon: "restaurant-outline" },
+  { id: "10", name: "Meat", category: "Food", week: 1, icon: "nutrition-outline" },
+  { id: "11", name: "Processed Foods", category: "Food", week: 1, icon: "pizza-outline" },
+  { id: "12", name: "White Bread", category: "Food", week: 1, icon: "basket-outline" },
+  { id: "13", name: "Potatoes", category: "Food", week: 1, icon: "leaf-outline" },
+  { id: "14", name: "Pasta", category: "Food", week: 1, icon: "restaurant-outline" },
+  { id: "15", name: "Dining Out", category: "Food", week: 1, icon: "storefront-outline" },
+  { id: "16", name: "Food Deliveries", category: "Food", week: 1, icon: "bicycle-outline" },
   
-  // Finances items
-  { id: "4", name: "Coffee Shops", category: "Finances", week: 1, icon: "cafe-outline" },
-  { id: "5", name: "Online Shopping", category: "Finances", week: 1, icon: "card-outline" },
-  { id: "6", name: "Impulse Buys", category: "Finances", week: 1, icon: "cart-outline" },
+  // Financial items
+  { id: "17", name: "Credit Card", category: "Finances", week: 1, icon: "card-outline" },
+  { id: "18", name: "Shopping", category: "Finances", week: 1, icon: "cart-outline" },
+  { id: "19", name: "Online Shopping", category: "Finances", week: 1, icon: "laptop-outline" },
+  { id: "20", name: "In-Person Shopping", category: "Finances", week: 1, icon: "storefront-outline" },
+  { id: "21", name: "Saving", category: "Finances", week: 1, icon: "wallet-outline" },
   
   // Focus items
-  { id: "7", name: "Social Media", category: "Focus", week: 1, icon: "phone-portrait-outline" },
-  { id: "8", name: "Entertainment", category: "Focus", week: 1, icon: "tv-outline" },
-  { id: "9", name: "News/Media", category: "Focus", week: 1, icon: "newspaper-outline" },
+  { id: "22", name: "Gaming", category: "Focus", week: 1, icon: "game-controller-outline" },
+  { id: "23", name: "Social Media", category: "Focus", week: 1, icon: "logo-instagram" },
+  { id: "24", name: "Digital Entertainment", category: "Focus", week: 1, icon: "tv-outline" },
+  { id: "25", name: "Technology", category: "Focus", week: 1, icon: "laptop-outline" },
+  { id: "26", name: "Talking", category: "Focus", week: 1, icon: "chatbubbles-outline" },
+  { id: "27", name: "Texting", category: "Focus", week: 1, icon: "chatbox-ellipses-outline" },
+  { id: "28", name: "Cell Phone", category: "Focus", week: 1, icon: "phone-portrait-outline" },
 ];
 
 // Generate test login dates (4 consecutive days)

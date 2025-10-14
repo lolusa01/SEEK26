@@ -423,7 +423,7 @@ export default function MyJourneyScreen({ navigation }: any) {
         <View className="px-6 py-4">
           <Pressable 
             onPress={() => setShowProfileDrawer(true)}
-            className="flex-row items-center justify-center mb-4"
+            className="flex-row items-center mb-4"
           >
             <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3 overflow-hidden">
               {user.profileImage ? (

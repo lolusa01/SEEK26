@@ -4,37 +4,36 @@
 export const fastingItemIcons: { [key: string]: string } = {
   // Food items
   'caffeine': 'cafe-outline',
-  'coffee': 'cafe-outline',
-  'sugar': 'nutrition-outline',
+  'sugar': 'ice-cream-outline',
   'alcohol': 'beer-outline',
   'dairy': 'water-outline',
   'red meat': 'restaurant-outline',
   'fried foods': 'fast-food-outline',
   'fish': 'fish-outline',
-  'chicken': 'nutrition-outline',
+  'chicken': 'egg-outline',
   'pork': 'restaurant-outline',
-  'meat': 'restaurant-outline',
+  'meat': 'nutrition-outline',
   'processed foods': 'pizza-outline',
-  'white bread': 'nutrition-outline',
-  'potatoes': 'nutrition-outline',
-  'pasta': 'nutrition-outline',
-  'dining out': 'restaurant-outline',
+  'white bread': 'basket-outline',
+  'potatoes': 'leaf-outline',
+  'pasta': 'restaurant-outline',
+  'dining out': 'storefront-outline',
   'food deliveries': 'bicycle-outline',
   
   // Financial items
   'credit card': 'card-outline',
   'shopping': 'cart-outline',
-  'online shopping': 'cart-outline',
+  'online shopping': 'laptop-outline',
   'in-person shopping': 'storefront-outline',
   'saving': 'wallet-outline',
   
   // Focus items
   'gaming': 'game-controller-outline',
-  'social media': 'phone-portrait-outline',
+  'social media': 'logo-instagram',
   'digital entertainment': 'tv-outline',
   'technology': 'laptop-outline',
   'talking': 'chatbubbles-outline',
-  'texting': 'chatbox-outline',
+  'texting': 'chatbox-ellipses-outline',
   'cell phone': 'phone-portrait-outline',
 };
 
@@ -49,7 +48,7 @@ export const presetProtocolItems = {
   food: {
     week1: [
       { name: 'Caffeine', icon: 'cafe-outline' },
-      { name: 'Sugar', icon: 'nutrition-outline' },
+      { name: 'Sugar', icon: 'ice-cream-outline' },
       { name: 'Alcohol', icon: 'beer-outline' },
     ],
     week2: [
@@ -58,25 +57,28 @@ export const presetProtocolItems = {
       { name: 'Fried Foods', icon: 'fast-food-outline' },
     ],
     week3: [
-      { name: 'Meat', icon: 'restaurant-outline' },
+      { name: 'Fish', icon: 'fish-outline' },
+      { name: 'Chicken', icon: 'egg-outline' },
+      { name: 'Pork', icon: 'restaurant-outline' },
       { name: 'Processed Foods', icon: 'pizza-outline' },
-      { name: 'White Bread', icon: 'nutrition-outline' },
-      { name: 'Pasta', icon: 'nutrition-outline' },
     ],
     week4: [
-      // Week 4 continues all previous restrictions
+      { name: 'White Bread', icon: 'basket-outline' },
+      { name: 'Potatoes', icon: 'leaf-outline' },
+      { name: 'Pasta', icon: 'restaurant-outline' },
     ],
   },
   financial: {
     week1: [
       { name: 'Food Deliveries', icon: 'bicycle-outline' },
+      { name: 'Dining Out', icon: 'storefront-outline' },
     ],
     week2: [
       { name: 'Credit Card', icon: 'card-outline' },
-      { name: 'Dining Out', icon: 'restaurant-outline' },
+      { name: 'Online Shopping', icon: 'laptop-outline' },
     ],
     week3: [
-      { name: 'Shopping', icon: 'cart-outline' },
+      { name: 'In-Person Shopping', icon: 'storefront-outline' },
     ],
     week4: [
       { name: 'Non-Essential Spending', icon: 'wallet-outline' },
@@ -85,18 +87,21 @@ export const presetProtocolItems = {
   focus: {
     week1: [
       { name: 'Gaming', icon: 'game-controller-outline', hasTimeLimit: true },
-      { name: 'Social Media', icon: 'phone-portrait-outline', hasTimeLimit: true },
+      { name: 'Social Media', icon: 'logo-instagram', hasTimeLimit: true },
     ],
     week2: [
       { name: 'Gaming', icon: 'game-controller-outline' },
-      { name: 'Social Media', icon: 'phone-portrait-outline' },
+      { name: 'Social Media', icon: 'logo-instagram' },
+      { name: 'Digital Entertainment', icon: 'tv-outline' },
     ],
     week3: [
-      { name: 'Digital Entertainment', icon: 'tv-outline' },
-      { name: 'Non-Essential Communication', icon: 'chatbubbles-outline', hasTimeLimit: true },
+      { name: 'Technology', icon: 'laptop-outline', hasTimeLimit: true },
+      { name: 'Texting', icon: 'chatbox-ellipses-outline', hasTimeLimit: true },
     ],
     week4: [
-      { name: 'All Non-Essential Communication', icon: 'chatbubbles-outline' },
+      { name: 'Technology', icon: 'laptop-outline' },
+      { name: 'Talking', icon: 'chatbubbles-outline' },
+      { name: 'Cell Phone', icon: 'phone-portrait-outline' },
     ],
   },
 };

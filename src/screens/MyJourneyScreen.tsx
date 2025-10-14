@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -11,6 +11,7 @@ import {
   Platform,
   ImageBackground,
   Dimensions,
+  Image,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -21,6 +22,9 @@ import LoginCalendar from "../components/LoginCalendar";
 import { WebView } from "react-native-webview";
 import * as Haptics from "expo-haptics";
 import { getCumulativePresetItems, getActionItemsForWeek, PresetItem, ActionItem } from "../utils/fastingIcons";
+import { supabase } from "../api/supabase";
+import ProfileDrawer from "../components/ProfileDrawer";
+import PreFastCountdown from "../components/PreFastCountdown";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -108,6 +112,7 @@ const fullResourcesData = [
 
 export default function MyJourneyScreen({ navigation }: any) {
   const {
+    user,
     currentStreak,
     longestStreak,
     loginDates,
@@ -122,6 +127,8 @@ export default function MyJourneyScreen({ navigation }: any) {
     saveResource,
     isResourceSaved,
     fastConfig,
+    fastStartDate,
+    setUser,
   } = useAppStore();
 
   const [selectedEntry, setSelectedEntry] = useState<any>(null);
@@ -134,6 +141,19 @@ export default function MyJourneyScreen({ navigation }: any) {
   const entriesPerPage = 3;
   const [selectedResource, setSelectedResource] = useState<any>(null);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
+  const [showProfileDrawer, setShowProfileDrawer] = useState(false);
+  const [userEmail, setUserEmail] = useState("");
+
+  useEffect(() => {
+    // Get user email
+    const getUserEmail = async () => {
+      const { data: { user: authUser } } = await supabase.auth.getUser();
+      if (authUser?.email) {
+        setUserEmail(authUser.email);
+      }
+    };
+    getUserEmail();
+  }, []);
 
   const handleCardPress = (entry: any) => {
     if (entry.isGeneral) {
@@ -374,6 +394,24 @@ export default function MyJourneyScreen({ navigation }: any) {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      // Clear user data from store
+      useAppStore.getState().clearUserData();
+      console.log("User data cleared from store");
+      
+      // Sign out from Supabase
+      await supabase.auth.signOut();
+      console.log("User logged out successfully");
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+  };
+
+  const handleProfileImageChange = (imageUri: string) => {
+    setUser({ profileImage: imageUri });
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-black">
       <ScrollView
@@ -381,9 +419,26 @@ export default function MyJourneyScreen({ navigation }: any) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        {/* Header */}
+        {/* Header with Profile */}
         <View className="px-6 py-4">
-          <Text className="text-white text-2xl font-bold">My Journey</Text>
+          <Pressable 
+            onPress={() => setShowProfileDrawer(true)}
+            className="flex-row items-center justify-center mb-4"
+          >
+            <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3 overflow-hidden">
+              {user.profileImage ? (
+                <Image 
+                  source={{ uri: user.profileImage }} 
+                  style={{ width: 48, height: 48 }}
+                />
+              ) : (
+                <Ionicons name="person" size={24} color="#D1FF43" />
+              )}
+            </View>
+            <Text className="text-white text-xl font-medium">
+              {user.firstName || "Friend"}&apos;s Journey
+            </Text>
+          </Pressable>
         </View>
 
         {/* Login Calendar */}
@@ -423,24 +478,36 @@ export default function MyJourneyScreen({ navigation }: any) {
               <Text className="text-white text-lg font-bold uppercase tracking-wide">
                 YOUR FAST
               </Text>
-              <View className="bg-[#871A5B] rounded-full px-3 py-1">
-                <Text className="text-white text-sm font-bold">Week {currentWeek}</Text>
-              </View>
+              {new Date(fastStartDate) > new Date() ? null : (
+                <View className="bg-[#871A5B] rounded-full px-3 py-1">
+                  <Text className="text-white text-sm font-bold">Week {currentWeek}</Text>
+                </View>
+              )}
             </View>
 
-            <Text className="text-gray-400 text-sm mb-6">
-              {fastConfig?.isPreset 
-                ? "Progressive fasting items you're giving up during your SEEK journey" 
-                : "Items you're fasting from during your SEEK journey"
-              }
-            </Text>
+            {/* Check if fast has started */}
+            {new Date(fastStartDate) > new Date() ? (
+              <>
+                <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
+                  YOUR FAST WILL BEGIN IN:
+                </Text>
+                <PreFastCountdown startDate={fastStartDate} />
+              </>
+            ) : (
+              <>
+                <Text className="text-gray-400 text-sm mb-6">
+                  {fastConfig?.isPreset 
+                    ? "Progressive fasting items you're giving up during your SEEK journey" 
+                    : "Items you're fasting from during your SEEK journey"
+                  }
+                </Text>
 
-            {/* Check if user has completed setup */}
-            {!fastConfig?.hasCompletedSetup ? (
-              <Text className="text-gray-500 text-center py-8">
-                No fasting items yet. Complete your fast setup to begin.
-              </Text>
-            ) : fastConfig?.isPreset ? (
+                {/* Check if user has completed setup */}
+                {!fastConfig?.hasCompletedSetup ? (
+                  <Text className="text-gray-500 text-center py-8">
+                    No fasting items yet. Complete your fast setup to begin.
+                  </Text>
+                ) : fastConfig?.isPreset ? (
               /* Preset Protocol Display */
               <>
                 {/* Food Category - Preset */}
@@ -727,7 +794,30 @@ export default function MyJourneyScreen({ navigation }: any) {
                 })
               )
             )}
+              </>
+            )}
           </View>
+
+          {/* Update Your Fast Button */}
+          {fastConfig?.hasCompletedSetup && (
+            <Pressable
+              onPress={() => {
+                if (fastConfig?.hasCompletedSetup) {
+                  navigation.navigate("FastSetup");
+                } else {
+                  navigation.navigate("FastWelcome");
+                }
+              }}
+              className="bg-gray-800 border border-gray-700 rounded-xl py-4 mt-4"
+            >
+              <View className="flex-row items-center justify-center">
+                <Ionicons name="settings-outline" size={20} color="#D1FF43" />
+                <Text className="text-[#D1FF43] text-base font-semibold ml-2">
+                  Update Your Fast
+                </Text>
+              </View>
+            </Pressable>
+          )}
         </View>
 
         {/* Reflections Section */}
@@ -1112,6 +1202,36 @@ export default function MyJourneyScreen({ navigation }: any) {
           </View>
         )}
       </Modal>
+
+      {/* Profile Drawer */}
+      <ProfileDrawer
+        visible={showProfileDrawer}
+        onClose={() => setShowProfileDrawer(false)}
+        userName={user.firstName || "Friend"}
+        userEmail={userEmail}
+        profileImage={user.profileImage}
+        onMyFastPress={() => {
+          setShowProfileDrawer(false);
+          if (fastConfig?.hasCompletedSetup) {
+            navigation.navigate("FastSetup");
+          } else {
+            navigation.navigate("FastWelcome");
+          }
+        }}
+        onNotificationsPress={() => {
+          setShowProfileDrawer(false);
+        }}
+        onEditProfilePress={() => {
+          setShowProfileDrawer(false);
+          navigation.navigate("ProfileEdit");
+        }}
+        onSettingsPress={() => {
+          setShowProfileDrawer(false);
+          navigation.navigate("Settings");
+        }}
+        onLogoutPress={handleLogout}
+        onProfileImageChange={handleProfileImageChange}
+      />
     </SafeAreaView>
   );
 }

@@ -594,6 +594,25 @@ export const useAppStore = create<AppState>()(
         });
       },
       
+      updateFastStartDate: (startDate) => {
+        const start = new Date(startDate);
+        const today = new Date();
+        const diffTime = Math.abs(today.getTime() - start.getTime());
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const currentWeek = Math.ceil(diffDays / 7);
+        
+        // Get the current day devotional based on new start date
+        const currentDay = getCurrentFastDay(startDate);
+        const devotionals = generateMockDevotionals();
+        const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
+        
+        set({
+          fastStartDate: startDate,
+          currentWeek,
+          currentDayDevotional: todayDevotional,
+        });
+      },
+      
       setCustomFastItems: (items) => {
         set((state) => ({
           fastingItems: items,

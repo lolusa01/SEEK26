@@ -193,8 +193,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
               <Ionicons name="chevron-forward" size={20} color="#6b7280" />
             </Pressable>
           </View>
-            </View>
-          </Pressable>
         </View>
 
         {/* Version */}

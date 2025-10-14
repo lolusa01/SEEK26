@@ -111,18 +111,25 @@ export default function CustomFastSetupScreen({ navigation, route }: CustomFastS
     const startDate = startDateFromRoute || (isEditMode ? fastStartDate : new Date().toISOString().split('T')[0]);
     const journeyType = journeyTypeFromRoute || 'custom';
     
+    // Save the changes
     initializeFast(startDate, 30, journeyType, selectedAreasFromRoute, false);
-    
-    // Set the custom items
     setCustomFastItems(customFastingItems);
     
-    // If coming from setup flow, reset navigation to main tabs, otherwise go back
+    // Navigate back appropriately
     if (startDateFromRoute) {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'MainTabs' }],
-      });
+      // Initial setup flow - try to reset to MainTabs using parent navigator
+      const parentNav = navigation.getParent();
+      if (parentNav) {
+        parentNav.reset({
+          index: 0,
+          routes: [{ name: 'MainTabs' }],
+        });
+      } else {
+        // Fallback: just navigate to MainTabs
+        navigation.navigate('MainTabs');
+      }
     } else {
+      // Edit mode - just go back
       navigation.goBack();
     }
   };

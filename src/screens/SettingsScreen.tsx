@@ -143,7 +143,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
           <View className="bg-gray-900 rounded-2xl overflow-hidden">
             <Pressable
               onPress={handleAbout}
-              className="flex-row items-center justify-between px-4 py-4 border-b border-gray-800"
+              className="flex-row items-center justify-between px-4 py-4"
             >
               <View className="flex-row items-center">
                 <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
@@ -156,7 +156,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
 
             <Pressable
               onPress={handleSupport}
-              className="flex-row items-center justify-between px-4 py-4 border-b border-gray-800"
+              className="flex-row items-center justify-between px-4 py-4"
             >
               <View className="flex-row items-center">
                 <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
@@ -169,7 +169,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
 
             <Pressable
               onPress={handlePrivacy}
-              className="flex-row items-center justify-between px-4 py-4 border-b border-gray-800"
+              className="flex-row items-center justify-between px-4 py-4"
             >
               <View className="flex-row items-center">
                 <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
@@ -182,7 +182,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
 
             <Pressable
               onPress={handleTerms}
-              className="flex-row items-center justify-between px-4 py-4 border-b border-gray-800"
+              className="flex-row items-center justify-between px-4 py-4"
             >
               <View className="flex-row items-center">
                 <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
@@ -192,34 +192,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
               </View>
               <Ionicons name="chevron-forward" size={20} color="#6b7280" />
             </Pressable>
-
-            {/* Developer/Debug Option */}
-            <Pressable
-              onPress={() => navigation.navigate("DataViewer")}
-              className="flex-row items-center justify-between px-4 py-4"
-            >
-              <View className="flex-row items-center">
-                <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
-                  <Ionicons name="code-outline" size={20} color="#D1FF43" />
-                </View>
-                <Text className="text-white text-base ml-3">View App Data</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#6b7280" />
-            </Pressable>
           </View>
-        </View>
-
-        {/* Logout Button */}
-        <View className="px-6">
-          <Pressable
-            onPress={handleLogout}
-            className="bg-red-500/20 border border-red-500 rounded-2xl py-4"
-          >
-            <View className="flex-row items-center justify-center">
-              <Ionicons name="log-out-outline" size={20} color="#ef4444" />
-              <Text className="text-red-500 text-base font-bold ml-2">
-                Logout
-              </Text>
             </View>
           </Pressable>
         </View>

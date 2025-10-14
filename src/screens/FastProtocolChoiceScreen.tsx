@@ -13,6 +13,7 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
   // Journey type is no longer required - default to 'walker' if not provided
   const journeyType = route?.params?.journeyType || 'walker';
   const [protocolType, setProtocolType] = useState<'preset' | 'custom' | null>(null);
+  const [fastType, setFastType] = useState<'steady' | 'progressive' | null>(null);
   const [startDateOption, setStartDateOption] = useState<'seek26' | 'custom' | null>(null);
   const [customDate, setCustomDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -21,6 +22,7 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
 
   const handleContinue = () => {
     if (!protocolType || !startDateOption) return;
+    if (protocolType === 'custom' && !fastType) return;
 
     const startDate = startDateOption === 'seek26' 
       ? seek26StartDate.toISOString().split('T')[0]
@@ -34,11 +36,12 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
         isPreset: true 
       });
     } else {
-      // Navigate to custom area selection
+      // Navigate to custom area selection with fastType
       navigation.navigate('FastAreaSelection', { 
         journeyType, 
         startDate,
-        isPreset: false 
+        isPreset: false,
+        fastType: fastType 
       });
     }
   };
@@ -142,6 +145,73 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
           </Pressable>
         </View>
 
+        {/* Custom Fast Type Selection - Only show if Custom is selected */}
+        {protocolType === 'custom' && (
+          <View className="px-6 mb-8">
+            <Text className="text-white text-xl font-bold mb-4">
+              What type of custom fast would you like?
+            </Text>
+            
+            <Pressable
+              onPress={() => setFastType('steady')}
+              className="bg-gray-900 rounded-xl p-5 mb-3 border-2"
+              style={{
+                borderColor: fastType === 'steady' ? '#D1FF43' : '#374151',
+                backgroundColor: fastType === 'steady' ? '#D1FF4310' : '#1f2937',
+              }}
+            >
+              <View className="flex-row items-center justify-between">
+                <View className="flex-row items-center flex-1">
+                  <View 
+                    className="w-6 h-6 rounded-full border-2 items-center justify-center mr-4"
+                    style={{ borderColor: fastType === 'steady' ? '#D1FF43' : '#6B7280' }}
+                  >
+                    {fastType === 'steady' && (
+                      <View className="w-3 h-3 rounded-full bg-[#D1FF43]" />
+                    )}
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-white text-lg font-semibold mb-1">Steady Fast</Text>
+                    <Text className="text-gray-400 text-sm">
+                      Give up selected items for the entire duration
+                    </Text>
+                  </View>
+                </View>
+                <Ionicons name="remove-circle-outline" size={24} color={fastType === 'steady' ? '#D1FF43' : '#6B7280'} />
+              </View>
+            </Pressable>
+
+            <Pressable
+              onPress={() => setFastType('progressive')}
+              className="bg-gray-900 rounded-xl p-5 border-2"
+              style={{
+                borderColor: fastType === 'progressive' ? '#D1FF43' : '#374151',
+                backgroundColor: fastType === 'progressive' ? '#D1FF4310' : '#1f2937',
+              }}
+            >
+              <View className="flex-row items-center justify-between">
+                <View className="flex-row items-center flex-1">
+                  <View 
+                    className="w-6 h-6 rounded-full border-2 items-center justify-center mr-4"
+                    style={{ borderColor: fastType === 'progressive' ? '#D1FF43' : '#6B7280' }}
+                  >
+                    {fastType === 'progressive' && (
+                      <View className="w-3 h-3 rounded-full bg-[#D1FF43]" />
+                    )}
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-white text-lg font-semibold mb-1">Progressive Fast</Text>
+                    <Text className="text-gray-400 text-sm">
+                      Add new items each week in addition to previous selections
+                    </Text>
+                  </View>
+                </View>
+                <Ionicons name="add-circle-outline" size={24} color={fastType === 'progressive' ? '#D1FF43' : '#6B7280'} />
+              </View>
+            </Pressable>
+          </View>
+        )}
+
         {/* Start Date Selection */}
         <View className="px-6 mb-8">
           <Text className="text-white text-xl font-bold mb-4">
@@ -232,16 +302,16 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
         <View className="px-6">
           <Pressable
             onPress={handleContinue}
-            disabled={!protocolType || !startDateOption}
+            disabled={!protocolType || !startDateOption || (protocolType === 'custom' && !fastType)}
             className="rounded-xl py-4 items-center"
             style={{
-              backgroundColor: (protocolType && startDateOption) ? '#D1FF43' : '#374151',
-              opacity: (protocolType && startDateOption) ? 1 : 0.5,
+              backgroundColor: (protocolType && startDateOption && (protocolType === 'preset' || fastType)) ? '#D1FF43' : '#374151',
+              opacity: (protocolType && startDateOption && (protocolType === 'preset' || fastType)) ? 1 : 0.5,
             }}
           >
             <Text 
               className="text-lg font-bold"
-              style={{ color: (protocolType && startDateOption) ? '#000000' : '#6B7280' }}
+              style={{ color: (protocolType && startDateOption && (protocolType === 'preset' || fastType)) ? '#000000' : '#6B7280' }}
             >
               Continue
             </Text>

@@ -73,14 +73,14 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
           </Pressable>
           
           <Text className="text-white text-3xl font-bold mb-4">
-            Customize Your Journey
+            Choose Your Journey
           </Text>
         </View>
 
         {/* Protocol Type Selection */}
         <View className="px-6 mb-8">
           <Text className="text-white text-xl font-bold mb-4">
-            Would you like a preset protocol or a custom SEEK journey?
+            Would you like to follow a preset program or customized SEEK journey?
           </Text>
           
           <Pressable

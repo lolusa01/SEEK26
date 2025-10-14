@@ -66,8 +66,8 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
     // Initialize the fast with all selections
     initializeFast(startDate, 30, journeyType, areas, isPreset);
     
-    // Navigate to home
-    navigation.navigate('Home');
+    // Navigate to main tabs (home screen)
+    navigation.navigate('MainTabs');
   };
 
   return (

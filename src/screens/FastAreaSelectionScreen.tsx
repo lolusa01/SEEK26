@@ -88,7 +88,7 @@ export default function FastAreaSelectionScreen({ navigation, route }: FastAreaS
           </Pressable>
           
           <Text className="text-white text-3xl font-bold mb-4">
-            Select Fasting Areas
+            Select Your Fasting Areas
           </Text>
           
           <Text className="text-gray-400 text-base leading-7 mb-2">

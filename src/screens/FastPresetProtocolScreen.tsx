@@ -31,7 +31,7 @@ export default function FastPresetProtocolScreen({ navigation, route }: FastPres
     },
     {
       week: 2,
-      items: ['No Dairy', 'No red meat', 'No fried foods'],
+      items: ['No dairy', 'No red meat', 'No fried foods'],
     },
     {
       week: 3,

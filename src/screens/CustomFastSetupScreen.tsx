@@ -110,9 +110,9 @@ export default function CustomFastSetupScreen({ navigation, route }: CustomFastS
     // Set the custom items
     setCustomFastItems(customFastingItems);
     
-    // If coming from setup flow, navigate to home, otherwise go back
+    // If coming from setup flow, navigate to main tabs, otherwise go back
     if (startDateFromRoute) {
-      navigation.navigate('Home');
+      navigation.navigate('MainTabs');
     } else {
       navigation.goBack();
     }

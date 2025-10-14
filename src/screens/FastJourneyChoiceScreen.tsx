@@ -53,12 +53,8 @@ export default function FastJourneyChoiceScreen({ navigation }: FastJourneyChoic
             <Ionicons name="arrow-back" size={28} color="#FFFFFF" />
           </Pressable>
           
-          <Text className="text-white text-3xl font-bold mb-4">
-            Choose Your Journey
-          </Text>
-          
-          <Text className="text-gray-400 text-base leading-7 mb-8">
-            We recognize everyone{"'"}s experience with fasting will differ, but believe as long as your heart is set on feeding your spirit and gaining a closer walk with God, all roads lead to Him!
+          <Text className="text-gray-400 text-lg leading-7 mb-8">
+            We recognize everyone{"'"}s experience with fasting will differ, but believe as long as your heart is set on feeding your spirit and gaining a closer walk with God, all roads lead to Him! Here is a summary of the different paths available for SEEK26:
           </Text>
         </View>
 

@@ -15,6 +15,7 @@ export interface FastingItem {
   category: "Food" | "Finances" | "Focus";
   week: number;
   icon: string;
+  isAction?: boolean; // true for financial action items
 }
 
 export interface FastConfig {

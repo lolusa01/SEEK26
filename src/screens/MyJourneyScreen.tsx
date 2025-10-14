@@ -665,25 +665,26 @@ export default function MyJourneyScreen({ navigation }: any) {
                   No fasting items configured.
                 </Text>
               ) : (
-                weeks.map((week) => {
-                  const weekItems = itemsByWeek[week];
-                  const hasItems = weekItems.Food.length > 0 || weekItems.Finances.length > 0 || weekItems.Focus.length > 0;
-                  
-                  if (!hasItems) return null;
-                  
-                  return (
-                    <View key={week} className={week !== weeks[weeks.length - 1] ? "mb-6" : ""}>
-                      {/* Week Header */}
-                      <View className="flex-row items-center justify-between mb-4 pb-2 border-b border-gray-700">
-                        <Text className="text-[#D1FF43] text-sm font-bold uppercase tracking-wide">
-                          Week {week}
-                        </Text>
-                        {week === currentWeek && (
-                          <View className="bg-[#D1FF43]/20 rounded-full px-2 py-1">
-                            <Text className="text-[#D1FF43] text-xs font-semibold">Current</Text>
-                          </View>
-                        )}
-                      </View>
+                <>
+                  {weeks.map((week) => {
+                    const weekItems = itemsByWeek[week];
+                    const hasItems = weekItems.Food.length > 0 || weekItems.Finances.length > 0 || weekItems.Focus.length > 0;
+                    
+                    if (!hasItems) return null;
+                    
+                    return (
+                      <View key={week} className={week !== weeks[weeks.length - 1] ? "mb-6" : ""}>
+                        {/* Week Header */}
+                        <View className="flex-row items-center justify-between mb-4 pb-2 border-b border-gray-700">
+                          <Text className="text-[#D1FF43] text-sm font-bold uppercase tracking-wide">
+                            Week {week}
+                          </Text>
+                          {week === currentWeek && (
+                            <View className="bg-[#D1FF43]/20 rounded-full px-2 py-1">
+                              <Text className="text-[#D1FF43] text-xs font-semibold">Current</Text>
+                            </View>
+                          )}
+                        </View>
 
                       {/* Food Category */}
                       {weekItems.Food.length > 0 && (
@@ -788,10 +789,46 @@ export default function MyJourneyScreen({ navigation }: any) {
                             ))}
                           </ScrollView>
                         </View>
-                      )}
-                    </View>
-                  );
-                })
+                        )}
+                      </View>
+                    );
+                  })}
+                  
+                  {/* Action Items Section for Custom Protocol */}
+                  {(() => {
+                    const customActionItems = fastingItems
+                      .filter(item => item.isAction === true && item.week === currentWeek && item.category === "Finances");
+                    
+                    if (customActionItems.length === 0) return null;
+                    
+                    return (
+                      <View className="mt-6 pt-6 border-t border-gray-700">
+                        <Text className="text-white text-base font-bold mb-4">
+                          Action Items This Week
+                        </Text>
+                        {customActionItems.map((action) => (
+                          <View key={action.id} className="bg-black/30 rounded-xl p-4 mb-3 border border-gray-700">
+                            <View className="flex-row items-start">
+                              <View 
+                                className="w-8 h-8 rounded-full items-center justify-center mr-3 mt-0.5"
+                                style={{ backgroundColor: getCategoryColor("Finances") + '30' }}
+                              >
+                                <Ionicons 
+                                  name={action.icon as any} 
+                                  size={16} 
+                                  color={getCategoryColor("Finances")} 
+                                />
+                              </View>
+                              <Text className="text-gray-300 text-sm leading-6 flex-1">
+                                {action.name}
+                              </Text>
+                            </View>
+                          </View>
+                        ))}
+                      </View>
+                    );
+                  })()}
+                </>
               )
             )}
               </>

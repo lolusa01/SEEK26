@@ -24,11 +24,29 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
   };
 
   const handleBeginJourney = () => {
+    // Combine all custom items into a single array with proper category mapping
+    const allCustomItems = [
+      ...foodItems.map((item: any) => ({
+        ...item,
+        category: 'Food' as const,
+      })),
+      ...financialItems.map((item: any) => ({
+        ...item,
+        category: 'Finances' as const,
+      })),
+      ...focusItems.map((item: any) => ({
+        ...item,
+        category: 'Focus' as const,
+      })),
+    ];
+    
     // Initialize the fast with custom selections
     initializeFast(startDate, 30, 'custom', areas, false);
     
-    // TODO: Store custom items, devotional practices
-    // For now, navigate to home
+    // Store custom items (including action items with isAction property)
+    const { setCustomFastItems } = useAppStore.getState();
+    setCustomFastItems(allCustomItems);
+    
     navigation.reset({
       index: 0,
       routes: [{ name: 'MainTabs' }],

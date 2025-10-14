@@ -16,12 +16,11 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAppStore } from "../state/appStore";
 import LoginCalendar from "../components/LoginCalendar";
 import { WebView } from "react-native-webview";
 import * as Haptics from "expo-haptics";
-import { getCumulativePresetItems, getActionItemsForWeek, PresetItem, ActionItem } from "../utils/fastingIcons";
+import { getCumulativePresetItems, getActionItemsForWeek } from "../utils/fastingIcons";
 import { supabase } from "../api/supabase";
 import ProfileDrawer from "../components/ProfileDrawer";
 import PreFastCountdown from "../components/PreFastCountdown";
@@ -310,13 +309,6 @@ export default function MyJourneyScreen({ navigation }: any) {
   
   // Get weeks in descending order (newest first)
   const weeks = Object.keys(itemsByWeek).map(Number).sort((a, b) => b - a);
-  
-  // For backward compatibility with existing code, keep groupedItems for all items
-  const groupedItems = {
-    Food: fastingItems.filter((item) => item.category === "Food"),
-    Finances: fastingItems.filter((item) => item.category === "Finances"),
-    Focus: fastingItems.filter((item) => item.category === "Focus"),
-  };
 
   const getCategoryColor = (category: string) => {
     switch (category) {

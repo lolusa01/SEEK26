@@ -57,31 +57,26 @@ export const presetProtocolItems = {
       { name: 'Fried Foods', icon: 'fast-food-outline' },
     ],
     week3: [
-      { name: 'Fish', icon: 'fish-outline' },
-      { name: 'Chicken', icon: 'egg-outline' },
-      { name: 'Pork', icon: 'restaurant-outline' },
+      { name: 'Meat', icon: 'nutrition-outline' },
       { name: 'Processed Foods', icon: 'pizza-outline' },
-    ],
-    week4: [
       { name: 'White Bread', icon: 'basket-outline' },
-      { name: 'Potatoes', icon: 'leaf-outline' },
       { name: 'Pasta', icon: 'restaurant-outline' },
     ],
+    week4: [],
   },
   financial: {
     week1: [
       { name: 'Food Deliveries', icon: 'bicycle-outline' },
-      { name: 'Dining Out', icon: 'storefront-outline' },
     ],
     week2: [
       { name: 'Credit Card', icon: 'card-outline' },
-      { name: 'Online Shopping', icon: 'laptop-outline' },
+      { name: 'Dining Out', icon: 'storefront-outline' },
     ],
     week3: [
-      { name: 'In-Person Shopping', icon: 'storefront-outline' },
+      { name: 'Shopping', icon: 'cart-outline' },
     ],
     week4: [
-      { name: 'Non-Essential Spending', icon: 'wallet-outline' },
+      { name: 'Saving', icon: 'wallet-outline' },
     ],
   },
   focus: {
@@ -92,16 +87,13 @@ export const presetProtocolItems = {
     week2: [
       { name: 'Gaming', icon: 'game-controller-outline' },
       { name: 'Social Media', icon: 'logo-instagram' },
-      { name: 'Digital Entertainment', icon: 'tv-outline' },
     ],
     week3: [
-      { name: 'Technology', icon: 'laptop-outline', hasTimeLimit: true },
-      { name: 'Texting', icon: 'chatbox-ellipses-outline', hasTimeLimit: true },
+      { name: 'Digital Entertainment', icon: 'tv-outline' },
+      { name: 'Talking', icon: 'chatbubbles-outline', hasTimeLimit: true },
     ],
     week4: [
-      { name: 'Technology', icon: 'laptop-outline' },
       { name: 'Talking', icon: 'chatbubbles-outline' },
-      { name: 'Cell Phone', icon: 'phone-portrait-outline' },
     ],
   },
 };
@@ -160,6 +152,8 @@ export const presetActionItems: { [key: string]: ActionItem[] } = {
 };
 
 // Helper function to get all items up to current week for cumulative display
+// Items continue to be displayed after their introduction week
+// Hourglass icons only show during the week with time limit
 export const getCumulativePresetItems = (
   category: 'food' | 'financial' | 'focus',
   currentWeek: number,
@@ -167,18 +161,38 @@ export const getCumulativePresetItems = (
 ): PresetItem[] => {
   if (!selectedAreas.includes(category)) return [];
   
-  const items: PresetItem[] = [];
   const categoryItems = presetProtocolItems[category];
+  const seenItems = new Map<string, PresetItem>(); // Track items by name
   
+  // Collect all items from week 1 up to current week
   for (let week = 1; week <= currentWeek && week <= 4; week++) {
     const weekKey = `week${week}` as keyof typeof categoryItems;
-    const weekItems = categoryItems[weekKey];
+    const weekItems = categoryItems[weekKey] as PresetItem[];
+    
     if (weekItems && weekItems.length > 0) {
-      items.push(...weekItems);
+      weekItems.forEach(item => {
+        const existingItem = seenItems.get(item.name);
+        
+        if (existingItem) {
+          // Item already exists - update hasTimeLimit status
+          // Remove hourglass if we're past the time-limited week
+          if (week === currentWeek && item.hasTimeLimit === true) {
+            seenItems.set(item.name, { ...item, hasTimeLimit: true });
+          } else if (item.hasTimeLimit === undefined || item.hasTimeLimit === false) {
+            // This is the "full restriction" week - no more time limit
+            seenItems.set(item.name, { ...item, hasTimeLimit: false });
+          }
+        } else {
+          // New item - add it
+          // Only show hourglass if this is the current week and it has time limit
+          const showHourglass = week === currentWeek && item.hasTimeLimit === true;
+          seenItems.set(item.name, { ...item, hasTimeLimit: showHourglass });
+        }
+      });
     }
   }
   
-  return items;
+  return Array.from(seenItems.values());
 };
 
 // Helper function to get action items for current week

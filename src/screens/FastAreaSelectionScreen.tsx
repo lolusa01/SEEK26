@@ -9,7 +9,7 @@ interface FastAreaSelectionScreenProps {
 }
 
 export default function FastAreaSelectionScreen({ navigation, route }: FastAreaSelectionScreenProps) {
-  const { journeyType, startDate, isPreset } = route.params;
+  const { journeyType, startDate, isPreset, fastType, fromEdit } = route.params;
   const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
 
   const toggleArea = (area: string) => {
@@ -37,13 +37,16 @@ export default function FastAreaSelectionScreen({ navigation, route }: FastAreaS
         journeyType,
         startDate,
         areas: selectedAreas,
+        fromEdit: fromEdit,
       });
     } else {
-      // Go directly to custom fast setup where users can select individual items
-      navigation.navigate('CustomFastSetup', {
+      // Navigate to custom food selection (start of new custom flow)
+      navigation.navigate('CustomFoodSelection', {
         journeyType,
         startDate,
         areas: selectedAreas,
+        fastType: fastType,
+        fromEdit: fromEdit,
       });
     }
   };

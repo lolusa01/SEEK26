@@ -12,28 +12,40 @@ interface FastProtocolChoiceScreenProps {
 export default function FastProtocolChoiceScreen({ navigation, route }: FastProtocolChoiceScreenProps) {
   // Journey type is no longer required - default to 'walker' if not provided
   const journeyType = route?.params?.journeyType || 'walker';
+  const fromEdit = route?.params?.fromEdit || false;
+  const providedStartDate = route?.params?.startDate;
+  
   const [protocolType, setProtocolType] = useState<'preset' | 'custom' | null>(null);
   const [fastType, setFastType] = useState<'steady' | 'progressive' | null>(null);
-  const [startDateOption, setStartDateOption] = useState<'seek26' | 'custom' | null>(null);
-  const [customDate, setCustomDate] = useState(new Date());
+  const [startDateOption, setStartDateOption] = useState<'seek26' | 'custom' | null>(
+    fromEdit ? 'custom' : null // Auto-select custom date if editing
+  );
+  const [customDate, setCustomDate] = useState(
+    providedStartDate ? new Date(providedStartDate) : new Date()
+  );
   const [showDatePicker, setShowDatePicker] = useState(false);
 
   const seek26StartDate = new Date('2026-01-12');
 
   const handleContinue = () => {
-    if (!protocolType || !startDateOption) return;
+    if (!protocolType) return;
     if (protocolType === 'custom' && !fastType) return;
+    // Skip date validation if editing (date already provided)
+    if (!fromEdit && !startDateOption) return;
 
-    const startDate = startDateOption === 'seek26' 
-      ? seek26StartDate.toISOString().split('T')[0]
-      : customDate.toISOString().split('T')[0];
+    const startDate = fromEdit 
+      ? providedStartDate // Use provided date when editing
+      : startDateOption === 'seek26' 
+        ? seek26StartDate.toISOString().split('T')[0]
+        : customDate.toISOString().split('T')[0];
 
     if (protocolType === 'preset') {
       // Navigate to area selection
       navigation.navigate('FastAreaSelection', { 
         journeyType, 
         startDate,
-        isPreset: true 
+        isPreset: true,
+        fromEdit: fromEdit 
       });
     } else {
       // Navigate to custom area selection with fastType
@@ -41,7 +53,8 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
         journeyType, 
         startDate,
         isPreset: false,
-        fastType: fastType 
+        fastType: fastType,
+        fromEdit: fromEdit
       });
     }
   };
@@ -212,11 +225,12 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
           </View>
         )}
 
-        {/* Start Date Selection */}
-        <View className="px-6 mb-8">
-          <Text className="text-white text-xl font-bold mb-4">
-            When would you like your fast to begin?
-          </Text>
+        {/* Start Date Selection - Hide when editing */}
+        {!fromEdit && (
+          <View className="px-6 mb-8">
+            <Text className="text-white text-xl font-bold mb-4">
+              When would you like your fast to begin?
+            </Text>
           
           <Pressable
             onPress={() => setStartDateOption('seek26')}
@@ -297,21 +311,22 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
             </View>
           )}
         </View>
+        )}
 
         {/* Continue Button */}
         <View className="px-6">
           <Pressable
             onPress={handleContinue}
-            disabled={!protocolType || !startDateOption || (protocolType === 'custom' && !fastType)}
+            disabled={!protocolType || (!fromEdit && !startDateOption) || (protocolType === 'custom' && !fastType)}
             className="rounded-xl py-4 items-center"
             style={{
-              backgroundColor: (protocolType && startDateOption && (protocolType === 'preset' || fastType)) ? '#D1FF43' : '#374151',
-              opacity: (protocolType && startDateOption && (protocolType === 'preset' || fastType)) ? 1 : 0.5,
+              backgroundColor: (protocolType && (fromEdit || startDateOption) && (protocolType === 'preset' || fastType)) ? '#D1FF43' : '#374151',
+              opacity: (protocolType && (fromEdit || startDateOption) && (protocolType === 'preset' || fastType)) ? 1 : 0.5,
             }}
           >
             <Text 
               className="text-lg font-bold"
-              style={{ color: (protocolType && startDateOption && (protocolType === 'preset' || fastType)) ? '#000000' : '#6B7280' }}
+              style={{ color: (protocolType && (fromEdit || startDateOption) && (protocolType === 'preset' || fastType)) ? '#000000' : '#6B7280' }}
             >
               Continue
             </Text>

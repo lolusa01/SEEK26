@@ -15,7 +15,7 @@ const journalingOptions = [
 ];
 
 export default function CustomJournalingSelectionScreen({ navigation, route }: CustomJournalingSelectionScreenProps) {
-  const { journeyType, startDate, areas, fastType, foodItems, financialItems, focusItems, prayerPractice, bibleStudy } = route.params;
+  const { journeyType, startDate, areas, fastType, foodItems, financialItems, focusItems, prayerPractice, bibleStudy, fromEdit } = route.params;
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customMinutes, setCustomMinutes] = useState('');
@@ -39,6 +39,7 @@ export default function CustomJournalingSelectionScreen({ navigation, route }: C
       prayerPractice,
       bibleStudy,
       journaling,
+      fromEdit: fromEdit, // Pass through fromEdit parameter
     });
   };
 

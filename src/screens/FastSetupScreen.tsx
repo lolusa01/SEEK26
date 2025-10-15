@@ -41,14 +41,18 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
     const startDate = customStartDate.toISOString().split('T')[0];
 
     if (selectedJourney === 'custom') {
-      // Navigate to custom setup screen
-      navigation.navigate('CustomFastSetup');
-    } else {
+      // Navigate to the full custom flow starting with protocol choice (steady vs progressive)
+      navigation.navigate('FastProtocolChoice', {
+        journeyType: 'custom',
+        startDate: startDate,
+        fromEdit: true, // Flag to indicate we're coming from edit mode
+      });
+    } else if (selectedJourney) {
       // Initialize or update fast with selected journey type and date
       initializeFast(startDate, 30, selectedJourney);
       
       // Clear custom items if switching away from custom
-      if (fastConfig?.journeyType === 'custom' && selectedJourney !== 'custom') {
+      if (fastConfig?.journeyType === 'custom') {
         setCustomFastItems([]);
       }
       

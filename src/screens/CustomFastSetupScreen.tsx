@@ -115,23 +115,8 @@ export default function CustomFastSetupScreen({ navigation, route }: CustomFastS
     initializeFast(startDate, 30, journeyType, selectedAreasFromRoute, false);
     setCustomFastItems(customFastingItems);
     
-    // Navigate back appropriately
-    if (startDateFromRoute) {
-      // Initial setup flow - try to reset to MainTabs using parent navigator
-      const parentNav = navigation.getParent();
-      if (parentNav) {
-        parentNav.reset({
-          index: 0,
-          routes: [{ name: 'MainTabs' }],
-        });
-      } else {
-        // Fallback: just navigate to MainTabs
-        navigation.navigate('MainTabs');
-      }
-    } else {
-      // Edit mode - just go back
-      navigation.goBack();
-    }
+    // Always just go back - the calling screen will handle further navigation
+    navigation.goBack();
   };
 
   const getCategoryCount = (category: keyof typeof availableFastingItems) => {

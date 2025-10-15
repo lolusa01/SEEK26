@@ -26,7 +26,7 @@ const foodOptions = [
 ];
 
 export default function CustomFoodWeekAssignmentScreen({ navigation, route }: CustomFoodWeekAssignmentScreenProps) {
-  const { journeyType, startDate, areas, fastType, selectedFoodItems } = route.params;
+  const { journeyType, startDate, areas, fastType, selectedFoodItems, fromEdit } = route.params;
   
   // Initialize all items to week 1
   const [itemWeeks, setItemWeeks] = useState<{ [key: string]: number }>(
@@ -56,6 +56,7 @@ export default function CustomFoodWeekAssignmentScreen({ navigation, route }: Cu
         areas,
         fastType,
         foodItems,
+        fromEdit,
       });
     } else if (areas.includes('focus')) {
       navigation.navigate('CustomFocusSelection', {
@@ -65,9 +66,10 @@ export default function CustomFoodWeekAssignmentScreen({ navigation, route }: Cu
         fastType,
         foodItems,
         financialItems: [],
+        fromEdit,
       });
     } else {
-      navigation.navigate('CustomDevotionalPrayer', {
+      navigation.navigate('CustomPrayerSelection', {
         journeyType,
         startDate,
         areas,
@@ -75,6 +77,7 @@ export default function CustomFoodWeekAssignmentScreen({ navigation, route }: Cu
         foodItems,
         financialItems: [],
         focusItems: [],
+        fromEdit,
       });
     }
   };

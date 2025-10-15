@@ -28,7 +28,7 @@ const financialOptions: FinancialItem[] = [
 ];
 
 export default function CustomFinancialSelectionScreen({ navigation, route }: CustomFinancialSelectionScreenProps) {
-  const { journeyType, startDate, areas, fastType, foodItems } = route.params;
+  const { journeyType, startDate, areas, fastType, foodItems, fromEdit } = route.params;
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
 
   const toggleItem = (itemId: string) => {
@@ -51,6 +51,7 @@ export default function CustomFinancialSelectionScreen({ navigation, route }: Cu
         fastType,
         foodItems,
         selectedFinancialItems: selectedItems,
+        fromEdit,
       });
     } else {
       // Steady fast - assign all to week 1 and move to next area
@@ -70,9 +71,10 @@ export default function CustomFinancialSelectionScreen({ navigation, route }: Cu
           fastType,
           foodItems,
           financialItems,
+          fromEdit,
         });
       } else {
-        navigation.navigate('CustomDevotionalPrayer', {
+        navigation.navigate('CustomPrayerSelection', {
           journeyType,
           startDate,
           areas,
@@ -80,6 +82,7 @@ export default function CustomFinancialSelectionScreen({ navigation, route }: Cu
           foodItems,
           financialItems,
           focusItems: [],
+          fromEdit,
         });
       }
     }

@@ -21,7 +21,7 @@ const financialOptions = [
 ];
 
 export default function CustomFinancialWeekAssignmentScreen({ navigation, route }: CustomFinancialWeekAssignmentScreenProps) {
-  const { journeyType, startDate, areas, fastType, foodItems, selectedFinancialItems } = route.params;
+  const { journeyType, startDate, areas, fastType, foodItems, selectedFinancialItems, fromEdit } = route.params;
   
   // Initialize all items to week 1
   const [itemWeeks, setItemWeeks] = useState<{ [key: string]: number }>(
@@ -53,6 +53,7 @@ export default function CustomFinancialWeekAssignmentScreen({ navigation, route 
         fastType,
         foodItems,
         financialItems,
+        fromEdit,
       });
     } else {
       navigation.navigate('CustomPrayerSelection', {
@@ -63,6 +64,7 @@ export default function CustomFinancialWeekAssignmentScreen({ navigation, route 
         foodItems,
         financialItems,
         focusItems: [],
+        fromEdit,
       });
     }
   };

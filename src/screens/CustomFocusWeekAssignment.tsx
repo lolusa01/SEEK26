@@ -18,7 +18,7 @@ const focusOptions = [
 ];
 
 export default function CustomFocusWeekAssignmentScreen({ navigation, route }: CustomFocusWeekAssignmentScreenProps) {
-  const { journeyType, startDate, areas, fastType, foodItems, financialItems, selectedFocusItems } = route.params;
+  const { journeyType, startDate, areas, fastType, foodItems, financialItems, selectedFocusItems, fromEdit } = route.params;
   
   // Initialize all items to week 1
   const [itemWeeks, setItemWeeks] = useState<{ [key: string]: number }>(
@@ -49,6 +49,7 @@ export default function CustomFocusWeekAssignmentScreen({ navigation, route }: C
       foodItems,
       financialItems,
       focusItems,
+      fromEdit,
     });
   };
 

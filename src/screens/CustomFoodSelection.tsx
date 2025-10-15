@@ -32,7 +32,7 @@ const foodOptions: FoodItem[] = [
 ];
 
 export default function CustomFoodSelectionScreen({ navigation, route }: CustomFoodSelectionScreenProps) {
-  const { journeyType, startDate, areas, fastType } = route.params;
+  const { journeyType, startDate, areas, fastType, fromEdit } = route.params;
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
 
   const toggleItem = (itemId: string) => {
@@ -54,6 +54,7 @@ export default function CustomFoodSelectionScreen({ navigation, route }: CustomF
         areas,
         fastType,
         selectedFoodItems: selectedItems,
+        fromEdit,
       });
     } else {
       // Steady fast - assign all to week 1 and move to next area
@@ -71,6 +72,7 @@ export default function CustomFoodSelectionScreen({ navigation, route }: CustomF
           areas,
           fastType,
           foodItems,
+          fromEdit,
         });
       } else if (areas.includes('focus')) {
         navigation.navigate('CustomFocusSelection', {
@@ -80,9 +82,10 @@ export default function CustomFoodSelectionScreen({ navigation, route }: CustomF
           fastType,
           foodItems,
           financialItems: [],
+          fromEdit,
         });
       } else {
-        navigation.navigate('CustomDevotionalPrayer', {
+        navigation.navigate('CustomPrayerSelection', {
           journeyType,
           startDate,
           areas,
@@ -90,6 +93,7 @@ export default function CustomFoodSelectionScreen({ navigation, route }: CustomF
           foodItems,
           financialItems: [],
           focusItems: [],
+          fromEdit,
         });
       }
     }

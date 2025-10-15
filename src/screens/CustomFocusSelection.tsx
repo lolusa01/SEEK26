@@ -24,7 +24,7 @@ const focusOptions: FocusItem[] = [
 ];
 
 export default function CustomFocusSelectionScreen({ navigation, route }: CustomFocusSelectionScreenProps) {
-  const { journeyType, startDate, areas, fastType, foodItems, financialItems } = route.params;
+  const { journeyType, startDate, areas, fastType, foodItems, financialItems, fromEdit } = route.params;
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
 
   const toggleItem = (itemId: string) => {
@@ -48,6 +48,7 @@ export default function CustomFocusSelectionScreen({ navigation, route }: Custom
         foodItems,
         financialItems,
         selectedFocusItems: selectedItems,
+        fromEdit,
       });
     } else {
       // Steady fast - assign all to week 1 and move to devotional practices
@@ -66,6 +67,7 @@ export default function CustomFocusSelectionScreen({ navigation, route }: Custom
         foodItems,
         financialItems,
         focusItems,
+        fromEdit,
       });
     }
   };

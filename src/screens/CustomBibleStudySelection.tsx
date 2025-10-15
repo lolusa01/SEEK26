@@ -15,7 +15,7 @@ const bibleStudyOptions = [
 ];
 
 export default function CustomBibleStudySelectionScreen({ navigation, route }: CustomBibleStudySelectionScreenProps) {
-  const { journeyType, startDate, areas, fastType, foodItems, financialItems, focusItems, prayerPractice } = route.params;
+  const { journeyType, startDate, areas, fastType, foodItems, financialItems, focusItems, prayerPractice, fromEdit } = route.params;
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customMinutes, setCustomMinutes] = useState('');
@@ -38,6 +38,7 @@ export default function CustomBibleStudySelectionScreen({ navigation, route }: C
       focusItems,
       prayerPractice,
       bibleStudy,
+      fromEdit,
     });
   };
 

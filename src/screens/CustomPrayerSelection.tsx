@@ -15,7 +15,7 @@ const prayerOptions = [
 ];
 
 export default function CustomPrayerSelectionScreen({ navigation, route }: CustomPrayerSelectionScreenProps) {
-  const { journeyType, startDate, areas, fastType, foodItems, financialItems, focusItems } = route.params;
+  const { journeyType, startDate, areas, fastType, foodItems, financialItems, focusItems, fromEdit } = route.params;
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customMinutes, setCustomMinutes] = useState('');
@@ -37,6 +37,7 @@ export default function CustomPrayerSelectionScreen({ navigation, route }: Custo
       financialItems,
       focusItems,
       prayerPractice,
+      fromEdit,
     });
   };
 

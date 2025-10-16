@@ -64,13 +64,11 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
 
   const handleBeginJourney = () => {
     // Initialize the fast with all selections
+    // This will set hasCompletedSetup to true, which will trigger AppNavigator to show the main app
     initializeFast(startDate, 30, journeyType, areas, isPreset);
     
-    // Reset navigation to MainTabs (Home screen)
-    navigation.reset({
-      index: 0,
-      routes: [{ name: 'MainTabs' }],
-    });
+    // No need to navigate - AppNavigator will automatically switch to the main app
+    // when it detects hasCompletedSetup is true
   };
 
   return (

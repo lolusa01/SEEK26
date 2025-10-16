@@ -365,7 +365,13 @@ export default function AppNavigator() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [hasCheckedToday, setHasCheckedToday] = useState(false);
   const [shouldShowFastSetup, setShouldShowFastSetup] = useState(false);
-  const { currentStreak, lastLoginDate, updateLoginStreak, loadUserData, fastConfig } = useAppStore();
+  
+  // Use individual selectors for better reactivity
+  const currentStreak = useAppStore((state) => state.currentStreak);
+  const lastLoginDate = useAppStore((state) => state.lastLoginDate);
+  const updateLoginStreak = useAppStore((state) => state.updateLoginStreak);
+  const loadUserData = useAppStore((state) => state.loadUserData);
+  const fastConfig = useAppStore((state) => state.fastConfig);
 
   // Handle deep links for OAuth callbacks and password reset
   useEffect(() => {

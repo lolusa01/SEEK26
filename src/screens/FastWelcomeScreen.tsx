@@ -2,12 +2,20 @@ import React from "react";
 import { View, Text, Pressable, ScrollView, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { useAppStore } from "../state/appStore";
 
 interface FastWelcomeScreenProps {
   navigation: any;
 }
 
 export default function FastWelcomeScreen({ navigation }: FastWelcomeScreenProps) {
+  const markWelcomeAsSeen = useAppStore((state) => state.markWelcomeAsSeen);
+  
+  const handleBeginSetup = () => {
+    markWelcomeAsSeen();
+    navigation.navigate("FastJourneyChoice");
+  };
+  
   return (
     <SafeAreaView className="flex-1 bg-black">
       <ScrollView
@@ -54,7 +62,7 @@ export default function FastWelcomeScreen({ navigation }: FastWelcomeScreenProps
         {/* Continue Button */}
         <View className="px-6">
           <Pressable
-            onPress={() => navigation.navigate("FastJourneyChoice")}
+            onPress={handleBeginSetup}
             className="bg-[#D1FF43] rounded-xl py-4 items-center"
           >
             <Text className="text-black text-lg font-bold">

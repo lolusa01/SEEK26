@@ -21,6 +21,7 @@ export interface FastingItem {
 export interface FastConfig {
   journeyType: JourneyType | null;
   hasCompletedSetup: boolean;
+  hasSeenWelcome: boolean;
   areas?: string[]; // ['food', 'financial', 'focus']
   isPreset?: boolean; // true for preset protocol, false for custom
   customItems?: FastingItem[];
@@ -64,6 +65,7 @@ export interface SavedResource {
 export interface AppState {
   // User identification
   userId: string | null;
+  isFirstTimeUser: boolean;
   
   // User data
   user: UserProfile;
@@ -95,6 +97,7 @@ export interface AppState {
   
   // Actions
   setUserId: (userId: string | null) => void;
+  setIsFirstTimeUser: (isFirstTime: boolean) => void;
   clearUserData: () => void;
   loadUserData: () => Promise<void>;
   updateLoginStreak: () => Promise<void>;
@@ -104,6 +107,7 @@ export interface AppState {
   initializeFast: (startDate: string, duration?: number, journeyType?: JourneyType, areas?: string[], isPreset?: boolean) => void;
   updateFastStartDate: (startDate: string) => void;
   setCustomFastItems: (items: FastingItem[]) => void;
+  markWelcomeAsSeen: () => void;
   addJournalEntry: (entry: Omit<JournalEntry, "id" | "createdAt" | "updatedAt">) => Promise<void>;
   updateJournalEntry: (id: string, content: string, title?: string) => Promise<void>;
   deleteJournalEntry: (id: string) => Promise<void>;
@@ -321,6 +325,7 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       // Initial state
       userId: null,
+      isFirstTimeUser: false,
       
       user: {
         firstName: "", // Will be set after registration/login
@@ -339,6 +344,7 @@ export const useAppStore = create<AppState>()(
       fastConfig: {
         journeyType: null,
         hasCompletedSetup: false,
+        hasSeenWelcome: false,
         areas: [],
         isPreset: false,
         customItems: undefined,
@@ -358,9 +364,14 @@ export const useAppStore = create<AppState>()(
         set({ userId });
       },
       
+      setIsFirstTimeUser: (isFirstTime) => {
+        set({ isFirstTimeUser: isFirstTime });
+      },
+      
       clearUserData: () => {
         set({
           userId: null,
+          isFirstTimeUser: false,
           user: { firstName: "", lastName: "" },
           currentStreak: 0,
           longestStreak: 0,
@@ -372,6 +383,7 @@ export const useAppStore = create<AppState>()(
           fastConfig: {
             journeyType: null,
             hasCompletedSetup: false,
+            hasSeenWelcome: false,
             areas: [],
             isPreset: false,
             customItems: undefined,
@@ -631,6 +643,7 @@ export const useAppStore = create<AppState>()(
           fastConfig: {
             journeyType,
             hasCompletedSetup: true,
+            hasSeenWelcome: true,
             areas,
             isPreset,
             customItems: undefined,
@@ -664,6 +677,15 @@ export const useAppStore = create<AppState>()(
             ...state.fastConfig,
             customItems: items,
             hasCompletedSetup: true,
+          },
+        }));
+      },
+      
+      markWelcomeAsSeen: () => {
+        set((state) => ({
+          fastConfig: {
+            ...state.fastConfig,
+            hasSeenWelcome: true,
           },
         }));
       },
@@ -767,6 +789,7 @@ export const useAppStore = create<AppState>()(
         
         return {
           userId: state.userId,
+          isFirstTimeUser: state.isFirstTimeUser,
           user: state.user,
           currentStreak: state.currentStreak,
           longestStreak: state.longestStreak,

@@ -454,16 +454,19 @@ export default function AppNavigator() {
         const prevAuth = isAuthenticated;
         setIsAuthenticated(!!session);
         
-        // Handle login
+        // Handle login or registration
         if (session && (_event === "SIGNED_IN" || _event === "TOKEN_REFRESHED")) {
           console.log("Sign in detected, loading user data...");
+          
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
+          
           // Wait longer for OAuth users to ensure database trigger completes
           if (_event === "SIGNED_IN") {
             console.log("Waiting for database trigger to complete...");
             await new Promise(resolve => setTimeout(resolve, 1500));
           }
+          
           await loadUserData();
         }
         
@@ -483,7 +486,8 @@ export default function AppNavigator() {
   // Check if user needs to complete fast setup
   useEffect(() => {
     if (isAuthenticated && fastConfig) {
-      setShouldShowFastSetup(!fastConfig.hasCompletedSetup);
+      const needsSetup = !fastConfig.hasCompletedSetup;
+      setShouldShowFastSetup(needsSetup);
     } else if (!isAuthenticated) {
       setShouldShowFastSetup(false);
     }
@@ -557,9 +561,15 @@ export default function AppNavigator() {
 
   // Show Fast Setup if user hasn't completed it
   if (shouldShowFastSetup) {
+    // Determine the initial route based on whether they've seen welcome
+    const initialRoute = fastConfig?.hasSeenWelcome ? "FastJourneyChoice" : "FastWelcome";
+    
     return (
       <NavigationContainer linking={linking}>
-        <RootStack.Navigator screenOptions={{ headerShown: false }}>
+        <RootStack.Navigator 
+          screenOptions={{ headerShown: false }}
+          initialRouteName={initialRoute}
+        >
           <RootStack.Screen 
             name="FastWelcome" 
             component={FastWelcomeScreen}

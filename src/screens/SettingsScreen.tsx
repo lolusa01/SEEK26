@@ -195,6 +195,19 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
           </View>
         </View>
 
+        {/* Logout Section */}
+        <View className="px-6 mb-8">
+          <Pressable
+            onPress={handleLogout}
+            className="bg-red-500/20 rounded-2xl border border-red-500/30 overflow-hidden"
+          >
+            <View className="flex-row items-center justify-center px-4 py-4">
+              <Ionicons name="log-out-outline" size={20} color="#ef4444" />
+              <Text className="text-red-500 text-base font-semibold ml-3">Log Out</Text>
+            </View>
+          </Pressable>
+        </View>
+
         {/* Version */}
         <View className="px-6 mt-8">
           <Text className="text-gray-600 text-center text-sm">

@@ -16,10 +16,10 @@ export default function FastWelcomeScreen({ navigation }: FastWelcomeScreenProps
         showsVerticalScrollIndicator={false}
       >
         {/* Header with logo and solid background */}
-        <View className="px-6 pt-16 pb-12 items-center bg-black">
+        <View className="px-6 pt-16 pb-6 items-center bg-black">
           <Image
             source={{ uri: "https://images.composerapi.com/a2aa582e-3581-4848-8a56-6dbbe54e9751.jpg" }}
-            style={{ width: 220, height: 70, resizeMode: "contain" }}
+            style={{ width: 320, height: 100, resizeMode: "contain" }}
           />
           <Text className="text-white text-4xl font-bold text-center mt-4">
             Welcome!
@@ -27,8 +27,8 @@ export default function FastWelcomeScreen({ navigation }: FastWelcomeScreenProps
         </View>
 
         {/* Content */}
-        <View className="px-6 py-8">
-          <Text className="text-white text-lg leading-7 mb-6">
+        <View className="px-6 pt-4 pb-8">
+          <Text className="text-white text-base leading-7 mb-6">
             We are so glad you decided to join us for Alfred Street Baptist Church's community fast.  For the past 5 years, we've  provided an opportunity for people to come together as a community and SEEK the face of God through prayer, devotion and fasting.
           </Text>
 

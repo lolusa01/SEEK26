@@ -42,11 +42,19 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
     // Get user email from Supabase
     const getUserData = async () => {
       setLoading(true);
-      const { data: { user: authUser } } = await supabase.auth.getUser();
-      if (authUser?.email) {
-        setEmail(authUser.email);
+      try {
+        const { data: { user: authUser }, error } = await supabase.auth.getUser();
+        if (error) {
+          console.error("Error fetching user:", error);
+        }
+        if (authUser?.email) {
+          setEmail(authUser.email);
+        }
+      } catch (error) {
+        console.error("Exception fetching user:", error);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     };
     getUserData();
   }, []);

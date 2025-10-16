@@ -48,15 +48,13 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
         fromEdit: true, // Flag to indicate we're coming from edit mode
       });
     } else if (selectedJourney) {
-      // Initialize or update fast with selected journey type and date
-      initializeFast(startDate, 30, selectedJourney);
-      
-      // Clear custom items if switching away from custom
-      if (fastConfig?.journeyType === 'custom') {
-        setCustomFastItems([]);
-      }
-      
-      navigation.goBack();
+      // For walker/trekker/hiker, navigate to protocol choice screen
+      // This allows users to select areas and protocol type (preset vs custom)
+      navigation.navigate('FastProtocolChoice', {
+        journeyType: selectedJourney,
+        startDate: startDate,
+        fromEdit: true,
+      });
     }
   };
 

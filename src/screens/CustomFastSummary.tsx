@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,6 +12,7 @@ interface CustomFastSummaryScreenProps {
 export default function CustomFastSummaryScreen({ navigation, route }: CustomFastSummaryScreenProps) {
   const { startDate, areas, fastType, foodItems = [], financialItems = [], focusItems = [], prayerPractice, bibleStudy, journaling, fromEdit } = route.params;
   const { initializeFast } = useAppStore();
+  const [isLoading, setIsLoading] = React.useState(false);
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr);
@@ -24,8 +25,16 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
   };
 
   const handleBeginJourney = async () => {
+    if (isLoading) return; // Prevent double-clicks
+    
     try {
+      setIsLoading(true);
       console.log("=== Begin My Journey clicked (Custom) ===");
+      console.log("Start date:", startDate);
+      console.log("Areas:", areas);
+      console.log("Food items:", foodItems.length);
+      console.log("Financial items:", financialItems.length);
+      console.log("Focus items:", focusItems.length);
       
       // Combine all custom items into a single array with proper category mapping
       const allCustomItems = [
@@ -43,6 +52,8 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
         })),
       ];
       
+      console.log("Total custom items:", allCustomItems.length);
+      
       // Initialize the fast with custom selections
       console.log("Calling initializeFast...");
       await initializeFast(startDate, 30, 'custom', areas, false);
@@ -53,6 +64,11 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
       const { setCustomFastItems } = useAppStore.getState();
       await setCustomFastItems(allCustomItems);
       console.log("Custom items set");
+      
+      // Check if state was updated
+      const currentState = useAppStore.getState();
+      console.log("hasCompletedSetup after init:", currentState.fastConfig.hasCompletedSetup);
+      console.log("Fasting items count:", currentState.fastingItems.length);
       
       // ALWAYS navigate after setup completes (don't rely on AppNavigator detection)
       console.log("Navigating to screen...");
@@ -78,6 +94,8 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
     } catch (error) {
       console.error("Error in handleBeginJourney:", error);
       alert("There was an error completing setup. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -234,15 +252,18 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
         <View className="px-6">
           <Pressable
             onPress={handleBeginJourney}
+            disabled={isLoading}
             className="bg-[#D1FF43] rounded-xl py-4 items-center mb-3"
+            style={{ opacity: isLoading ? 0.5 : 1 }}
           >
             <Text className="text-black text-lg font-bold">
-              Begin My Journey
+              {isLoading ? 'Setting up...' : 'Begin My Journey'}
             </Text>
           </Pressable>
 
           <Pressable
             onPress={() => navigation.goBack()}
+            disabled={isLoading}
             className="bg-gray-800 border border-gray-700 rounded-xl py-4 items-center"
           >
             <Text className="text-white text-base font-semibold">

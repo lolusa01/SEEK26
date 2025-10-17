@@ -77,32 +77,34 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
       await initializeFast(startDate, 30, journeyType, areas, isPreset);
       console.log("initializeFast completed");
       
-      // If editing from within the app, navigate back to My Journey tab
-      if (fromEdit) {
-        console.log("Navigating to My Journey tab");
-        navigation.reset({
-          index: 0,
-          routes: [
-            { 
-              name: 'MainTabs',
-              state: {
-                routes: [
-                  { name: 'Home' },
-                  { name: 'Devotional' },
-                  { name: 'Prayer Call' },
-                  { name: 'Resources' },
-                  { name: 'My Journey' },
-                ],
-                index: 4, // My Journey tab
-              },
+      // Check if state was updated
+      const currentState = useAppStore.getState();
+      console.log("hasCompletedSetup after init:", currentState.fastConfig.hasCompletedSetup);
+      
+      // ALWAYS navigate after setup completes (don't rely on AppNavigator detection)
+      console.log("Navigating to Home screen...");
+      navigation.reset({
+        index: 0,
+        routes: [
+          { 
+            name: 'MainTabs',
+            state: {
+              routes: [
+                { name: 'Home' },
+                { name: 'Devotional' },
+                { name: 'Prayer Call' },
+                { name: 'Resources' },
+                { name: 'My Journey' },
+              ],
+              index: fromEdit ? 4 : 0, // My Journey if editing, Home if initial setup
             },
-          ],
-        });
-      } else {
-        console.log("Initial setup - waiting for AppNavigator to detect state change");
-      }
+          },
+        ],
+      });
+      console.log("Navigation reset called");
     } catch (error) {
       console.error("Error in handleBeginJourney:", error);
+      alert("There was an error completing setup. Please try again.");
     } finally {
       setIsLoading(false);
     }

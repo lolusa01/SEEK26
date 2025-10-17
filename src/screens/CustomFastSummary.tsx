@@ -24,32 +24,38 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
   };
 
   const handleBeginJourney = async () => {
-    // Combine all custom items into a single array with proper category mapping
-    const allCustomItems = [
-      ...foodItems.map((item: any) => ({
-        ...item,
-        category: 'Food' as const,
-      })),
-      ...financialItems.map((item: any) => ({
-        ...item,
-        category: 'Finances' as const,
-      })),
-      ...focusItems.map((item: any) => ({
-        ...item,
-        category: 'Focus' as const,
-      })),
-    ];
-    
-    // Initialize the fast with custom selections (await this!)
-    await initializeFast(startDate, 30, 'custom', areas, false);
-    
-    // Store custom items (including action items with isAction property) (await this too!)
-    const { setCustomFastItems } = useAppStore.getState();
-    await setCustomFastItems(allCustomItems);
-    
-    // If editing from within the app, navigate back to My Journey tab
-    // If initial setup, AppNavigator will automatically show main tabs since hasCompletedSetup is now true
-    if (fromEdit) {
+    try {
+      console.log("=== Begin My Journey clicked (Custom) ===");
+      
+      // Combine all custom items into a single array with proper category mapping
+      const allCustomItems = [
+        ...foodItems.map((item: any) => ({
+          ...item,
+          category: 'Food' as const,
+        })),
+        ...financialItems.map((item: any) => ({
+          ...item,
+          category: 'Finances' as const,
+        })),
+        ...focusItems.map((item: any) => ({
+          ...item,
+          category: 'Focus' as const,
+        })),
+      ];
+      
+      // Initialize the fast with custom selections
+      console.log("Calling initializeFast...");
+      await initializeFast(startDate, 30, 'custom', areas, false);
+      console.log("initializeFast completed");
+      
+      // Store custom items (including action items with isAction property)
+      console.log("Setting custom fast items...");
+      const { setCustomFastItems } = useAppStore.getState();
+      await setCustomFastItems(allCustomItems);
+      console.log("Custom items set");
+      
+      // ALWAYS navigate after setup completes (don't rely on AppNavigator detection)
+      console.log("Navigating to screen...");
       navigation.reset({
         index: 0,
         routes: [
@@ -63,13 +69,16 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
                 { name: 'Resources' },
                 { name: 'My Journey' },
               ],
-              index: 4, // My Journey tab
+              index: fromEdit ? 4 : 0, // My Journey if editing, Home if initial setup
             },
           },
         ],
       });
+      console.log("Navigation reset called");
+    } catch (error) {
+      console.error("Error in handleBeginJourney:", error);
+      alert("There was an error completing setup. Please try again.");
     }
-    // For initial setup, just return - AppNavigator will handle the transition
   };
 
   return (

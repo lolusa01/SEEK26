@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Pressable, ScrollView, Modal } from 'react-native';
+import { View, Text, Pressable, ScrollView, Modal, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -373,7 +373,7 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
               <DateTimePicker
                 value={customStartDate}
                 mode="date"
-                display="spinner"
+                display={Platform.OS === "ios" ? "spinner" : "default"}
                 onChange={onDateChange}
                 textColor="#FFFFFF"
                 minimumDate={new Date()}

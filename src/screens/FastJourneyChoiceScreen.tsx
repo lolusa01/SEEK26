@@ -5,12 +5,17 @@ import { Ionicons } from '@expo/vector-icons';
 
 interface FastJourneyChoiceScreenProps {
   navigation: any;
+  route?: any;
 }
 
-export default function FastJourneyChoiceScreen({ navigation }: FastJourneyChoiceScreenProps) {
+export default function FastJourneyChoiceScreen({ navigation, route }: FastJourneyChoiceScreenProps) {
+  const fromEdit = route?.params?.fromEdit || false;
+  
   const handleContinue = () => {
     // Navigate directly to protocol choice without requiring selection
-    navigation.navigate('FastProtocolChoice');
+    navigation.navigate('FastProtocolChoice', {
+      fromEdit: fromEdit,
+    });
   };
 
   const journeyOptions = [

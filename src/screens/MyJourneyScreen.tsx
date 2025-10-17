@@ -831,11 +831,7 @@ export default function MyJourneyScreen({ navigation }: any) {
           {fastConfig?.hasCompletedSetup && (
             <Pressable
               onPress={() => {
-                if (fastConfig?.hasCompletedSetup) {
-                  navigation.navigate("FastSetup");
-                } else {
-                  navigation.navigate("FastWelcome");
-                }
+                navigation.navigate("FastJourneyChoice", { fromEdit: true });
               }}
               className="bg-gray-800 border border-gray-700 rounded-xl py-4 mt-4"
             >

@@ -142,9 +142,12 @@ export default function HomeScreen({ navigation }: any) {
     setShowDevotionalModal(true);
   };
 
-  const handleJournalNavigation = () => {
+  const handleJournalNavigation = (devotionalDay: number, journalPrompt: string) => {
     setShowDevotionalModal(false);
-    navigation.navigate("Journal");
+    navigation.navigate("Journal", {
+      devotionalDay,
+      journalPrompt,
+    });
   };
 
   const handleZoomCall = () => {

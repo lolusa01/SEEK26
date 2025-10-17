@@ -29,9 +29,12 @@ export default function DevotionalScreen({ navigation }: any) {
     navigation.navigate("DevotionalDetail", { devotional });
   };
 
-  const handleJournalNavigation = () => {
+  const handleJournalNavigation = (devotionalDay: number, journalPrompt: string) => {
     setShowDevotionalModal(false);
-    navigation.navigate("Journal");
+    navigation.navigate("Journal", {
+      devotionalDay,
+      journalPrompt,
+    });
   };
 
   const toggleSortOrder = () => {

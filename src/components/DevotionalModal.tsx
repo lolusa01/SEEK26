@@ -25,7 +25,7 @@ interface DevotionalModalProps {
   visible: boolean;
   devotional: DevotionalData | null;
   onClose: () => void;
-  onJournalPress: () => void;
+  onJournalPress: (devotionalDay: number, journalPrompt: string) => void;
 }
 
 export default function DevotionalModal({
@@ -51,7 +51,9 @@ export default function DevotionalModal({
 
   const handleJournal = () => {
     setCurrentPage(0);
-    onJournalPress();
+    if (devotional) {
+      onJournalPress(devotional.day, devotional.journalPrompt);
+    }
   };
 
   const handleTap = (event: any) => {
@@ -205,7 +207,7 @@ export default function DevotionalModal({
                   className="bg-[#D1FF43] rounded-2xl p-6 items-center"
                 >
                   <Text className="text-black text-lg font-bold uppercase tracking-wide">
-                    Open Journal
+                    Add a Reflection
                   </Text>
                 </Pressable>
               </View>

@@ -10,6 +10,7 @@ import {
   ActivityIndicator,
   Keyboard,
   Modal,
+  Image,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -94,8 +95,12 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
           keyboardShouldPersistTaps="handled"
         >
           {/* Header */}
-          <View className="px-6 pt-8 pb-6">
-            <Text className="text-white text-4xl font-bold mb-2">
+          <View className="px-6 pt-8 pb-6 items-center">
+            <Image
+              source={{ uri: "https://images.composerapi.com/a2aa582e-3581-4848-8a56-6dbbe54e9751.jpg" }}
+              style={{ width: 280, height: 90, resizeMode: "contain" }}
+            />
+            <Text className="text-white text-4xl font-bold mb-2 mt-4">
               Welcome Back
             </Text>
             <Text className="text-gray-400 text-base">

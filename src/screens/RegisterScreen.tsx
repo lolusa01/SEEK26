@@ -9,6 +9,7 @@ import {
   ScrollView,
   ActivityIndicator,
   Keyboard,
+  Image,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -138,8 +139,12 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
           </View>
 
           {/* Header */}
-          <View className="px-6 pt-4 pb-6">
-            <Text className="text-white text-4xl font-bold mb-2">
+          <View className="px-6 pt-4 pb-6 items-center">
+            <Image
+              source={{ uri: "https://images.composerapi.com/a2aa582e-3581-4848-8a56-6dbbe54e9751.jpg" }}
+              style={{ width: 280, height: 90, resizeMode: "contain" }}
+            />
+            <Text className="text-white text-4xl font-bold mb-2 mt-4">
               Create Account
             </Text>
             <Text className="text-gray-400 text-base">

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,6 +12,7 @@ interface FastSummaryScreenProps {
 export default function FastSummaryScreen({ navigation, route }: FastSummaryScreenProps) {
   const { journeyType, startDate, areas, isPreset, fromEdit } = route.params;
   const { initializeFast } = useAppStore();
+  const [isLoading, setIsLoading] = React.useState(false);
 
   const journeyTitles: { [key: string]: string } = {
     walker: 'The Walker',
@@ -63,32 +64,48 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
   };
 
   const handleBeginJourney = async () => {
-    // Initialize the fast with all selections
-    await initializeFast(startDate, 30, journeyType, areas, isPreset);
+    if (isLoading) return; // Prevent double-clicks
     
-    // If editing from within the app, navigate back to My Journey tab
-    if (fromEdit) {
-      navigation.reset({
-        index: 0,
-        routes: [
-          { 
-            name: 'MainTabs',
-            state: {
-              routes: [
-                { name: 'Home' },
-                { name: 'Devotional' },
-                { name: 'Prayer Call' },
-                { name: 'Resources' },
-                { name: 'My Journey' },
-              ],
-              index: 4, // My Journey tab
+    try {
+      setIsLoading(true);
+      console.log("=== Begin My Journey clicked ===");
+      console.log("Journey type:", journeyType);
+      console.log("From edit:", fromEdit);
+      
+      // Initialize the fast with all selections
+      console.log("Calling initializeFast...");
+      await initializeFast(startDate, 30, journeyType, areas, isPreset);
+      console.log("initializeFast completed");
+      
+      // If editing from within the app, navigate back to My Journey tab
+      if (fromEdit) {
+        console.log("Navigating to My Journey tab");
+        navigation.reset({
+          index: 0,
+          routes: [
+            { 
+              name: 'MainTabs',
+              state: {
+                routes: [
+                  { name: 'Home' },
+                  { name: 'Devotional' },
+                  { name: 'Prayer Call' },
+                  { name: 'Resources' },
+                  { name: 'My Journey' },
+                ],
+                index: 4, // My Journey tab
+              },
             },
-          },
-        ],
-      });
+          ],
+        });
+      } else {
+        console.log("Initial setup - waiting for AppNavigator to detect state change");
+      }
+    } catch (error) {
+      console.error("Error in handleBeginJourney:", error);
+    } finally {
+      setIsLoading(false);
     }
-    // For initial setup, the state change will trigger AppNavigator to re-render
-    // No navigation needed - AppNavigator will detect hasCompletedSetup: true
   };
 
   return (
@@ -214,15 +231,18 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
         <View className="px-6">
           <Pressable
             onPress={handleBeginJourney}
+            disabled={isLoading}
             className="bg-[#D1FF43] rounded-xl py-4 items-center mb-3"
+            style={{ opacity: isLoading ? 0.5 : 1 }}
           >
             <Text className="text-black text-lg font-bold">
-              Begin My Journey
+              {isLoading ? 'Setting up...' : 'Begin My Journey'}
             </Text>
           </Pressable>
 
           <Pressable
             onPress={() => navigation.goBack()}
+            disabled={isLoading}
             className="bg-gray-800 rounded-xl py-4 items-center border border-gray-700"
           >
             <Text className="text-white text-base font-semibold">

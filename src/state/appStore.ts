@@ -512,9 +512,14 @@ export const useAppStore = create<AppState>()(
           const savedResources = await ResourcesService.fetchSavedResources();
           console.log("Saved resources loaded:", savedResources.length);
           
-          // Load fast configuration from Supabase
-          const fastData = await FastService.fetchFastConfig();
-          console.log("Fast data loaded:", fastData);
+          // Load fast configuration from Supabase (non-critical)
+          let fastData = null;
+          try {
+            fastData = await FastService.fetchFastConfig();
+            console.log("Fast data loaded:", fastData);
+          } catch (error) {
+            console.error("Error loading fast config (non-critical, will use defaults):", error);
+          }
           
           // Update local state with fetched data
           const newState = {
@@ -688,61 +693,91 @@ export const useAppStore = create<AppState>()(
       },
       
       initializeFast: async (startDate, duration = 30, journeyType = 'walker', areas = [], isPreset = false) => {
-        const start = new Date(startDate);
-        const today = new Date();
-        const diffTime = Math.abs(today.getTime() - start.getTime());
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        const currentWeek = Math.ceil(diffDays / 7);
-        
-        // Get appropriate fasting items based on journey type
-        let weekItems: FastingItem[] = [];
-        
-        if (journeyType === 'hiker' && isPreset) {
-          // Progressive fast: only show items up to current week
-          weekItems = hikerFastingItems.filter(item => item.week <= currentWeek);
-        } else if (journeyType === 'custom' || !isPreset) {
-          // Custom items will be set separately via setCustomFastItems
-          weekItems = [];
-        } else {
-          // Walker/Trekker: use default items (all week 1)
-          weekItems = mockFastingItems;
+        try {
+          console.log("=== START initializeFast ===");
+          console.log("Journey type:", journeyType);
+          console.log("Start date:", startDate);
+          
+          const start = new Date(startDate);
+          const today = new Date();
+          const diffTime = Math.abs(today.getTime() - start.getTime());
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+          const currentWeek = Math.ceil(diffDays / 7);
+          
+          // Get appropriate fasting items based on journey type
+          let weekItems: FastingItem[] = [];
+          
+          if (journeyType === 'hiker' && isPreset) {
+            // Progressive fast: only show items up to current week
+            weekItems = hikerFastingItems.filter(item => item.week <= currentWeek);
+          } else if (journeyType === 'custom' || !isPreset) {
+            // Custom items will be set separately via setCustomFastItems
+            weekItems = [];
+          } else {
+            // Walker/Trekker: use default items (all week 1)
+            weekItems = mockFastingItems;
+          }
+          
+          // Get the current day devotional based on start date
+          const currentDay = getCurrentFastDay(startDate);
+          const state = get();
+          const todayDevotional = state.devotionals.find(d => d.day === currentDay) || state.devotionals[0];
+          
+          const newFastConfig: FastConfig = {
+            journeyType,
+            hasCompletedSetup: true,
+            hasSeenWelcome: true,
+            areas,
+            isPreset,
+            customItems: undefined,
+          };
+          
+          // Update local state FIRST - this ensures the button works even if Supabase fails
+          console.log("Setting hasCompletedSetup to true");
+          set({
+            fastStartDate: startDate,
+            fastDuration: duration,
+            currentWeek,
+            fastingItems: weekItems,
+            currentDayDevotional: todayDevotional,
+            fastConfig: newFastConfig,
+          });
+          
+          console.log("Local state updated, hasCompletedSetup:", get().fastConfig.hasCompletedSetup);
+          
+          // Try to load devotionals (non-blocking)
+          try {
+            await get().loadDevotionals();
+          } catch (error) {
+            console.error("Error loading devotionals (non-critical):", error);
+          }
+          
+          // Try to save to Supabase (non-blocking)
+          try {
+            await FastService.saveFastConfig(
+              newFastConfig,
+              startDate,
+              duration,
+              currentWeek,
+              weekItems
+            );
+            console.log("Fast config saved to Supabase");
+          } catch (error) {
+            console.error("Error saving fast config to Supabase (non-critical):", error);
+          }
+          
+          console.log("=== END initializeFast ===");
+        } catch (error) {
+          console.error("Critical error in initializeFast:", error);
+          // Even on error, try to set hasCompletedSetup to true
+          set((state) => ({
+            fastConfig: {
+              ...state.fastConfig,
+              hasCompletedSetup: true,
+              hasSeenWelcome: true,
+            },
+          }));
         }
-        
-        // Get the current day devotional based on start date
-        const currentDay = getCurrentFastDay(startDate);
-        const state = get();
-        const todayDevotional = state.devotionals.find(d => d.day === currentDay) || state.devotionals[0];
-        
-        const newFastConfig: FastConfig = {
-          journeyType,
-          hasCompletedSetup: true,
-          hasSeenWelcome: true,
-          areas,
-          isPreset,
-          customItems: undefined,
-        };
-        
-        // Update local state
-        set({
-          fastStartDate: startDate,
-          fastDuration: duration,
-          currentWeek,
-          fastingItems: weekItems,
-          currentDayDevotional: todayDevotional,
-          fastConfig: newFastConfig,
-        });
-        
-        // Reload devotionals to get the correct current day devotional
-        await get().loadDevotionals();
-        
-        // Save to Supabase
-        await FastService.saveFastConfig(
-          newFastConfig,
-          startDate,
-          duration,
-          currentWeek,
-          weekItems
-        );
       },
       
       updateFastStartDate: async (startDate) => {

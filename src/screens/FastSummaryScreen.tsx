@@ -62,12 +62,11 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
     }
   };
 
-  const handleBeginJourney = () => {
+  const handleBeginJourney = async () => {
     // Initialize the fast with all selections
     initializeFast(startDate, 30, journeyType, areas, isPreset);
     
     // If editing from within the app, navigate back to My Journey tab
-    // If initial setup, AppNavigator will automatically show main tabs since hasCompletedSetup is now true
     if (fromEdit) {
       navigation.reset({
         index: 0,
@@ -88,7 +87,8 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
         ],
       });
     }
-    // For initial setup, just return - AppNavigator will handle the transition
+    // For initial setup, the state change will trigger AppNavigator to re-render
+    // No navigation needed - AppNavigator will detect hasCompletedSetup: true
   };
 
   return (

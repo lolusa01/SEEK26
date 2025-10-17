@@ -371,7 +371,8 @@ export default function AppNavigator() {
   const lastLoginDate = useAppStore((state) => state.lastLoginDate);
   const updateLoginStreak = useAppStore((state) => state.updateLoginStreak);
   const loadUserData = useAppStore((state) => state.loadUserData);
-  const fastConfig = useAppStore((state) => state.fastConfig);
+  const hasCompletedSetup = useAppStore((state) => state.fastConfig.hasCompletedSetup);
+  const hasSeenWelcome = useAppStore((state) => state.fastConfig.hasSeenWelcome);
 
   // Handle deep links for OAuth callbacks and password reset
   useEffect(() => {
@@ -491,13 +492,13 @@ export default function AppNavigator() {
 
   // Check if user needs to complete fast setup
   useEffect(() => {
-    if (isAuthenticated && fastConfig) {
-      const needsSetup = !fastConfig.hasCompletedSetup;
+    if (isAuthenticated) {
+      const needsSetup = !hasCompletedSetup;
       setShouldShowFastSetup(needsSetup);
     } else if (!isAuthenticated) {
       setShouldShowFastSetup(false);
     }
-  }, [isAuthenticated, fastConfig]);
+  }, [isAuthenticated, hasCompletedSetup]);
 
   useEffect(() => {
     // Only update streak if authenticated and it's a new day
@@ -568,7 +569,7 @@ export default function AppNavigator() {
   // Show Fast Setup if user hasn't completed it
   if (shouldShowFastSetup) {
     // Determine the initial route based on whether they've seen welcome
-    const initialRoute = fastConfig?.hasSeenWelcome ? "FastJourneyChoice" : "FastWelcome";
+    const initialRoute = hasSeenWelcome ? "FastJourneyChoice" : "FastWelcome";
     
     return (
       <NavigationContainer linking={linking}>

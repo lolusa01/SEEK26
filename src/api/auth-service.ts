@@ -16,6 +16,24 @@ export interface AuthResult {
 }
 
 /**
+ * Resend verification email for signup
+ */
+export const resendVerificationEmail = async (email: string): Promise<AuthResult> => {
+  try {
+    const { data, error } = await supabase.auth.resend({
+      type: "signup",
+      email,
+      // Intentionally omit emailRedirectTo to default to Supabase Site URL
+    } as any);
+
+    if (error) return { error: { message: error.message } };
+    return { data };
+  } catch (error: any) {
+    return { error: { message: error.message || "Failed to resend verification email" } };
+  }
+};
+
+/**
  * Sign up with email and password
  */
 export const signUpWithEmail = async (
@@ -33,8 +51,7 @@ export const signUpWithEmail = async (
           first_name: firstName,
           last_name: lastName || "",
         }
-        // Note: We intentionally omit emailRedirectTo to use the Supabase project's Site URL
-        // This avoids failures when a custom app scheme is not whitelisted in Supabase settings
+        // Intentionally omitting emailRedirectTo to use Supabase Site URL
       },
     });
 

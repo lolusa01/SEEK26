@@ -47,30 +47,27 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
     const { setCustomFastItems } = useAppStore.getState();
     setCustomFastItems(allCustomItems);
     
-    // If editing, navigate back to My Journey screen in the main app
-    if (fromEdit) {
-      // Pop all setup screens and go back to MainTabs, specifically to My Journey tab
-      navigation.reset({
-        index: 0,
-        routes: [
-          { 
-            name: 'MainTabs',
-            state: {
-              routes: [
-                { name: 'Home' },
-                { name: 'Devotional' },
-                { name: 'Prayer Call' },
-                { name: 'Resources' },
-                { name: 'My Journey' },
-              ],
-              index: 4, // Index of My Journey tab (0-based: Home=0, Devotional=1, Prayer Call=2, Resources=3, My Journey=4)
-            },
+    // Always navigate to MainTabs after setup
+    // For initial setup: go to Home screen
+    // For editing: go to My Journey screen
+    navigation.reset({
+      index: 0,
+      routes: [
+        { 
+          name: 'MainTabs',
+          state: {
+            routes: [
+              { name: 'Home' },
+              { name: 'Devotional' },
+              { name: 'Prayer Call' },
+              { name: 'Resources' },
+              { name: 'My Journey' },
+            ],
+            index: fromEdit ? 4 : 0, // My Journey (4) if editing, Home (0) if initial setup
           },
-        ],
-      });
-    }
-    // Otherwise, AppNavigator will automatically switch to the main app
-    // when it detects hasCompletedSetup is true (for initial setup)
+        },
+      ],
+    });
   };
 
   return (

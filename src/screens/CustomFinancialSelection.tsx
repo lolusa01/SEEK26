@@ -63,6 +63,7 @@ export default function CustomFinancialSelectionScreen({ navigation, route }: Cu
         isAction: financialOptions.find(opt => opt.id === id)?.isAction || false,
       }));
 
+      // Navigate to focus if selected, otherwise go to prayer/devotional selection
       if (areas.includes('focus')) {
         navigation.navigate('CustomFocusSelection', {
           journeyType,
@@ -74,6 +75,7 @@ export default function CustomFinancialSelectionScreen({ navigation, route }: Cu
           fromEdit,
         });
       } else {
+        // No more areas, go to prayer/devotional selection
         navigation.navigate('CustomPrayerSelection', {
           journeyType,
           startDate,

@@ -113,25 +113,25 @@ export default function CustomFocusSelectionScreen({ navigation, route }: Custom
                 onPress={() => toggleItem(item.id)}
                 className="bg-gray-900 rounded-xl p-4 mb-3 border-2 flex-row items-center"
                 style={{
-                  borderColor: isSelected ? '#871A5B' : '#374151',
-                  backgroundColor: isSelected ? '#871A5B15' : '#1f2937',
+                  borderColor: isSelected ? '#E15F24' : '#374151',
+                  backgroundColor: isSelected ? '#E15F2415' : '#1f2937',
                 }}
               >
                 <View 
                   className="w-10 h-10 rounded-full items-center justify-center mr-4"
-                  style={{ backgroundColor: '#871A5B30' }}
+                  style={{ backgroundColor: '#E15F2430' }}
                 >
-                  <Ionicons name={item.icon as any} size={20} color="#871A5B" />
+                  <Ionicons name={item.icon as any} size={20} color="#E15F24" />
                 </View>
                 
                 <Text className="text-white text-base flex-1">{item.name}</Text>
                 
                 <View 
                   className="w-6 h-6 rounded-full border-2 items-center justify-center"
-                  style={{ borderColor: isSelected ? '#871A5B' : '#6B7280' }}
+                  style={{ borderColor: isSelected ? '#E15F24' : '#6B7280' }}
                 >
                   {isSelected && (
-                    <View className="w-3 h-3 rounded-full" style={{ backgroundColor: '#871A5B' }} />
+                    <View className="w-3 h-3 rounded-full" style={{ backgroundColor: '#E15F24' }} />
                   )}
                 </View>
               </Pressable>

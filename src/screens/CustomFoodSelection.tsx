@@ -65,6 +65,7 @@ export default function CustomFoodSelectionScreen({ navigation, route }: CustomF
         icon: foodOptions.find(opt => opt.id === id)?.icon || 'nutrition-outline',
       }));
 
+      // Navigate to next selected area, or to prayer selection if no more areas
       if (areas.includes('financial')) {
         navigation.navigate('CustomFinancialSelection', {
           journeyType,
@@ -85,6 +86,7 @@ export default function CustomFoodSelectionScreen({ navigation, route }: CustomF
           fromEdit,
         });
       } else {
+        // No more areas, go to prayer/devotional selection
         navigation.navigate('CustomPrayerSelection', {
           journeyType,
           startDate,

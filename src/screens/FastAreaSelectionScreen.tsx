@@ -40,14 +40,35 @@ export default function FastAreaSelectionScreen({ navigation, route }: FastAreaS
         fromEdit: fromEdit,
       });
     } else {
-      // Navigate to custom food selection (start of new custom flow)
-      navigation.navigate('CustomFoodSelection', {
-        journeyType,
-        startDate,
-        areas: selectedAreas,
-        fastType: fastType,
-        fromEdit: fromEdit,
-      });
+      // Navigate to first selected area in custom flow
+      if (selectedAreas.includes('food')) {
+        navigation.navigate('CustomFoodSelection', {
+          journeyType,
+          startDate,
+          areas: selectedAreas,
+          fastType: fastType,
+          fromEdit: fromEdit,
+        });
+      } else if (selectedAreas.includes('financial')) {
+        navigation.navigate('CustomFinancialSelection', {
+          journeyType,
+          startDate,
+          areas: selectedAreas,
+          fastType: fastType,
+          foodItems: [],
+          fromEdit: fromEdit,
+        });
+      } else if (selectedAreas.includes('focus')) {
+        navigation.navigate('CustomFocusSelection', {
+          journeyType,
+          startDate,
+          areas: selectedAreas,
+          fastType: fastType,
+          foodItems: [],
+          financialItems: [],
+          fromEdit: fromEdit,
+        });
+      }
     }
   };
 

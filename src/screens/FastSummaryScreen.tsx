@@ -64,7 +64,7 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
 
   const handleBeginJourney = async () => {
     // Initialize the fast with all selections
-    initializeFast(startDate, 30, journeyType, areas, isPreset);
+    await initializeFast(startDate, 30, journeyType, areas, isPreset);
     
     // If editing from within the app, navigate back to My Journey tab
     if (fromEdit) {

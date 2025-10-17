@@ -23,7 +23,7 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
     });
   };
 
-  const handleBeginJourney = () => {
+  const handleBeginJourney = async () => {
     // Combine all custom items into a single array with proper category mapping
     const allCustomItems = [
       ...foodItems.map((item: any) => ({
@@ -40,12 +40,12 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
       })),
     ];
     
-    // Initialize the fast with custom selections
-    initializeFast(startDate, 30, 'custom', areas, false);
+    // Initialize the fast with custom selections (await this!)
+    await initializeFast(startDate, 30, 'custom', areas, false);
     
-    // Store custom items (including action items with isAction property)
+    // Store custom items (including action items with isAction property) (await this too!)
     const { setCustomFastItems } = useAppStore.getState();
-    setCustomFastItems(allCustomItems);
+    await setCustomFastItems(allCustomItems);
     
     // If editing from within the app, navigate back to My Journey tab
     // If initial setup, AppNavigator will automatically show main tabs since hasCompletedSetup is now true

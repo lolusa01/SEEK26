@@ -6,6 +6,7 @@ import * as JournalService from "../api/journal-service";
 import * as ResourcesService from "../api/resources-service";
 import * as UserService from "../api/user-service";
 import * as FastService from "../api/fast-service";
+import * as DevotionalsService from "../api/devotionals-service";
 import { supabase } from "../api/supabase";
 
 export type JourneyType = 'walker' | 'trekker' | 'hiker' | 'custom';
@@ -36,6 +37,8 @@ export interface DevotionalData {
   content: string;
   journalPrompt: string;
   backgroundImage?: string;
+  audioUrl?: string; // Optional audio content
+  videoUrl?: string; // Optional video content
 }
 
 export interface JournalEntry {
@@ -101,6 +104,7 @@ export interface AppState {
   setIsFirstTimeUser: (isFirstTime: boolean) => void;
   clearUserData: () => void;
   loadUserData: () => Promise<void>;
+  loadDevotionals: () => Promise<void>;
   updateLoginStreak: () => Promise<void>;
   setUser: (user: Partial<UserProfile>) => Promise<void>;
   setFastingItems: (items: FastingItem[]) => void;
@@ -545,6 +549,9 @@ export const useAppStore = create<AppState>()(
           console.log("Setting new state:", newState);
           set(newState);
           
+          // Load devotionals from Supabase
+          await get().loadDevotionals();
+          
           // Verify state was set
           const verifyState = get();
           console.log("State after set - firstName:", verifyState.user.firstName);
@@ -562,6 +569,42 @@ export const useAppStore = create<AppState>()(
             loginDates: [],
             journalEntries: [],
             savedResources: [],
+          });
+        }
+      },
+      
+      loadDevotionals: async () => {
+        try {
+          console.log("Loading devotionals from Supabase...");
+          const devotionals = await DevotionalsService.fetchDevotionals();
+          
+          if (devotionals.length === 0) {
+            console.warn("No devotionals found in Supabase, using fallback");
+            // Fallback to mock data if database is empty
+            set({
+              devotionals: generateMockDevotionals(),
+              currentDayDevotional: generateMockDevotionals()[5],
+            });
+            return;
+          }
+          
+          console.log(`Loaded ${devotionals.length} devotionals from Supabase`);
+          
+          // Get current day devotional based on fast start date
+          const state = get();
+          const currentDay = getCurrentFastDay(state.fastStartDate);
+          const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
+          
+          set({
+            devotionals,
+            currentDayDevotional: todayDevotional,
+          });
+        } catch (error) {
+          console.error("Error loading devotionals:", error);
+          // Fallback to mock data on error
+          set({
+            devotionals: generateMockDevotionals(),
+            currentDayDevotional: generateMockDevotionals()[5],
           });
         }
       },
@@ -667,8 +710,8 @@ export const useAppStore = create<AppState>()(
         
         // Get the current day devotional based on start date
         const currentDay = getCurrentFastDay(startDate);
-        const devotionals = generateMockDevotionals();
-        const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
+        const state = get();
+        const todayDevotional = state.devotionals.find(d => d.day === currentDay) || state.devotionals[0];
         
         const newFastConfig: FastConfig = {
           journeyType,
@@ -689,6 +732,9 @@ export const useAppStore = create<AppState>()(
           fastConfig: newFastConfig,
         });
         
+        // Reload devotionals to get the correct current day devotional
+        await get().loadDevotionals();
+        
         // Save to Supabase
         await FastService.saveFastConfig(
           newFastConfig,
@@ -706,17 +752,14 @@ export const useAppStore = create<AppState>()(
         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
         const currentWeek = Math.ceil(diffDays / 7);
         
-        // Get the current day devotional based on new start date
-        const currentDay = getCurrentFastDay(startDate);
-        const devotionals = generateMockDevotionals();
-        const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
-        
         // Update local state
         set({
           fastStartDate: startDate,
           currentWeek,
-          currentDayDevotional: todayDevotional,
         });
+        
+        // Reload devotionals to get the correct current day devotional
+        await get().loadDevotionals();
         
         // Save to Supabase
         const state = get();

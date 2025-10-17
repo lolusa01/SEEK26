@@ -784,11 +784,8 @@ export const useAppStore = create<AppState>()(
       name: "app-storage",
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => {
-        // Only persist if there's a userId
-        if (!state.userId) {
-          return { userId: null };
-        }
-        
+        // Always persist fastConfig and devotionals regardless of userId
+        // This ensures setup is preserved across logout/login
         return {
           userId: state.userId,
           isFirstTimeUser: state.isFirstTimeUser,
@@ -801,6 +798,9 @@ export const useAppStore = create<AppState>()(
           fastDuration: state.fastDuration,
           currentWeek: state.currentWeek,
           fastConfig: state.fastConfig,
+          fastingItems: state.fastingItems,
+          devotionals: state.devotionals,
+          currentDayDevotional: state.currentDayDevotional,
           journalEntries: state.journalEntries,
           savedResources: state.savedResources,
         };

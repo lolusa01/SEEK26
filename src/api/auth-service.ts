@@ -32,8 +32,9 @@ export const signUpWithEmail = async (
         data: {
           first_name: firstName,
           last_name: lastName || "",
-        },
-        emailRedirectTo: "seekapp://auth/callback",
+        }
+        // Note: We intentionally omit emailRedirectTo to use the Supabase project's Site URL
+        // This avoids failures when a custom app scheme is not whitelisted in Supabase settings
       },
     });
 

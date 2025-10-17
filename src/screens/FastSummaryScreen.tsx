@@ -68,10 +68,24 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
     
     // If editing, navigate back to My Journey screen in the main app
     if (fromEdit) {
-      // Pop all setup screens and go back to MainTabs
+      // Pop all setup screens and go back to MainTabs, specifically to My Journey tab
       navigation.reset({
         index: 0,
-        routes: [{ name: 'MainTabs' }],
+        routes: [
+          { 
+            name: 'MainTabs',
+            state: {
+              routes: [
+                { name: 'Home' },
+                { name: 'Devotional' },
+                { name: 'Prayer Call' },
+                { name: 'Resources' },
+                { name: 'My Journey' },
+              ],
+              index: 4, // Index of My Journey tab (0-based: Home=0, Devotional=1, Prayer Call=2, Resources=3, My Journey=4)
+            },
+          },
+        ],
       });
     }
     // Otherwise, AppNavigator will automatically switch to the main app

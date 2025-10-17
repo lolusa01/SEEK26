@@ -63,6 +63,15 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
       const { data, error: authError } = await signInWithGoogle();
 
       if (authError) {
+        // Check if user cancelled the authentication
+        if (authError.message === "Authentication was cancelled") {
+          // User cancelled - just reset loading state, no error
+          console.log("User cancelled Google sign in");
+          setLoading(false);
+          return;
+        }
+        
+        // Actual error occurred
         console.error("Google auth error:", authError);
         setLoading(false);
         setError("Google Sign In Failed");

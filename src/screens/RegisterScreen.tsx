@@ -106,6 +106,12 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
     setLoading(false);
 
     if (authError) {
+      // Check if user cancelled the authentication
+      if (authError.message === "Authentication was cancelled") {
+        // User cancelled - just return, no error message
+        return;
+      }
+      // Actual error occurred
       setError(authError.message);
     } else if (data) {
       onRegisterSuccess?.();

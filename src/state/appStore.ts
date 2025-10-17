@@ -5,6 +5,7 @@ import { getCurrentFastDay } from "../utils/fastDayCalculations";
 import * as JournalService from "../api/journal-service";
 import * as ResourcesService from "../api/resources-service";
 import * as UserService from "../api/user-service";
+import * as FastService from "../api/fast-service";
 import { supabase } from "../api/supabase";
 
 export type JourneyType = 'walker' | 'trekker' | 'hiker' | 'custom';
@@ -369,14 +370,8 @@ export const useAppStore = create<AppState>()(
       },
       
       clearUserData: () => {
-        // Preserve fastConfig and devotionals when logging out so user doesn't have to go through setup again
-        const currentFastConfig = get().fastConfig;
-        const currentFastStartDate = get().fastStartDate;
-        const currentFastDuration = get().fastDuration;
-        const currentFastingItems = get().fastingItems;
-        const currentDevotionals = get().devotionals;
-        const currentDayDevotional = get().currentDayDevotional;
-        
+        // Clear all user data on logout
+        // Fast configuration will be loaded from Supabase for each user
         set({
           userId: null,
           isFirstTimeUser: false,
@@ -385,13 +380,20 @@ export const useAppStore = create<AppState>()(
           longestStreak: 0,
           lastLoginDate: "",
           loginDates: [],
-          fastStartDate: currentFastStartDate,
-          fastDuration: currentFastDuration,
+          fastStartDate: "",
+          fastDuration: 30,
           currentWeek: 1,
-          fastConfig: currentFastConfig,
-          fastingItems: currentFastingItems,
-          devotionals: currentDevotionals,
-          currentDayDevotional: currentDayDevotional,
+          fastConfig: {
+            journeyType: null,
+            hasCompletedSetup: false,
+            hasSeenWelcome: false,
+            areas: [],
+            isPreset: false,
+            customItems: undefined,
+          },
+          fastingItems: [],
+          devotionals: generateMockDevotionals(),
+          currentDayDevotional: generateMockDevotionals()[0],
           journalEntries: [],
           savedResources: [],
         });
@@ -456,6 +458,7 @@ export const useAppStore = create<AppState>()(
             const loginDates = await UserService.fetchLoginDates();
             const journalEntries = await JournalService.fetchJournalEntries();
             const savedResources = await ResourcesService.fetchSavedResources();
+            const fastData = await FastService.fetchFastConfig();
             
             set({
               userId: authUser.id,
@@ -470,6 +473,19 @@ export const useAppStore = create<AppState>()(
               loginDates,
               journalEntries,
               savedResources,
+              // Fast configuration from Supabase (or keep defaults if not found)
+              ...(fastData ? {
+                fastConfig: fastData.fastConfig,
+                fastStartDate: fastData.fastStartDate,
+                fastDuration: fastData.fastDuration,
+                currentWeek: fastData.currentWeek,
+                fastingItems: fastData.fastingItems,
+                currentDayDevotional: (() => {
+                  const currentDay = getCurrentFastDay(fastData.fastStartDate);
+                  const devotionals = generateMockDevotionals();
+                  return devotionals.find(d => d.day === currentDay) || devotionals[0];
+                })(),
+              } : {}),
             });
             console.log("User data loaded successfully after retry");
             console.log("=== END loadUserData ===");
@@ -492,6 +508,10 @@ export const useAppStore = create<AppState>()(
           const savedResources = await ResourcesService.fetchSavedResources();
           console.log("Saved resources loaded:", savedResources.length);
           
+          // Load fast configuration from Supabase
+          const fastData = await FastService.fetchFastConfig();
+          console.log("Fast data loaded:", fastData);
+          
           // Update local state with fetched data
           const newState = {
             userId: authUser.id,
@@ -506,6 +526,20 @@ export const useAppStore = create<AppState>()(
             loginDates,
             journalEntries,
             savedResources,
+            // Fast configuration from Supabase (or keep defaults if not found)
+            ...(fastData ? {
+              fastConfig: fastData.fastConfig,
+              fastStartDate: fastData.fastStartDate,
+              fastDuration: fastData.fastDuration,
+              currentWeek: fastData.currentWeek,
+              fastingItems: fastData.fastingItems,
+              // Update devotionals based on fast start date
+              currentDayDevotional: (() => {
+                const currentDay = getCurrentFastDay(fastData.fastStartDate);
+                const devotionals = generateMockDevotionals();
+                return devotionals.find(d => d.day === currentDay) || devotionals[0];
+              })(),
+            } : {}),
           };
           
           console.log("Setting new state:", newState);
@@ -610,7 +644,7 @@ export const useAppStore = create<AppState>()(
         set({ currentDayDevotional: devotional });
       },
       
-      initializeFast: (startDate, duration = 30, journeyType = 'walker', areas = [], isPreset = false) => {
+      initializeFast: async (startDate, duration = 30, journeyType = 'walker', areas = [], isPreset = false) => {
         const start = new Date(startDate);
         const today = new Date();
         const diffTime = Math.abs(today.getTime() - start.getTime());
@@ -636,24 +670,36 @@ export const useAppStore = create<AppState>()(
         const devotionals = generateMockDevotionals();
         const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
         
+        const newFastConfig: FastConfig = {
+          journeyType,
+          hasCompletedSetup: true,
+          hasSeenWelcome: true,
+          areas,
+          isPreset,
+          customItems: undefined,
+        };
+        
+        // Update local state
         set({
           fastStartDate: startDate,
           fastDuration: duration,
           currentWeek,
           fastingItems: weekItems,
           currentDayDevotional: todayDevotional,
-          fastConfig: {
-            journeyType,
-            hasCompletedSetup: true,
-            hasSeenWelcome: true,
-            areas,
-            isPreset,
-            customItems: undefined,
-          },
+          fastConfig: newFastConfig,
         });
+        
+        // Save to Supabase
+        await FastService.saveFastConfig(
+          newFastConfig,
+          startDate,
+          duration,
+          currentWeek,
+          weekItems
+        );
       },
       
-      updateFastStartDate: (startDate) => {
+      updateFastStartDate: async (startDate) => {
         const start = new Date(startDate);
         const today = new Date();
         const diffTime = Math.abs(today.getTime() - start.getTime());
@@ -665,31 +711,58 @@ export const useAppStore = create<AppState>()(
         const devotionals = generateMockDevotionals();
         const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
         
+        // Update local state
         set({
           fastStartDate: startDate,
           currentWeek,
           currentDayDevotional: todayDevotional,
         });
+        
+        // Save to Supabase
+        const state = get();
+        await FastService.saveFastConfig(
+          state.fastConfig,
+          startDate,
+          state.fastDuration,
+          currentWeek,
+          state.fastingItems
+        );
       },
       
-      setCustomFastItems: (items) => {
-        set((state) => ({
+      setCustomFastItems: async (items) => {
+        const state = get();
+        const newFastConfig = {
+          ...state.fastConfig,
+          customItems: items,
+          hasCompletedSetup: true,
+        };
+        
+        // Update local state
+        set({
           fastingItems: items,
-          fastConfig: {
-            ...state.fastConfig,
-            customItems: items,
-            hasCompletedSetup: true,
-          },
-        }));
+          fastConfig: newFastConfig,
+        });
+        
+        // Save to Supabase
+        await FastService.saveFastConfig(
+          newFastConfig,
+          state.fastStartDate,
+          state.fastDuration,
+          state.currentWeek,
+          items
+        );
       },
       
-      markWelcomeAsSeen: () => {
+      markWelcomeAsSeen: async () => {
         set((state) => ({
           fastConfig: {
             ...state.fastConfig,
             hasSeenWelcome: true,
           },
         }));
+        
+        // Save to Supabase
+        await FastService.markWelcomeSeen();
       },
       
       addJournalEntry: async (entry) => {
@@ -784,25 +857,12 @@ export const useAppStore = create<AppState>()(
       name: "app-storage",
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => {
-        // Always persist fastConfig and devotionals regardless of userId
-        // This ensures setup is preserved across logout/login
+        // Only persist user-specific data, not fast config (now in Supabase)
+        // Devotionals can stay in local storage as they're the same for all users
         return {
           userId: state.userId,
-          isFirstTimeUser: state.isFirstTimeUser,
-          user: state.user,
-          currentStreak: state.currentStreak,
-          longestStreak: state.longestStreak,
-          lastLoginDate: state.lastLoginDate,
-          loginDates: state.loginDates,
-          fastStartDate: state.fastStartDate,
-          fastDuration: state.fastDuration,
-          currentWeek: state.currentWeek,
-          fastConfig: state.fastConfig,
-          fastingItems: state.fastingItems,
           devotionals: state.devotionals,
           currentDayDevotional: state.currentDayDevotional,
-          journalEntries: state.journalEntries,
-          savedResources: state.savedResources,
         };
       },
     }

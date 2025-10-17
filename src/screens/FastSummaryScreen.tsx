@@ -10,7 +10,7 @@ interface FastSummaryScreenProps {
 }
 
 export default function FastSummaryScreen({ navigation, route }: FastSummaryScreenProps) {
-  const { journeyType, startDate, areas, isPreset } = route.params;
+  const { journeyType, startDate, areas, isPreset, fromEdit } = route.params;
   const { initializeFast } = useAppStore();
 
   const journeyTitles: { [key: string]: string } = {
@@ -64,11 +64,18 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
 
   const handleBeginJourney = () => {
     // Initialize the fast with all selections
-    // This will set hasCompletedSetup to true, which will trigger AppNavigator to show the main app
     initializeFast(startDate, 30, journeyType, areas, isPreset);
     
-    // No need to navigate - AppNavigator will automatically switch to the main app
-    // when it detects hasCompletedSetup is true
+    // If editing, navigate back to My Journey screen in the main app
+    if (fromEdit) {
+      // Pop all setup screens and go back to MainTabs
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'MainTabs' }],
+      });
+    }
+    // Otherwise, AppNavigator will automatically switch to the main app
+    // when it detects hasCompletedSetup is true (for initial setup)
   };
 
   return (

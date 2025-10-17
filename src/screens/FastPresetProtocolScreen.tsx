@@ -9,7 +9,7 @@ interface FastPresetProtocolScreenProps {
 }
 
 export default function FastPresetProtocolScreen({ navigation, route }: FastPresetProtocolScreenProps) {
-  const { journeyType, startDate, areas } = route.params;
+  const { journeyType, startDate, areas, fromEdit } = route.params;
 
   const hasFood = areas.includes('food');
   const hasFinancial = areas.includes('financial');
@@ -21,6 +21,7 @@ export default function FastPresetProtocolScreen({ navigation, route }: FastPres
       startDate,
       areas,
       isPreset: true,
+      fromEdit: fromEdit,
     });
   };
 

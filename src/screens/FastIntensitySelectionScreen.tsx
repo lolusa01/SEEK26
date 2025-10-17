@@ -11,7 +11,7 @@ interface FastIntensitySelectionScreenProps {
 type IntensityType = 'walker' | 'trekker' | 'hiker' | null;
 
 export default function FastIntensitySelectionScreen({ navigation, route }: FastIntensitySelectionScreenProps) {
-  const { journeyType: initialJourney, startDate, areas, isPreset } = route.params;
+  const { journeyType: initialJourney, startDate, areas, isPreset, fromEdit } = route.params;
   const [selectedIntensity, setSelectedIntensity] = useState<IntensityType>(initialJourney || null);
 
   const handleContinue = () => {
@@ -22,6 +22,7 @@ export default function FastIntensitySelectionScreen({ navigation, route }: Fast
       startDate,
       areas,
       isPreset,
+      fromEdit: fromEdit,
     });
   };
 

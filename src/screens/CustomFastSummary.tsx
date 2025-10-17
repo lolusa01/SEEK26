@@ -47,8 +47,16 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
     const { setCustomFastItems } = useAppStore.getState();
     setCustomFastItems(allCustomItems);
     
-    // No need to navigate - AppNavigator will automatically switch to the main app
-    // when it detects hasCompletedSetup is true
+    // If editing, navigate back to My Journey screen in the main app
+    if (fromEdit) {
+      // Pop all setup screens and go back to MainTabs
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'MainTabs' }],
+      });
+    }
+    // Otherwise, AppNavigator will automatically switch to the main app
+    // when it detects hasCompletedSetup is true (for initial setup)
   };
 
   return (

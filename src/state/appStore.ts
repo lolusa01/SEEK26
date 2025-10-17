@@ -369,6 +369,12 @@ export const useAppStore = create<AppState>()(
       },
       
       clearUserData: () => {
+        // Preserve fastConfig when logging out so user doesn't have to go through setup again
+        const currentFastConfig = get().fastConfig;
+        const currentFastStartDate = get().fastStartDate;
+        const currentFastDuration = get().fastDuration;
+        const currentFastingItems = get().fastingItems;
+        
         set({
           userId: null,
           isFirstTimeUser: false,
@@ -377,18 +383,11 @@ export const useAppStore = create<AppState>()(
           longestStreak: 0,
           lastLoginDate: "",
           loginDates: [],
-          fastStartDate: "",
-          fastDuration: 30,
+          fastStartDate: currentFastStartDate,
+          fastDuration: currentFastDuration,
           currentWeek: 1,
-          fastConfig: {
-            journeyType: null,
-            hasCompletedSetup: false,
-            hasSeenWelcome: false,
-            areas: [],
-            isPreset: false,
-            customItems: undefined,
-          },
-          fastingItems: [],
+          fastConfig: currentFastConfig,
+          fastingItems: currentFastingItems,
           currentDayDevotional: null,
           journalEntries: [],
           savedResources: [],

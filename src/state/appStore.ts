@@ -489,9 +489,19 @@ export const useAppStore = create<AppState>()(
                   const devotionals = generateMockDevotionals();
                   return devotionals.find(d => d.day === currentDay) || devotionals[0];
                 })(),
-              } : {}),
+              } : {
+                // Explicitly set defaults for first-time users
+                fastConfig: {
+                  journeyType: null,
+                  hasCompletedSetup: false,
+                  hasSeenWelcome: false,
+                  areas: [],
+                  isPreset: false,
+                  customItems: undefined,
+                },
+              }),
             });
-            console.log("User data loaded successfully after retry");
+            console.log("User data loaded successfully after retry, hasCompletedSetup:", fastData?.fastConfig?.hasCompletedSetup || false);
             console.log("=== END loadUserData ===");
             return;
           }
@@ -517,6 +527,7 @@ export const useAppStore = create<AppState>()(
           try {
             fastData = await FastService.fetchFastConfig();
             console.log("Fast data loaded:", fastData);
+            console.log("hasCompletedSetup from Supabase:", fastData?.fastConfig?.hasCompletedSetup);
           } catch (error) {
             console.error("Error loading fast config (non-critical, will use defaults):", error);
           }
@@ -548,10 +559,20 @@ export const useAppStore = create<AppState>()(
                 const devotionals = generateMockDevotionals();
                 return devotionals.find(d => d.day === currentDay) || devotionals[0];
               })(),
-            } : {}),
+            } : {
+              // Explicitly set defaults for first-time users
+              fastConfig: {
+                journeyType: null,
+                hasCompletedSetup: false,
+                hasSeenWelcome: false,
+                areas: [],
+                isPreset: false,
+                customItems: undefined,
+              },
+            }),
           };
           
-          console.log("Setting new state:", newState);
+          console.log("Setting new state for user, hasCompletedSetup:", newState.fastConfig?.hasCompletedSetup);
           set(newState);
           
           // Load devotionals from Supabase

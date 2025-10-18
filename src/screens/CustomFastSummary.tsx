@@ -162,8 +162,8 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
                   Food Restrictions ({foodItems.length} items)
                 </Text>
                 <View className="flex-row flex-wrap">
-                  {foodItems.map((item: any) => (
-                    <View key={item.id} className="bg-[#3D83A2]/20 rounded-full px-3 py-2 mr-2 mb-2 flex-row items-center">
+                  {foodItems.map((item: any, index: number) => (
+                    <View key={`${item.id}-${item.week}-${index}`} className="bg-[#3D83A2]/20 rounded-full px-3 py-2 mr-2 mb-2 flex-row items-center">
                       <Ionicons name={item.icon} size={14} color="#3D83A2" />
                       <Text className="text-[#3D83A2] text-sm ml-1 font-medium">{item.name}</Text>
                       {fastType === 'progressive' && (
@@ -182,8 +182,8 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
                   Financial Practices ({financialItems.length} items)
                 </Text>
                 <View className="flex-row flex-wrap">
-                  {financialItems.map((item: any) => (
-                    <View key={item.id} className="bg-[#EDC236]/20 rounded-full px-3 py-2 mr-2 mb-2 flex-row items-center">
+                  {financialItems.map((item: any, index: number) => (
+                    <View key={`${item.id}-${item.week}-${index}`} className="bg-[#EDC236]/20 rounded-full px-3 py-2 mr-2 mb-2 flex-row items-center">
                       <Ionicons name={item.icon} size={14} color="#EDC236" />
                       <Text className="text-[#EDC236] text-sm ml-1 font-medium">{item.name}</Text>
                       {fastType === 'progressive' && (
@@ -202,12 +202,12 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
                   Focus Areas ({focusItems.length} items)
                 </Text>
                 <View className="flex-row flex-wrap">
-                  {focusItems.map((item: any) => (
-                    <View key={item.id} className="bg-[#871A5B]/20 rounded-full px-3 py-2 mr-2 mb-2 flex-row items-center">
-                      <Ionicons name={item.icon} size={14} color="#871A5B" />
-                      <Text className="text-[#871A5B] text-sm ml-1 font-medium">{item.name}</Text>
+                  {focusItems.map((item: any, index: number) => (
+                    <View key={`${item.id}-${item.week}-${index}`} className="bg-[#E15F24]/20 rounded-full px-3 py-2 mr-2 mb-2 flex-row items-center">
+                      <Ionicons name={item.icon} size={14} color="#E15F24" />
+                      <Text className="text-[#E15F24] text-sm ml-1 font-medium">{item.name}</Text>
                       {fastType === 'progressive' && (
-                        <Text className="text-[#871A5B] text-xs ml-1"> • W{item.week}</Text>
+                        <Text className="text-[#E15F24] text-xs ml-1"> • W{item.week}</Text>
                       )}
                     </View>
                   ))}

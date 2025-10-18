@@ -651,31 +651,32 @@ export default function MyJourneyScreen({ navigation }: any) {
                 )}
               </>
             ) : (
-              /* Custom Protocol Display - existing code */
-              weeks.length === 0 ? (
+              /* Custom Protocol Display - only show current week */
+              !itemsByWeek[currentWeek] || 
+              (itemsByWeek[currentWeek].Food.length === 0 && 
+               itemsByWeek[currentWeek].Finances.length === 0 && 
+               itemsByWeek[currentWeek].Focus.length === 0) ? (
                 <Text className="text-gray-500 text-center py-8">
-                  No fasting items configured.
+                  No fasting items for this week.
                 </Text>
               ) : (
                 <>
-                  {weeks.map((week) => {
-                    const weekItems = itemsByWeek[week];
+                  {(() => {
+                    const weekItems = itemsByWeek[currentWeek];
                     const hasItems = weekItems.Food.length > 0 || weekItems.Finances.length > 0 || weekItems.Focus.length > 0;
                     
                     if (!hasItems) return null;
                     
                     return (
-                      <View key={week} className={week !== weeks[weeks.length - 1] ? "mb-6" : ""}>
+                      <View>
                         {/* Week Header */}
                         <View className="flex-row items-center justify-between mb-4 pb-2 border-b border-gray-700">
                           <Text className="text-[#D1FF43] text-sm font-bold uppercase tracking-wide">
-                            Week {week}
+                            Week {currentWeek}
                           </Text>
-                          {week === currentWeek && (
-                            <View className="bg-[#D1FF43]/20 rounded-full px-2 py-1">
-                              <Text className="text-[#D1FF43] text-xs font-semibold">Current</Text>
-                            </View>
-                          )}
+                          <View className="bg-[#D1FF43]/20 rounded-full px-2 py-1">
+                            <Text className="text-[#D1FF43] text-xs font-semibold">Current Week</Text>
+                          </View>
                         </View>
 
                       {/* Food Category */}
@@ -693,8 +694,8 @@ export default function MyJourneyScreen({ navigation }: any) {
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={{ paddingHorizontal: 0 }}
                           >
-                            {weekItems.Food.map((item) => (
-                              <View key={item.id} className="mr-4 items-center" style={{ minWidth: 75 }}>
+                            {weekItems.Food.map((item, index) => (
+                              <View key={`food-${item.id}-${item.week}-${index}`} className="mr-4 items-center" style={{ minWidth: 75 }}>
                                 <View
                                   className="w-12 h-12 rounded-full items-center justify-center mb-2"
                                   style={{
@@ -728,8 +729,8 @@ export default function MyJourneyScreen({ navigation }: any) {
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={{ paddingHorizontal: 0 }}
                           >
-                            {weekItems.Finances.map((item) => (
-                              <View key={item.id} className="mr-4 items-center" style={{ minWidth: 75 }}>
+                            {weekItems.Finances.map((item, index) => (
+                              <View key={`finances-${item.id}-${item.week}-${index}`} className="mr-4 items-center" style={{ minWidth: 75 }}>
                                 <View
                                   className="w-12 h-12 rounded-full items-center justify-center mb-2"
                                   style={{
@@ -763,8 +764,8 @@ export default function MyJourneyScreen({ navigation }: any) {
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={{ paddingHorizontal: 0 }}
                           >
-                            {weekItems.Focus.map((item) => (
-                              <View key={item.id} className="mr-4 items-center" style={{ minWidth: 75 }}>
+                            {weekItems.Focus.map((item, index) => (
+                              <View key={`focus-${item.id}-${item.week}-${index}`} className="mr-4 items-center" style={{ minWidth: 75 }}>
                                 <View
                                   className="w-12 h-12 rounded-full items-center justify-center mb-2"
                                   style={{
@@ -784,7 +785,7 @@ export default function MyJourneyScreen({ navigation }: any) {
                         )}
                       </View>
                     );
-                  })}
+                  })()}
                   
                   {/* Action Items Section for Custom Protocol */}
                   {(() => {

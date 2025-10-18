@@ -20,26 +20,41 @@ const focusOptions = [
 export default function CustomFocusWeekAssignmentScreen({ navigation, route }: CustomFocusWeekAssignmentScreenProps) {
   const { journeyType, startDate, areas, fastType, foodItems, financialItems, selectedFocusItems, fromEdit } = route.params;
   
-  // Initialize all items to week 1
-  const [itemWeeks, setItemWeeks] = useState<{ [key: string]: number }>(
-    selectedFocusItems.reduce((acc: any, id: string) => ({ ...acc, [id]: 1 }), {})
+  // Initialize all items to week 1 (now supports multiple weeks per item)
+  const [itemWeeks, setItemWeeks] = useState<{ [key: string]: number[] }>(
+    selectedFocusItems.reduce((acc: any, id: string) => ({ ...acc, [id]: [1] }), {})
   );
 
-  const assignWeek = (itemId: string, week: number) => {
-    setItemWeeks({ ...itemWeeks, [itemId]: week });
+  const toggleWeek = (itemId: string, week: number) => {
+    setItemWeeks(prev => {
+      const currentWeeks = prev[itemId] || [];
+      const isSelected = currentWeeks.includes(week);
+      
+      if (isSelected) {
+        // Remove week (but keep at least one week selected)
+        const newWeeks = currentWeeks.filter(w => w !== week);
+        return { ...prev, [itemId]: newWeeks.length > 0 ? newWeeks : [week] };
+      } else {
+        // Add week
+        return { ...prev, [itemId]: [...currentWeeks, week].sort() };
+      }
+    });
   };
 
   const getItemsByWeek = (week: number) => {
-    return selectedFocusItems.filter((id: string) => itemWeeks[id] === week);
+    return selectedFocusItems.filter((id: string) => itemWeeks[id]?.includes(week));
   };
 
   const handleContinue = () => {
-    const focusItems = selectedFocusItems.map((id: string) => ({
-      id,
-      week: itemWeeks[id],
-      name: focusOptions.find(opt => opt.id === id)?.name || id,
-      icon: focusOptions.find(opt => opt.id === id)?.icon || 'phone-portrait-outline',
-    }));
+    // Create one entry per item per week
+    const focusItems = selectedFocusItems.flatMap((id: string) => 
+      itemWeeks[id].map(week => ({
+        id,
+        week,
+        name: focusOptions.find(opt => opt.id === id)?.name || id,
+        icon: focusOptions.find(opt => opt.id === id)?.icon || 'phone-portrait-outline',
+      }))
+    );
 
     navigation.navigate('CustomPrayerSelection', {
       journeyType,
@@ -71,7 +86,7 @@ export default function CustomFocusWeekAssignmentScreen({ navigation, route }: C
           </Text>
           
           <Text className="text-gray-400 text-base leading-7">
-            Indicate what week you would like to limit or eliminate each selection. Tap an item to change its week.
+            Select which week(s) you want to start each item. You can assign items to multiple weeks by tapping the week numbers.
           </Text>
         </View>
 
@@ -105,32 +120,36 @@ export default function CustomFocusWeekAssignmentScreen({ navigation, route }: C
                         <View className="flex-row items-center flex-1">
                           <View 
                             className="w-10 h-10 rounded-full items-center justify-center mr-3"
-                            style={{ backgroundColor: '#871A5B30' }}
+                            style={{ backgroundColor: '#E15F2430' }}
                           >
-                            <Ionicons name={item.icon as any} size={20} color="#871A5B" />
+                            <Ionicons name={item.icon as any} size={20} color="#E15F24" />
                           </View>
                           <Text className="text-white text-base flex-1">{item.name}</Text>
                         </View>
 
                         {/* Week Selector Buttons */}
                         <View className="flex-row space-x-1">
-                          {[1, 2, 3, 4].map(w => (
-                            <Pressable
-                              key={w}
-                              onPress={() => assignWeek(id, w)}
-                              className="w-8 h-8 rounded-lg items-center justify-center"
-                              style={{
-                                backgroundColor: w === week ? '#D1FF43' : '#374151',
-                              }}
-                            >
-                              <Text 
-                                className="text-xs font-bold"
-                                style={{ color: w === week ? '#000000' : '#9CA3AF' }}
+                          {[1, 2, 3, 4].map(w => {
+                            const isSelected = itemWeeks[id]?.includes(w);
+                            return (
+                              <Pressable
+                                key={w}
+                                onPress={() => toggleWeek(id, w)}
+                                className="w-8 h-8 rounded-lg items-center justify-center border-2"
+                                style={{
+                                  backgroundColor: isSelected ? '#D1FF43' : 'transparent',
+                                  borderColor: isSelected ? '#D1FF43' : '#374151',
+                                }}
                               >
-                                {w}
-                              </Text>
-                            </Pressable>
-                          ))}
+                                <Text 
+                                  className="text-xs font-bold"
+                                  style={{ color: isSelected ? '#000000' : '#9CA3AF' }}
+                                >
+                                  {w}
+                                </Text>
+                              </Pressable>
+                            );
+                          })}
                         </View>
                       </View>
                     </View>

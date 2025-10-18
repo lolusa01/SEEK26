@@ -28,26 +28,41 @@ const foodOptions = [
 export default function CustomFoodWeekAssignmentScreen({ navigation, route }: CustomFoodWeekAssignmentScreenProps) {
   const { journeyType, startDate, areas, fastType, selectedFoodItems, fromEdit } = route.params;
   
-  // Initialize all items to week 1
-  const [itemWeeks, setItemWeeks] = useState<{ [key: string]: number }>(
-    selectedFoodItems.reduce((acc: any, id: string) => ({ ...acc, [id]: 1 }), {})
+  // Initialize all items to week 1 (now supports multiple weeks per item)
+  const [itemWeeks, setItemWeeks] = useState<{ [key: string]: number[] }>(
+    selectedFoodItems.reduce((acc: any, id: string) => ({ ...acc, [id]: [1] }), {})
   );
 
-  const assignWeek = (itemId: string, week: number) => {
-    setItemWeeks({ ...itemWeeks, [itemId]: week });
+  const toggleWeek = (itemId: string, week: number) => {
+    setItemWeeks(prev => {
+      const currentWeeks = prev[itemId] || [];
+      const isSelected = currentWeeks.includes(week);
+      
+      if (isSelected) {
+        // Remove week (but keep at least one week selected)
+        const newWeeks = currentWeeks.filter(w => w !== week);
+        return { ...prev, [itemId]: newWeeks.length > 0 ? newWeeks : [week] };
+      } else {
+        // Add week
+        return { ...prev, [itemId]: [...currentWeeks, week].sort() };
+      }
+    });
   };
 
   const getItemsByWeek = (week: number) => {
-    return selectedFoodItems.filter((id: string) => itemWeeks[id] === week);
+    return selectedFoodItems.filter((id: string) => itemWeeks[id]?.includes(week));
   };
 
   const handleContinue = () => {
-    const foodItems = selectedFoodItems.map((id: string) => ({
-      id,
-      week: itemWeeks[id],
-      name: foodOptions.find(opt => opt.id === id)?.name || id,
-      icon: foodOptions.find(opt => opt.id === id)?.icon || 'nutrition-outline',
-    }));
+    // Create one entry per item per week
+    const foodItems = selectedFoodItems.flatMap((id: string) => 
+      itemWeeks[id].map(week => ({
+        id,
+        week,
+        name: foodOptions.find(opt => opt.id === id)?.name || id,
+        icon: foodOptions.find(opt => opt.id === id)?.icon || 'nutrition-outline',
+      }))
+    );
 
     if (areas.includes('financial')) {
       navigation.navigate('CustomFinancialSelection', {
@@ -100,7 +115,7 @@ export default function CustomFoodWeekAssignmentScreen({ navigation, route }: Cu
           </Text>
           
           <Text className="text-gray-400 text-base leading-7">
-            Indicate what week you would like to limit/eliminate each selection. Tap an item to change its week.
+            Select which week(s) you want to start each item. You can assign items to multiple weeks by tapping the week numbers.
           </Text>
         </View>
 
@@ -143,23 +158,27 @@ export default function CustomFoodWeekAssignmentScreen({ navigation, route }: Cu
 
                         {/* Week Selector Buttons */}
                         <View className="flex-row space-x-1">
-                          {[1, 2, 3, 4].map(w => (
-                            <Pressable
-                              key={w}
-                              onPress={() => assignWeek(id, w)}
-                              className="w-8 h-8 rounded-lg items-center justify-center"
-                              style={{
-                                backgroundColor: w === week ? '#D1FF43' : '#374151',
-                              }}
-                            >
-                              <Text 
-                                className="text-xs font-bold"
-                                style={{ color: w === week ? '#000000' : '#9CA3AF' }}
+                          {[1, 2, 3, 4].map(w => {
+                            const isSelected = itemWeeks[id]?.includes(w);
+                            return (
+                              <Pressable
+                                key={w}
+                                onPress={() => toggleWeek(id, w)}
+                                className="w-8 h-8 rounded-lg items-center justify-center border-2"
+                                style={{
+                                  backgroundColor: isSelected ? '#D1FF43' : 'transparent',
+                                  borderColor: isSelected ? '#D1FF43' : '#374151',
+                                }}
                               >
-                                {w}
-                              </Text>
-                            </Pressable>
-                          ))}
+                                <Text 
+                                  className="text-xs font-bold"
+                                  style={{ color: isSelected ? '#000000' : '#9CA3AF' }}
+                                >
+                                  {w}
+                                </Text>
+                              </Pressable>
+                            );
+                          })}
                         </View>
                       </View>
                     </View>

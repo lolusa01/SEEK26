@@ -677,11 +677,13 @@ export default function HomeScreen({ navigation }: any) {
         }}
         onEditProfilePress={() => {
           setShowProfileDrawer(false);
-          navigation.navigate("ProfileEdit");
+          // Navigate up two levels: HomeStack -> TabNavigator -> RootStack
+          navigation.getParent()?.getParent()?.navigate("ProfileEdit");
         }}
         onSettingsPress={() => {
           setShowProfileDrawer(false);
-          navigation.navigate("Settings");
+          // Navigate up two levels: HomeStack -> TabNavigator -> RootStack
+          navigation.getParent()?.getParent()?.navigate("Settings");
         }}
         onLogoutPress={handleLogout}
         onProfileImageChange={handleProfileImageChange}

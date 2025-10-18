@@ -673,7 +673,7 @@ export default function AppNavigator() {
             options={{ headerShown: false }}
           />
           <RootStack.Screen 
-            name="Home" 
+            name="MainTabs" 
             component={TabNavigator}
             options={{ headerShown: false }}
           />

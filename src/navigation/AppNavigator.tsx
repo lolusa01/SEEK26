@@ -434,21 +434,35 @@ export default function AppNavigator() {
   // Check authentication state
   useEffect(() => {
     const checkAuth = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      const wasAuthenticated = isAuthenticated;
-      setIsAuthenticated(!!session);
-      
-      // Load user data from Supabase if authenticated
-      if (session) {
-        console.log("Session detected, loading user data...");
-        // Set userId first to ensure proper persistence
-        useAppStore.getState().setUserId(session.user.id);
-        // Wait a bit longer for OAuth users (database trigger delay)
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        await loadUserData();
-      } else if (wasAuthenticated === true && !session) {
-        // User just logged out - clear store
-        useAppStore.getState().clearUserData();
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const wasAuthenticated = isAuthenticated;
+        setIsAuthenticated(!!session);
+        
+        // Load user data from Supabase if authenticated
+        if (session) {
+          console.log("Session detected, loading user data...");
+          // Set userId first to ensure proper persistence
+          useAppStore.getState().setUserId(session.user.id);
+          // Wait a bit longer for OAuth users (database trigger delay)
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          
+          try {
+            await loadUserData();
+            console.log("User data loaded successfully");
+          } catch (error) {
+            console.error("Failed to load user data:", error);
+            // Continue anyway - app will use defaults
+          }
+        } else if (wasAuthenticated === true && !session) {
+          // User just logged out - clear store
+          console.log("No session, clearing user data");
+          useAppStore.getState().clearUserData();
+        }
+      } catch (error) {
+        console.error("Error in checkAuth:", error);
+        // Reset auth state on error
+        setIsAuthenticated(false);
       }
     };
 
@@ -474,7 +488,13 @@ export default function AppNavigator() {
             await new Promise(resolve => setTimeout(resolve, 1500));
           }
           
-          await loadUserData();
+          try {
+            await loadUserData();
+            console.log("User data loaded successfully after sign in");
+          } catch (error) {
+            console.error("Failed to load user data after sign in:", error);
+            // Continue anyway - app will use defaults
+          }
         }
         
         // Handle logout

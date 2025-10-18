@@ -35,21 +35,22 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
           onPress: async () => {
             setLoading(true);
             
-            // Clear user data from Zustand store - this will also clear persisted storage
-            useAppStore.getState().clearUserData();
-            console.log("User data cleared from store");
-            
-            // Sign out from Supabase
+            // Sign out from Supabase - AppNavigator will handle clearing data via onAuthStateChange
             const { error } = await signOut();
             
-            setLoading(false);
-
             if (error) {
+              setLoading(false);
               Alert.alert("Error", error.message);
-            } else {
-              console.log("User logged out successfully");
+              return;
             }
-            // AppNavigator will automatically handle redirect to login
+            
+            console.log("User logged out successfully from Supabase");
+            setLoading(false);
+            
+            // AppNavigator will automatically:
+            // 1. Detect SIGNED_OUT event via onAuthStateChange
+            // 2. Call clearUserData()
+            // 3. Redirect to login screen
           },
         },
       ]

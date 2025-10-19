@@ -435,13 +435,20 @@ export default function AppNavigator() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
+        console.log("🔍 Checking authentication state...");
         const { data: { session } } = await supabase.auth.getSession();
         const wasAuthenticated = isAuthenticated;
         setIsAuthenticated(!!session);
         
+        if (session) {
+          console.log("✅ Session found, user:", session.user.email);
+        } else {
+          console.log("❌ No session found");
+        }
+        
         // Load user data from Supabase if authenticated
         if (session) {
-          console.log("Session detected, loading user data...");
+          console.log("📥 Loading user data from Supabase...");
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
           // Wait a bit longer for OAuth users (database trigger delay)
@@ -449,18 +456,23 @@ export default function AppNavigator() {
           
           try {
             await loadUserData();
-            console.log("User data loaded successfully");
+            console.log("✅ User data loaded successfully");
+            
+            // Check setup status after loading
+            const state = useAppStore.getState();
+            console.log("📊 Setup status - hasCompletedSetup:", state.fastConfig.hasCompletedSetup);
+            console.log("📊 Setup status - hasSeenWelcome:", state.fastConfig.hasSeenWelcome);
           } catch (error) {
-            console.error("Failed to load user data:", error);
+            console.error("❌ Failed to load user data:", error);
             // Continue anyway - app will use defaults
           }
         } else if (wasAuthenticated === true && !session) {
           // User just logged out - clear store
-          console.log("No session, clearing user data");
+          console.log("🧹 No session, clearing user data");
           useAppStore.getState().clearUserData();
         }
       } catch (error) {
-        console.error("Error in checkAuth:", error);
+        console.error("💥 Error in checkAuth:", error);
         // Reset auth state on error
         setIsAuthenticated(false);
       }
@@ -514,8 +526,12 @@ export default function AppNavigator() {
   useEffect(() => {
     if (isAuthenticated) {
       const needsSetup = !hasCompletedSetup;
+      console.log("🎯 Setup check - isAuthenticated:", isAuthenticated);
+      console.log("🎯 Setup check - hasCompletedSetup:", hasCompletedSetup);
+      console.log("🎯 Setup check - needsSetup:", needsSetup);
       setShouldShowFastSetup(needsSetup);
     } else if (!isAuthenticated) {
+      console.log("🎯 Setup check - not authenticated, hiding setup");
       setShouldShowFastSetup(false);
     }
   }, [isAuthenticated, hasCompletedSetup]);

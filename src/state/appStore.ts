@@ -959,12 +959,16 @@ export const useAppStore = create<AppState>()(
       name: "app-storage",
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => {
-        // Only persist user-specific data, not fast config (now in Supabase)
-        // Devotionals can stay in local storage as they're the same for all users
+        // Persist minimal data locally for faster load times
+        // Most data loads from Supabase, but we cache some for offline/quick access
         return {
           userId: state.userId,
           devotionals: state.devotionals,
           currentDayDevotional: state.currentDayDevotional,
+          // Persist fastConfig to prevent setup loop on reload
+          fastConfig: state.fastConfig,
+          // Persist user profile for immediate display
+          user: state.user,
         };
       },
     }

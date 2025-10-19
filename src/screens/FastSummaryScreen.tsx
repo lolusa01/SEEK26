@@ -80,6 +80,10 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
       // Check if state was updated
       const currentState = useAppStore.getState();
       console.log("hasCompletedSetup after init:", currentState.fastConfig.hasCompletedSetup);
+      console.log("State update confirmed, waiting 100ms for React to re-render...");
+      
+      // Small delay to allow React to process state updates
+      await new Promise(resolve => setTimeout(resolve, 100));
       
       // ALWAYS navigate after setup completes (don't rely on AppNavigator detection)
       console.log("Navigating to Home screen...");

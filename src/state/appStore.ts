@@ -773,18 +773,21 @@ export const useAppStore = create<AppState>()(
             console.error("Error loading devotionals (non-critical):", error);
           }
           
-          // Try to save to Supabase (non-blocking)
-          try {
-            await FastService.saveFastConfig(
-              newFastConfig,
-              startDate,
-              duration,
-              currentWeek,
-              weekItems
-            );
-            console.log("Fast config saved to Supabase");
-          } catch (error) {
-            console.error("Error saving fast config to Supabase (non-critical):", error);
+          // Save to Supabase - BLOCKING to ensure it completes before navigation
+          console.log("Saving fast config to Supabase...");
+          const saveSuccess = await FastService.saveFastConfig(
+            newFastConfig,
+            startDate,
+            duration,
+            currentWeek,
+            weekItems
+          );
+          
+          if (saveSuccess) {
+            console.log("✅ Fast config saved to Supabase successfully");
+          } else {
+            console.error("❌ Failed to save fast config to Supabase");
+            // Still continue - local state is set
           }
           
           console.log("=== END initializeFast ===");

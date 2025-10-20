@@ -13,11 +13,12 @@ import { Audio } from "expo-av";
 
 interface PrayerCallRecording {
   id: string;
-  day: number;
+  day?: number; // Optional for dedicated prayers
   date: string;
   title: string;
   duration: string;
   audioUrl: string;
+  isDedicated?: boolean; // Flag for dedicated prayers
 }
 
 // Mock prayer call recordings - matching devotional days
@@ -72,6 +73,34 @@ const mockPrayerCalls: PrayerCallRecording[] = [
   },
 ];
 
+// Dedicated prayers
+const dedicatedPrayers: PrayerCallRecording[] = [
+  {
+    id: "healing",
+    title: "Prayer for Healing",
+    duration: "8:45",
+    date: new Date().toISOString().split("T")[0],
+    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3",
+    isDedicated: true,
+  },
+  {
+    id: "peace",
+    title: "Prayer for Peace",
+    duration: "10:20",
+    date: new Date().toISOString().split("T")[0],
+    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3",
+    isDedicated: true,
+  },
+  {
+    id: "reconciliation",
+    title: "Prayer for Reconciliation",
+    duration: "12:15",
+    date: new Date().toISOString().split("T")[0],
+    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3",
+    isDedicated: true,
+  },
+];
+
 export default function PrayerCallScreen() {
   const [selectedRecording, setSelectedRecording] = useState<PrayerCallRecording | null>(null);
   const [sound, setSound] = useState<Audio.Sound | null>(null);
@@ -96,9 +125,9 @@ export default function PrayerCallScreen() {
 
   const sortedCalls = [...mockPrayerCalls].sort((a, b) => {
     if (sortOrder === "newest") {
-      return b.day - a.day;
+      return (b.day || 0) - (a.day || 0);
     } else {
-      return a.day - b.day;
+      return (a.day || 0) - (b.day || 0);
     }
   });
 
@@ -295,47 +324,35 @@ export default function PrayerCallScreen() {
           </Text>
           
           <View className="space-y-3">
-            {/* Prayer for Healing */}
-            <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center">
-              <View
-                className="w-12 h-12 rounded-full items-center justify-center mr-4"
-                style={{ backgroundColor: "#3D83A2" }}
-              >
-                <Ionicons name="medical" size={24} color="white" />
-              </View>
-              <Text className="text-white text-sm font-bold flex-1">
-                Prayer for Healing
-              </Text>
-              <Ionicons name="chevron-forward" size={20} color="#666" />
-            </Pressable>
-
-            {/* Prayer for Peace */}
-            <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center">
-              <View
-                className="w-12 h-12 rounded-full items-center justify-center mr-4"
-                style={{ backgroundColor: "#3D83A2" }}
-              >
-                <Ionicons name="leaf" size={24} color="white" />
-              </View>
-              <Text className="text-white text-sm font-bold flex-1">
-                Prayer for Peace
-              </Text>
-              <Ionicons name="chevron-forward" size={20} color="#666" />
-            </Pressable>
-
-            {/* Prayer for Reconciliation */}
-            <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center">
-              <View
-                className="w-12 h-12 rounded-full items-center justify-center mr-4"
-                style={{ backgroundColor: "#3D83A2" }}
-              >
-                <Ionicons name="people" size={24} color="white" />
-              </View>
-              <Text className="text-white text-sm font-bold flex-1">
-                Prayer for Reconciliation
-              </Text>
-              <Ionicons name="chevron-forward" size={20} color="#666" />
-            </Pressable>
+            {dedicatedPrayers.map((prayer) => {
+              const iconName = 
+                prayer.id === 'healing' ? 'medical' :
+                prayer.id === 'peace' ? 'leaf' : 'people';
+              
+              return (
+                <Pressable 
+                  key={prayer.id}
+                  onPress={() => handleCardPress(prayer)}
+                  className="bg-gray-900 rounded-xl p-4 flex-row items-center mb-3"
+                >
+                  <View
+                    className="w-12 h-12 rounded-full items-center justify-center mr-4"
+                    style={{ backgroundColor: "#3D83A2" }}
+                  >
+                    <Ionicons name={iconName as any} size={24} color="white" />
+                  </View>
+                  <View className="flex-1">
+                    <Text className="text-white text-sm font-bold">
+                      {prayer.title}
+                    </Text>
+                    <Text className="text-gray-400 text-xs mt-1">
+                      {prayer.duration}
+                    </Text>
+                  </View>
+                  <Ionicons name="play-circle" size={32} color="#3D83A2" />
+                </Pressable>
+              );
+            })}
           </View>
         </View>
       </ScrollView>
@@ -365,9 +382,11 @@ export default function PrayerCallScreen() {
                 </View>
 
                 {/* Day and Title */}
-                <Text className="text-[#D1FF43] text-3xl font-bold text-center mb-2">
-                  Day {selectedRecording?.day}
-                </Text>
+                {selectedRecording?.day ? (
+                  <Text className="text-[#D1FF43] text-3xl font-bold text-center mb-2">
+                    Day {selectedRecording.day}
+                  </Text>
+                ) : null}
                 <Text className="text-white text-xl font-semibold text-center mb-2">
                   {selectedRecording?.title}
                 </Text>

@@ -71,7 +71,7 @@ export default function FastEditSummaryScreen({ navigation }: FastEditSummaryScr
   });
 
   const handleUpdateJourney = () => {
-    navigation.navigate('FastJourneyChoice', {
+    navigation.navigate('FastProtocolChoice', {
       fromEdit: true,
       startDate: fastStartDate,
     });

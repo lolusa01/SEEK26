@@ -348,13 +348,13 @@ export default function HomeScreen({ navigation }: any) {
             >
               <View className="absolute inset-0 bg-black/25" />
               <View className="p-6">
-                <Text className="text-white text-2xl font-bold mb-2 text-center">
+                <Text className="text-white text-2xl font-bold mb-2">
                   {currentDayDevotional?.theme}
                 </Text>
-                <Text className="text-white/90 text-sm leading-5 mb-1 text-center">
+                <Text className="text-white/90 text-sm leading-5 mb-1">
                   {currentDayDevotional?.scripture?.split(" - ")[1] || currentDayDevotional?.scripture}
                 </Text>
-                <Text className="text-white/70 text-xs text-center">
+                <Text className="text-white/70 text-xs">
                   {currentDayDevotional?.scripture?.split(" - ")[0] || ""}
                 </Text>
               </View>

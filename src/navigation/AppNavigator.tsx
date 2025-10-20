@@ -607,8 +607,9 @@ export default function AppNavigator() {
     // Determine the initial route based on whether they've seen welcome
     const initialRoute = hasSeenWelcome ? "FastJourneyChoice" : "FastWelcome";
     
+    // Use a key to force re-mount when hasCompletedSetup changes
     return (
-      <NavigationContainer linking={linking}>
+      <NavigationContainer key="setup" linking={linking}>
         <RootStack.Navigator 
           screenOptions={{ headerShown: false }}
           initialRouteName={initialRoute}
@@ -719,7 +720,7 @@ export default function AppNavigator() {
   }
 
   return (
-    <NavigationContainer linking={linking}>
+    <NavigationContainer key="main-app" linking={linking}>
       <RootStackNavigator />
     </NavigationContainer>
   );

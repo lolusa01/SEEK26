@@ -69,32 +69,15 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
       const currentState = useAppStore.getState();
       console.log("hasCompletedSetup after init:", currentState.fastConfig.hasCompletedSetup);
       console.log("Fasting items count:", currentState.fastingItems.length);
-      console.log("State update confirmed, waiting 100ms for React to re-render...");
       
-      // Small delay to allow React to process state updates
-      await new Promise(resolve => setTimeout(resolve, 100));
+      // The state change will cause AppNavigator to re-render with the main app navigator
+      // Just wait a moment for React to process the state change
+      console.log("✅ Setup complete! Waiting for app to transition...");
+      await new Promise(resolve => setTimeout(resolve, 500));
       
-      // ALWAYS navigate after setup completes (don't rely on AppNavigator detection)
-      console.log("Navigating to screen...");
-      navigation.reset({
-        index: 0,
-        routes: [
-          { 
-            name: 'MainTabs',
-            state: {
-              routes: [
-                { name: 'Home' },
-                { name: 'Devotional' },
-                { name: 'Prayer Call' },
-                { name: 'Resources' },
-                { name: 'My Journey' },
-              ],
-              index: fromEdit ? 4 : 0, // My Journey if editing, Home if initial setup
-            },
-          },
-        ],
-      });
-      console.log("Navigation reset called");
+      // AppNavigator should have switched to main navigator by now
+      console.log("🎉 Transition complete!");
+      
     } catch (error) {
       console.error("Error in handleBeginJourney:", error);
       alert("There was an error completing setup. Please try again.");

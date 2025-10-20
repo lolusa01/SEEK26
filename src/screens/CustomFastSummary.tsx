@@ -72,9 +72,12 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
       console.log("Fasting items count:", currentState.fastingItems.length);
       
       if (fromEdit) {
-        // If editing, navigate back to main app
-        console.log("✅ Update complete! Navigating to main app...");
-        navigation.navigate('MainTabs', { screen: 'My Journey' });
+        // If editing, use reset to navigate back to main app
+        console.log("✅ Update complete! Navigating back to main app...");
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'MainTabs' }],
+        });
       } else {
         // If initial setup, wait for AppNavigator to switch
         console.log("✅ Setup complete! Waiting for app to transition...");

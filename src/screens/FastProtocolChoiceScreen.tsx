@@ -25,6 +25,18 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
 
   const seek26StartDate = new Date('2026-01-12');
 
+  const handleBack = () => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+    } else {
+      // If can't go back (editing from main app), navigate to main tabs
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'MainTabs' }],
+      });
+    }
+  };
+
   const handleContinue = () => {
     if (!protocolType) return;
     if (protocolType === 'custom' && !fastType) return;
@@ -79,7 +91,7 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
       >
         {/* Header */}
         <View className="px-6 pt-8 pb-6">
-          <Pressable onPress={() => navigation.goBack()} className="mb-4">
+          <Pressable onPress={handleBack} className="mb-4">
             <Ionicons name="arrow-back" size={28} color="#FFFFFF" />
           </Pressable>
           

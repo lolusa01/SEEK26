@@ -11,6 +11,18 @@ interface FastJourneyChoiceScreenProps {
 export default function FastJourneyChoiceScreen({ navigation, route }: FastJourneyChoiceScreenProps) {
   const fromEdit = route?.params?.fromEdit || false;
   
+  const handleBack = () => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+    } else {
+      // If can't go back (editing from main app), navigate to main tabs
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'MainTabs' }],
+      });
+    }
+  };
+  
   const handleContinue = () => {
     // Navigate directly to protocol choice without requiring selection
     navigation.navigate('FastProtocolChoice', {
@@ -54,7 +66,7 @@ export default function FastJourneyChoiceScreen({ navigation, route }: FastJourn
       >
         {/* Header */}
         <View className="px-6 pt-8 pb-6">
-          <Pressable onPress={() => navigation.goBack()} className="mb-4">
+          <Pressable onPress={handleBack} className="mb-4">
             <Ionicons name="arrow-back" size={28} color="#FFFFFF" />
           </Pressable>
           

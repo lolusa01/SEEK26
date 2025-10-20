@@ -14,11 +14,14 @@ Notifications.setNotificationHandler({
 });
 
 /**
- * Request notification permissions and get push token
+ * Request notification permissions (for local notifications, no push token needed)
+ * 
+ * Note: If you need remote push notifications in the future, you'll need to:
+ * 1. Get your Expo project ID from app.json or Expo dashboard
+ * 2. Call Notifications.getExpoPushTokenAsync({ projectId: 'your-uuid-here' })
+ * 3. Send the token to your backend server
  */
 export async function registerForPushNotificationsAsync() {
-  let token;
-
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
       name: 'default',
@@ -38,24 +41,16 @@ export async function registerForPushNotificationsAsync() {
     }
     
     if (finalStatus !== 'granted') {
-      console.log('Failed to get push token for push notification!');
+      console.log('Failed to get notification permissions!');
       return null;
     }
     
-    try {
-      token = (await Notifications.getExpoPushTokenAsync({
-        projectId: 'your-project-id', // Replace with your Expo project ID
-      })).data;
-      console.log('Push token:', token);
-    } catch (error) {
-      console.error('Error getting push token:', error);
-      return null;
-    }
+    console.log('Notification permissions granted!');
+    return 'granted';
   } else {
     console.log('Must use physical device for Push Notifications');
+    return null;
   }
-
-  return token;
 }
 
 /**

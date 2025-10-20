@@ -42,12 +42,12 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
   const handleEnableNotifications = async (value: boolean) => {
     if (value) {
       // Request permissions
-      const token = await registerForPushNotificationsAsync();
+      const permissionGranted = await registerForPushNotificationsAsync();
       
-      if (!token) {
+      if (!permissionGranted) {
         Alert.alert(
           "Permission Denied",
-          "Push notifications are not available. Please enable notifications in your device settings.",
+          "Notifications are not available. Please enable notifications in your device settings.",
           [{ text: "OK" }]
         );
         return;

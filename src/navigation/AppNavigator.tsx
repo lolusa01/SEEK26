@@ -149,7 +149,7 @@ function TabNavigator() {
             case "Devotional":
               iconName = focused ? "book" : "book-outline";
               break;
-            case "Prayer Call":
+            case "Prayer":
               iconName = focused ? "phone-portrait" : "phone-portrait-outline";
               break;
             case "Resources":
@@ -190,7 +190,7 @@ function TabNavigator() {
     >
       <Tab.Screen name="Home" component={HomeStackNavigator} />
       <Tab.Screen name="Devotional" component={DevotionalStackNavigator} />
-      <Tab.Screen name="Prayer Call" component={PrayerCallScreen} />
+      <Tab.Screen name="Prayer" component={PrayerCallScreen} />
       <Tab.Screen name="Resources" component={ResourcesScreen} />
       <Tab.Screen name="My Journey" component={MyJourneyStackNavigator} />
     </Tab.Navigator>

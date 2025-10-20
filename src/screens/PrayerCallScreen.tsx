@@ -194,7 +194,7 @@ export default function PrayerCallScreen() {
             <View className="absolute inset-0 bg-black/50" />
             <View className="px-6 pb-6">
               <Text className="text-white text-2xl font-bold mb-3">
-                Prayer Call Archive
+                Prayers
               </Text>
               <Text className="text-white/90 text-base leading-6">
                 Prayer calls are held every morning at 7am. Can&apos;t make the call? Turn on
@@ -208,7 +208,7 @@ export default function PrayerCallScreen() {
         <View className="px-6 mb-4">
           <View className="flex-row justify-between items-center">
             <Text className="text-white text-lg font-bold uppercase tracking-wide">
-              RECORDINGS
+              PRAYER CALL ARCHIVE
             </Text>
             <Pressable onPress={toggleSortOrder} className="p-2">
               <Ionicons
@@ -286,6 +286,57 @@ export default function PrayerCallScreen() {
               </Pressable>
             </View>
           )}
+        </View>
+
+        {/* Dedicated Prayers Section */}
+        <View className="px-6 mt-8 mb-8">
+          <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">
+            DEDICATED PRAYERS
+          </Text>
+          
+          <View className="space-y-3">
+            {/* Prayer for Healing */}
+            <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center">
+              <View
+                className="w-12 h-12 rounded-full items-center justify-center mr-4"
+                style={{ backgroundColor: "#3D83A2" }}
+              >
+                <Ionicons name="medical" size={24} color="white" />
+              </View>
+              <Text className="text-white text-sm font-bold flex-1">
+                Prayer for Healing
+              </Text>
+              <Ionicons name="chevron-forward" size={20} color="#666" />
+            </Pressable>
+
+            {/* Prayer for Peace */}
+            <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center">
+              <View
+                className="w-12 h-12 rounded-full items-center justify-center mr-4"
+                style={{ backgroundColor: "#3D83A2" }}
+              >
+                <Ionicons name="leaf" size={24} color="white" />
+              </View>
+              <Text className="text-white text-sm font-bold flex-1">
+                Prayer for Peace
+              </Text>
+              <Ionicons name="chevron-forward" size={20} color="#666" />
+            </Pressable>
+
+            {/* Prayer for Reconciliation */}
+            <Pressable className="bg-gray-900 rounded-xl p-4 flex-row items-center">
+              <View
+                className="w-12 h-12 rounded-full items-center justify-center mr-4"
+                style={{ backgroundColor: "#3D83A2" }}
+              >
+                <Ionicons name="people" size={24} color="white" />
+              </View>
+              <Text className="text-white text-sm font-bold flex-1">
+                Prayer for Reconciliation
+              </Text>
+              <Ionicons name="chevron-forward" size={20} color="#666" />
+            </Pressable>
+          </View>
         </View>
       </ScrollView>
 

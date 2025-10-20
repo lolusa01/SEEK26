@@ -159,7 +159,7 @@ export default function HomeScreen({ navigation }: any) {
   };
 
   const handleArchive = () => {
-    navigation.navigate("Prayer Call");
+    navigation.navigate("Prayer");
   };
 
   const handleMerchPress = () => {

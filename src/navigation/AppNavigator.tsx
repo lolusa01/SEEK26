@@ -485,6 +485,7 @@ export default function AppNavigator() {
         } else if (wasAuthenticated === true && !session) {
           // User just logged out - clear store
           console.log("🧹 No session, clearing user data");
+          setShouldShowFastSetup(false);
           useAppStore.getState().clearUserData();
         }
       } catch (error) {
@@ -528,6 +529,9 @@ export default function AppNavigator() {
         // Handle logout
         if (!session && prevAuth) {
           console.log("Sign out detected, clearing data");
+          // First, hide the setup screen to prevent flashing
+          setShouldShowFastSetup(false);
+          // Then clear user data
           useAppStore.getState().clearUserData();
         }
       }
@@ -541,12 +545,23 @@ export default function AppNavigator() {
   // Check if user needs to complete fast setup
   useEffect(() => {
     if (isAuthenticated) {
-      const needsSetup = !hasCompletedSetup;
-      console.log("🎯 Setup check - isAuthenticated:", isAuthenticated);
-      console.log("🎯 Setup check - hasCompletedSetup:", hasCompletedSetup);
-      console.log("🎯 Setup check - needsSetup:", needsSetup);
-      setShouldShowFastSetup(needsSetup);
-    } else if (!isAuthenticated) {
+      // Only check setup status if user has a userId (data has been loaded)
+      // This prevents showing setup screen during logout when clearUserData is called
+      const currentUserId = useAppStore.getState().userId;
+      
+      if (currentUserId) {
+        const needsSetup = !hasCompletedSetup;
+        console.log("🎯 Setup check - isAuthenticated:", isAuthenticated);
+        console.log("🎯 Setup check - userId:", currentUserId);
+        console.log("🎯 Setup check - hasCompletedSetup:", hasCompletedSetup);
+        console.log("🎯 Setup check - needsSetup:", needsSetup);
+        setShouldShowFastSetup(needsSetup);
+      } else {
+        // User is authenticated but userId is null (during logout transition)
+        console.log("🎯 Setup check - authenticated but no userId, hiding setup");
+        setShouldShowFastSetup(false);
+      }
+    } else {
       console.log("🎯 Setup check - not authenticated, hiding setup");
       setShouldShowFastSetup(false);
     }

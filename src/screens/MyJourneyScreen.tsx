@@ -1246,6 +1246,7 @@ export default function MyJourneyScreen({ navigation }: any) {
         }}
         onNotificationsPress={() => {
           setShowProfileDrawer(false);
+          navigation.getParent()?.getParent()?.navigate("NotificationSettings");
         }}
         onEditProfilePress={() => {
           setShowProfileDrawer(false);

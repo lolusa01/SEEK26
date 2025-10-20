@@ -673,7 +673,7 @@ export default function HomeScreen({ navigation }: any) {
         }}
         onNotificationsPress={() => {
           setShowProfileDrawer(false);
-          // TODO: Navigate to Notifications screen when created
+          navigation.navigate("NotificationSettings");
         }}
         onEditProfilePress={() => {
           setShowProfileDrawer(false);

@@ -81,13 +81,16 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
       const currentState = useAppStore.getState();
       console.log("hasCompletedSetup after init:", currentState.fastConfig.hasCompletedSetup);
       
-      // The state change will cause AppNavigator to re-render with the main app navigator
-      // Just wait a moment for React to process the state change
-      console.log("✅ Setup complete! Waiting for app to transition...");
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      // AppNavigator should have switched to main navigator by now
-      console.log("🎉 Transition complete!");
+      if (fromEdit) {
+        // If editing, navigate back to main app
+        console.log("✅ Update complete! Navigating to main app...");
+        navigation.navigate('MainTabs', { screen: 'My Journey' });
+      } else {
+        // If initial setup, wait for AppNavigator to switch
+        console.log("✅ Setup complete! Waiting for app to transition...");
+        await new Promise(resolve => setTimeout(resolve, 500));
+        console.log("🎉 Transition complete!");
+      }
       
     } catch (error) {
       console.error("Error in handleBeginJourney:", error);

@@ -664,8 +664,8 @@ export default function HomeScreen({ navigation }: any) {
           setShowProfileDrawer(false);
           // Check if user has completed fast setup
           if (fastConfig?.hasCompletedSetup) {
-            // Navigate directly to FastJourneyChoice to update fast
-            navigation.navigate("FastJourneyChoice", {
+            // Navigate directly to FastProtocolChoice to update fast
+            navigation.navigate("FastProtocolChoice", {
               fromEdit: true,
               startDate: fastStartDate,
             });

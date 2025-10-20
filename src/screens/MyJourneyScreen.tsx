@@ -832,7 +832,7 @@ export default function MyJourneyScreen({ navigation }: any) {
           {fastConfig?.hasCompletedSetup && (
             <Pressable
               onPress={() => {
-                navigation.getParent()?.getParent()?.navigate("FastJourneyChoice", {
+                navigation.getParent()?.getParent()?.navigate("FastProtocolChoice", {
                   fromEdit: true,
                   startDate: fastStartDate,
                 });
@@ -1242,7 +1242,7 @@ export default function MyJourneyScreen({ navigation }: any) {
         onMyFastPress={() => {
           setShowProfileDrawer(false);
           if (fastConfig?.hasCompletedSetup) {
-            navigation.getParent()?.getParent()?.navigate("FastJourneyChoice", {
+            navigation.getParent()?.getParent()?.navigate("FastProtocolChoice", {
               fromEdit: true,
               startDate: fastStartDate,
             });

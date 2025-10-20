@@ -832,10 +832,7 @@ export default function MyJourneyScreen({ navigation }: any) {
           {fastConfig?.hasCompletedSetup && (
             <Pressable
               onPress={() => {
-                navigation.navigate("FastProtocolChoice", { 
-                  fromEdit: true,
-                  startDate: fastStartDate,
-                });
+                navigation.getParent()?.getParent()?.navigate("FastEditSummary");
               }}
               className="bg-gray-800 border border-gray-700 rounded-xl py-4 mt-4"
             >
@@ -1242,9 +1239,9 @@ export default function MyJourneyScreen({ navigation }: any) {
         onMyFastPress={() => {
           setShowProfileDrawer(false);
           if (fastConfig?.hasCompletedSetup) {
-            navigation.navigate("FastSetup");
+            navigation.getParent()?.getParent()?.navigate("FastEditSummary");
           } else {
-            navigation.navigate("FastWelcome");
+            navigation.getParent()?.getParent()?.navigate("FastWelcome");
           }
         }}
         onNotificationsPress={() => {

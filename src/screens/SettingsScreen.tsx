@@ -121,7 +121,7 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
           {/* Account Settings */}
           <View className="bg-gray-900 rounded-2xl overflow-hidden">
             <Pressable
-              onPress={() => Alert.alert("Coming Soon", "Notification settings will be available in a future update.")}
+              onPress={() => navigation.navigate("NotificationSettings")}
               className="flex-row items-center justify-between px-4 py-4"
             >
               <View className="flex-row items-center">

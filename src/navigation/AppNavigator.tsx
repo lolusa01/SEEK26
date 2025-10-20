@@ -43,6 +43,7 @@ import CustomBibleStudySelection from "../screens/CustomBibleStudySelection";
 import CustomJournalingSelection from "../screens/CustomJournalingSelection";
 import CustomFastSummary from "../screens/CustomFastSummary";
 import FastEditSummaryScreen from "../screens/FastEditSummaryScreen";
+import NotificationSettingsScreen from "../screens/NotificationSettingsScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -360,6 +361,13 @@ function RootStackNavigator() {
       <RootStack.Screen
         name="FastEditSummary"
         component={FastEditSummaryScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="NotificationSettings"
+        component={NotificationSettingsScreen}
         options={{
           presentation: "card",
         }}

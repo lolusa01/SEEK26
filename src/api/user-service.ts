@@ -71,12 +71,22 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
       return null;
     }
 
-    // Get public URL
-    const { data: { publicUrl } } = supabase.storage
+    console.log("Upload successful, file path:", filePath);
+
+    // Get public URL - bucket must be public for this to work
+    const { data: publicUrlData } = supabase.storage
       .from('profile-images')
       .getPublicUrl(filePath);
 
-    console.log("Image uploaded successfully:", publicUrl);
+    const publicUrl = publicUrlData.publicUrl;
+    console.log("Generated public URL:", publicUrl);
+    
+    // Verify the URL is valid
+    if (!publicUrl || !publicUrl.startsWith('http')) {
+      console.error("Invalid public URL generated:", publicUrl);
+      return null;
+    }
+
     return publicUrl;
   } catch (error) {
     console.error("Error in uploadProfileImage:", error);

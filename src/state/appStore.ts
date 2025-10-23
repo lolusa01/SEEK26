@@ -406,6 +406,9 @@ export const useAppStore = create<AppState>()(
           devotionals: generateMockDevotionals(),
           currentDayDevotional: generateMockDevotionals()[0],
           journalEntries: [],
+          journalHasMore: false,
+          journalNextCursor: undefined,
+          journalLoading: false,
           savedResources: [],
         });
       },
@@ -435,7 +438,6 @@ export const useAppStore = create<AppState>()(
             userProfile,
             streakData,
             loginDates,
-            journalData,
             savedResources,
             fastData,
           ] = await Promise.all([
@@ -451,10 +453,6 @@ export const useAppStore = create<AppState>()(
               console.error("Error fetching login dates:", err);
               return [];
             }),
-            JournalService.fetchJournalEntries(20).catch(err => {
-              console.error("Error fetching journal:", err);
-              return { entries: [], hasMore: false, nextCursor: undefined };
-            }),
             ResourcesService.fetchSavedResources().catch(err => {
               console.error("Error fetching resources:", err);
               return [];
@@ -465,11 +463,10 @@ export const useAppStore = create<AppState>()(
             }),
           ]);
           
-          console.log("📍 Step 3: All data fetched");
+          console.log("📍 Step 3: Critical data fetched");
           console.log("- Profile:", userProfile ? "✅" : "❌");
           console.log("- Streak:", streakData ? "✅" : "❌");
           console.log("- Login dates:", loginDates.length);
-          console.log("- Journal entries:", journalData.entries.length, `(hasMore: ${journalData.hasMore})`);
           console.log("- Saved resources:", savedResources.length);
           console.log("- Fast config:", fastData ? "✅" : "❌");
           
@@ -500,9 +497,9 @@ export const useAppStore = create<AppState>()(
             longestStreak: streakData?.longestStreak || 0,
             lastLoginDate: streakData?.lastLoginDate || new Date().toISOString().split("T")[0],
             loginDates,
-            journalEntries: journalData.entries,
-            journalHasMore: journalData.hasMore,
-            journalNextCursor: journalData.nextCursor,
+            journalEntries: [], // Will be loaded separately in background
+            journalHasMore: false,
+            journalNextCursor: undefined,
             savedResources,
             // Fast configuration from Supabase (or keep defaults if not found)
             ...(fastData ? {
@@ -548,6 +545,13 @@ export const useAppStore = create<AppState>()(
             console.error("Error loading devotionals (non-critical):", error);
           }
           
+          // Load journal entries in background (non-blocking)
+          console.log("📍 Step 8: Loading journal entries (background)...");
+          get().loadJournalEntries(false).catch(error => {
+            console.error("Error loading journal entries (non-critical):", error);
+            // App continues with empty journal entries
+          });
+          
           console.log("=== END loadUserData ===");
         } catch (error) {
           console.error("Error loading user data:", error);
@@ -561,6 +565,8 @@ export const useAppStore = create<AppState>()(
             lastLoginDate: new Date().toISOString().split("T")[0],
             loginDates: [],
             journalEntries: [],
+            journalHasMore: false,
+            journalNextCursor: undefined,
             savedResources: [],
           });
         }

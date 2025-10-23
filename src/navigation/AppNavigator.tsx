@@ -474,7 +474,16 @@ export default function AppNavigator() {
           await new Promise(resolve => setTimeout(resolve, 1000));
           
           try {
-            await loadUserData();
+            // Add timeout to prevent infinite loading
+            const timeoutPromise = new Promise((_, reject) => 
+              setTimeout(() => reject(new Error("Load timeout")), 10000)
+            );
+            
+            await Promise.race([
+              loadUserData(),
+              timeoutPromise
+            ]);
+            
             console.log("✅ User data loaded successfully");
             
             // Check setup status after loading
@@ -541,7 +550,16 @@ export default function AppNavigator() {
           }
           
           try {
-            await loadUserData();
+            // Add timeout to prevent infinite loading
+            const timeoutPromise = new Promise((_, reject) => 
+              setTimeout(() => reject(new Error("Load timeout")), 10000)
+            );
+            
+            await Promise.race([
+              loadUserData(),
+              timeoutPromise
+            ]);
+            
             console.log("User data loaded successfully after sign in");
           } catch (error) {
             console.error("Failed to load user data after sign in:", error);

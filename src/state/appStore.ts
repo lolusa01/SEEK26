@@ -433,6 +433,7 @@ export const useAppStore = create<AppState>()(
           // Load user profile from Supabase
           const userProfile = await UserService.fetchUserProfile();
           console.log("User profile loaded:", userProfile);
+          console.log("Profile image URL:", userProfile?.profileImageUrl);
           
           //  If profile doesn't exist yet, wait longer and retry (OAuth trigger delay)
           if (!userProfile) {
@@ -573,6 +574,7 @@ export const useAppStore = create<AppState>()(
           };
           
           console.log("Setting new state for user, hasCompletedSetup:", newState.fastConfig?.hasCompletedSetup);
+          console.log("Setting profile image:", newState.user.profileImage);
           set(newState);
           
           // Load devotionals from Supabase

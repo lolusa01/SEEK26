@@ -27,10 +27,18 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
       return null;
     }
 
-    // Generate a unique filename
+    // Validate file extension (security: only allow images)
     const fileExt = imageUri.split('.').pop()?.toLowerCase() || 'jpg';
-    const fileName = `${user.id}-${Date.now()}.${fileExt}`;
-    const filePath = `profile-images/${fileName}`;
+    const allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+    
+    if (!allowedExtensions.includes(fileExt)) {
+      console.error("Invalid file type. Only images are allowed.");
+      return null;
+    }
+
+    // Generate a unique filename with user ID prefix
+    const fileName = `${user.id}/${Date.now()}.${fileExt}`;
+    const filePath = fileName;
 
     console.log("Uploading image to:", filePath);
 
@@ -38,6 +46,12 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
     const base64 = await FileSystem.readAsStringAsync(imageUri, {
       encoding: FileSystem.EncodingType.Base64,
     });
+
+    // Basic size check (limit to ~5MB base64 = ~3.75MB actual)
+    if (base64.length > 5 * 1024 * 1024) {
+      console.error("Image too large. Maximum size is 5MB.");
+      return null;
+    }
 
     // Convert base64 to blob
     const response = await fetch(`data:image/${fileExt};base64,${base64}`);
@@ -48,7 +62,8 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
       .from('profile-images')
       .upload(filePath, blob, {
         contentType: `image/${fileExt}`,
-        upsert: true,
+        upsert: true, // Replace existing image
+        cacheControl: '3600', // Cache for 1 hour
       });
 
     if (error) {

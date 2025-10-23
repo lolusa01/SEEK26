@@ -381,6 +381,7 @@ export default function AppNavigator() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [hasCheckedToday, setHasCheckedToday] = useState(false);
   const [shouldShowFastSetup, setShouldShowFastSetup] = useState(false);
+  const [isLoadingUserData, setIsLoadingUserData] = useState(false);
   
   // Use individual selectors for better reactivity
   const currentStreak = useAppStore((state) => state.currentStreak);
@@ -465,6 +466,8 @@ export default function AppNavigator() {
         // Load user data from Supabase if authenticated
         if (session) {
           console.log("📥 Loading user data from Supabase...");
+          setIsLoadingUserData(true);
+          
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
           // Wait a bit longer for OAuth users (database trigger delay)
@@ -481,6 +484,8 @@ export default function AppNavigator() {
           } catch (error) {
             console.error("❌ Failed to load user data:", error);
             // Continue anyway - app will use defaults
+          } finally {
+            setIsLoadingUserData(false);
           }
         } else if (wasAuthenticated === true && !session) {
           // User just logged out - clear store
@@ -492,6 +497,7 @@ export default function AppNavigator() {
         console.error("💥 Error in checkAuth:", error);
         // Reset auth state on error
         setIsAuthenticated(false);
+        setIsLoadingUserData(false);
       }
     };
 
@@ -512,6 +518,8 @@ export default function AppNavigator() {
           setShouldShowFastSetup(false);
           // Clear user data
           useAppStore.getState().clearUserData();
+          // Reset loading state
+          setIsLoadingUserData(false);
           return; // Exit early to avoid setting auth state again
         }
         
@@ -521,6 +529,7 @@ export default function AppNavigator() {
         // Handle login or registration
         if (session && (_event === "SIGNED_IN" || _event === "TOKEN_REFRESHED")) {
           console.log("Sign in detected, loading user data...");
+          setIsLoadingUserData(true);
           
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
@@ -537,6 +546,8 @@ export default function AppNavigator() {
           } catch (error) {
             console.error("Failed to load user data after sign in:", error);
             // Continue anyway - app will use defaults
+          } finally {
+            setIsLoadingUserData(false);
           }
         }
       }
@@ -549,6 +560,12 @@ export default function AppNavigator() {
 
   // Check if user needs to complete fast setup
   useEffect(() => {
+    // Wait for user data to be loaded before checking setup status
+    if (isLoadingUserData) {
+      console.log("🎯 Setup check - still loading user data, waiting...");
+      return;
+    }
+    
     if (isAuthenticated) {
       // Only check setup status if user has a userId (data has been loaded)
       // This prevents showing setup screen during logout when clearUserData is called
@@ -570,7 +587,7 @@ export default function AppNavigator() {
       console.log("🎯 Setup check - not authenticated, hiding setup");
       setShouldShowFastSetup(false);
     }
-  }, [isAuthenticated, hasCompletedSetup]);
+  }, [isAuthenticated, hasCompletedSetup, isLoadingUserData]);
 
   useEffect(() => {
     // Only update streak if authenticated and it's a new day
@@ -611,8 +628,8 @@ export default function AppNavigator() {
     },
   };
 
-  // Show loading indicator while checking auth
-  if (isAuthenticated === null) {
+  // Show loading indicator while checking auth or loading user data
+  if (isAuthenticated === null || (isAuthenticated && isLoadingUserData)) {
     return (
       <View style={{ flex: 1, backgroundColor: "#000000", justifyContent: "center", alignItems: "center" }}>
         <ActivityIndicator size="large" color="#D1FF43" />

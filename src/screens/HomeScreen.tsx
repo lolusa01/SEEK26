@@ -137,9 +137,15 @@ export default function HomeScreen({ navigation }: any) {
     };
     getUserEmail();
     
+    // Clean up invalid profile images (local file paths)
+    if (user.profileImage && !user.profileImage.startsWith('http')) {
+      console.log("Cleaning up invalid profile image:", user.profileImage);
+      setUser({ profileImage: undefined });
+    }
+    
     // Debug: Log profile image
     console.log("HomeScreen - user.profileImage:", user.profileImage);
-  }, [updateLoginStreak, user.profileImage]);
+  }, [updateLoginStreak, user.profileImage, setUser]);
 
   const handleDevotionalPress = () => {
     setShowDevotionalModal(true);
@@ -261,13 +267,15 @@ export default function HomeScreen({ navigation }: any) {
               className="flex-row items-center justify-center mt-2"
             >
               <View className="w-12 h-12 rounded-full bg-gray-700 items-center justify-center mr-3 overflow-hidden">
-                {user.profileImage ? (
+                {user.profileImage && user.profileImage.startsWith('http') ? (
                   <Image 
                     source={{ uri: user.profileImage }} 
                     style={{ width: 48, height: 48 }}
                     onError={(error) => {
                       console.error("Failed to load profile image:", error.nativeEvent.error);
                       console.log("Image URI was:", user.profileImage);
+                      // Clear invalid image from store
+                      setUser({ profileImage: undefined });
                     }}
                     onLoad={() => {
                       console.log("Profile image loaded successfully");

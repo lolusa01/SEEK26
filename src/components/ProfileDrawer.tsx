@@ -244,7 +244,7 @@ export default function ProfileDrawer({
                     position: "relative",
                   }}
                 >
-                  {profileImage ? (
+                  {profileImage && profileImage.startsWith('http') ? (
                     <Image 
                       source={{ uri: profileImage }} 
                       style={{ 
@@ -255,6 +255,8 @@ export default function ProfileDrawer({
                       onError={(error) => {
                         console.error("ProfileDrawer: Failed to load profile image:", error.nativeEvent.error);
                         console.log("ProfileDrawer: Image URI was:", profileImage);
+                        // Clear invalid image
+                        onProfileImageChange('');
                       }}
                       onLoad={() => {
                         console.log("ProfileDrawer: Profile image loaded successfully");

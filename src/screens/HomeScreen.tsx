@@ -136,7 +136,10 @@ export default function HomeScreen({ navigation }: any) {
       }
     };
     getUserEmail();
-  }, [updateLoginStreak]);
+    
+    // Debug: Log profile image
+    console.log("HomeScreen - user.profileImage:", user.profileImage);
+  }, [updateLoginStreak, user.profileImage]);
 
   const handleDevotionalPress = () => {
     setShowDevotionalModal(true);
@@ -262,6 +265,13 @@ export default function HomeScreen({ navigation }: any) {
                   <Image 
                     source={{ uri: user.profileImage }} 
                     style={{ width: 48, height: 48 }}
+                    onError={(error) => {
+                      console.error("Failed to load profile image:", error.nativeEvent.error);
+                      console.log("Image URI was:", user.profileImage);
+                    }}
+                    onLoad={() => {
+                      console.log("Profile image loaded successfully");
+                    }}
                   />
                 ) : (
                   <Ionicons name="person" size={24} color="#D1FF43" />

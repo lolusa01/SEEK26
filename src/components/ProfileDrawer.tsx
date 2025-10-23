@@ -45,6 +45,11 @@ export default function ProfileDrawer({
   const translateX = useSharedValue(-DRAWER_WIDTH);
   const [isUploading, setIsUploading] = useState(false);
 
+  // Debug: Log profile image prop
+  React.useEffect(() => {
+    console.log("ProfileDrawer - profileImage prop:", profileImage);
+  }, [profileImage]);
+
   React.useEffect(() => {
     if (visible) {
       translateX.value = withSpring(0, { damping: 25, stiffness: 120 });
@@ -233,7 +238,14 @@ export default function ProfileDrawer({
                         width: 80, 
                         height: 80, 
                         borderRadius: 40 
-                      }} 
+                      }}
+                      onError={(error) => {
+                        console.error("ProfileDrawer: Failed to load profile image:", error.nativeEvent.error);
+                        console.log("ProfileDrawer: Image URI was:", profileImage);
+                      }}
+                      onLoad={() => {
+                        console.log("ProfileDrawer: Profile image loaded successfully");
+                      }}
                     />
                   ) : (
                     <Ionicons name="person" size={40} color="#D1FF43" />

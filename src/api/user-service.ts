@@ -41,11 +41,14 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
     const filePath = fileName;
 
     console.log("Uploading image to:", filePath);
+    console.log("Image URI:", imageUri);
 
     // Read the file as base64
     const base64 = await FileSystem.readAsStringAsync(imageUri, {
       encoding: FileSystem.EncodingType.Base64,
     });
+
+    console.log("Base64 length:", base64.length);
 
     // Basic size check (limit to ~5MB base64 = ~3.75MB actual)
     if (base64.length > 5 * 1024 * 1024) {
@@ -53,14 +56,19 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
       return null;
     }
 
-    // Convert base64 to blob
-    const response = await fetch(`data:image/${fileExt};base64,${base64}`);
-    const blob = await response.blob();
+    // Convert base64 to binary array
+    const binaryString = atob(base64);
+    const bytes = new Uint8Array(binaryString.length);
+    for (let i = 0; i < binaryString.length; i++) {
+      bytes[i] = binaryString.charCodeAt(i);
+    }
 
-    // Upload to Supabase Storage
+    console.log("Binary array size:", bytes.length);
+
+    // Upload to Supabase Storage using ArrayBuffer
     const { data, error } = await supabase.storage
       .from('profile-images')
-      .upload(filePath, blob, {
+      .upload(filePath, bytes.buffer, {
         contentType: `image/${fileExt}`,
         upsert: true, // Replace existing image
         cacheControl: '3600', // Cache for 1 hour

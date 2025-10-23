@@ -388,13 +388,11 @@ export default function MyJourneyScreen({ navigation }: any) {
 
   const handleLogout = async () => {
     try {
-      // Clear user data from store
-      useAppStore.getState().clearUserData();
-      console.log("User data cleared from store");
-      
-      // Sign out from Supabase
+      // Sign out from Supabase - AppNavigator will detect this and clear data
       await supabase.auth.signOut();
       console.log("User logged out successfully");
+      
+      // Navigation will be handled by AppNavigator auth state listener
     } catch (error) {
       console.error("Logout error:", error);
     }

@@ -202,12 +202,7 @@ export default function HomeScreen({ navigation }: any) {
 
   const handleLogout = async () => {
     try {
-      // Clear user data from store - this will also clear persisted storage via Zustand
-      useAppStore.getState().clearUserData();
-      
-      console.log("User data cleared from store");
-      
-      // Sign out from Supabase - this triggers auth state change
+      // Sign out from Supabase - AppNavigator will detect this and clear data
       await supabase.auth.signOut();
       console.log("User logged out successfully");
       

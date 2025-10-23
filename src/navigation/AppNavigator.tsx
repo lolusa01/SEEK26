@@ -502,6 +502,20 @@ export default function AppNavigator() {
       async (_event, session) => {
         console.log("Auth state changed:", _event);
         const prevAuth = isAuthenticated;
+        
+        // Handle logout immediately before other updates
+        if (!session && prevAuth) {
+          console.log("Sign out detected, clearing data immediately");
+          // Immediately update auth state to trigger navigation
+          setIsAuthenticated(false);
+          // Hide the setup screen to prevent flashing
+          setShouldShowFastSetup(false);
+          // Clear user data
+          useAppStore.getState().clearUserData();
+          return; // Exit early to avoid setting auth state again
+        }
+        
+        // Update auth state for login
         setIsAuthenticated(!!session);
         
         // Handle login or registration
@@ -524,15 +538,6 @@ export default function AppNavigator() {
             console.error("Failed to load user data after sign in:", error);
             // Continue anyway - app will use defaults
           }
-        }
-        
-        // Handle logout
-        if (!session && prevAuth) {
-          console.log("Sign out detected, clearing data");
-          // First, hide the setup screen to prevent flashing
-          setShouldShowFastSetup(false);
-          // Then clear user data
-          useAppStore.getState().clearUserData();
         }
       }
     );

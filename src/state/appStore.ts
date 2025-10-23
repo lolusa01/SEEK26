@@ -416,6 +416,7 @@ export const useAppStore = create<AppState>()(
       loadUserData: async () => {
         try {
           console.log("=== START loadUserData ===");
+          const startTime = Date.now();
           
           // Get the current user ID
           console.log("📍 Step 1: Getting auth user...");
@@ -425,14 +426,27 @@ export const useAppStore = create<AppState>()(
             return;
           }
           
-          console.log("Auth user ID:", authUser.id);
+          console.log(`Auth user ID: ${authUser.id} (${Date.now() - startTime}ms)`);
           
           // Set userId first to ensure proper persistence
           set({ userId: authUser.id });
-          console.log("User ID set to:", authUser.id);
           
-          // Load all data in parallel for faster loading
+          // Load all data in parallel for faster loading with individual timeouts
           console.log("📍 Step 2: Fetching all data in parallel...");
+          const fetchStartTime = Date.now();
+          
+          // Helper to add timeout to any promise
+          const withTimeout = <T>(promise: Promise<T>, timeoutMs: number, defaultValue: T): Promise<T> => {
+            return Promise.race([
+              promise,
+              new Promise<T>((resolve) => 
+                setTimeout(() => {
+                  console.warn(`Request timed out after ${timeoutMs}ms, using default`);
+                  resolve(defaultValue);
+                }, timeoutMs)
+              )
+            ]);
+          };
           
           const [
             userProfile,
@@ -441,29 +455,49 @@ export const useAppStore = create<AppState>()(
             savedResources,
             fastData,
           ] = await Promise.all([
-            UserService.fetchUserProfile().catch(err => {
+            withTimeout(
+              UserService.fetchUserProfile(),
+              5000,
+              null
+            ).catch(err => {
               console.error("Error fetching profile:", err);
               return null;
             }),
-            UserService.fetchStreakData().catch(err => {
+            withTimeout(
+              UserService.fetchStreakData(),
+              5000,
+              null
+            ).catch(err => {
               console.error("Error fetching streak:", err);
               return null;
             }),
-            UserService.fetchLoginDates().catch(err => {
+            withTimeout(
+              UserService.fetchLoginDates(),
+              5000,
+              []
+            ).catch(err => {
               console.error("Error fetching login dates:", err);
               return [];
             }),
-            ResourcesService.fetchSavedResources().catch(err => {
+            withTimeout(
+              ResourcesService.fetchSavedResources(),
+              5000,
+              []
+            ).catch(err => {
               console.error("Error fetching resources:", err);
               return [];
             }),
-            FastService.fetchFastConfig().catch(err => {
+            withTimeout(
+              FastService.fetchFastConfig(),
+              5000,
+              null
+            ).catch(err => {
               console.error("Error fetching fast config:", err);
               return null;
             }),
           ]);
           
-          console.log("📍 Step 3: Critical data fetched");
+          console.log(`📍 Step 3: Critical data fetched (${Date.now() - fetchStartTime}ms)`);
           console.log("- Profile:", userProfile ? "✅" : "❌");
           console.log("- Streak:", streakData ? "✅" : "❌");
           console.log("- Login dates:", loginDates.length);
@@ -477,7 +511,11 @@ export const useAppStore = create<AppState>()(
             await new Promise(resolve => setTimeout(resolve, 1500));
             
             console.log("📍 Step 5: Retrying profile fetch...");
-            finalProfile = await UserService.fetchUserProfile().catch(() => null);
+            finalProfile = await withTimeout(
+              UserService.fetchUserProfile(),
+              3000,
+              null
+            ).catch(() => null);
             
             if (!finalProfile) {
               console.warn("Profile still not found after retry - using defaults");
@@ -527,23 +565,20 @@ export const useAppStore = create<AppState>()(
             }),
           };
           
-          console.log("Setting new state - hasCompletedSetup:", newState.fastConfig?.hasCompletedSetup);
+          console.log(`Setting new state - hasCompletedSetup: ${newState.fastConfig?.hasCompletedSetup}`);
           set(newState);
+          
+          console.log(`Total load time: ${Date.now() - startTime}ms`);
           
           // Load devotionals from Supabase (non-blocking, with timeout)
           console.log("📍 Step 7: Loading devotionals (non-blocking)...");
-          try {
-            const devotionalsPromise = get().loadDevotionals();
-            const timeoutPromise = new Promise((resolve) => 
-              setTimeout(() => {
-                console.warn("Devotionals loading timed out, using defaults");
-                resolve(null);
-              }, 3000)
-            );
-            await Promise.race([devotionalsPromise, timeoutPromise]);
-          } catch (error) {
+          withTimeout(
+            get().loadDevotionals(),
+            3000,
+            undefined
+          ).catch(error => {
             console.error("Error loading devotionals (non-critical):", error);
-          }
+          });
           
           // Load journal entries in background (non-blocking)
           console.log("📍 Step 8: Loading journal entries (background)...");
@@ -552,7 +587,7 @@ export const useAppStore = create<AppState>()(
             // App continues with empty journal entries
           });
           
-          console.log("=== END loadUserData ===");
+          console.log(`=== END loadUserData (${Date.now() - startTime}ms total) ===`);
         } catch (error) {
           console.error("Error loading user data:", error);
           // Set default values on error so the app doesn't hang

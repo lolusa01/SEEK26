@@ -472,9 +472,9 @@ export default function AppNavigator() {
           useAppStore.getState().setUserId(session.user.id);
           
           try {
-            // Add timeout to prevent infinite loading (30 seconds for slow networks)
+            // Add timeout to prevent infinite loading (60 seconds - generous for slow networks/connections)
             const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout - data loading took too long. Please check your network connection.")), 30000)
+              setTimeout(() => reject(new Error("Load timeout - data loading took too long. Please check your network connection.")), 60000)
             );
             
             await Promise.race([
@@ -543,9 +543,9 @@ export default function AppNavigator() {
           useAppStore.getState().setUserId(session.user.id);
           
           try {
-            // Add timeout to prevent infinite loading (30 seconds for slow networks)
+            // Add timeout to prevent infinite loading (60 seconds - generous for slow networks/connections)
             const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout - data loading took too long. Please check your network connection.")), 30000)
+              setTimeout(() => reject(new Error("Load timeout - data loading took too long. Please check your network connection.")), 60000)
             );
             
             await Promise.race([

@@ -59,8 +59,14 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
     setDetailedError("");
 
     try {
-      console.log("Starting Google login...");
+      console.log("=== START Google Login ===");
+      console.log("Step 1: Calling signInWithGoogle()");
+      
       const { data, error: authError } = await signInWithGoogle();
+
+      console.log("Step 2: signInWithGoogle() returned");
+      console.log("Has data:", !!data);
+      console.log("Has error:", !!authError);
 
       if (authError) {
         // Check if user cancelled the authentication
@@ -75,18 +81,35 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
         console.error("Google auth error:", authError);
         setLoading(false);
         setError("Google Sign In Failed");
-        setDetailedError(authError.message);
+        setDetailedError(authError.message || "Unknown error occurred");
         setShowErrorModal(true);
       } else if (data) {
         console.log("Google login successful");
+        console.log("=== END Google Login (Success) ===");
+      } else {
+        // No data and no error - unexpected state
+        console.warn("Google login returned no data and no error");
+        setLoading(false);
+        setError("Google Sign In Failed");
+        setDetailedError("Unexpected response from authentication service");
+        setShowErrorModal(true);
       }
       // If successful, the onAuthStateChange listener in AppNavigator will handle navigation
       // We keep loading=true to show the spinner while the app transitions
     } catch (err: any) {
-      console.error("Unexpected Google login error:", err);
+      console.error("=== EXCEPTION in Google Login ===");
+      console.error("Exception type:", err?.name);
+      console.error("Exception message:", err?.message);
+      console.error("Exception stack:", err?.stack);
+      console.error("Full error object:", JSON.stringify(err, null, 2));
+      
       setLoading(false);
       setError("Google Sign In Failed");
-      setDetailedError(err.message || "An unexpected error occurred during Google sign in");
+      setDetailedError(
+        err.message || 
+        err.toString() || 
+        "An unexpected error occurred during Google sign in. Please try again."
+      );
       setShowErrorModal(true);
     }
   };

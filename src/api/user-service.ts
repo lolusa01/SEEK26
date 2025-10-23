@@ -1,4 +1,5 @@
 import { supabase } from "./supabase";
+import * as FileSystem from 'expo-file-system';
 
 export interface UserData {
   id: string;
@@ -13,6 +14,60 @@ export interface StreakData {
   longestStreak: number;
   lastLoginDate: string;
 }
+
+/**
+ * Upload profile image to Supabase Storage
+ */
+export const uploadProfileImage = async (imageUri: string): Promise<string | null> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+    
+    if (!user) {
+      console.error("No authenticated user");
+      return null;
+    }
+
+    // Generate a unique filename
+    const fileExt = imageUri.split('.').pop()?.toLowerCase() || 'jpg';
+    const fileName = `${user.id}-${Date.now()}.${fileExt}`;
+    const filePath = `profile-images/${fileName}`;
+
+    console.log("Uploading image to:", filePath);
+
+    // Read the file as base64
+    const base64 = await FileSystem.readAsStringAsync(imageUri, {
+      encoding: FileSystem.EncodingType.Base64,
+    });
+
+    // Convert base64 to blob
+    const response = await fetch(`data:image/${fileExt};base64,${base64}`);
+    const blob = await response.blob();
+
+    // Upload to Supabase Storage
+    const { data, error } = await supabase.storage
+      .from('profile-images')
+      .upload(filePath, blob, {
+        contentType: `image/${fileExt}`,
+        upsert: true,
+      });
+
+    if (error) {
+      console.error("Error uploading image:", error);
+      return null;
+    }
+
+    // Get public URL
+    const { data: { publicUrl } } = supabase.storage
+      .from('profile-images')
+      .getPublicUrl(filePath);
+
+    console.log("Image uploaded successfully:", publicUrl);
+    return publicUrl;
+  } catch (error) {
+    console.error("Error in uploadProfileImage:", error);
+    return null;
+  }
+};
 
 /**
  * Fetch current user profile data

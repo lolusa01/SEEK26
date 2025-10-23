@@ -11,6 +11,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import * as ImagePicker from "expo-image-picker";
+import { uploadProfileImage } from "../api/user-service";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
 const DRAWER_WIDTH = SCREEN_WIDTH * 0.75; // 75% of screen width
@@ -105,12 +106,24 @@ export default function ProfileDrawer({
 
       if (!result.canceled && result.assets[0]) {
         setIsUploading(true);
-        const imageUri = result.assets[0].uri;
-        onProfileImageChange(imageUri);
+        const localImageUri = result.assets[0].uri;
+        
+        // Upload to Supabase Storage
+        const publicUrl = await uploadProfileImage(localImageUri);
+        
+        if (publicUrl) {
+          // Save the public URL to database
+          onProfileImageChange(publicUrl);
+          Alert.alert("Success", "Profile picture updated successfully!");
+        } else {
+          Alert.alert("Error", "Failed to upload image. Please try again.");
+        }
+        
         setIsUploading(false);
       }
     } catch (error) {
       setIsUploading(false);
+      console.error("Profile image upload error:", error);
       Alert.alert("Error", "Failed to upload image. Please try again.");
     }
   };

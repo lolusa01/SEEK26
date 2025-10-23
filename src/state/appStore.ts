@@ -595,9 +595,20 @@ export const useAppStore = create<AppState>()(
           console.log("📍 Step 10: Setting state...");
           set(newState);
           
-          // Load devotionals from Supabase
-          console.log("📍 Step 11: Loading devotionals...");
-          await get().loadDevotionals();
+          // Load devotionals from Supabase (non-blocking, with timeout)
+          console.log("📍 Step 11: Loading devotionals (non-blocking)...");
+          try {
+            const devotionalsPromise = get().loadDevotionals();
+            const timeoutPromise = new Promise((resolve) => 
+              setTimeout(() => {
+                console.warn("Devotionals loading timed out, using defaults");
+                resolve(null);
+              }, 5000)
+            );
+            await Promise.race([devotionalsPromise, timeoutPromise]);
+          } catch (error) {
+            console.error("Error loading devotionals (non-critical):", error);
+          }
           
           // Verify state was set
           const verifyState = get();

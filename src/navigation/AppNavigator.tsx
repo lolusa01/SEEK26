@@ -470,13 +470,11 @@ export default function AppNavigator() {
           
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
-          // Wait a bit longer for OAuth users (database trigger delay)
-          await new Promise(resolve => setTimeout(resolve, 1000));
           
           try {
-            // Add timeout to prevent infinite loading (15 seconds to account for retries)
+            // Add timeout to prevent infinite loading (20 seconds to account for internal retries and delays)
             const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout - check network and database connection")), 15000)
+              setTimeout(() => reject(new Error("Load timeout - check network and database connection")), 20000)
             );
             
             await Promise.race([
@@ -543,16 +541,10 @@ export default function AppNavigator() {
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
           
-          // Wait longer for OAuth users to ensure database trigger completes
-          if (_event === "SIGNED_IN") {
-            console.log("Waiting for database trigger to complete...");
-            await new Promise(resolve => setTimeout(resolve, 1500));
-          }
-          
           try {
-            // Add timeout to prevent infinite loading (15 seconds to account for retries)
+            // Add timeout to prevent infinite loading (20 seconds to account for internal retries and delays)
             const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout - check network and database connection")), 15000)
+              setTimeout(() => reject(new Error("Load timeout - check network and database connection")), 20000)
             );
             
             await Promise.race([

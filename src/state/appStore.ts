@@ -408,6 +408,7 @@ export const useAppStore = create<AppState>()(
           console.log("=== START loadUserData ===");
           
           // Get the current user ID
+          console.log("📍 Step 1: Getting auth user...");
           const { data: { user: authUser } } = await supabase.auth.getUser();
           if (!authUser) {
             console.error("No authenticated user found");
@@ -427,19 +428,22 @@ export const useAppStore = create<AppState>()(
           
           // For OAuth users (Google, etc.), database trigger takes longer
           // Wait to ensure trigger completes before fetching data
-          console.log("Waiting for database operations...");
+          console.log("📍 Step 2: Waiting 800ms for database operations...");
           await new Promise(resolve => setTimeout(resolve, 800));
           
           // Load user profile from Supabase
+          console.log("📍 Step 3: Fetching user profile...");
           const userProfile = await UserService.fetchUserProfile();
           console.log("User profile loaded:", userProfile);
           console.log("Profile image URL:", userProfile?.profileImageUrl);
           
           //  If profile doesn't exist yet, wait longer and retry (OAuth trigger delay)
           if (!userProfile) {
-            console.log("Profile not found, waiting longer for database trigger...");
+            console.log("📍 Step 4: Profile not found, waiting 2000ms for database trigger...");
             // OAuth users need more time for trigger to complete
             await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            console.log("📍 Step 5: Retrying profile fetch...");
             const retryProfile = await UserService.fetchUserProfile();
             
             if (!retryProfile) {
@@ -455,16 +459,23 @@ export const useAppStore = create<AppState>()(
                 journalEntries: [],
                 savedResources: [],
               });
+              console.log("=== END loadUserData (no profile) ===");
               return;
             }
             
             // Continue with retry profile
+            console.log("📍 Step 6: Fetching streak data...");
             const streakData = await UserService.fetchStreakData();
+            console.log("📍 Step 7: Fetching login dates...");
             const loginDates = await UserService.fetchLoginDates();
+            console.log("📍 Step 8: Fetching journal entries...");
             const journalEntries = await JournalService.fetchJournalEntries();
+            console.log("📍 Step 9: Fetching saved resources...");
             const savedResources = await ResourcesService.fetchSavedResources();
+            console.log("📍 Step 10: Fetching fast config...");
             const fastData = await FastService.fetchFastConfig();
             
+            console.log("📍 Step 11: Setting state with retry data...");
             set({
               userId: authUser.id,
               user: {
@@ -503,27 +514,32 @@ export const useAppStore = create<AppState>()(
               }),
             });
             console.log("User data loaded successfully after retry, hasCompletedSetup:", fastData?.fastConfig?.hasCompletedSetup || false);
-            console.log("=== END loadUserData ===");
+            console.log("=== END loadUserData (retry path) ===");
             return;
           }
           
           // Load streak data from Supabase
+          console.log("📍 Step 4: Fetching streak data...");
           const streakData = await UserService.fetchStreakData();
           console.log("Streak data loaded:", streakData);
           
           // Load login dates from Supabase
+          console.log("📍 Step 5: Fetching login dates...");
           const loginDates = await UserService.fetchLoginDates();
           console.log("Login dates loaded:", loginDates.length);
           
           // Load journal entries from Supabase
+          console.log("📍 Step 6: Fetching journal entries...");
           const journalEntries = await JournalService.fetchJournalEntries();
           console.log("Journal entries loaded:", journalEntries.length);
           
           // Load saved resources from Supabase
+          console.log("📍 Step 7: Fetching saved resources...");
           const savedResources = await ResourcesService.fetchSavedResources();
           console.log("Saved resources loaded:", savedResources.length);
           
           // Load fast configuration from Supabase (non-critical)
+          console.log("📍 Step 8: Fetching fast config...");
           let fastData = null;
           try {
             fastData = await FastService.fetchFastConfig();
@@ -534,6 +550,7 @@ export const useAppStore = create<AppState>()(
           }
           
           // Update local state with fetched data
+          console.log("📍 Step 9: Setting state with fetched data...");
           const newState = {
             userId: authUser.id,
             user: {
@@ -575,9 +592,11 @@ export const useAppStore = create<AppState>()(
           
           console.log("Setting new state for user, hasCompletedSetup:", newState.fastConfig?.hasCompletedSetup);
           console.log("Setting profile image:", newState.user.profileImage);
+          console.log("📍 Step 10: Setting state...");
           set(newState);
           
           // Load devotionals from Supabase
+          console.log("📍 Step 11: Loading devotionals...");
           await get().loadDevotionals();
           
           // Verify state was set
@@ -585,7 +604,7 @@ export const useAppStore = create<AppState>()(
           console.log("State after set - firstName:", verifyState.user.firstName);
           console.log("State after set - userId:", verifyState.userId);
           
-          console.log("=== END loadUserData ===");
+          console.log("=== END loadUserData (normal path) ===");
         } catch (error) {
           console.error("Error loading user data:", error);
           // Set default values on error so the app doesn't hang

@@ -474,9 +474,9 @@ export default function AppNavigator() {
           await new Promise(resolve => setTimeout(resolve, 1000));
           
           try {
-            // Add timeout to prevent infinite loading
+            // Add timeout to prevent infinite loading (15 seconds to account for retries)
             const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout")), 10000)
+              setTimeout(() => reject(new Error("Load timeout - check network and database connection")), 15000)
             );
             
             await Promise.race([
@@ -550,9 +550,9 @@ export default function AppNavigator() {
           }
           
           try {
-            // Add timeout to prevent infinite loading
+            // Add timeout to prevent infinite loading (15 seconds to account for retries)
             const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout")), 10000)
+              setTimeout(() => reject(new Error("Load timeout - check network and database connection")), 15000)
             );
             
             await Promise.race([

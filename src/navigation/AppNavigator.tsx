@@ -6,7 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useAppStore } from "../state/appStore";
 import StreakLoadingScreen from "../components/StreakLoadingScreen";
 import { supabase } from "../api/supabase";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, View, Text } from "react-native";
 import * as Linking from "expo-linking";
 
 // Import screens
@@ -472,9 +472,9 @@ export default function AppNavigator() {
           useAppStore.getState().setUserId(session.user.id);
           
           try {
-            // Add timeout to prevent infinite loading (20 seconds to account for internal retries and delays)
+            // Add timeout to prevent infinite loading (30 seconds for slow networks)
             const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout - check network and database connection")), 20000)
+              setTimeout(() => reject(new Error("Load timeout - data loading took too long. Please check your network connection.")), 30000)
             );
             
             await Promise.race([
@@ -490,6 +490,7 @@ export default function AppNavigator() {
             console.log("📊 Setup status - hasSeenWelcome:", state.fastConfig.hasSeenWelcome);
           } catch (error) {
             console.error("❌ Failed to load user data:", error);
+            console.log("📝 App will continue with default/cached values");
             // Continue anyway - app will use defaults
           } finally {
             setIsLoadingUserData(false);
@@ -542,9 +543,9 @@ export default function AppNavigator() {
           useAppStore.getState().setUserId(session.user.id);
           
           try {
-            // Add timeout to prevent infinite loading (20 seconds to account for internal retries and delays)
+            // Add timeout to prevent infinite loading (30 seconds for slow networks)
             const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout - check network and database connection")), 20000)
+              setTimeout(() => reject(new Error("Load timeout - data loading took too long. Please check your network connection.")), 30000)
             );
             
             await Promise.race([
@@ -555,6 +556,7 @@ export default function AppNavigator() {
             console.log("User data loaded successfully after sign in");
           } catch (error) {
             console.error("Failed to load user data after sign in:", error);
+            console.log("📝 App will continue with default/cached values");
             // Continue anyway - app will use defaults
           } finally {
             setIsLoadingUserData(false);
@@ -643,6 +645,12 @@ export default function AppNavigator() {
     return (
       <View style={{ flex: 1, backgroundColor: "#000000", justifyContent: "center", alignItems: "center" }}>
         <ActivityIndicator size="large" color="#D1FF43" />
+        <Text style={{ color: "#FFFFFF", marginTop: 20, fontSize: 16 }}>
+          {isAuthenticated === null ? "Checking authentication..." : "Loading your data..."}
+        </Text>
+        <Text style={{ color: "#666666", marginTop: 10, fontSize: 12, paddingHorizontal: 40, textAlign: "center" }}>
+          This may take a moment on slow connections
+        </Text>
       </View>
     );
   }

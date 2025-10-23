@@ -417,146 +417,77 @@ export const useAppStore = create<AppState>()(
           
           console.log("Auth user ID:", authUser.id);
           
-          // Get current state before loading
-          const currentState = get();
-          console.log("Current state userId:", currentState.userId);
-          console.log("Current state firstName:", currentState.user.firstName);
-          
           // Set userId first to ensure proper persistence
           set({ userId: authUser.id });
           console.log("User ID set to:", authUser.id);
           
-          // For OAuth users (Google, etc.), database trigger takes longer
-          // Wait to ensure trigger completes before fetching data
-          console.log("📍 Step 2: Waiting 800ms for database operations...");
-          await new Promise(resolve => setTimeout(resolve, 800));
+          // Load all data in parallel for faster loading
+          console.log("📍 Step 2: Fetching all data in parallel...");
           
-          // Load user profile from Supabase
-          console.log("📍 Step 3: Fetching user profile...");
-          const userProfile = await UserService.fetchUserProfile();
-          console.log("User profile loaded:", userProfile);
-          console.log("Profile image URL:", userProfile?.profileImageUrl);
+          const [
+            userProfile,
+            streakData,
+            loginDates,
+            journalEntries,
+            savedResources,
+            fastData,
+          ] = await Promise.all([
+            UserService.fetchUserProfile().catch(err => {
+              console.error("Error fetching profile:", err);
+              return null;
+            }),
+            UserService.fetchStreakData().catch(err => {
+              console.error("Error fetching streak:", err);
+              return null;
+            }),
+            UserService.fetchLoginDates().catch(err => {
+              console.error("Error fetching login dates:", err);
+              return [];
+            }),
+            JournalService.fetchJournalEntries().catch(err => {
+              console.error("Error fetching journal:", err);
+              return [];
+            }),
+            ResourcesService.fetchSavedResources().catch(err => {
+              console.error("Error fetching resources:", err);
+              return [];
+            }),
+            FastService.fetchFastConfig().catch(err => {
+              console.error("Error fetching fast config:", err);
+              return null;
+            }),
+          ]);
           
-          //  If profile doesn't exist yet, wait longer and retry (OAuth trigger delay)
+          console.log("📍 Step 3: All data fetched");
+          console.log("- Profile:", userProfile ? "✅" : "❌");
+          console.log("- Streak:", streakData ? "✅" : "❌");
+          console.log("- Login dates:", loginDates.length);
+          console.log("- Journal entries:", journalEntries.length);
+          console.log("- Saved resources:", savedResources.length);
+          console.log("- Fast config:", fastData ? "✅" : "❌");
+          
+          // If profile doesn't exist yet, wait and retry once (for OAuth users)
+          let finalProfile = userProfile;
           if (!userProfile) {
-            console.log("📍 Step 4: Profile not found, waiting 2000ms for database trigger...");
-            // OAuth users need more time for trigger to complete
-            await new Promise(resolve => setTimeout(resolve, 2000));
+            console.log("📍 Step 4: Profile not found, waiting for database trigger (1500ms)...");
+            await new Promise(resolve => setTimeout(resolve, 1500));
             
             console.log("📍 Step 5: Retrying profile fetch...");
-            const retryProfile = await UserService.fetchUserProfile();
+            finalProfile = await UserService.fetchUserProfile().catch(() => null);
             
-            if (!retryProfile) {
-              console.error("Profile still not found after retry");
-              // Set minimal default data so app doesn't hang
-              set({
-                userId: authUser.id,
-                user: { firstName: "Friend", lastName: "" },
-                currentStreak: 0,
-                longestStreak: 0,
-                lastLoginDate: new Date().toISOString().split("T")[0],
-                loginDates: [],
-                journalEntries: [],
-                savedResources: [],
-              });
-              console.log("=== END loadUserData (no profile) ===");
-              return;
+            if (!finalProfile) {
+              console.warn("Profile still not found after retry - using defaults");
             }
-            
-            // Continue with retry profile
-            console.log("📍 Step 6: Fetching streak data...");
-            const streakData = await UserService.fetchStreakData();
-            console.log("📍 Step 7: Fetching login dates...");
-            const loginDates = await UserService.fetchLoginDates();
-            console.log("📍 Step 8: Fetching journal entries...");
-            const journalEntries = await JournalService.fetchJournalEntries();
-            console.log("📍 Step 9: Fetching saved resources...");
-            const savedResources = await ResourcesService.fetchSavedResources();
-            console.log("📍 Step 10: Fetching fast config...");
-            const fastData = await FastService.fetchFastConfig();
-            
-            console.log("📍 Step 11: Setting state with retry data...");
-            set({
-              userId: authUser.id,
-              user: {
-                firstName: retryProfile.firstName || "Friend",
-                lastName: retryProfile.lastName || "",
-                profileImage: retryProfile.profileImageUrl,
-              },
-              currentStreak: streakData?.currentStreak || 0,
-              longestStreak: streakData?.longestStreak || 0,
-              lastLoginDate: streakData?.lastLoginDate || new Date().toISOString().split("T")[0],
-              loginDates,
-              journalEntries,
-              savedResources,
-              // Fast configuration from Supabase (or keep defaults if not found)
-              ...(fastData ? {
-                fastConfig: fastData.fastConfig,
-                fastStartDate: fastData.fastStartDate,
-                fastDuration: fastData.fastDuration,
-                currentWeek: fastData.currentWeek,
-                fastingItems: fastData.fastingItems,
-                currentDayDevotional: (() => {
-                  const currentDay = getCurrentFastDay(fastData.fastStartDate);
-                  const devotionals = generateMockDevotionals();
-                  return devotionals.find(d => d.day === currentDay) || devotionals[0];
-                })(),
-              } : {
-                // Explicitly set defaults for first-time users
-                fastConfig: {
-                  journeyType: null,
-                  hasCompletedSetup: false,
-                  hasSeenWelcome: false,
-                  areas: [],
-                  isPreset: false,
-                  customItems: undefined,
-                },
-              }),
-            });
-            console.log("User data loaded successfully after retry, hasCompletedSetup:", fastData?.fastConfig?.hasCompletedSetup || false);
-            console.log("=== END loadUserData (retry path) ===");
-            return;
-          }
-          
-          // Load streak data from Supabase
-          console.log("📍 Step 4: Fetching streak data...");
-          const streakData = await UserService.fetchStreakData();
-          console.log("Streak data loaded:", streakData);
-          
-          // Load login dates from Supabase
-          console.log("📍 Step 5: Fetching login dates...");
-          const loginDates = await UserService.fetchLoginDates();
-          console.log("Login dates loaded:", loginDates.length);
-          
-          // Load journal entries from Supabase
-          console.log("📍 Step 6: Fetching journal entries...");
-          const journalEntries = await JournalService.fetchJournalEntries();
-          console.log("Journal entries loaded:", journalEntries.length);
-          
-          // Load saved resources from Supabase
-          console.log("📍 Step 7: Fetching saved resources...");
-          const savedResources = await ResourcesService.fetchSavedResources();
-          console.log("Saved resources loaded:", savedResources.length);
-          
-          // Load fast configuration from Supabase (non-critical)
-          console.log("📍 Step 8: Fetching fast config...");
-          let fastData = null;
-          try {
-            fastData = await FastService.fetchFastConfig();
-            console.log("Fast data loaded:", fastData);
-            console.log("hasCompletedSetup from Supabase:", fastData?.fastConfig?.hasCompletedSetup);
-          } catch (error) {
-            console.error("Error loading fast config (non-critical, will use defaults):", error);
           }
           
           // Update local state with fetched data
-          console.log("📍 Step 9: Setting state with fetched data...");
+          console.log("📍 Step 6: Setting state with fetched data...");
           const newState = {
             userId: authUser.id,
             user: {
-              firstName: userProfile.firstName || "Friend",
-              lastName: userProfile.lastName || "",
-              profileImage: userProfile.profileImageUrl,
+              firstName: finalProfile?.firstName || "Friend",
+              lastName: finalProfile?.lastName || "",
+              profileImage: finalProfile?.profileImageUrl,
             },
             currentStreak: streakData?.currentStreak || 0,
             longestStreak: streakData?.longestStreak || 0,
@@ -590,36 +521,31 @@ export const useAppStore = create<AppState>()(
             }),
           };
           
-          console.log("Setting new state for user, hasCompletedSetup:", newState.fastConfig?.hasCompletedSetup);
-          console.log("Setting profile image:", newState.user.profileImage);
-          console.log("📍 Step 10: Setting state...");
+          console.log("Setting new state - hasCompletedSetup:", newState.fastConfig?.hasCompletedSetup);
           set(newState);
           
           // Load devotionals from Supabase (non-blocking, with timeout)
-          console.log("📍 Step 11: Loading devotionals (non-blocking)...");
+          console.log("📍 Step 7: Loading devotionals (non-blocking)...");
           try {
             const devotionalsPromise = get().loadDevotionals();
             const timeoutPromise = new Promise((resolve) => 
               setTimeout(() => {
                 console.warn("Devotionals loading timed out, using defaults");
                 resolve(null);
-              }, 5000)
+              }, 3000)
             );
             await Promise.race([devotionalsPromise, timeoutPromise]);
           } catch (error) {
             console.error("Error loading devotionals (non-critical):", error);
           }
           
-          // Verify state was set
-          const verifyState = get();
-          console.log("State after set - firstName:", verifyState.user.firstName);
-          console.log("State after set - userId:", verifyState.userId);
-          
-          console.log("=== END loadUserData (normal path) ===");
+          console.log("=== END loadUserData ===");
         } catch (error) {
           console.error("Error loading user data:", error);
           // Set default values on error so the app doesn't hang
+          const { data: { user: authUser } } = await supabase.auth.getUser();
           set({
+            userId: authUser?.id || null,
             user: { firstName: "Friend", lastName: "" },
             currentStreak: 0,
             longestStreak: 0,

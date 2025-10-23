@@ -1,31 +1,59 @@
 import { supabase } from "./supabase";
 import { JournalEntry } from "../state/appStore";
 
+export interface PaginatedJournalEntries {
+  entries: JournalEntry[];
+  hasMore: boolean;
+  nextCursor?: string;
+}
+
 /**
- * Fetch all journal entries for the current user
+ * Fetch journal entries with cursor-based pagination
+ * @param limit - Number of entries to fetch (default: 20)
+ * @param cursor - Timestamp cursor for pagination (fetch entries older than this)
  */
-export const fetchJournalEntries = async (): Promise<JournalEntry[]> => {
+export const fetchJournalEntries = async (
+  limit: number = 20,
+  cursor?: string
+): Promise<PaginatedJournalEntries> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
       console.error("No authenticated user");
-      return [];
+      return { entries: [], hasMore: false };
     }
 
-    const { data, error } = await supabase
+    // Build query with pagination
+    let query = supabase
       .from("journal_entries")
       .select("*")
       .eq("user_id", user.id)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(limit + 1); // Fetch one extra to check if there's more
+
+    // If cursor provided, fetch entries older than cursor
+    if (cursor) {
+      query = query.lt("created_at", cursor);
+    }
+
+    const { data, error } = await query;
 
     if (error) {
       console.error("Error fetching journal entries:", error);
-      return [];
+      return { entries: [], hasMore: false };
     }
 
+    if (!data) {
+      return { entries: [], hasMore: false };
+    }
+
+    // Check if there are more entries (we fetched limit + 1)
+    const hasMore = data.length > limit;
+    const entries = hasMore ? data.slice(0, limit) : data;
+
     // Transform database format to app format
-    return (data || []).map((entry) => ({
+    const transformedEntries = entries.map((entry) => ({
       id: entry.id,
       devotionalDay: entry.devotional_day,
       title: entry.title,
@@ -34,9 +62,22 @@ export const fetchJournalEntries = async (): Promise<JournalEntry[]> => {
       updatedAt: entry.updated_at,
       isGeneral: entry.is_general,
     }));
+
+    // Next cursor is the created_at of the last entry
+    const nextCursor = hasMore && entries.length > 0 
+      ? entries[entries.length - 1].created_at 
+      : undefined;
+
+    console.log(`Fetched ${transformedEntries.length} journal entries, hasMore: ${hasMore}`);
+
+    return {
+      entries: transformedEntries,
+      hasMore,
+      nextCursor,
+    };
   } catch (error) {
     console.error("Error in fetchJournalEntries:", error);
-    return [];
+    return { entries: [], hasMore: false };
   }
 };
 

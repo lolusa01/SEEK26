@@ -93,8 +93,11 @@ export interface AppState {
   devotionals: DevotionalData[];
   currentDayDevotional: DevotionalData | null;
   
-  // Journal entries
+  // Journal entries with pagination
   journalEntries: JournalEntry[];
+  journalHasMore: boolean;
+  journalNextCursor: string | undefined;
+  journalLoading: boolean;
   
   // Saved resources
   savedResources: SavedResource[];
@@ -105,6 +108,7 @@ export interface AppState {
   clearUserData: () => void;
   loadUserData: () => Promise<void>;
   loadDevotionals: () => Promise<void>;
+  loadJournalEntries: (loadMore?: boolean) => Promise<void>;
   updateLoginStreak: () => Promise<void>;
   setUser: (user: Partial<UserProfile>) => Promise<void>;
   setFastingItems: (items: FastingItem[]) => void;
@@ -361,6 +365,9 @@ export const useAppStore = create<AppState>()(
       currentDayDevotional: generateMockDevotionals()[5], // Day 6 (today)
       
       journalEntries: generateMockJournalEntries(),
+      journalHasMore: false,
+      journalNextCursor: undefined,
+      journalLoading: false,
       
       savedResources: [],
       
@@ -428,7 +435,7 @@ export const useAppStore = create<AppState>()(
             userProfile,
             streakData,
             loginDates,
-            journalEntries,
+            journalData,
             savedResources,
             fastData,
           ] = await Promise.all([
@@ -444,9 +451,9 @@ export const useAppStore = create<AppState>()(
               console.error("Error fetching login dates:", err);
               return [];
             }),
-            JournalService.fetchJournalEntries().catch(err => {
+            JournalService.fetchJournalEntries(20).catch(err => {
               console.error("Error fetching journal:", err);
-              return [];
+              return { entries: [], hasMore: false, nextCursor: undefined };
             }),
             ResourcesService.fetchSavedResources().catch(err => {
               console.error("Error fetching resources:", err);
@@ -462,7 +469,7 @@ export const useAppStore = create<AppState>()(
           console.log("- Profile:", userProfile ? "✅" : "❌");
           console.log("- Streak:", streakData ? "✅" : "❌");
           console.log("- Login dates:", loginDates.length);
-          console.log("- Journal entries:", journalEntries.length);
+          console.log("- Journal entries:", journalData.entries.length, `(hasMore: ${journalData.hasMore})`);
           console.log("- Saved resources:", savedResources.length);
           console.log("- Fast config:", fastData ? "✅" : "❌");
           
@@ -493,7 +500,9 @@ export const useAppStore = create<AppState>()(
             longestStreak: streakData?.longestStreak || 0,
             lastLoginDate: streakData?.lastLoginDate || new Date().toISOString().split("T")[0],
             loginDates,
-            journalEntries,
+            journalEntries: journalData.entries,
+            journalHasMore: journalData.hasMore,
+            journalNextCursor: journalData.nextCursor,
             savedResources,
             // Fast configuration from Supabase (or keep defaults if not found)
             ...(fastData ? {
@@ -590,6 +599,48 @@ export const useAppStore = create<AppState>()(
             devotionals: generateMockDevotionals(),
             currentDayDevotional: generateMockDevotionals()[5],
           });
+        }
+      },
+      
+      loadJournalEntries: async (loadMore = false) => {
+        try {
+          const state = get();
+          
+          // Prevent multiple simultaneous loads
+          if (state.journalLoading) {
+            console.log("Journal entries already loading, skipping...");
+            return;
+          }
+          
+          set({ journalLoading: true });
+          
+          const cursor = loadMore ? state.journalNextCursor : undefined;
+          console.log(`Loading journal entries ${loadMore ? "(load more)" : "(initial)"}...`);
+          
+          const result = await JournalService.fetchJournalEntries(20, cursor);
+          
+          if (loadMore) {
+            // Append to existing entries
+            set({
+              journalEntries: [...state.journalEntries, ...result.entries],
+              journalHasMore: result.hasMore,
+              journalNextCursor: result.nextCursor,
+              journalLoading: false,
+            });
+            console.log(`Loaded ${result.entries.length} more journal entries`);
+          } else {
+            // Replace entries (initial load or refresh)
+            set({
+              journalEntries: result.entries,
+              journalHasMore: result.hasMore,
+              journalNextCursor: result.nextCursor,
+              journalLoading: false,
+            });
+            console.log(`Loaded ${result.entries.length} journal entries (initial)`);
+          }
+        } catch (error) {
+          console.error("Error loading journal entries:", error);
+          set({ journalLoading: false });
         }
       },
       
@@ -830,19 +881,19 @@ export const useAppStore = create<AppState>()(
         const savedEntry = await JournalService.createJournalEntry(entry);
         
         if (savedEntry) {
-          // Update local state with the saved entry (includes ID from database)
+          // Prepend new entry to the beginning of the list (newest first)
           set((state) => ({
-            journalEntries: [...state.journalEntries, savedEntry],
+            journalEntries: [savedEntry, ...state.journalEntries],
           }));
         } else {
           // Fallback: save locally if Supabase fails (offline mode)
           set((state) => ({
-            journalEntries: [...state.journalEntries, {
+            journalEntries: [{
               ...entry,
               id: `local-${Date.now()}`,
               createdAt: new Date().toISOString(),
               updatedAt: new Date().toISOString(),
-            }],
+            }, ...state.journalEntries],
           }));
         }
       },

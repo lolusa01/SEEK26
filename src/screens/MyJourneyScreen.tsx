@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   View,
   Text,
@@ -12,6 +12,9 @@ import {
   ImageBackground,
   Dimensions,
   Image,
+  FlatList,
+  ActivityIndicator,
+  RefreshControl,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -118,6 +121,9 @@ export default function MyJourneyScreen({ navigation }: any) {
     currentWeek,
     fastingItems,
     journalEntries,
+    journalHasMore,
+    journalLoading,
+    loadJournalEntries,
     devotionals,
     savedResources,
     updateJournalEntry,
@@ -136,8 +142,7 @@ export default function MyJourneyScreen({ navigation }: any) {
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
   const [isBold, setIsBold] = useState(false);
   const [isItalic, setIsItalic] = useState(false);
-  const [currentPage, setCurrentPage] = useState(0);
-  const entriesPerPage = 3;
+  const [refreshing, setRefreshing] = useState(false);
   const [selectedResource, setSelectedResource] = useState<any>(null);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
@@ -153,6 +158,20 @@ export default function MyJourneyScreen({ navigation }: any) {
     };
     getUserEmail();
   }, []);
+
+  // Handle pull-to-refresh
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await loadJournalEntries(false); // Refresh from the beginning
+    setRefreshing(false);
+  }, [loadJournalEntries]);
+
+  // Handle load more
+  const handleLoadMore = useCallback(() => {
+    if (journalHasMore && !journalLoading) {
+      loadJournalEntries(true);
+    }
+  }, [journalHasMore, journalLoading, loadJournalEntries]);
 
   const handleCardPress = (entry: any) => {
     if (entry.isGeneral) {
@@ -275,27 +294,11 @@ export default function MyJourneyScreen({ navigation }: any) {
     );
   };
 
-  // Filter and add missing IDs to legacy entries
-  const validEntries = journalEntries.map(entry => {
-    // If entry doesn't have an ID, generate one from devotionalDay or timestamp
-    if (!entry.id) {
-      return {
-        ...entry,
-        id: entry.devotionalDay ? `legacy-day-${entry.devotionalDay}` : `legacy-${Date.now()}-${Math.random()}`,
-        isGeneral: entry.isGeneral ?? false, // Default to false if undefined
-      };
-    }
-    return entry;
-  });
-  
-  // Sort journal entries
-  const sortedEntries = [...validEntries].sort((a, b) => {
-    if (sortOrder === "newest") {
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-    } else {
-      return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
-    }
-  });
+  // Entries come pre-sorted from API (newest first)
+  // Only re-sort if user wants oldest first
+  const displayEntries = sortOrder === "oldest" 
+    ? [...journalEntries].reverse()
+    : journalEntries;
 
   // Group fasting items by week (newest first), then by category
   const itemsByWeek: { [week: number]: { Food: any[], Finances: any[], Focus: any[] } } = {};
@@ -863,42 +866,38 @@ export default function MyJourneyScreen({ navigation }: any) {
 
           <View>
             {/* Journal Entry Cards */}
-            {sortedEntries.length > 0 ? (
+            {displayEntries.length > 0 ? (
               <View style={{ marginBottom: 16 }}>
-                {sortedEntries
-                  .slice(currentPage * entriesPerPage, (currentPage + 1) * entriesPerPage)
-                  .map(renderEntryCard)}
-                
-                {/* Pagination Controls */}
-                {sortedEntries.length > entriesPerPage && (
-                  <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 16 }}>
-                    <Pressable
-                      onPress={() => setCurrentPage(Math.max(0, currentPage - 1))}
-                      disabled={currentPage === 0}
-                      style={{
-                        padding: 8,
-                        opacity: currentPage === 0 ? 0.3 : 1,
-                      }}
-                    >
-                      <Ionicons name="chevron-back" size={24} color="#D1FF43" />
-                    </Pressable>
-                    
-                    <Text style={{ color: "#D1FF43", fontSize: 14, fontWeight: "600", marginHorizontal: 16 }}>
-                      {currentPage + 1} / {Math.ceil(sortedEntries.length / entriesPerPage)}
-                    </Text>
-                    
-                    <Pressable
-                      onPress={() => setCurrentPage(Math.min(Math.ceil(sortedEntries.length / entriesPerPage) - 1, currentPage + 1))}
-                      disabled={currentPage >= Math.ceil(sortedEntries.length / entriesPerPage) - 1}
-                      style={{
-                        padding: 8,
-                        opacity: currentPage >= Math.ceil(sortedEntries.length / entriesPerPage) - 1 ? 0.3 : 1,
-                      }}
-                    >
-                      <Ionicons name="chevron-forward" size={24} color="#D1FF43" />
-                    </Pressable>
-                  </View>
-                )}
+                <FlatList
+                  data={displayEntries}
+                  renderItem={({ item }) => renderEntryCard(item)}
+                  keyExtractor={(item) => item.id}
+                  scrollEnabled={false} // Disable FlatList scroll (parent ScrollView handles it)
+                  onEndReached={handleLoadMore}
+                  onEndReachedThreshold={0.5}
+                  ListFooterComponent={() => {
+                    if (journalLoading) {
+                      return (
+                        <View style={{ padding: 20, alignItems: "center" }}>
+                          <ActivityIndicator size="small" color="#D1FF43" />
+                          <Text style={{ color: "#666666", marginTop: 8, fontSize: 12 }}>
+                            Loading more entries...
+                          </Text>
+                        </View>
+                      );
+                    }
+                    if (!journalHasMore && displayEntries.length > 0) {
+                      return (
+                        <View style={{ padding: 20, alignItems: "center" }}>
+                          <Text style={{ color: "#666666", fontSize: 12 }}>
+                            You've reached the end
+                          </Text>
+                        </View>
+                      );
+                    }
+                    return null;
+                  }}
+                />
               </View>
             ) : (
               <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">

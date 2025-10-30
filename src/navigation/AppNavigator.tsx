@@ -450,27 +450,30 @@ export default function AppNavigator() {
 
   // Check authentication state
   useEffect(() => {
+    let isLoadingData = false; // Track if we're already loading to prevent duplicate calls
+
     const checkAuth = async () => {
       try {
         console.log("🔍 Checking authentication state...");
         const { data: { session } } = await supabase.auth.getSession();
         const wasAuthenticated = isAuthenticated;
         setIsAuthenticated(!!session);
-        
+
         if (session) {
           console.log("✅ Session found, user:", session.user.email);
         } else {
           console.log("❌ No session found");
         }
-        
+
         // Load user data from Supabase if authenticated
-        if (session) {
+        if (session && !isLoadingData) {
           console.log("📥 Loading user data from Supabase...");
+          isLoadingData = true;
           setIsLoadingUserData(true);
-          
+
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
-          
+
           try {
             // Add timeout to prevent infinite loading (25 seconds for slower connections)
             const timeoutPromise = new Promise((_, reject) =>
@@ -494,7 +497,10 @@ export default function AppNavigator() {
             // Continue anyway - app will use defaults/cached values
           } finally {
             setIsLoadingUserData(false);
+            isLoadingData = false;
           }
+        } else if (session && isLoadingData) {
+          console.log("📝 User data already loading, skipping duplicate call");
         } else if (wasAuthenticated === true && !session) {
           // User just logged out - clear store
           console.log("🧹 No session, clearing user data");
@@ -506,6 +512,7 @@ export default function AppNavigator() {
         // Reset auth state on error
         setIsAuthenticated(false);
         setIsLoadingUserData(false);
+        isLoadingData = false;
       }
     };
 
@@ -516,7 +523,7 @@ export default function AppNavigator() {
       async (_event, session) => {
         console.log("Auth state changed:", _event);
         const prevAuth = isAuthenticated;
-        
+
         // Handle logout immediately before other updates
         if (!session && prevAuth) {
           console.log("Sign out detected, clearing data immediately");
@@ -528,20 +535,22 @@ export default function AppNavigator() {
           useAppStore.getState().clearUserData();
           // Reset loading state
           setIsLoadingUserData(false);
+          isLoadingData = false;
           return; // Exit early to avoid setting auth state again
         }
-        
+
         // Update auth state for login
         setIsAuthenticated(!!session);
-        
-        // Handle login or registration
-        if (session && (_event === "SIGNED_IN" || _event === "TOKEN_REFRESHED")) {
+
+        // Handle login or registration - but only if we're not already loading
+        if (session && (_event === "SIGNED_IN" || _event === "TOKEN_REFRESHED") && !isLoadingData) {
           console.log("Sign in detected, loading user data...");
+          isLoadingData = true;
           setIsLoadingUserData(true);
-          
+
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
-          
+
           try {
             // Add timeout to prevent infinite loading (25 seconds for slower connections)
             const timeoutPromise = new Promise((_, reject) =>
@@ -560,7 +569,10 @@ export default function AppNavigator() {
             // Continue anyway - app will use defaults
           } finally {
             setIsLoadingUserData(false);
+            isLoadingData = false;
           }
+        } else if (session && isLoadingData) {
+          console.log("📝 User data already loading from initial check, skipping auth state change load");
         }
       }
     );

@@ -439,7 +439,7 @@ export const useAppStore = create<AppState>()(
           const withTimeout = <T>(promise: Promise<T>, timeoutMs: number, defaultValue: T): Promise<T> => {
             return Promise.race([
               promise,
-              new Promise<T>((resolve) => 
+              new Promise<T>((resolve) =>
                 setTimeout(() => {
                   console.warn(`Request timed out after ${timeoutMs}ms, using default`);
                   resolve(defaultValue);
@@ -447,7 +447,7 @@ export const useAppStore = create<AppState>()(
               )
             ]);
           };
-          
+
           const [
             userProfile,
             streakData,
@@ -457,7 +457,7 @@ export const useAppStore = create<AppState>()(
           ] = await Promise.all([
             withTimeout(
               UserService.fetchUserProfile(),
-              5000,
+              3000,
               null
             ).catch(err => {
               console.error("Error fetching profile:", err);
@@ -465,7 +465,7 @@ export const useAppStore = create<AppState>()(
             }),
             withTimeout(
               UserService.fetchStreakData(),
-              5000,
+              3000,
               null
             ).catch(err => {
               console.error("Error fetching streak:", err);
@@ -473,7 +473,7 @@ export const useAppStore = create<AppState>()(
             }),
             withTimeout(
               UserService.fetchLoginDates(),
-              5000,
+              3000,
               []
             ).catch(err => {
               console.error("Error fetching login dates:", err);
@@ -481,7 +481,7 @@ export const useAppStore = create<AppState>()(
             }),
             withTimeout(
               ResourcesService.fetchSavedResources(),
-              5000,
+              3000,
               []
             ).catch(err => {
               console.error("Error fetching resources:", err);
@@ -489,7 +489,7 @@ export const useAppStore = create<AppState>()(
             }),
             withTimeout(
               FastService.fetchFastConfig(),
-              5000,
+              3000,
               null
             ).catch(err => {
               console.error("Error fetching fast config:", err);
@@ -507,16 +507,16 @@ export const useAppStore = create<AppState>()(
           // If profile doesn't exist yet, wait and retry once (for OAuth users)
           let finalProfile = userProfile;
           if (!userProfile) {
-            console.log("📍 Step 4: Profile not found, waiting for database trigger (1500ms)...");
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            
+            console.log("📍 Step 4: Profile not found, waiting for database trigger (1000ms)...");
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
             console.log("📍 Step 5: Retrying profile fetch...");
             finalProfile = await withTimeout(
               UserService.fetchUserProfile(),
-              3000,
+              2000,
               null
             ).catch(() => null);
-            
+
             if (!finalProfile) {
               console.warn("Profile still not found after retry - using defaults");
             }
@@ -574,7 +574,7 @@ export const useAppStore = create<AppState>()(
           console.log("📍 Step 7: Loading devotionals (non-blocking)...");
           withTimeout(
             get().loadDevotionals(),
-            3000,
+            2000,
             undefined
           ).catch(error => {
             console.error("Error loading devotionals (non-critical):", error);

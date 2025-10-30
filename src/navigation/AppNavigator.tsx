@@ -472,18 +472,18 @@ export default function AppNavigator() {
           useAppStore.getState().setUserId(session.user.id);
           
           try {
-            // Add timeout to prevent infinite loading (60 seconds - generous for slow networks/connections)
-            const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout - data loading took too long. Please check your network connection.")), 60000)
+            // Add timeout to prevent infinite loading (15 seconds - reasonable for mobile)
+            const timeoutPromise = new Promise((_, reject) =>
+              setTimeout(() => reject(new Error("Load timeout - unable to load data. Please check your internet connection and try again.")), 15000)
             );
-            
+
             await Promise.race([
               loadUserData(),
               timeoutPromise
             ]);
-            
+
             console.log("✅ User data loaded successfully");
-            
+
             // Check setup status after loading
             const state = useAppStore.getState();
             console.log("📊 Setup status - hasCompletedSetup:", state.fastConfig.hasCompletedSetup);
@@ -543,16 +543,16 @@ export default function AppNavigator() {
           useAppStore.getState().setUserId(session.user.id);
           
           try {
-            // Add timeout to prevent infinite loading (60 seconds - generous for slow networks/connections)
-            const timeoutPromise = new Promise((_, reject) => 
-              setTimeout(() => reject(new Error("Load timeout - data loading took too long. Please check your network connection.")), 60000)
+            // Add timeout to prevent infinite loading (15 seconds - reasonable for mobile)
+            const timeoutPromise = new Promise((_, reject) =>
+              setTimeout(() => reject(new Error("Load timeout - unable to load data. Please check your internet connection and try again.")), 15000)
             );
-            
+
             await Promise.race([
               loadUserData(),
               timeoutPromise
             ]);
-            
+
             console.log("User data loaded successfully after sign in");
           } catch (error) {
             console.error("Failed to load user data after sign in:", error);

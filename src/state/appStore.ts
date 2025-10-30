@@ -417,15 +417,27 @@ export const useAppStore = create<AppState>()(
         try {
           console.log("=== START loadUserData ===");
           const startTime = Date.now();
-          
-          // Get the current user ID
+
+          // Get the current user ID with timeout
           console.log("📍 Step 1: Getting auth user...");
-          const { data: { user: authUser } } = await supabase.auth.getUser();
+          const authUserPromise = supabase.auth.getUser();
+          const authUserTimeout = new Promise<{ data: { user: null } }>((resolve) =>
+            setTimeout(() => {
+              console.warn("Auth user fetch timed out after 5s");
+              resolve({ data: { user: null } });
+            }, 5000)
+          );
+
+          const { data: { user: authUser } } = await Promise.race([
+            authUserPromise,
+            authUserTimeout
+          ]);
+
           if (!authUser) {
-            console.error("No authenticated user found");
+            console.error("No authenticated user found or auth timed out");
             return;
           }
-          
+
           console.log(`Auth user ID: ${authUser.id} (${Date.now() - startTime}ms)`);
           
           // Set userId first to ensure proper persistence

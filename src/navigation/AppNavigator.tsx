@@ -472,9 +472,9 @@ export default function AppNavigator() {
           useAppStore.getState().setUserId(session.user.id);
           
           try {
-            // Add timeout to prevent infinite loading (15 seconds - reasonable for mobile)
+            // Add timeout to prevent infinite loading (25 seconds for slower connections)
             const timeoutPromise = new Promise((_, reject) =>
-              setTimeout(() => reject(new Error("Load timeout - unable to load data. Please check your internet connection and try again.")), 15000)
+              setTimeout(() => reject(new Error("Data loading is taking longer than expected")), 25000)
             );
 
             await Promise.race([
@@ -489,9 +489,9 @@ export default function AppNavigator() {
             console.log("📊 Setup status - hasCompletedSetup:", state.fastConfig.hasCompletedSetup);
             console.log("📊 Setup status - hasSeenWelcome:", state.fastConfig.hasSeenWelcome);
           } catch (error) {
-            console.error("❌ Failed to load user data:", error);
-            console.log("📝 App will continue with default/cached values");
-            // Continue anyway - app will use defaults
+            console.warn("⚠️ User data loading timed out:", error);
+            console.log("📝 App will continue with cached values");
+            // Continue anyway - app will use defaults/cached values
           } finally {
             setIsLoadingUserData(false);
           }
@@ -543,9 +543,9 @@ export default function AppNavigator() {
           useAppStore.getState().setUserId(session.user.id);
           
           try {
-            // Add timeout to prevent infinite loading (15 seconds - reasonable for mobile)
+            // Add timeout to prevent infinite loading (25 seconds for slower connections)
             const timeoutPromise = new Promise((_, reject) =>
-              setTimeout(() => reject(new Error("Load timeout - unable to load data. Please check your internet connection and try again.")), 15000)
+              setTimeout(() => reject(new Error("Data loading is taking longer than expected")), 25000)
             );
 
             await Promise.race([
@@ -555,7 +555,7 @@ export default function AppNavigator() {
 
             console.log("User data loaded successfully after sign in");
           } catch (error) {
-            console.error("Failed to load user data after sign in:", error);
+            console.warn("User data loading timed out after sign in:", error);
             console.log("📝 App will continue with default/cached values");
             // Continue anyway - app will use defaults
           } finally {

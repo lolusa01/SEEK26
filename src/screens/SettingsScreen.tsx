@@ -109,7 +109,15 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
       >
         {/* Header */}
         <View className="px-6 py-6">
-          <Text className="text-white text-4xl font-bold">Settings</Text>
+          <View className="flex-row items-center mb-4">
+            <Pressable
+              onPress={() => navigation.goBack()}
+              className="mr-4"
+            >
+              <Ionicons name="arrow-back" size={28} color="#FFFFFF" />
+            </Pressable>
+            <Text className="text-white text-4xl font-bold">Settings</Text>
+          </View>
         </View>
 
         {/* Settings Sections */}

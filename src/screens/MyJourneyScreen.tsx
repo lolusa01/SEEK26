@@ -24,6 +24,7 @@ import LoginCalendar from "../components/LoginCalendar";
 import { WebView } from "react-native-webview";
 import * as Haptics from "expo-haptics";
 import { getCumulativePresetItems, getActionItemsForWeek } from "../utils/fastingIcons";
+import { getCurrentWeek } from "../utils/fastDayCalculations";
 import { supabase } from "../api/supabase";
 import ProfileDrawer from "../components/ProfileDrawer";
 import PreFastCountdown from "../components/PreFastCountdown";
@@ -118,7 +119,6 @@ export default function MyJourneyScreen({ navigation }: any) {
     currentStreak,
     longestStreak,
     loginDates,
-    currentWeek,
     fastingItems,
     journalEntries,
     journalHasMore,
@@ -135,6 +135,9 @@ export default function MyJourneyScreen({ navigation }: any) {
     fastStartDate,
     setUser,
   } = useAppStore();
+
+  // Calculate current week dynamically based on fast start date
+  const currentWeek = getCurrentWeek(fastStartDate);
 
   const [selectedEntry, setSelectedEntry] = useState<any>(null);
   const [editedContent, setEditedContent] = useState("");

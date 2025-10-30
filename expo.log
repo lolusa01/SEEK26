@@ -6,143 +6,68 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1220ms index.ts (1607 modules)
-iOS Bundled 67ms index.ts (1 module)
+iOS Bundled 1222ms index.ts (1597 modules)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 71ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, ExpoMeshGradient_MeshGradientView, SymbolModule_SymbolView, ExpoContactAccessButton, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoImage, SymbolModule, ExpoCamera, ExpoLinearGradient_LinearGradientView, ExpoLivePhoto_LivePhotoView, ExpoVideo_VideoView, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, ExpoLivePhoto_LivePhotoView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, Galeria_GaleriaView, SymbolModule, ExpoCamera, ExpoLinearGradient_LinearGradientView, ExpoVideo_VideoView, ExpoImage, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  Auth state changed: INITIAL_SESSION
- LOG  ✅ Session found, user: fsns@gmx.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Session found, user: fsns@gmx.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  Auth user ID: fddf54d2-a8d8-446d-aca1-d3cba23efda2 (116ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  Auth user ID: fddf54d2-a8d8-446d-aca1-d3cba23efda2 (364ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  📍 Step 3: Critical data fetched (825ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 2
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 943ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (947ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  📍 Step 3: Critical data fetched (831ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 2
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1196ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Journal entries already loading, skipping...
- LOG  === END loadUserData (1201ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: fddf54d2-a8d8-446d-aca1-d3cba23efda2
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/fddf54d2-a8d8-446d-aca1-d3cba23efda2/1761537895252.jpg
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/fddf54d2-a8d8-446d-aca1-d3cba23efda2/1761537895252.jpg
- LOG  Profile image loaded successfully
- LOG  Loaded 6 devotionals from Supabase
- LOG  Fetched 0 journal entries, hasMore: false
- LOG  Loaded 0 journal entries (initial)
- LOG  Loaded 6 devotionals from Supabase
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- LOG  ProfileDrawer: Profile image loaded successfully
- LOG  Auth state changed: SIGNED_OUT
- LOG  Sign out detected, clearing data immediately
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ❌ No session found
- LOG  User logged out successfully
- LOG  Auth state changed: INITIAL_SESSION
- LOG  Auth state changed: SIGNED_IN
- LOG  Sign in detected, loading user data...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - still loading user data, waiting...
  LOG  ✅ Session found, user: communications@alfredstreet.org
  LOG  📥 Loading user data from Supabase...
  LOG  === START loadUserData ===
  LOG  📍 Step 1: Getting auth user...
  LOG  Auth state changed: INITIAL_SESSION
- LOG  Auth user ID: 0a79a909-c8be-47a0-8204-c14e71cd1958 (149ms)
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Auth user ID: 0a79a909-c8be-47a0-8204-c14e71cd1958 (275ms)
  LOG  📍 Step 2: Fetching all data in parallel...
- LOG  Auth user ID: 0a79a909-c8be-47a0-8204-c14e71cd1958 (315ms)
+ LOG  ✅ Session found, user: communications@alfredstreet.org
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  Auth user ID: 0a79a909-c8be-47a0-8204-c14e71cd1958 (672ms)
  LOG  📍 Step 2: Fetching all data in parallel...
- LOG  📍 Step 3: Critical data fetched (1466ms)
+ LOG  📍 Step 3: Critical data fetched (1477ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
- LOG  - Login dates: 1
+ LOG  - Login dates: 2
  LOG  - Saved resources: 2
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1782ms
+ LOG  Total load time: 1755ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1784ms total) ===
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  User data loaded successfully after sign in
+ LOG  === END loadUserData (1759ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: 0a79a909-c8be-47a0-8204-c14e71cd1958
  LOG  🎯 Setup check - hasCompletedSetup: true
  LOG  🎯 Setup check - needsSetup: false
- LOG  📍 Step 3: Critical data fetched (1508ms)
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
+ LOG  Profile image loaded successfully
+ LOG  📍 Step 3: Critical data fetched (1248ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
- LOG  - Login dates: 1
+ LOG  - Login dates: 2
  LOG  - Saved resources: 2
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1658ms
+ LOG  Total load time: 1922ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Journal entries already loading, skipping...
- LOG  === END loadUserData (1658ms total) ===
+ LOG  === END loadUserData (1922ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
@@ -155,38 +80,21 @@ iOS Bundled 67ms index.ts (1 module)
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 2000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 2000ms, using default
- LOG  ProfileDrawer - profileImage prop: file:///var/mobile/Containers/Data/Application/43CD7F08-989F-40CA-BBF8-C396C250444E/Library/Caches/ImagePicker/3548994F-63F6-4328-BE3F-B748E9F9EAAB.jpg
- LOG  Cleaning up invalid profile image: file:///var/mobile/Containers/Data/Application/43CD7F08-989F-40CA-BBF8-C396C250444E/Library/Caches/ImagePicker/3548994F-63F6-4328-BE3F-B748E9F9EAAB.jpg
- LOG  HomeScreen - user.profileImage: file:///var/mobile/Containers/Data/Application/43CD7F08-989F-40CA-BBF8-C396C250444E/Library/Caches/ImagePicker/3548994F-63F6-4328-BE3F-B748E9F9EAAB.jpg
- LOG  ProfileDrawer - profileImage prop: undefined
- LOG  HomeScreen - user.profileImage: undefined
- WARN  [expo-image-picker] `ImagePicker.MediaTypeOptions` have been deprecated. Use `ImagePicker.MediaType` or an array of `ImagePicker.MediaType` instead.
- LOG  Uploading image to: 0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
- LOG  Image URI: file:///var/mobile/Containers/Data/Application/2CFFFCC6-0516-4E54-AA57-6E4B27C7629A/Library/Caches/ImagePicker/D9559164-96D7-4879-ADB1-88D9A589F7F8.jpg
- LOG  Base64 length: 24776
- LOG  Binary array size: 18582
- LOG  Upload successful, file path: 0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
- LOG  Generated public URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
+ LOG  ProfileDrawer: Profile image loaded successfully
+ LOG  ProfileDrawer: Profile image loaded successfully
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
- LOG  ProfileDrawer: Profile image loaded successfully
- LOG  Profile image loaded successfully
- LOG  ProfileDrawer: Profile image loaded successfully
- LOG  ProfileDrawer: Profile image loaded successfully
- LOG  ProfileDrawer: Profile image loaded successfully
- LOG  Scheduled notifications: 3
  LOG  ProfileDrawer: Profile image loaded successfully
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 70ms index.ts (1 module)
+iOS Bundled 79ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, Galeria, ExpoContactAccessButton, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoLivePhoto_LivePhotoView, SymbolModule, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoVideoView_ExpoVideoView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoMeshGradient_MeshGradientView, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoClipboard, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoCamera, ExpoLinearGradient_LinearGradientView, ExpoVideoView_ExpoVideoView, ExpoLivePhoto_LivePhotoView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
@@ -197,16 +105,16 @@ iOS Bundled 70ms index.ts (1 module)
  LOG  Auth state changed: INITIAL_SESSION
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Auth user ID: 0a79a909-c8be-47a0-8204-c14e71cd1958 (133ms)
+ LOG  Auth user ID: 0a79a909-c8be-47a0-8204-c14e71cd1958 (416ms)
  LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: communications@alfredstreet.org
  LOG  📥 Loading user data from Supabase...
  LOG  === START loadUserData ===
  LOG  📍 Step 1: Getting auth user...
  LOG  Auth state changed: INITIAL_SESSION
- LOG  Auth user ID: 0a79a909-c8be-47a0-8204-c14e71cd1958 (576ms)
+ LOG  Auth user ID: 0a79a909-c8be-47a0-8204-c14e71cd1958 (747ms)
  LOG  📍 Step 2: Fetching all data in parallel...
- LOG  📍 Step 3: Critical data fetched (1274ms)
+ LOG  📍 Step 3: Critical data fetched (1719ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 2
@@ -214,12 +122,12 @@ iOS Bundled 70ms index.ts (1 module)
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1409ms
+ LOG  Total load time: 2138ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1413ms total) ===
+ LOG  === END loadUserData (2141ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
@@ -230,7 +138,7 @@ iOS Bundled 70ms index.ts (1 module)
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
  LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
  LOG  Profile image loaded successfully
- LOG  📍 Step 3: Critical data fetched (854ms)
+ LOG  📍 Step 3: Critical data fetched (1533ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 2
@@ -238,28 +146,28 @@ iOS Bundled 70ms index.ts (1 module)
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1431ms
+ LOG  Total load time: 2282ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Journal entries already loading, skipping...
- LOG  === END loadUserData (1431ms total) ===
+ LOG  === END loadUserData (2283ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Loaded 6 devotionals from Supabase
  LOG  Fetched 4 journal entries, hasMore: false
  LOG  Loaded 4 journal entries (initial)
  LOG  Loaded 6 devotionals from Supabase
- LOG  Loaded 6 devotionals from Supabase
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default

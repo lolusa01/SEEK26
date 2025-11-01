@@ -89,9 +89,25 @@ export const createJournalEntry = async (
 ): Promise<JournalEntry | null> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       console.error("No authenticated user");
+      return null;
+    }
+
+    // Input validation for security
+    if (entry.content.length > 50000) {
+      console.error("Journal entry content too long (max 50,000 characters)");
+      return null;
+    }
+
+    if (entry.content.length === 0) {
+      console.error("Journal entry content cannot be empty");
+      return null;
+    }
+
+    if (entry.title && entry.title.length > 200) {
+      console.error("Journal entry title too long (max 200 characters)");
       return null;
     }
 
@@ -100,8 +116,8 @@ export const createJournalEntry = async (
       .insert({
         user_id: user.id,
         devotional_day: entry.devotionalDay,
-        title: entry.title,
-        content: entry.content,
+        title: entry.title?.trim() || null,
+        content: entry.content.trim(),
         is_general: entry.isGeneral,
       })
       .select()
@@ -137,19 +153,35 @@ export const updateJournalEntry = async (
 ): Promise<boolean> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       console.error("No authenticated user");
       return false;
     }
 
+    // Input validation for security
+    if (content.length > 50000) {
+      console.error("Journal entry content too long (max 50,000 characters)");
+      return false;
+    }
+
+    if (content.length === 0) {
+      console.error("Journal entry content cannot be empty");
+      return false;
+    }
+
+    if (title && title.length > 200) {
+      console.error("Journal entry title too long (max 200 characters)");
+      return false;
+    }
+
     const updateData: any = {
-      content,
+      content: content.trim(),
       updated_at: new Date().toISOString(),
     };
 
     if (title !== undefined) {
-      updateData.title = title;
+      updateData.title = title.trim();
     }
 
     const { error } = await supabase

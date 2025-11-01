@@ -1,6 +1,7 @@
 import { supabase } from "./supabase";
 import * as AppleAuthentication from "expo-apple-authentication";
 import * as WebBrowser from "expo-web-browser";
+import { validatePasswordStrength } from "../utils/passwordValidation";
 
 // Complete the web authentication flow
 WebBrowser.maybeCompleteAuthSession();
@@ -43,6 +44,31 @@ export const signUpWithEmail = async (
   lastName?: string
 ): Promise<AuthResult> => {
   try {
+    // Validate password strength
+    const passwordValidation = validatePasswordStrength(password);
+    if (!passwordValidation.isValid) {
+      return {
+        error: {
+          message: `Password is not strong enough:\n${passwordValidation.errors.join("\n")}`,
+        },
+      };
+    }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return { error: { message: "Invalid email format" } };
+    }
+
+    // Validate first name
+    if (!firstName || firstName.trim().length === 0) {
+      return { error: { message: "First name is required" } };
+    }
+
+    if (firstName.length > 100) {
+      return { error: { message: "First name is too long (max 100 characters)" } };
+    }
+
     const { data, error } = await supabase.auth.signUp({
       email,
       password,

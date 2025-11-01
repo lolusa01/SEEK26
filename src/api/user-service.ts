@@ -182,18 +182,46 @@ export const updateUserProfile = async (updates: {
 }): Promise<boolean> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       console.error("No authenticated user");
       return false;
+    }
+
+    // Input validation for security
+    if (updates.firstName !== undefined) {
+      if (updates.firstName.length > 100) {
+        console.error("First name too long (max 100 characters)");
+        return false;
+      }
+      if (updates.firstName.length === 0) {
+        console.error("First name cannot be empty");
+        return false;
+      }
+    }
+
+    if (updates.lastName !== undefined && updates.lastName.length > 100) {
+      console.error("Last name too long (max 100 characters)");
+      return false;
+    }
+
+    if (updates.profileImageUrl !== undefined) {
+      if (updates.profileImageUrl.length > 500) {
+        console.error("Profile image URL too long");
+        return false;
+      }
+      if (updates.profileImageUrl && !updates.profileImageUrl.startsWith('http')) {
+        console.error("Invalid profile image URL format");
+        return false;
+      }
     }
 
     const updateData: any = {
       updated_at: new Date().toISOString(),
     };
 
-    if (updates.firstName !== undefined) updateData.first_name = updates.firstName;
-    if (updates.lastName !== undefined) updateData.last_name = updates.lastName;
+    if (updates.firstName !== undefined) updateData.first_name = updates.firstName.trim();
+    if (updates.lastName !== undefined) updateData.last_name = updates.lastName.trim();
     if (updates.profileImageUrl !== undefined) updateData.profile_image_url = updates.profileImageUrl;
 
     const { error } = await supabase

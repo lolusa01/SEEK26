@@ -70,7 +70,8 @@ export interface AppState {
   // User identification
   userId: string | null;
   isFirstTimeUser: boolean;
-  
+  isLoadingUserData: boolean; // Prevent duplicate loadUserData calls
+
   // User data
   user: UserProfile;
   
@@ -335,7 +336,8 @@ export const useAppStore = create<AppState>()(
       // Initial state
       userId: null,
       isFirstTimeUser: false,
-      
+      isLoadingUserData: false,
+
       user: {
         firstName: "", // Will be set after registration/login
         lastName: "",
@@ -386,6 +388,7 @@ export const useAppStore = create<AppState>()(
         set({
           userId: null,
           isFirstTimeUser: false,
+          isLoadingUserData: false,
           user: { firstName: "", lastName: "" },
           currentStreak: 0,
           longestStreak: 0,
@@ -414,7 +417,15 @@ export const useAppStore = create<AppState>()(
       },
       
       loadUserData: async () => {
+        // Prevent duplicate calls
+        const state = get();
+        if (state.isLoadingUserData) {
+          console.log("⏭️ loadUserData already in progress, skipping duplicate call");
+          return;
+        }
+
         try {
+          set({ isLoadingUserData: true });
           console.log("=== START loadUserData ===");
           const startTime = Date.now();
 
@@ -423,7 +434,7 @@ export const useAppStore = create<AppState>()(
           const authUserPromise = supabase.auth.getUser();
           const authUserTimeout = new Promise<{ data: { user: null } }>((resolve) =>
             setTimeout(() => {
-              console.warn("Auth user fetch timed out after 5s");
+              console.warn("⏱️ Auth user fetch timed out after 5s, continuing with cached session");
               resolve({ data: { user: null } });
             }, 5000)
           );
@@ -433,15 +444,26 @@ export const useAppStore = create<AppState>()(
             authUserTimeout
           ]);
 
+          let finalUserId: string;
+
           if (!authUser) {
-            console.error("No authenticated user found or auth timed out");
-            return;
+            console.warn("⚠️ No auth user from getUser() - attempting to get from session instead");
+            // Try to get user from session as fallback
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session?.user) {
+              console.log("ℹ️ No authenticated user found - user may have logged out");
+              set({ isLoadingUserData: false });
+              return;
+            }
+            console.log(`✅ Got user from session: ${session.user.id} (${Date.now() - startTime}ms)`);
+            finalUserId = session.user.id;
+          } else {
+            console.log(`✅ Auth user ID: ${authUser.id} (${Date.now() - startTime}ms)`);
+            finalUserId = authUser.id;
           }
 
-          console.log(`Auth user ID: ${authUser.id} (${Date.now() - startTime}ms)`);
-          
           // Set userId first to ensure proper persistence
-          set({ userId: authUser.id });
+          set({ userId: finalUserId });
           
           // Load all data in parallel for faster loading with individual timeouts
           console.log("📍 Step 2: Fetching all data in parallel...");
@@ -537,7 +559,7 @@ export const useAppStore = create<AppState>()(
           // Update local state with fetched data
           console.log("📍 Step 6: Setting state with fetched data...");
           const newState = {
-            userId: authUser.id,
+            userId: finalUserId,
             user: {
               firstName: finalProfile?.firstName || "Friend",
               lastName: finalProfile?.lastName || "",
@@ -598,8 +620,9 @@ export const useAppStore = create<AppState>()(
             console.error("Error loading journal entries (non-critical):", error);
             // App continues with empty journal entries
           });
-          
+
           console.log(`=== END loadUserData (${Date.now() - startTime}ms total) ===`);
+          set({ isLoadingUserData: false });
         } catch (error) {
           console.error("Error loading user data:", error);
           // Set default values on error so the app doesn't hang
@@ -615,6 +638,7 @@ export const useAppStore = create<AppState>()(
             journalHasMore: false,
             journalNextCursor: undefined,
             savedResources: [],
+            isLoadingUserData: false,
           });
         }
       },

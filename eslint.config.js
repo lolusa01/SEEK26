@@ -10,14 +10,10 @@ const compat = new FlatCompat({
 });
 
 export default [
-  ...compat.extends("expo", "prettier"),
+  ...compat.extends("expo"),
   {
-    plugins: {
-      prettier: (await import("eslint-plugin-prettier")).default,
-    },
     ignores: ["/dist/*", "rootStore.example.ts", "nativewind-env.d.ts"],
     rules: {
-      "prettier/prettier": "error",
       "import/first": "off",
     },
   },

@@ -176,6 +176,11 @@ export default function ResourcesScreen() {
     ? resources
     : resources.filter(r => r.category === selectedCategory);
 
+  // Force refresh v3
+  React.useEffect(() => {
+    console.log('ResourcesScreen mounted - v3');
+  }, []);
+
   const getCategoryColor = (category: string) => {
     switch (category) {
       case "Article":

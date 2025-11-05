@@ -6,11 +6,13 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.8% (1608/1610)
-iOS Bundled 3740ms index.ts (1610 modules)
-iOS Bundled 60ms index.ts (1 module)
+iOS Bundled 1109ms index.ts (1607 modules)
+iOS Bundled 56ms index.ts (1 module)
+iOS Bundled 43ms index.ts (1 module)
+iOS Bundled 104ms index.ts (1 module)
+iOS Bundled 67ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, Galeria, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoLivePhoto_LivePhotoView, ExpoVideo_VideoView, SymbolModule, ExpoGlassEffect, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoCamera, ExpoLinearGradient_LinearGradientView, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, ExpoLivePhoto_LivePhotoView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoImage, ExpoCamera, ExpoGlassEffect, Galeria_GaleriaView, ExpoLinearGradient_LinearGradientView, SymbolModule, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
@@ -22,7 +24,7 @@ iOS Bundled 60ms index.ts (1 module)
  LOG  📝 User data already loading from initial check, skipping auth state change load
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (666ms)
+ LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (109ms)
  LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: tobetterserveyou@gmail.com
  LOG  📥 Loading user data from Supabase...
@@ -30,15 +32,15 @@ iOS Bundled 60ms index.ts (1 module)
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Auth state changed: INITIAL_SESSION
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
  LOG  🎯 Setup check - hasCompletedSetup: true
  LOG  🎯 Setup check - needsSetup: false
+ LOG  Auth state changed: INITIAL_SESSION
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
  LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
  LOG  Profile image loaded successfully
- LOG  📍 Step 3: Critical data fetched (1412ms)
+ LOG  📍 Step 3: Critical data fetched (1237ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 2
@@ -46,77 +48,18 @@ iOS Bundled 60ms index.ts (1 module)
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 2079ms
+ LOG  Total load time: 1347ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (2085ms total) ===
+ LOG  === END loadUserData (1352ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Loaded 6 devotionals from Supabase
  LOG  Fetched 1 journal entries, hasMore: false
  LOG  Loaded 1 journal entries (initial)
- LOG  Loaded 6 devotionals from Supabase
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 2000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
-Unable to resolve asset "./assets/notification-icon.png" from "notification.icon" in your app.json or app.config.js
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 51ms index.ts (1 module)
- WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoMeshGradient_MeshGradientView, SymbolModule_SymbolView, ExpoClipboard, ExpoContactAccessButton, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoImage, ExpoVideoView_ExpoVideoView, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
- LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ✅ Session found, user: tobetterserveyou@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (486ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  ✅ Session found, user: tobetterserveyou@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  ⏭️ loadUserData already in progress, skipping duplicate call
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Auth state changed: INITIAL_SESSION
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  Profile image loaded successfully
- LOG  📍 Step 3: Critical data fetched (1144ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 2
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1632ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1635ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Fetched 1 journal entries, hasMore: false
- LOG  Loaded 1 journal entries (initial)
- LOG  Loaded 6 devotionals from Supabase
  ERROR  Each child in a list should have a unique "key" prop.%s%s See https://react.dev/link/warning-keys for more information. 
 
 Check the render method of `ResourcesScreen`. 
@@ -130,30 +73,30 @@ Check the render method of `ResourcesScreen`. ]
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
  WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- ERROR  Error: /home/user/workspace/src/screens/ResourcesScreen.tsx: Missing semicolon. (386:11)
+ ERROR  Error: /home/user/workspace/src/screens/ResourcesScreen.tsx: Unexpected token, expected "," (389:8)
 
-  384 |               </ImageBackground>
-  385 |             </Pressable>
-> 386 |           ))}
-      |            ^
   387 |         </View>
   388 |
-  389 |         {/* Empty State */}
- ERROR  [Error: TransformError Error: /home/user/workspace/src/screens/ResourcesScreen.tsx: Missing semicolon. (386:11)
+> 389 |         {/* Empty State */}
+      |         ^
+  390 |         {filteredResources.length === 0 && (
+  391 |           <View className="px-6 py-12 items-center">
+  392 |             <Ionicons name="folder-open-outline" size={64} color="#666666" />
+ ERROR  [Error: TransformError Error: /home/user/workspace/src/screens/ResourcesScreen.tsx: Unexpected token, expected "," (389:8)
 
-  384 |               </ImageBackground>
-  385 |             </Pressable>
-> 386 |           ))}
-      |            ^
   387 |         </View>
   388 |
-  389 |         {/* Empty State */}]
- LOG  [Error: TransformError Error: /home/user/workspace/src/screens/ResourcesScreen.tsx: Missing semicolon. (386:11)
+> 389 |         {/* Empty State */}
+      |         ^
+  390 |         {filteredResources.length === 0 && (
+  391 |           <View className="px-6 py-12 items-center">
+  392 |             <Ionicons name="folder-open-outline" size={64} color="#666666" />]
+ LOG  [Error: TransformError Error: /home/user/workspace/src/screens/ResourcesScreen.tsx: Unexpected token, expected "," (389:8)
 
-  384 |               </ImageBackground>
-  385 |             </Pressable>
-> 386 |           ))}
-      |            ^
   387 |         </View>
   388 |
-  389 |         {/* Empty State */}]
+> 389 |         {/* Empty State */}
+      |         ^
+  390 |         {filteredResources.length === 0 && (
+  391 |           <View className="px-6 py-12 items-center">
+  392 |             <Ionicons name="folder-open-outline" size={64} color="#666666" />]

@@ -134,6 +134,7 @@ const mockResources: Resource[] = [
 ];
 
 export default function ResourcesScreen() {
+  // Force Metro to rebuild - cache buster v2
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedResource, setSelectedResource] = useState<Resource | null>(null);
   const [showSavedMessage, setShowSavedMessage] = useState(false);

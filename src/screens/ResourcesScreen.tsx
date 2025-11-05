@@ -328,12 +328,12 @@ export default function ResourcesScreen() {
         </View>
 
         {/* Resources Grid */}
-        <View className="px-6">
+        <View style={{ paddingHorizontal: 24 }}>
           {filteredResources.map((resource) => (
-            <Fragment key={resource.id}>
+            <View key={resource.id} style={{ marginBottom: 16 }}>
               <Pressable
                 onPress={() => handleResourcePress(resource)}
-                className="mb-4 rounded-2xl overflow-hidden"
+                style={{ borderRadius: 16, overflow: 'hidden' }}
               >
               <ImageBackground
                 source={{ uri: resource.imageUrl }}
@@ -382,7 +382,7 @@ export default function ResourcesScreen() {
                 </View>
               </ImageBackground>
             </Pressable>
-            </Fragment>
+            </View>
           ))}
         </View>
 

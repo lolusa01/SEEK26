@@ -11,11 +11,18 @@ SEEK is a spiritual fasting and devotional companion app built with React Native
   - Links to full devotional PDF: https://alfred-street-baptist-church-com.paperturn-view.com/?pid=ODg8859510&v=4.1
   - Location: `src/screens/DevotionalScreen.tsx:182-194`
 
-- **Resources Screen:**
-  - Added new "Downloads" category for downloadable content
+- **Resources Screen - Downloads Feature:**
+  - Added new "Downloads" category for downloadable content (images, PDFs, etc.)
+  - Database-first approach: Resources now load from Supabase with fallback to mock data
+  - File download functionality with native share sheet integration
   - Updated category colors and icons to include Downloads (green with download icon)
+  - Download button appears for resources with `downloadUrl`
+  - Loading states and error handling implemented
   - Location: `src/screens/ResourcesScreen.tsx`
+  - API updated: `src/api/resources-service.ts`
   - Type updated in: `src/state/appStore.ts:63`
+  - Setup guide: `DOWNLOADS_SETUP_GUIDE.md`
+  - Database migration: `update-resources-for-downloads.sql`
 
 - **Devotional Modal:**
   - Added visible scroll bars to the second screen (content page)
@@ -57,10 +64,18 @@ SEEK is a spiritual fasting and devotional companion app built with React Native
 - Fast configuration management
 
 ### 3. Resources
+- Database-driven content management via Supabase
 - Save/unsave resources
 - Categories: Guide, Article, Media, Recipe, Downloads
 - Image support
-- Downloads category for providing downloadable content to users
+- **Downloads Feature:**
+  - Upload files to Supabase Storage
+  - Users can download images, PDFs, and other files
+  - Native share sheet integration
+  - Haptic feedback for downloads
+  - File type and size tracking
+  - Public bucket storage for easy access
+  - See `DOWNLOADS_SETUP_GUIDE.md` for setup instructions
 
 ### 4. Streak System
 - Daily login tracking

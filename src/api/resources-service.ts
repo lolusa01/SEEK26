@@ -1,6 +1,75 @@
 import { supabase } from "./supabase";
 import { SavedResource } from "../state/appStore";
 
+export interface Resource {
+  id: string;
+  resource_id: string;
+  title: string;
+  category: "Guide" | "Article" | "Media" | "Recipe" | "Downloads";
+  description: string;
+  image_url: string;
+  content: string;
+  media_embed_url?: string;
+  duration?: string;
+  download_url?: string;
+  file_type?: string;
+  file_size?: number;
+  published: boolean;
+  featured: boolean;
+  display_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+/**
+ * Fetch all published resources from the database
+ */
+export const fetchAllResources = async (): Promise<Resource[]> => {
+  try {
+    const { data, error } = await supabase
+      .from("resources")
+      .select("*")
+      .eq("published", true)
+      .order("display_order", { ascending: true });
+
+    if (error) {
+      console.error("Error fetching resources:", error);
+      return [];
+    }
+
+    return data || [];
+  } catch (error) {
+    console.error("Error in fetchAllResources:", error);
+    return [];
+  }
+};
+
+/**
+ * Fetch resources by category
+ */
+export const fetchResourcesByCategory = async (
+  category: string
+): Promise<Resource[]> => {
+  try {
+    const { data, error } = await supabase
+      .from("resources")
+      .select("*")
+      .eq("published", true)
+      .eq("category", category)
+      .order("display_order", { ascending: true });
+
+    if (error) {
+      console.error("Error fetching resources by category:", error);
+      return [];
+    }
+
+    return data || [];
+  } catch (error) {
+    console.error("Error in fetchResourcesByCategory:", error);
+    return [];
+  }
+};
+
 /**
  * Fetch all saved resources for the current user
  */
@@ -28,7 +97,7 @@ export const fetchSavedResources = async (): Promise<SavedResource[]> => {
     return (data || []).map((resource) => ({
       id: resource.id,
       title: resource.title,
-      category: resource.category as "Guide" | "Article" | "Media" | "Recipe",
+      category: resource.category as "Guide" | "Article" | "Media" | "Recipe" | "Downloads",
       description: resource.description,
       imageUrl: resource.image_url,
       savedAt: resource.saved_at,

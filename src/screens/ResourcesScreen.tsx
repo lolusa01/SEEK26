@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, ScrollView, Pressable, ImageBackground, Modal, Dimensions, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -6,6 +6,9 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useAppStore } from "../state/appStore";
 import { WebView } from "react-native-webview";
 import * as Haptics from "expo-haptics";
+import * as FileSystem from "expo-file-system";
+import * as Sharing from "expo-sharing";
+import { fetchAllResources, Resource as DBResource } from "../api/resources-service";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -19,8 +22,26 @@ interface Resource {
   mediaEmbedUrl?: string;
   duration?: string;
   downloadUrl?: string;
+  fileType?: string;
+  fileSize?: number;
   createdAt: string;
 }
+
+// Transform database resource to app resource format
+const transformResource = (dbResource: DBResource): Resource => ({
+  id: dbResource.resource_id,
+  title: dbResource.title,
+  category: dbResource.category,
+  description: dbResource.description,
+  imageUrl: dbResource.image_url,
+  content: dbResource.content,
+  mediaEmbedUrl: dbResource.media_embed_url,
+  duration: dbResource.duration,
+  downloadUrl: dbResource.download_url,
+  fileType: dbResource.file_type,
+  fileSize: dbResource.file_size,
+  createdAt: dbResource.created_at,
+});
 
 const mockResources: Resource[] = [
   {
@@ -116,14 +137,43 @@ export default function ResourcesScreen() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedResource, setSelectedResource] = useState<Resource | null>(null);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
+  const [resources, setResources] = useState<Resource[]>(mockResources);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isDownloading, setIsDownloading] = useState(false);
   const saveResource = useAppStore((s) => s.saveResource);
   const unsaveResource = useAppStore((s) => s.unsaveResource);
   const isResourceSaved = useAppStore((s) => s.isResourceSaved);
   const categories = ["All", "Guide", "Article", "Media", "Recipe", "Downloads"];
 
-  const filteredResources = selectedCategory === "All" 
-    ? mockResources 
-    : mockResources.filter(r => r.category === selectedCategory);
+  // Fetch resources from database on mount
+  useEffect(() => {
+    loadResources();
+  }, []);
+
+  const loadResources = async () => {
+    try {
+      setIsLoading(true);
+      const dbResources = await fetchAllResources();
+
+      if (dbResources.length > 0) {
+        // Use database resources if available
+        setResources(dbResources.map(transformResource));
+      } else {
+        // Fall back to mock resources if database is empty
+        setResources(mockResources);
+      }
+    } catch (error) {
+      console.error("Error loading resources:", error);
+      // Fall back to mock resources on error
+      setResources(mockResources);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const filteredResources = selectedCategory === "All"
+    ? resources
+    : resources.filter(r => r.category === selectedCategory);
 
   const getCategoryColor = (category: string) => {
     switch (category) {
@@ -165,7 +215,7 @@ export default function ResourcesScreen() {
 
   const handleSaveToggle = async () => {
     if (!selectedResource) return;
-    
+
     if (isResourceSaved(selectedResource.id)) {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       unsaveResource(selectedResource.id);
@@ -179,12 +229,57 @@ export default function ResourcesScreen() {
         imageUrl: selectedResource.imageUrl,
         savedAt: new Date().toISOString(),
       });
-      
+
       // Show saved message
       setShowSavedMessage(true);
       setTimeout(() => {
         setShowSavedMessage(false);
       }, 2000);
+    }
+  };
+
+  const handleDownload = async () => {
+    if (!selectedResource?.downloadUrl) return;
+
+    try {
+      setIsDownloading(true);
+      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+
+      // Get file extension from URL or file type
+      const fileExtension = selectedResource.fileType?.split("/")[1] || "jpg";
+      const fileName = `${selectedResource.title.replace(/[^a-z0-9]/gi, "_")}.${fileExtension}`;
+      const fileUri = `${FileSystem.documentDirectory}${fileName}`;
+
+      // Download the file
+      const downloadResult = await FileSystem.downloadAsync(
+        selectedResource.downloadUrl,
+        fileUri
+      );
+
+      if (downloadResult.status === 200) {
+        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
+        // Check if sharing is available
+        const isSharingAvailable = await Sharing.isAvailableAsync();
+
+        if (isSharingAvailable) {
+          // Share/save the file
+          await Sharing.shareAsync(downloadResult.uri, {
+            mimeType: selectedResource.fileType,
+            dialogTitle: `Save ${selectedResource.title}`,
+          });
+        } else {
+          Alert.alert("Success", "File downloaded successfully!");
+        }
+      } else {
+        throw new Error("Download failed");
+      }
+    } catch (error) {
+      console.error("Download error:", error);
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      Alert.alert("Error", "Failed to download file. Please try again.");
+    } finally {
+      setIsDownloading(false);
     }
   };
 
@@ -409,10 +504,36 @@ export default function ResourcesScreen() {
               </View>
             </ScrollView>
 
-            {/* Save Button */}
+            {/* Save/Download Buttons */}
             <SafeAreaView edges={["bottom"]} className="bg-black border-t border-gray-800">
               <View className="px-6 py-4">
-                <Pressable 
+                {/* Download Button (for Downloads category) */}
+                {selectedResource.category === "Downloads" && selectedResource.downloadUrl && (
+                  <Pressable
+                    onPress={handleDownload}
+                    disabled={isDownloading}
+                    className="rounded-full py-4 items-center mb-3"
+                    style={{
+                      backgroundColor: "#10B981",
+                      opacity: isDownloading ? 0.6 : 1,
+                    }}
+                  >
+                    <View className="flex-row items-center">
+                      <Ionicons
+                        name={isDownloading ? "hourglass-outline" : "download"}
+                        size={20}
+                        color="#FFFFFF"
+                        style={{ marginRight: 8 }}
+                      />
+                      <Text className="text-white text-lg font-bold">
+                        {isDownloading ? "Downloading..." : "Download File"}
+                      </Text>
+                    </View>
+                  </Pressable>
+                )}
+
+                {/* Save to My Resources Button */}
+                <Pressable
                   onPress={handleSaveToggle}
                   className="rounded-full py-4 items-center"
                   style={{
@@ -420,13 +541,13 @@ export default function ResourcesScreen() {
                   }}
                 >
                   <View className="flex-row items-center">
-                    <Ionicons 
-                      name={isResourceSaved(selectedResource.id) ? "checkmark-circle" : "bookmark-outline"} 
-                      size={20} 
+                    <Ionicons
+                      name={isResourceSaved(selectedResource.id) ? "checkmark-circle" : "bookmark-outline"}
+                      size={20}
                       color={isResourceSaved(selectedResource.id) ? "#D1FF43" : "#000000"}
                       style={{ marginRight: 8 }}
                     />
-                    <Text 
+                    <Text
                       className="text-lg font-bold"
                       style={{ color: isResourceSaved(selectedResource.id) ? "#D1FF43" : "#000000" }}
                     >

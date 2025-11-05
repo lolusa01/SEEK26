@@ -30,7 +30,7 @@ export const fetchAllResources = async (): Promise<Resource[]> => {
       .from("resources")
       .select("*")
       .eq("published", true)
-      .order("display_order", { ascending: true });
+      .order("created_at", { ascending: false });
 
     if (error) {
       console.error("Error fetching resources:", error);
@@ -56,7 +56,7 @@ export const fetchResourcesByCategory = async (
       .select("*")
       .eq("published", true)
       .eq("category", category)
-      .order("display_order", { ascending: true });
+      .order("created_at", { ascending: false });
 
     if (error) {
       console.error("Error fetching resources by category:", error);

@@ -330,16 +330,17 @@ export default function ResourcesScreen() {
 
         {/* Resources Grid - Updated */}
         <View style={{ paddingHorizontal: 24 }}>
-          {filteredResources.map((resource) => (
-            <View key={resource.id} style={{ marginBottom: 16 }}>
-              <Pressable
-                onPress={() => handleResourcePress(resource)}
-                style={{ borderRadius: 16, overflow: 'hidden' }}
-              >
-                <ImageBackground
-                  source={{ uri: resource.imageUrl }}
-                  className="h-48"
+          {filteredResources.map((resource) => {
+            return (
+              <View key={resource.id} style={{ marginBottom: 16 }}>
+                <Pressable
+                  onPress={() => handleResourcePress(resource)}
+                  style={{ borderRadius: 16, overflow: 'hidden' }}
                 >
+                  <ImageBackground
+                    source={{ uri: resource.imageUrl }}
+                    className="h-48"
+                  >
                   <LinearGradient
                     colors={["transparent", "rgba(0,0,0,0.8)"]}
                     className="absolute inset-0"
@@ -384,7 +385,8 @@ export default function ResourcesScreen() {
                 </ImageBackground>
               </Pressable>
             </View>
-          ))}
+            );
+          })}
         </View>
 
         {/* Empty State */}

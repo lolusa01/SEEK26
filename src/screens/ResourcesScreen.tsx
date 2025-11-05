@@ -327,7 +327,7 @@ export default function ResourcesScreen() {
           </ScrollView>
         </View>
 
-        {/* Resources Grid */}
+        {/* Resources Grid - Updated */}
         <View style={{ paddingHorizontal: 24 }}>
           {filteredResources.map((resource) => (
             <View key={resource.id} style={{ marginBottom: 16 }}>

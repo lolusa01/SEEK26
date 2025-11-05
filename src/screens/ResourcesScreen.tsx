@@ -329,12 +329,13 @@ export default function ResourcesScreen() {
 
         {/* Resources Grid */}
         <View className="px-6">
-          {filteredResources.map((resource) => (
-            <Pressable
-              key={resource.id}
-              onPress={() => handleResourcePress(resource)}
-              className="mb-4 rounded-2xl overflow-hidden"
-            >
+          {filteredResources.map((resource) => {
+            return (
+              <Pressable
+                key={resource.id}
+                onPress={() => handleResourcePress(resource)}
+                className="mb-4 rounded-2xl overflow-hidden"
+              >
               <ImageBackground
                 source={{ uri: resource.imageUrl }}
                 className="h-48"
@@ -382,7 +383,8 @@ export default function ResourcesScreen() {
                 </View>
               </ImageBackground>
             </Pressable>
-          ))}
+            );
+          })}
         </View>
 
         {/* Empty State */}

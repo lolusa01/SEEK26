@@ -60,7 +60,7 @@ export interface UserProfile {
 export interface SavedResource {
   id: string;
   title: string;
-  category: "Guide" | "Article" | "Media" | "Recipe";
+  category: "Guide" | "Article" | "Media" | "Recipe" | "Downloads";
   description: string;
   imageUrl: string;
   savedAt: string;

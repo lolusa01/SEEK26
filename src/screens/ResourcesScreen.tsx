@@ -12,12 +12,13 @@ const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 interface Resource {
   id: string;
   title: string;
-  category: "Guide" | "Article" | "Media" | "Recipe";
+  category: "Guide" | "Article" | "Media" | "Recipe" | "Downloads";
   description: string;
   imageUrl: string;
   content: string;
   mediaEmbedUrl?: string;
   duration?: string;
+  downloadUrl?: string;
   createdAt: string;
 }
 
@@ -118,7 +119,7 @@ export default function ResourcesScreen() {
   const saveResource = useAppStore((s) => s.saveResource);
   const unsaveResource = useAppStore((s) => s.unsaveResource);
   const isResourceSaved = useAppStore((s) => s.isResourceSaved);
-  const categories = ["All", "Guide", "Article", "Media", "Recipe"];
+  const categories = ["All", "Guide", "Article", "Media", "Recipe", "Downloads"];
 
   const filteredResources = selectedCategory === "All" 
     ? mockResources 
@@ -134,6 +135,8 @@ export default function ResourcesScreen() {
         return "#EDC236";
       case "Recipe":
         return "#3D83A2";
+      case "Downloads":
+        return "#10B981";
       default:
         return "#666666";
     }
@@ -149,6 +152,8 @@ export default function ResourcesScreen() {
         return "compass";
       case "Recipe":
         return "restaurant";
+      case "Downloads":
+        return "download";
       default:
         return "folder";
     }

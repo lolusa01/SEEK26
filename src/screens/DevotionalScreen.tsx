@@ -5,6 +5,7 @@ import {
   ScrollView,
   Pressable,
   ImageBackground,
+  Linking,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -58,6 +59,10 @@ export default function DevotionalScreen({ navigation }: any) {
       month: "short",
       day: "numeric",
     });
+  };
+
+  const handleDownloadDevotional = () => {
+    Linking.openURL("https://alfred-street-baptist-church-com.paperturn-view.com/?pid=ODg8859510&v=4.1");
   };
 
   return (
@@ -171,6 +176,21 @@ export default function DevotionalScreen({ navigation }: any) {
               </Pressable>
             </View>
           )}
+        </View>
+
+        {/* Download Full Devotional Button */}
+        <View className="px-6 mb-8">
+          <Pressable
+            onPress={handleDownloadDevotional}
+            className="bg-[#D1FF43] rounded-2xl p-5 items-center"
+          >
+            <View className="flex-row items-center">
+              <Ionicons name="download-outline" size={20} color="#000000" style={{ marginRight: 8 }} />
+              <Text className="text-black text-base font-bold">
+                Download the Full Devotional
+              </Text>
+            </View>
+          </Pressable>
         </View>
       </ScrollView>
 

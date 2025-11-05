@@ -5,6 +5,23 @@ SEEK is a spiritual fasting and devotional companion app built with React Native
 
 ## Recent Changes
 
+### New Features (Updated: 2025-11-05)
+- **Devotionals Screen:**
+  - Added "Download the Full Devotional" button at the bottom
+  - Links to full devotional PDF: https://alfred-street-baptist-church-com.paperturn-view.com/?pid=ODg8859510&v=4.1
+  - Location: `src/screens/DevotionalScreen.tsx:182-194`
+
+- **Resources Screen:**
+  - Added new "Downloads" category for downloadable content
+  - Updated category colors and icons to include Downloads (green with download icon)
+  - Location: `src/screens/ResourcesScreen.tsx`
+  - Type updated in: `src/state/appStore.ts:63`
+
+- **Devotional Modal:**
+  - Added visible scroll bars to the second screen (content page)
+  - Improved scrolling visibility for devotional content
+  - Location: `src/components/DevotionalModal.tsx:168-171`
+
 ### Journal Entry Character Limits (Updated: 2025-11-05)
 - **Content character limit:** Reduced from 50,000 to **10,000 characters**
 - **Title character limit:** 200 characters (unchanged)
@@ -41,8 +58,9 @@ SEEK is a spiritual fasting and devotional companion app built with React Native
 
 ### 3. Resources
 - Save/unsave resources
-- Categories: Guide, Article, Media, Recipe
+- Categories: Guide, Article, Media, Recipe, Downloads
 - Image support
+- Downloads category for providing downloadable content to users
 
 ### 4. Streak System
 - Daily login tracking

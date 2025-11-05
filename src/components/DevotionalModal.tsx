@@ -165,9 +165,10 @@ export default function DevotionalModal({
         return (
           <View className="flex-1">
             <ScrollView
-              showsVerticalScrollIndicator={false}
+              showsVerticalScrollIndicator={true}
               contentContainerStyle={{ paddingBottom: 100, paddingTop: 40 }}
               scrollEnabled={true}
+              persistentScrollbar={true}
             >
               <View className="px-8">
                 <Text className="text-[#D1FF43] text-3xl font-bold mb-8 text-center">

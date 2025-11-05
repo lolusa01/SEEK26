@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Fragment } from "react";
 import { View, Text, ScrollView, Pressable, ImageBackground, Modal, Dimensions, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -330,10 +330,10 @@ export default function ResourcesScreen() {
         {/* Resources Grid */}
         <View className="px-6">
           {filteredResources.map((resource) => (
-            <View key={resource.id} className="mb-4">
+            <Fragment key={resource.id}>
               <Pressable
                 onPress={() => handleResourcePress(resource)}
-                className="rounded-2xl overflow-hidden"
+                className="mb-4 rounded-2xl overflow-hidden"
               >
               <ImageBackground
                 source={{ uri: resource.imageUrl }}
@@ -382,7 +382,7 @@ export default function ResourcesScreen() {
                 </View>
               </ImageBackground>
             </Pressable>
-            </View>
+            </Fragment>
           ))}
         </View>
 

@@ -15,18 +15,27 @@ import { useAppStore } from "../state/appStore";
 export default function JournalScreen({ navigation, route }: any) {
   const { addJournalEntry, updateJournalEntry } = useAppStore();
   const { devotionalDay, journalPrompt, existingEntry } = route.params || {};
-  
+
   const isGeneral = !devotionalDay; // General entry if no devotional day provided
   const isEditing = !!existingEntry;
-  
+
   const [title, setTitle] = useState(existingEntry?.title || "");
   const [content, setContent] = useState(existingEntry?.content || "");
   const [isBold, setIsBold] = useState(false);
   const [isItalic, setIsItalic] = useState(false);
 
+  const MAX_CHARACTERS = 10000;
+  const characterCount = content.length;
+  const isOverLimit = characterCount > MAX_CHARACTERS;
+  const isNearLimit = characterCount > MAX_CHARACTERS * 0.9; // 90% threshold
+
   const handleSave = () => {
     if (!content.trim()) {
       return; // Don't save empty entries
+    }
+
+    if (isOverLimit) {
+      return; // Don't save entries over character limit
     }
 
     if (isEditing) {
@@ -63,15 +72,15 @@ export default function JournalScreen({ navigation, route }: any) {
           <Text className="text-white text-lg font-semibold">
             {isEditing ? "Edit Entry" : (isGeneral ? "New Reflection" : "Devotional Reflection")}
           </Text>
-          <Pressable 
+          <Pressable
             onPress={handleSave}
             className="px-4 py-2 rounded-lg"
-            style={{ backgroundColor: content.trim() ? "#D1FF43" : "#333" }}
-            disabled={!content.trim()}
+            style={{ backgroundColor: (content.trim() && !isOverLimit) ? "#D1FF43" : "#333" }}
+            disabled={!content.trim() || isOverLimit}
           >
-            <Text 
+            <Text
               className="font-bold"
-              style={{ color: content.trim() ? "#000" : "#666" }}
+              style={{ color: (content.trim() && !isOverLimit) ? "#000" : "#666" }}
             >
               Save
             </Text>
@@ -157,7 +166,7 @@ export default function JournalScreen({ navigation, route }: any) {
             </View>
 
             {/* Content Input */}
-            <View className="bg-gray-900 rounded-b-xl p-4 mb-6">
+            <View className="bg-gray-900 rounded-b-xl p-4 mb-2">
               <TextInput
                 value={content}
                 onChangeText={setContent}
@@ -167,13 +176,34 @@ export default function JournalScreen({ navigation, route }: any) {
                 numberOfLines={20}
                 textAlignVertical="top"
                 className="text-white text-base leading-7 min-h-[400px]"
-                style={{ 
-                  fontSize: 16, 
+                style={{
+                  fontSize: 16,
                   lineHeight: 24,
                   fontWeight: isBold ? "bold" : "normal",
                   fontStyle: isItalic ? "italic" : "normal",
+                  color: isOverLimit ? "#EF4444" : "#FFFFFF",
                 }}
               />
+            </View>
+
+            {/* Character Counter */}
+            <View className="flex-row justify-between items-center px-2 mb-6">
+              <Text
+                className="text-xs"
+                style={{
+                  color: isOverLimit ? "#EF4444" : isNearLimit ? "#FBBF24" : "#666666"
+                }}
+              >
+                {characterCount.toLocaleString()} / {MAX_CHARACTERS.toLocaleString()} characters
+              </Text>
+              {isOverLimit && (
+                <View className="flex-row items-center">
+                  <Ionicons name="alert-circle" size={16} color="#EF4444" />
+                  <Text className="text-xs text-red-500 ml-1">
+                    {(characterCount - MAX_CHARACTERS).toLocaleString()} over limit
+                  </Text>
+                </View>
+              )}
             </View>
           </View>
         </ScrollView>

@@ -96,8 +96,8 @@ export const createJournalEntry = async (
     }
 
     // Input validation for security
-    if (entry.content.length > 50000) {
-      console.error("Journal entry content too long (max 50,000 characters)");
+    if (entry.content.length > 10000) {
+      console.error("Journal entry content too long (max 10,000 characters)");
       return null;
     }
 
@@ -160,8 +160,8 @@ export const updateJournalEntry = async (
     }
 
     // Input validation for security
-    if (content.length > 50000) {
-      console.error("Journal entry content too long (max 50,000 characters)");
+    if (content.length > 10000) {
+      console.error("Journal entry content too long (max 10,000 characters)");
       return false;
     }
 

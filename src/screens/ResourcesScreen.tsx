@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Fragment } from "react";
-import { View, Text, ScrollView, Pressable, ImageBackground, Modal, Dimensions, Alert } from "react-native";
+import { View, Text, ScrollView, Pressable, ImageBackground, Modal, Dimensions, Alert, FlatList } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -175,6 +175,62 @@ export default function ResourcesScreen() {
     ? resources
     : resources.filter(r => r.category === selectedCategory);
 
+  const renderResourceItem = ({ item: resource }: { item: Resource }) => (
+    <View style={{ marginBottom: 16 }}>
+      <Pressable
+        onPress={() => handleResourcePress(resource)}
+        style={{ borderRadius: 16, overflow: 'hidden' }}
+      >
+        <ImageBackground
+          source={{ uri: resource.imageUrl }}
+          className="h-48"
+        >
+          <LinearGradient
+            colors={["transparent", "rgba(0,0,0,0.8)"]}
+            className="absolute inset-0"
+            start={{ x: 0.5, y: 0 }}
+            end={{ x: 0.5, y: 1 }}
+          />
+          <View className="flex-1 p-5 justify-between">
+            {/* Category Badge */}
+            <View className="flex-row items-center self-start">
+              <View
+                className="flex-row items-center px-3 py-1 rounded-full"
+                style={{ backgroundColor: getCategoryColor(resource.category) }}
+              >
+                <Ionicons
+                  name={getCategoryIcon(resource.category) as any}
+                  size={14}
+                  color="white"
+                />
+                <Text className="text-white text-xs font-semibold ml-1 uppercase">
+                  {resource.category}
+                </Text>
+              </View>
+              {resource.duration && (
+                <View className="bg-black/50 px-2 py-1 rounded-full ml-2">
+                  <Text className="text-white text-xs font-medium">
+                    {resource.duration}
+                  </Text>
+                </View>
+              )}
+            </View>
+
+            {/* Content */}
+            <View>
+              <Text className="text-white text-xl font-bold mb-2">
+                {resource.title}
+              </Text>
+              <Text className="text-white/90 text-sm leading-5">
+                {resource.description}
+              </Text>
+            </View>
+          </View>
+        </ImageBackground>
+      </Pressable>
+    </View>
+  );
+
   const getCategoryColor = (category: string) => {
     switch (category) {
       case "Article":
@@ -328,73 +384,21 @@ export default function ResourcesScreen() {
         </View>
 
         {/* Resources Grid */}
-        <View style={{ paddingHorizontal: 24 }}>
-          {filteredResources.map((resource) => (
-            <View key={resource.id} style={{ marginBottom: 16 }}>
-              <Pressable
-                onPress={() => handleResourcePress(resource)}
-                style={{ borderRadius: 16, overflow: 'hidden' }}
-              >
-              <ImageBackground
-                source={{ uri: resource.imageUrl }}
-                className="h-48"
-              >
-                <LinearGradient
-                  colors={["transparent", "rgba(0,0,0,0.8)"]}
-                  className="absolute inset-0"
-                  start={{ x: 0.5, y: 0 }}
-                  end={{ x: 0.5, y: 1 }}
-                />
-                <View className="flex-1 p-5 justify-between">
-                  {/* Category Badge */}
-                  <View className="flex-row items-center self-start">
-                    <View
-                      className="flex-row items-center px-3 py-1 rounded-full"
-                      style={{ backgroundColor: getCategoryColor(resource.category) }}
-                    >
-                      <Ionicons
-                        name={getCategoryIcon(resource.category) as any}
-                        size={14}
-                        color="white"
-                      />
-                      <Text className="text-white text-xs font-semibold ml-1 uppercase">
-                        {resource.category}
-                      </Text>
-                    </View>
-                    {resource.duration && (
-                      <View className="bg-black/50 px-2 py-1 rounded-full ml-2">
-                        <Text className="text-white text-xs font-medium">
-                          {resource.duration}
-                        </Text>
-                      </View>
-                    )}
-                  </View>
-
-                  {/* Content */}
-                  <View>
-                    <Text className="text-white text-xl font-bold mb-2">
-                      {resource.title}
-                    </Text>
-                    <Text className="text-white/90 text-sm leading-5">
-                      {resource.description}
-                    </Text>
-                  </View>
-                </View>
-              </ImageBackground>
-            </Pressable>
+        <FlatList
+          data={filteredResources}
+          renderItem={renderResourceItem}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={{ paddingHorizontal: 24 }}
+          scrollEnabled={false}
+          ListEmptyComponent={
+            <View className="px-6 py-12 items-center">
+              <Ionicons name="folder-open-outline" size={64} color="#666666" />
+              <Text className="text-gray-400 text-center mt-4">
+                No resources found in this category
+              </Text>
             </View>
-          ))}
-        </View>
-
-        {/* Empty State */}
-        {filteredResources.length === 0 && (
-          <View className="px-6 py-12 items-center">
-            <Ionicons name="folder-open-outline" size={64} color="#666666" />
-            <Text className="text-gray-400 text-center mt-4">
-              No resources found in this category
-            </Text>
-          </View>
-        )}
+          }
+        />
       </ScrollView>
 
       {/* Full-Screen Resource Modal */}

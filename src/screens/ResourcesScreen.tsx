@@ -347,8 +347,10 @@ export default function ResourcesScreen() {
                 source={{ uri: resource.imageUrl }}
                 className="h-48"
               >
+              {/* Dark overlay for better text legibility */}
+              <View className="absolute inset-0 bg-black/40" />
               <LinearGradient
-                colors={["transparent", "rgba(0,0,0,0.8)"]}
+                colors={["rgba(0,0,0,0.3)", "rgba(0,0,0,0.85)"]}
                 className="absolute inset-0"
                 start={{ x: 0.5, y: 0 }}
                 end={{ x: 0.5, y: 1 }}

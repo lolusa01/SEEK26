@@ -7,9 +7,10 @@ Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
 iOS Bundled 1139ms index.ts (1548 modules)
-iOS Bundled 48ms index.ts (1 module)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 63ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoCamera, ExpoVideoView_ExpoVideoView, ExpoLinearGradient_LinearGradientView, SymbolModule, ExpoGlassEffect, ExpoImage, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoGlassEffect, ExpoCamera, ExpoLivePhoto_LivePhotoView, ExpoVideoView_ExpoVideoView, ExpoLinearGradient_LinearGradientView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
@@ -21,7 +22,7 @@ iOS Bundled 48ms index.ts (1 module)
  LOG  📝 User data already loading from initial check, skipping auth state change load
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (358ms)
+ LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (404ms)
  LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: tobetterserveyou@gmail.com
  LOG  📥 Loading user data from Supabase...
@@ -37,98 +38,7 @@ iOS Bundled 48ms index.ts (1 module)
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
  LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
  LOG  Profile image loaded successfully
- LOG  📍 Step 3: Critical data fetched (975ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 2
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1335ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1339ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Fetched 1 journal entries, hasMore: false
- LOG  Loaded 1 journal entries (initial)
- LOG  Loaded 6 devotionals from Supabase
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  Profile image loaded successfully
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ✅ Session found, user: tobetterserveyou@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (181ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- LOG  📍 Step 3: Critical data fetched (3016ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 3
- LOG  - Saved resources: 0
- LOG  - Fast config: ❌
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: false
- LOG  Total load time: 3199ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (3201ms total) ===
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: false
- LOG  📊 Setup status - hasSeenWelcome: false
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
- LOG  🎯 Setup check - hasCompletedSetup: false
- LOG  🎯 Setup check - needsSetup: true
- LOG  Fetched 1 journal entries, hasMore: false
- LOG  Loaded 1 journal entries (initial)
- LOG  Loaded 6 devotionals from Supabase
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- WARN  Request timed out after 2000ms, using default
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
- LOG  🎯 Setup check - hasCompletedSetup: false
- LOG  🎯 Setup check - needsSetup: true
- LOG  ✅ Session found, user: tobetterserveyou@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (132ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  📍 Step 3: Critical data fetched (811ms)
+ LOG  📍 Step 3: Critical data fetched (1280ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 3
@@ -136,84 +46,23 @@ iOS Bundled 48ms index.ts (1 module)
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 946ms
+ LOG  Total load time: 1686ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (947ms total) ===
- LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  === END loadUserData (1691ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  Profile image loaded successfully
+ LOG  Loaded 6 devotionals from Supabase
  LOG  Fetched 1 journal entries, hasMore: false
  LOG  Loaded 1 journal entries (initial)
- LOG  Loaded 6 devotionals from Supabase
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
  WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ✅ Session found, user: tobetterserveyou@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (99ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  📍 Step 3: Critical data fetched (737ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 3
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 838ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (845ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  Profile image loaded successfully
- LOG  Fetched 1 journal entries, hasMore: false
- LOG  Loaded 1 journal entries (initial)
- LOG  Loaded 6 devotionals from Supabase
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  Auth state changed: TOKEN_REFRESHED
- LOG  Sign in detected, loading user data...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  ResourcesScreen mounted - v8 - composite key

@@ -95,7 +95,7 @@ export const fetchSavedResources = async (): Promise<SavedResource[]> => {
 
     // Transform database format to app format
     return (data || []).map((resource) => ({
-      id: resource.resource_id,
+      id: resource.id,
       title: resource.title,
       category: resource.category as "Guide" | "Article" | "Media" | "Recipe" | "Downloads",
       description: resource.description,
@@ -125,8 +125,8 @@ export const saveResource = async (
     const { error } = await supabase
       .from("saved_resources")
       .insert({
+        id: resource.id,
         user_id: user.id,
-        resource_id: resource.id,
         title: resource.title,
         category: resource.category,
         description: resource.description,
@@ -165,7 +165,7 @@ export const unsaveResource = async (resourceId: string): Promise<boolean> => {
     const { error } = await supabase
       .from("saved_resources")
       .delete()
-      .eq("resource_id", resourceId)
+      .eq("id", resourceId)
       .eq("user_id", user.id);
 
     if (error) {
@@ -194,7 +194,7 @@ export const isResourceSaved = async (resourceId: string): Promise<boolean> => {
     const { data, error } = await supabase
       .from("saved_resources")
       .select("id")
-      .eq("resource_id", resourceId)
+      .eq("id", resourceId)
       .eq("user_id", user.id)
       .single();
 

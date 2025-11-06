@@ -308,8 +308,8 @@ export const saveResource = async (
     const { data, error } = await supabase
       .from("saved_resources")
       .insert({
+        id: resource.id,
         user_id: userId,
-        resource_id: resource.id,
         title: resource.title,
         category: resource.category,
         description: resource.description,
@@ -343,8 +343,8 @@ export const unsaveResource = async (userId: string, resourceId: string) => {
     const { error } = await supabase
       .from("saved_resources")
       .delete()
-      .eq("user_id", userId)
-      .eq("resource_id", resourceId);
+      .eq("id", resourceId)
+      .eq("user_id", userId);
 
     if (error) {
       console.error("Error unsaving resource:", error);

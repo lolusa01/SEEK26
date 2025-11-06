@@ -7,85 +7,73 @@ Waiting on http://localhost:8081
 Logs for your project will appear below.
 Unable to resolve asset "./assets/notification-icon.png" from "notification.icon" in your app.json or app.config.js
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 3186ms index.ts (1610 modules)
+iOS Bundled 3303ms index.ts (1610 modules)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, Galeria, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoVideoView_ExpoVideoView, ExpoLivePhoto_LivePhotoView, ExpoVideo_VideoView, SymbolModule, ExpoGlassEffect, ExpoCamera, ExpoCamera_CameraView, ExpoImage, ExpoLinearGradient_LinearGradientView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, Galeria, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoVideoView_ExpoVideoView, ExpoLivePhoto_LivePhotoView, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ❌ No session found
- LOG  Auth state changed: INITIAL_SESSION
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ❌ No session found
- LOG  Auth state changed: INITIAL_SESSION
- LOG  Auth state changed: SIGNED_IN
+ LOG  Auth state changed: TOKEN_REFRESHED
  LOG  Sign in detected, loading user data...
  LOG  === START loadUserData ===
  LOG  📍 Step 1: Getting auth user...
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Session found, user: dstewart@alfredstreet.org
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ WARN  ⚠️ No auth user from getUser() - attempting to get from session instead
+ WARN  User data loading timed out after sign in: [Error: Data loading is taking longer than expected]
+ LOG  📝 App will continue with default/cached values
+ LOG  ✅ Session found, user: tobetterserveyou@gmail.com
  LOG  📥 Loading user data from Supabase...
  LOG  ⏭️ loadUserData already in progress, skipping duplicate call
  LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: false
- LOG  📊 Setup status - hasSeenWelcome: false
- LOG  ✅ Auth user ID: d1ddd78e-244e-4c75-8ff2-a54fbc5ad2de (166ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  Auth state changed: INITIAL_SESSION
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
  LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: d1ddd78e-244e-4c75-8ff2-a54fbc5ad2de
- LOG  🎯 Setup check - hasCompletedSetup: false
- LOG  🎯 Setup check - needsSetup: true
- LOG  No fast found for user - they haven't completed setup
- LOG  📍 Step 3: Critical data fetched (1145ms)
+ LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
+ LOG  ✅ Session found, user: tobetterserveyou@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  ⏭️ loadUserData already in progress, skipping duplicate call
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  ✅ Got user from session: a35827b9-1584-42b0-8dd4-0f88820e58a5 (25293ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
+ LOG  Profile image loaded successfully
+ LOG  📍 Step 3: Critical data fetched (1757ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
- LOG  - Login dates: 0
+ LOG  - Login dates: 3
  LOG  - Saved resources: 0
- LOG  - Fast config: ❌
+ LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: false
- LOG  Total load time: 1313ms
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 27052ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1317ms total) ===
- LOG  User data loaded successfully after sign in
- LOG  Fetched 0 journal entries, hasMore: false
- LOG  Loaded 0 journal entries (initial)
+ LOG  === END loadUserData (27056ms total) ===
+ LOG  Fetched 1 journal entries, hasMore: false
+ LOG  Loaded 1 journal entries (initial)
  LOG  Loaded 6 devotionals from Supabase
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
- LOG  Created placeholder fast record with has_seen_welcome=true
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  === Begin My Journey clicked ===
- LOG  Journey type: trekker
- LOG  From edit: false
- LOG  Calling initializeFast...
- LOG  === START initializeFast ===
- LOG  Journey type: trekker
- LOG  Start date: 2026-01-12
- LOG  Setting hasCompletedSetup to true
- LOG  Local state updated, hasCompletedSetup: true
- LOG  Loading devotionals from Supabase...
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: d1ddd78e-244e-4c75-8ff2-a54fbc5ad2de
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: null
- LOG  HomeScreen - user.profileImage: null
- LOG  Loaded 6 devotionals from Supabase
- LOG  Saving fast config to Supabase...
- LOG  ✅ Fast config saved to Supabase successfully
- LOG  === END initializeFast ===
- LOG  initializeFast completed
- LOG  hasCompletedSetup after init: true
- LOG  ✅ Setup complete! Waiting for app to transition...
- LOG  🎉 Transition complete!
+ LOG  ResourcesScreen mounted - v8 - composite key

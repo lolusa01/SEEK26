@@ -23,6 +23,7 @@ import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 import ProfileEditScreen from "../screens/ProfileEditScreen";
 import DataViewerScreen from "../screens/DataViewerScreen";
+import WelcomeVideoScreen from "../screens/WelcomeVideoScreen";
 import FastWelcomeScreen from "../screens/FastWelcomeScreen";
 import FastJourneyChoiceScreen from "../screens/FastJourneyChoiceScreen";
 import FastProtocolChoiceScreen from "../screens/FastProtocolChoiceScreen";
@@ -204,6 +205,13 @@ function RootStackNavigator() {
   return (
     <RootStack.Navigator screenOptions={{ headerShown: false }}>
       <RootStack.Screen name="MainTabs" component={TabNavigator} />
+      <RootStack.Screen
+        name="WelcomeVideo"
+        component={WelcomeVideoScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
       <RootStack.Screen
         name="FastWelcome"
         component={FastWelcomeScreen}
@@ -390,6 +398,7 @@ export default function AppNavigator() {
   const loadUserData = useAppStore((state) => state.loadUserData);
   const hasCompletedSetup = useAppStore((state) => state.fastConfig.hasCompletedSetup);
   const hasSeenWelcome = useAppStore((state) => state.fastConfig.hasSeenWelcome);
+  const hasSeenWelcomeVideo = useAppStore((state) => state.fastConfig.hasSeenWelcomeVideo);
 
   // Handle deep links for OAuth callbacks and password reset
   useEffect(() => {
@@ -687,23 +696,34 @@ export default function AppNavigator() {
 
   // Show Fast Setup if user hasn't completed it
   if (shouldShowFastSetup) {
-    // Determine the initial route based on whether they've seen welcome
-    const initialRoute = hasSeenWelcome ? "FastJourneyChoice" : "FastWelcome";
-    
+    // Determine the initial route based on what they've seen
+    // Flow: WelcomeVideo -> FastWelcome -> FastJourneyChoice
+    let initialRoute = "WelcomeVideo";
+    if (hasSeenWelcomeVideo && !hasSeenWelcome) {
+      initialRoute = "FastWelcome";
+    } else if (hasSeenWelcomeVideo && hasSeenWelcome) {
+      initialRoute = "FastJourneyChoice";
+    }
+
     // Use a key to force re-mount when hasCompletedSetup changes
     return (
       <NavigationContainer key="setup" linking={linking}>
-        <RootStack.Navigator 
+        <RootStack.Navigator
           screenOptions={{ headerShown: false }}
           initialRouteName={initialRoute}
         >
-          <RootStack.Screen 
-            name="FastWelcome" 
+          <RootStack.Screen
+            name="WelcomeVideo"
+            component={WelcomeVideoScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen
+            name="FastWelcome"
             component={FastWelcomeScreen}
             options={{ headerShown: false }}
           />
-          <RootStack.Screen 
-            name="FastJourneyChoice" 
+          <RootStack.Screen
+            name="FastJourneyChoice"
             component={FastJourneyChoiceScreen}
             options={{ headerShown: false }}
           />

@@ -24,6 +24,7 @@ export interface FastConfig {
   journeyType: JourneyType | null;
   hasCompletedSetup: boolean;
   hasSeenWelcome: boolean;
+  hasSeenWelcomeVideo: boolean;
   areas?: string[]; // ['food', 'financial', 'focus']
   isPreset?: boolean; // true for preset protocol, false for custom
   customItems?: FastingItem[];
@@ -118,6 +119,7 @@ export interface AppState {
   updateFastStartDate: (startDate: string) => void;
   setCustomFastItems: (items: FastingItem[]) => void;
   markWelcomeAsSeen: () => void;
+  markWelcomeVideoAsSeen: () => Promise<void>;
   addJournalEntry: (entry: Omit<JournalEntry, "id" | "createdAt" | "updatedAt">) => Promise<void>;
   updateJournalEntry: (id: string, content: string, title?: string) => Promise<void>;
   deleteJournalEntry: (id: string) => Promise<void>;
@@ -356,6 +358,7 @@ export const useAppStore = create<AppState>()(
         journeyType: null,
         hasCompletedSetup: false,
         hasSeenWelcome: false,
+        hasSeenWelcomeVideo: false,
         areas: [],
         isPreset: false,
         customItems: undefined,
@@ -401,6 +404,7 @@ export const useAppStore = create<AppState>()(
             journeyType: null,
             hasCompletedSetup: false,
             hasSeenWelcome: false,
+            hasSeenWelcomeVideo: false,
             areas: [],
             isPreset: false,
             customItems: undefined,
@@ -592,6 +596,7 @@ export const useAppStore = create<AppState>()(
                 journeyType: null,
                 hasCompletedSetup: false,
                 hasSeenWelcome: false,
+                hasSeenWelcomeVideo: false,
                 areas: [],
                 isPreset: false,
                 customItems: undefined,
@@ -834,6 +839,7 @@ export const useAppStore = create<AppState>()(
             journeyType,
             hasCompletedSetup: true,
             hasSeenWelcome: true,
+            hasSeenWelcomeVideo: true,
             areas,
             isPreset,
             customItems: undefined,
@@ -948,11 +954,23 @@ export const useAppStore = create<AppState>()(
             hasSeenWelcome: true,
           },
         }));
-        
+
         // Save to Supabase
         await FastService.markWelcomeSeen();
       },
-      
+
+      markWelcomeVideoAsSeen: async () => {
+        set((state) => ({
+          fastConfig: {
+            ...state.fastConfig,
+            hasSeenWelcomeVideo: true,
+          },
+        }));
+
+        // Save to Supabase
+        await FastService.markWelcomeVideoSeen();
+      },
+
       addJournalEntry: async (entry) => {
         // Save to Supabase first
         const savedEntry = await JournalService.createJournalEntry(entry);

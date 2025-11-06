@@ -68,6 +68,7 @@ export const fetchFastConfig = async (): Promise<{
         journeyType: fastData.journey_type as JourneyType | null,
         hasCompletedSetup: fastData.has_completed_setup,
         hasSeenWelcome: fastData.has_seen_welcome,
+        hasSeenWelcomeVideo: fastData.has_seen_welcome_video || false,
         areas: fastData.areas || [],
         isPreset: fastData.is_preset,
         customItems: fastingItems.length > 0 ? fastingItems : undefined,
@@ -243,7 +244,7 @@ export const markSetupComplete = async (): Promise<boolean> => {
 export const markWelcomeSeen = async (): Promise<boolean> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       console.error("No authenticated user");
       return false;
@@ -267,7 +268,7 @@ export const markWelcomeSeen = async (): Promise<boolean> => {
       // Update existing fast
       const { error } = await supabase
         .from("fasts")
-        .update({ 
+        .update({
           has_seen_welcome: true,
           updated_at: new Date().toISOString(),
         })
@@ -298,7 +299,7 @@ export const markWelcomeSeen = async (): Promise<boolean> => {
         console.error("Error creating fast record:", createError);
         return false;
       }
-      
+
       console.log("Created placeholder fast record with has_seen_welcome=true");
     }
 
@@ -308,3 +309,75 @@ export const markWelcomeSeen = async (): Promise<boolean> => {
     return false;
   }
 };
+
+/**
+ * Update only the has_seen_welcome_video flag
+ */
+export const markWelcomeVideoSeen = async (): Promise<boolean> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      console.error("No authenticated user");
+      return false;
+    }
+
+    // Check if fast exists first
+    const { data: existingFast, error: fetchError } = await supabase
+      .from("fasts")
+      .select("id")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (fetchError && fetchError.code !== "PGRST116") {
+      console.error("Error checking existing fast:", fetchError);
+      return false;
+    }
+
+    if (existingFast) {
+      // Update existing fast
+      const { error } = await supabase
+        .from("fasts")
+        .update({
+          has_seen_welcome_video: true,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", existingFast.id);
+
+      if (error) {
+        console.error("Error marking welcome video as seen:", error);
+        return false;
+      }
+    } else {
+      // Create a placeholder fast record with just has_seen_welcome_video set
+      const { error: createError } = await supabase
+        .from("fasts")
+        .insert({
+          user_id: user.id,
+          has_seen_welcome_video: true,
+          has_completed_setup: false,
+          start_date: new Date().toISOString(),
+          duration: 30,
+          current_week: 1,
+          journey_type: null,
+          areas: [],
+          is_preset: false,
+        });
+
+      if (createError) {
+        console.error("Error creating fast record:", createError);
+        return false;
+      }
+
+      console.log("Created placeholder fast record with has_seen_welcome_video=true");
+    }
+
+    return true;
+  } catch (error) {
+    console.error("Error in markWelcomeVideoSeen:", error);
+    return false;
+  }
+};
+

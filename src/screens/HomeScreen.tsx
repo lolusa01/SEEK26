@@ -227,7 +227,7 @@ export default function HomeScreen({ navigation }: any) {
 
   const handleSaveToggle = async () => {
     if (!selectedResource) return;
-    
+
     if (isResourceSaved(selectedResource.id)) {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       unsaveResource(selectedResource.id);
@@ -241,7 +241,7 @@ export default function HomeScreen({ navigation }: any) {
         imageUrl: selectedResource.imageUrl,
         savedAt: new Date().toISOString(),
       });
-      
+
       // Show saved message
       setShowSavedMessage(true);
       setTimeout(() => {

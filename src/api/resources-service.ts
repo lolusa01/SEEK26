@@ -122,6 +122,14 @@ export const saveResource = async (
       return false;
     }
 
+    // Validate that resource has an ID
+    if (!resource.id) {
+      console.error("Cannot save resource: resource.id is null or undefined", resource);
+      return false;
+    }
+
+    console.log("Saving resource with ID:", resource.id);
+
     const { error } = await supabase
       .from("saved_resources")
       .insert({

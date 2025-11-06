@@ -16,6 +16,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useAppStore } from "../state/appStore";
 import { WebView } from "react-native-webview";
 import * as Haptics from "expo-haptics";
+import Autolink from "react-native-autolink";
 
 // Components
 import CountdownTimer from "../components/CountdownTimer";
@@ -626,10 +627,12 @@ export default function HomeScreen({ navigation }: any) {
                   {selectedResource.description}
                 </Text>
 
-                {/* Full Content */}
-                <Text className="text-white text-base leading-7">
-                  {selectedResource.content}
-                </Text>
+                {/* Full Content with Hyperlink Support */}
+                <Autolink
+                  text={selectedResource.content}
+                  linkStyle={{ color: "#D1FF43", textDecorationLine: "underline" }}
+                  style={{ color: "#FFFFFF", fontSize: 16, lineHeight: 28 }}
+                />
               </View>
             </ScrollView>
 

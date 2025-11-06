@@ -9,6 +9,7 @@ import * as Haptics from "expo-haptics";
 import * as FileSystem from "expo-file-system";
 import * as Sharing from "expo-sharing";
 import { fetchAllResources, Resource as DBResource } from "../api/resources-service";
+import Autolink from "react-native-autolink";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
@@ -505,10 +506,12 @@ export default function ResourcesScreen() {
                   {selectedResource.description}
                 </Text>
 
-                {/* Full Content */}
-                <Text className="text-white text-base leading-7">
-                  {selectedResource.content}
-                </Text>
+                {/* Full Content with Hyperlink Support */}
+                <Autolink
+                  text={selectedResource.content}
+                  linkStyle={{ color: "#D1FF43", textDecorationLine: "underline" }}
+                  style={{ color: "#FFFFFF", fontSize: 16, lineHeight: 28 }}
+                />
               </View>
             </ScrollView>
 

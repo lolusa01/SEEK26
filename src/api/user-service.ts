@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import * as FileSystem from 'expo-file-system';
+import * as ImageManipulator from 'expo-image-manipulator';
 
 export interface UserData {
   id: string;
@@ -16,12 +17,12 @@ export interface StreakData {
 }
 
 /**
- * Upload profile image to Supabase Storage
+ * Upload profile image to Supabase Storage with compression
  */
 export const uploadProfileImage = async (imageUri: string): Promise<string | null> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       console.error("No authenticated user");
       return null;
@@ -30,29 +31,50 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
     // Validate file extension (security: only allow images)
     const fileExt = imageUri.split('.').pop()?.toLowerCase() || 'jpg';
     const allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-    
+
     if (!allowedExtensions.includes(fileExt)) {
       console.error("Invalid file type. Only images are allowed.");
       return null;
     }
 
+    console.log("Original image URI:", imageUri);
+
+    // Compress and resize image before upload
+    const manipulatedImage = await ImageManipulator.manipulateAsync(
+      imageUri,
+      [
+        // Resize to max 1024px width/height (maintains aspect ratio)
+        { resize: { width: 1024 } }
+      ],
+      {
+        // Compress with quality 0.8 (80%)
+        compress: 0.8,
+        format: ImageManipulator.SaveFormat.JPEG,
+      }
+    );
+
+    console.log("Compressed image URI:", manipulatedImage.uri);
+    console.log("Original dimensions vs compressed:", {
+      original: imageUri,
+      compressed: manipulatedImage
+    });
+
     // Generate a unique filename with user ID prefix
-    const fileName = `${user.id}/${Date.now()}.${fileExt}`;
+    const fileName = `${user.id}/${Date.now()}.jpg`; // Always use .jpg after compression
     const filePath = fileName;
 
     console.log("Uploading image to:", filePath);
-    console.log("Image URI:", imageUri);
 
-    // Read the file as base64
-    const base64 = await FileSystem.readAsStringAsync(imageUri, {
+    // Read the compressed file as base64
+    const base64 = await FileSystem.readAsStringAsync(manipulatedImage.uri, {
       encoding: FileSystem.EncodingType.Base64,
     });
 
-    console.log("Base64 length:", base64.length);
+    console.log("Compressed base64 length:", base64.length);
 
     // Basic size check (limit to ~5MB base64 = ~3.75MB actual)
     if (base64.length > 5 * 1024 * 1024) {
-      console.error("Image too large. Maximum size is 5MB.");
+      console.error("Image too large even after compression. Maximum size is 5MB.");
       return null;
     }
 
@@ -63,13 +85,13 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
       bytes[i] = binaryString.charCodeAt(i);
     }
 
-    console.log("Binary array size:", bytes.length);
+    console.log("Binary array size:", bytes.length, "bytes (~" + (bytes.length / 1024).toFixed(2) + " KB)");
 
     // Upload to Supabase Storage using ArrayBuffer
     const { data, error } = await supabase.storage
       .from('profile-images')
       .upload(filePath, bytes.buffer, {
-        contentType: `image/${fileExt}`,
+        contentType: 'image/jpeg',
         upsert: true, // Replace existing image
         cacheControl: '3600', // Cache for 1 hour
       });
@@ -88,7 +110,7 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
 
     const publicUrl = publicUrlData.publicUrl;
     console.log("Generated public URL:", publicUrl);
-    
+
     // Verify the URL is valid
     if (!publicUrl || !publicUrl.startsWith('http')) {
       console.error("Invalid public URL generated:", publicUrl);

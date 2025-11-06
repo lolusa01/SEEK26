@@ -76,7 +76,7 @@ export const fetchResourcesByCategory = async (
 export const fetchSavedResources = async (): Promise<SavedResource[]> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       console.error("No authenticated user");
       return [];
@@ -95,7 +95,7 @@ export const fetchSavedResources = async (): Promise<SavedResource[]> => {
 
     // Transform database format to app format
     return (data || []).map((resource) => ({
-      id: resource.id,
+      id: resource.resource_id,
       title: resource.title,
       category: resource.category as "Guide" | "Article" | "Media" | "Recipe" | "Downloads",
       description: resource.description,
@@ -116,7 +116,7 @@ export const saveResource = async (
 ): Promise<boolean> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       console.error("No authenticated user");
       return false;
@@ -125,8 +125,8 @@ export const saveResource = async (
     const { error } = await supabase
       .from("saved_resources")
       .insert({
-        id: resource.id,
         user_id: user.id,
+        resource_id: resource.id,
         title: resource.title,
         category: resource.category,
         description: resource.description,
@@ -156,7 +156,7 @@ export const saveResource = async (
 export const unsaveResource = async (resourceId: string): Promise<boolean> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       console.error("No authenticated user");
       return false;
@@ -165,7 +165,7 @@ export const unsaveResource = async (resourceId: string): Promise<boolean> => {
     const { error } = await supabase
       .from("saved_resources")
       .delete()
-      .eq("id", resourceId)
+      .eq("resource_id", resourceId)
       .eq("user_id", user.id);
 
     if (error) {
@@ -186,7 +186,7 @@ export const unsaveResource = async (resourceId: string): Promise<boolean> => {
 export const isResourceSaved = async (resourceId: string): Promise<boolean> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       return false;
     }
@@ -194,7 +194,7 @@ export const isResourceSaved = async (resourceId: string): Promise<boolean> => {
     const { data, error } = await supabase
       .from("saved_resources")
       .select("id")
-      .eq("id", resourceId)
+      .eq("resource_id", resourceId)
       .eq("user_id", user.id)
       .single();
 

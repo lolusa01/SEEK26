@@ -6,11 +6,11 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1156ms index.ts (1644 modules)
+iOS Bundled 1378ms index.ts (1642 modules)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 62ms index.ts (1 module)
+iOS Bundled 54ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, Galeria, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoClipboard, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoImage, ExpoVideo_VideoView, ExpoGlassEffect, SymbolModule, ExpoCamera, ExpoLinearGradient_LinearGradientView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, Galeria, ExpoContactAccessButton, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoCamera, ExpoVideoView_ExpoVideoView, ExpoVideoView, ExpoLinearGradient_LinearGradientView, ExpoGlassEffect, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
@@ -22,7 +22,7 @@ iOS Bundled 62ms index.ts (1 module)
  LOG  📝 User data already loading from initial check, skipping auth state change load
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (369ms)
+ LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (461ms)
  LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: tobetterserveyou@gmail.com
  LOG  📥 Loading user data from Supabase...
@@ -38,7 +38,7 @@ iOS Bundled 62ms index.ts (1 module)
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
  LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
  LOG  Profile image loaded successfully
- LOG  📍 Step 3: Critical data fetched (1358ms)
+ LOG  📍 Step 3: Critical data fetched (1345ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 3
@@ -46,77 +46,19 @@ iOS Bundled 62ms index.ts (1 module)
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1728ms
+ LOG  Total load time: 1808ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1732ms total) ===
+ LOG  === END loadUserData (1813ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Loaded 6 devotionals from Supabase
  LOG  Fetched 1 journal entries, hasMore: false
  LOG  Loaded 1 journal entries (initial)
+ LOG  Loaded 6 devotionals from Supabase
  LOG  ResourcesScreen mounted - v8 - composite key
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 2000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 124ms index.ts (1 module)
- WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, Galeria, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoClipboard, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoVideoView_ExpoVideoView, ExpoImage, ExpoVideo_VideoView, SymbolModule, ExpoCamera, ExpoLivePhoto_LivePhotoView, ExpoLinearGradient_LinearGradientView, ExpoCamera_CameraView, ExpoGlassEffect, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
- LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ✅ Session found, user: tobetterserveyou@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: a35827b9-1584-42b0-8dd4-0f88820e58a5 (173ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  ✅ Session found, user: tobetterserveyou@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  ⏭️ loadUserData already in progress, skipping duplicate call
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Auth state changed: INITIAL_SESSION
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: a35827b9-1584-42b0-8dd4-0f88820e58a5
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/a35827b9-1584-42b0-8dd4-0f88820e58a5/1762040714773.jpg
- LOG  Profile image loaded successfully
- LOG  📍 Step 3: Critical data fetched (1097ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 3
- LOG  - Saved resources: 3
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1273ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1278ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Loaded 6 devotionals from Supabase
- LOG  Fetched 1 journal entries, hasMore: false
- LOG  Loaded 1 journal entries (initial)
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default

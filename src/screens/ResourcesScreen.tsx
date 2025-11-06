@@ -29,7 +29,8 @@ interface Resource {
 
 // Transform database resource to app resource format
 const transformResource = (dbResource: DBResource): Resource => ({
-  id: dbResource.resource_id,
+  // Use resource_id if available, otherwise fall back to database id
+  id: dbResource.resource_id || dbResource.id,
   title: dbResource.title,
   category: dbResource.category,
   description: dbResource.description,

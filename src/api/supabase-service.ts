@@ -309,12 +309,21 @@ export const saveResource = async (
       .from("saved_resources")
       .insert({
         user_id: userId,
-        ...resource,
+        resource_id: resource.id,
+        title: resource.title,
+        category: resource.category,
+        description: resource.description,
+        image_url: resource.image_url,
       })
       .select()
       .single();
 
     if (error) {
+      // Check if it's a duplicate error (resource already saved)
+      if (error.code === "23505") {
+        console.log("Resource already saved");
+        return { data: null };
+      }
       console.error("Error saving resource:", error);
       return { error };
     }
@@ -335,7 +344,7 @@ export const unsaveResource = async (userId: string, resourceId: string) => {
       .from("saved_resources")
       .delete()
       .eq("user_id", userId)
-      .eq("id", resourceId);
+      .eq("resource_id", resourceId);
 
     if (error) {
       console.error("Error unsaving resource:", error);

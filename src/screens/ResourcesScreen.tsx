@@ -176,9 +176,9 @@ export default function ResourcesScreen() {
     ? resources
     : resources.filter(r => r.category === selectedCategory);
 
-  // Force refresh v3
+  // Force refresh v8
   React.useEffect(() => {
-    console.log('ResourcesScreen mounted - v3');
+    console.log('ResourcesScreen mounted - v8 - composite key');
   }, []);
 
   const getCategoryColor = (category: string) => {
@@ -335,60 +335,59 @@ export default function ResourcesScreen() {
 
         {/* Resources Grid - Updated */}
         <View style={{ paddingHorizontal: 24 }}>
-          {filteredResources.map((resource) => (
-            <View key={resource.id} style={{ marginBottom: 16 }}>
-              <Pressable
-                onPress={() => handleResourcePress(resource)}
-                style={{ borderRadius: 16, overflow: 'hidden' }}
+          {filteredResources.map((resource, index) => (
+            <Pressable
+              key={`resource-${resource.id}-${index}`}
+              onPress={() => handleResourcePress(resource)}
+              style={{ marginBottom: 16, borderRadius: 16, overflow: 'hidden' }}
+            >
+              <ImageBackground
+                source={{ uri: resource.imageUrl }}
+                className="h-48"
               >
-                <ImageBackground
-                  source={{ uri: resource.imageUrl }}
-                  className="h-48"
-                >
-                <LinearGradient
-                  colors={["transparent", "rgba(0,0,0,0.8)"]}
-                  className="absolute inset-0"
-                  start={{ x: 0.5, y: 0 }}
-                  end={{ x: 0.5, y: 1 }}
-                />
-                <View className="flex-1 p-5 justify-between">
-                  {/* Category Badge */}
-                  <View className="flex-row items-center self-start">
-                    <View
-                      className="flex-row items-center px-3 py-1 rounded-full"
-                      style={{ backgroundColor: getCategoryColor(resource.category) }}
-                    >
-                      <Ionicons
-                        name={getCategoryIcon(resource.category) as any}
-                        size={14}
-                        color="white"
-                      />
-                      <Text className="text-white text-xs font-semibold ml-1 uppercase">
-                        {resource.category}
+              <LinearGradient
+                colors={["transparent", "rgba(0,0,0,0.8)"]}
+                className="absolute inset-0"
+                start={{ x: 0.5, y: 0 }}
+                end={{ x: 0.5, y: 1 }}
+              />
+              <View className="flex-1 p-5 justify-between">
+                {/* Category Badge */}
+                <View className="flex-row items-center self-start">
+                  <View
+                    className="flex-row items-center px-3 py-1 rounded-full"
+                    style={{ backgroundColor: getCategoryColor(resource.category) }}
+                  >
+                    <Ionicons
+                      name={getCategoryIcon(resource.category) as any}
+                      size={14}
+                      color="white"
+                    />
+                    <Text className="text-white text-xs font-semibold ml-1 uppercase">
+                      {resource.category}
+                    </Text>
+                  </View>
+                  {resource.duration && (
+                    <View className="bg-black/50 px-2 py-1 rounded-full ml-2">
+                      <Text className="text-white text-xs font-medium">
+                        {resource.duration}
                       </Text>
                     </View>
-                    {resource.duration && (
-                      <View className="bg-black/50 px-2 py-1 rounded-full ml-2">
-                        <Text className="text-white text-xs font-medium">
-                          {resource.duration}
-                        </Text>
-                      </View>
-                    )}
-                  </View>
-
-                  {/* Content */}
-                  <View>
-                    <Text className="text-white text-xl font-bold mb-2">
-                      {resource.title}
-                    </Text>
-                    <Text className="text-white/90 text-sm leading-5">
-                      {resource.description}
-                    </Text>
-                  </View>
+                  )}
                 </View>
-              </ImageBackground>
-            </Pressable>
-          </View>
+
+                {/* Content */}
+                <View>
+                  <Text className="text-white text-xl font-bold mb-2">
+                    {resource.title}
+                  </Text>
+                  <Text className="text-white/90 text-sm leading-5">
+                    {resource.description}
+                  </Text>
+                </View>
+              </View>
+            </ImageBackground>
+          </Pressable>
           ))}
         </View>
 
@@ -454,6 +453,7 @@ export default function ResourcesScreen() {
                 <View className="absolute bottom-0 left-0 right-0 p-6">
                   <View className="flex-row items-center mb-3">
                     <View
+                      key="modal-category-badge"
                       className="flex-row items-center px-3 py-1 rounded-full"
                       style={{ backgroundColor: getCategoryColor(selectedResource.category) }}
                     >
@@ -467,7 +467,7 @@ export default function ResourcesScreen() {
                       </Text>
                     </View>
                     {selectedResource.duration && (
-                      <View className="bg-black/50 px-3 py-1 rounded-full ml-2">
+                      <View key="modal-duration-badge" className="bg-black/50 px-3 py-1 rounded-full ml-2">
                         <Text className="text-white text-xs font-medium">
                           {selectedResource.duration}
                         </Text>

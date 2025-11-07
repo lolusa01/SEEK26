@@ -6,11 +6,11 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1117ms index.ts (1642 modules)
+iOS Bundled 1137ms index.ts (1639 modules)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 56ms index.ts (1 module)
+iOS Bundled 51ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoMeshGradient_MeshGradientView, ExpoClipboard, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoGlassEffect, ExpoCamera, ExpoVideoView_ExpoVideoView, ExpoLinearGradient_LinearGradientView, ExpoVideoView, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, Galeria, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, ExpoImage, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoCamera, ExpoLinearGradient_LinearGradientView, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoGlassEffect, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
@@ -22,7 +22,7 @@ iOS Bundled 56ms index.ts (1 module)
  LOG  📝 User data already loading from initial check, skipping auth state change load
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (192ms)
+ LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (362ms)
  LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: hjw@alfredstreet.org
  LOG  📥 Loading user data from Supabase...
@@ -37,7 +37,7 @@ iOS Bundled 56ms index.ts (1 module)
  LOG  🎯 Setup check - needsSetup: false
  LOG  ProfileDrawer - profileImage prop: null
  LOG  HomeScreen - user.profileImage: null
- LOG  📍 Step 3: Critical data fetched (1010ms)
+ LOG  📍 Step 3: Critical data fetched (1041ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 0
@@ -45,18 +45,19 @@ iOS Bundled 56ms index.ts (1 module)
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1204ms
+ LOG  Total load time: 1405ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1208ms total) ===
+ LOG  === END loadUserData (1409ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Loaded 7 devotionals from Supabase
  LOG  Fetched 0 journal entries, hasMore: false
  LOG  Loaded 0 journal entries (initial)
+ LOG  Loaded 7 devotionals from Supabase
+ LOG  ProfileDrawer - profileImage prop: null
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
@@ -64,38 +65,22 @@ iOS Bundled 56ms index.ts (1 module)
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
  WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  ProfileDrawer - profileImage prop: null
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 68ms index.ts (1 module)
- WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, ExpoMeshGradient_MeshGradientView, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, Galeria_GaleriaView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoCamera, ExpoLinearGradient_LinearGradientView, ExpoLivePhoto_LivePhotoView, ExpoGlassEffect, ExpoVideoView, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
- LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
+ LOG  HomeScreen - user.profileImage: null
  LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ✅ Session found, user: hjw@alfredstreet.org
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (152ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  ✅ Session found, user: hjw@alfredstreet.org
- LOG  📥 Loading user data from Supabase...
- LOG  ⏭️ loadUserData already in progress, skipping duplicate call
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Auth state changed: INITIAL_SESSION
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: dc5a8162-dcaa-406a-a0f6-6590dd5386dc
  LOG  🎯 Setup check - hasCompletedSetup: true
  LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: null
- LOG  HomeScreen - user.profileImage: null
- LOG  📍 Step 3: Critical data fetched (923ms)
+ LOG  ✅ Session found, user: hjw@alfredstreet.org
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (232ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  📍 Step 3: Critical data fetched (594ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 0
@@ -103,19 +88,24 @@ iOS Bundled 68ms index.ts (1 module)
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1076ms
+ LOG  Total load time: 833ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1081ms total) ===
+ LOG  === END loadUserData (835ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: dc5a8162-dcaa-406a-a0f6-6590dd5386dc
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: null
+ LOG  HomeScreen - user.profileImage: null
  LOG  Loaded 7 devotionals from Supabase
  LOG  Fetched 0 journal entries, hasMore: false
  LOG  Loaded 0 journal entries (initial)
- LOG  ProfileDrawer - profileImage prop: null
  WARN  Request timed out after 2000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
@@ -124,102 +114,24 @@ iOS Bundled 68ms index.ts (1 module)
  WARN  Request timed out after 3000ms, using default
  WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
  LOG  ResourcesScreen mounted - v8 - composite key
- LOG  HomeScreen - user.profileImage: null
- LOG  ResourcesScreen mounted - v8 - composite key
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: dc5a8162-dcaa-406a-a0f6-6590dd5386dc
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ✅ Session found, user: hjw@alfredstreet.org
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (98ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- ERROR  Error in fetchFastConfig: [TypeError: undefined is not a function]
- LOG  [console.error: Error in fetchFastConfig: TypeError: undefined is not a function]
- LOG  📍 Step 3: Critical data fetched (650ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 0
- LOG  - Saved resources: 0
- LOG  - Fast config: ❌
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: false
- LOG  Total load time: 749ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  ProfileDrawer - profileImage prop: null
+ LOG  === Begin My Journey clicked ===
+ LOG  Journey type: trekker
+ LOG  From edit: true
+ LOG  Calling initializeFast...
+ LOG  === START initializeFast ===
+ LOG  Journey type: trekker
+ LOG  Start date: 2026-01-12
+ LOG  Setting hasCompletedSetup to true
+ LOG  Local state updated, hasCompletedSetup: true
  LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (751ms total) ===
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: false
- LOG  📊 Setup status - hasSeenWelcome: false
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: dc5a8162-dcaa-406a-a0f6-6590dd5386dc
- LOG  🎯 Setup check - hasCompletedSetup: false
- LOG  🎯 Setup check - needsSetup: true
- LOG  Fetched 0 journal entries, hasMore: false
- LOG  Loaded 0 journal entries (initial)
  LOG  Loaded 7 devotionals from Supabase
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: dc5a8162-dcaa-406a-a0f6-6590dd5386dc
- LOG  🎯 Setup check - hasCompletedSetup: false
- LOG  🎯 Setup check - needsSetup: true
- LOG  ✅ Session found, user: hjw@alfredstreet.org
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (83ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  📍 Step 3: Critical data fetched (884ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 0
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 969ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (971ms total) ===
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: dc5a8162-dcaa-406a-a0f6-6590dd5386dc
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
+ LOG  Saving fast config to Supabase...
+ LOG  ✅ Fast config saved to Supabase successfully
+ LOG  === END initializeFast ===
+ LOG  initializeFast completed
+ LOG  hasCompletedSetup after init: true
+ LOG  ✅ Update complete! Navigating back to main app...
  LOG  ProfileDrawer - profileImage prop: null
  LOG  HomeScreen - user.profileImage: null
- LOG  Fetched 0 journal entries, hasMore: false
- LOG  Loaded 0 journal entries (initial)
- LOG  Loaded 7 devotionals from Supabase
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
  LOG  ProfileDrawer - profileImage prop: null

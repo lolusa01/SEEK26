@@ -64,7 +64,7 @@ export const fetchFastConfig = async (): Promise<{
     }));
 
     // Filter fasting items based on selected areas
-    const selectedAreas = fastData.areas || [];
+    const selectedAreas = Array.isArray(fastData.areas) ? fastData.areas : [];
     if (selectedAreas.length > 0) {
       fastingItems = fastingItems.filter(item => {
         const itemCategory = item.category.toLowerCase();

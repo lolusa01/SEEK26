@@ -59,7 +59,11 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
   };
 
   const onDateChange = (event: any, selectedDate?: Date) => {
-    setShowDatePicker(false);
+    // Only close picker on Android when user confirms or cancels
+    if (Platform.OS === 'android') {
+      setShowDatePicker(false);
+    }
+    // On iOS, keep picker open and update the date in real-time
     if (selectedDate) {
       setCustomStartDate(selectedDate);
     }
@@ -376,7 +380,6 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
                 display={Platform.OS === "ios" ? "spinner" : "default"}
                 onChange={onDateChange}
                 textColor="#FFFFFF"
-                minimumDate={new Date()}
               />
               <Pressable
                 onPress={() => setShowDatePicker(false)}

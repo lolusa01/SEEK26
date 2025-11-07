@@ -654,7 +654,7 @@ export const useAppStore = create<AppState>()(
         try {
           console.log("Loading devotionals from Supabase...");
           const devotionals = await DevotionalsService.fetchDevotionals();
-          
+
           if (devotionals.length === 0) {
             console.warn("No devotionals found in Supabase, using fallback");
             // Fallback to mock data if database is empty
@@ -664,14 +664,17 @@ export const useAppStore = create<AppState>()(
             });
             return;
           }
-          
+
           console.log(`Loaded ${devotionals.length} devotionals from Supabase`);
-          
+
           // Get current day devotional based on fast start date
           const state = get();
           const currentDay = getCurrentFastDay(state.fastStartDate);
+          console.log(`📅 Fast start date: ${state.fastStartDate}`);
+          console.log(`📅 Calculated current day: ${currentDay}`);
           const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
-          
+          console.log(`📖 Selected devotional: Day ${todayDevotional?.day} - ${todayDevotional?.theme}`);
+
           set({
             devotionals,
             currentDayDevotional: todayDevotional,

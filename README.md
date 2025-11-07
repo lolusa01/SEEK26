@@ -4,6 +4,14 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 
 ## Recent Updates
 
+### Fast Setup - Improved Date Picker UX
+- **Date**: Current session
+- **Changes**:
+  - **Allow past dates**: Removed date restriction so users can select any start date (past, present, or future)
+  - **Fixed calendar closing issue**: Date picker now stays open while scrolling through months/days/years on iOS
+  - Users can now join an in-progress fast by selecting a past start date
+  - App automatically calculates which day of the fast they're on
+
 ### Devotional Enhancements - Author and Prayer Fields
 - **Date**: Current session
 - **Changes**:

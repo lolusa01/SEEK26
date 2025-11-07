@@ -368,11 +368,11 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
           animationType="fade"
           onRequestClose={() => setShowDatePicker(false)}
         >
-          <Pressable 
-            className="flex-1 bg-black/70 justify-center items-center"
-            onPress={() => setShowDatePicker(false)}
-          >
-            <View className="bg-gray-900 rounded-2xl p-6 mx-6">
+          <View className="flex-1 bg-black/70 justify-center items-center">
+            <Pressable
+              className="bg-gray-900 rounded-2xl p-6 mx-6"
+              onPress={(e) => e.stopPropagation()}
+            >
               <Text className="text-white text-xl font-bold mb-4">Choose Start Date</Text>
               <DateTimePicker
                 value={customStartDate}
@@ -389,8 +389,8 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
                   Confirm
                 </Text>
               </Pressable>
-            </View>
-          </Pressable>
+            </Pressable>
+          </View>
         </Modal>
       )}
     </SafeAreaView>

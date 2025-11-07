@@ -672,7 +672,11 @@ export const useAppStore = create<AppState>()(
           const currentDay = getCurrentFastDay(state.fastStartDate);
           console.log(`📅 Fast start date: ${state.fastStartDate}`);
           console.log(`📅 Calculated current day: ${currentDay}`);
+          console.log(`📚 Available devotional days: ${devotionals.map(d => d.day).join(', ')}`);
           const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
+          if (!devotionals.find(d => d.day === currentDay)) {
+            console.warn(`⚠️ No devotional found for day ${currentDay}, falling back to day ${todayDevotional?.day}`);
+          }
           console.log(`📖 Selected devotional: Day ${todayDevotional?.day} - ${todayDevotional?.theme}`);
 
           set({

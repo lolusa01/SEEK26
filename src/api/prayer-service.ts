@@ -7,6 +7,9 @@ export interface PrayerCall {
   callDate: string;
   callTime?: string;
 
+  // Section assignment
+  section: 'archive' | 'dedicated';
+
   // Live call information
   zoomUrl?: string;
   phoneNumber?: string;
@@ -17,6 +20,7 @@ export interface PrayerCall {
   isArchived: boolean;
   recordingUrl?: string;
   audioUrl?: string;
+  videoUrl?: string;
   transcriptUrl?: string;
   notes?: string;
 
@@ -27,7 +31,7 @@ export interface PrayerCall {
 
   // Display control
   published: boolean;
-  featured: boolean;
+  featured?: boolean;
 
   createdAt: string;
   updatedAt: string;
@@ -43,6 +47,7 @@ export const fetchArchivedPrayerCalls = async (): Promise<PrayerCall[]> => {
       .select("*")
       .eq("published", true)
       .eq("is_archived", true)
+      .eq("section", "archive")
       .not("audio_url", "is", null) // Only get calls with audio
       .order("call_date", { ascending: false });
 
@@ -96,7 +101,7 @@ export const fetchFeaturedPrayers = async (): Promise<PrayerCall[]> => {
       .from("prayer_calls")
       .select("*")
       .eq("published", true)
-      .eq("featured", true)
+      .eq("section", "dedicated")
       .not("audio_url", "is", null)
       .order("call_date", { ascending: false })
       .limit(10);
@@ -123,6 +128,7 @@ function transformPrayerCall(data: any): PrayerCall {
     description: data.description,
     callDate: data.call_date,
     callTime: data.call_time,
+    section: data.section || 'archive',
     zoomUrl: data.zoom_url,
     phoneNumber: data.phone_number,
     meetingId: data.meeting_id,
@@ -130,6 +136,7 @@ function transformPrayerCall(data: any): PrayerCall {
     isArchived: data.is_archived,
     recordingUrl: data.recording_url,
     audioUrl: data.audio_url,
+    videoUrl: data.video_url,
     transcriptUrl: data.transcript_url,
     notes: data.notes,
     duration: data.duration,

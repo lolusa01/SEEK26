@@ -9,9 +9,13 @@ CREATE TABLE IF NOT EXISTS public.prayer_calls (
   description text, -- Optional, for future use
   call_date date NOT NULL,
 
+  -- Section assignment
+  section text NOT NULL DEFAULT 'archive', -- 'archive' or 'dedicated'
+
   -- Archive information
   is_archived boolean NOT NULL DEFAULT false,
-  audio_url text, -- URL to audio recording (REQUIRED for archived calls)
+  audio_url text, -- URL to audio recording (REQUIRED for playback)
+  video_url text, -- Optional video recording URL
 
   -- Metadata
   duration text, -- e.g., "45:30" (displayed on screen)
@@ -19,10 +23,12 @@ CREATE TABLE IF NOT EXISTS public.prayer_calls (
 
   -- Display control
   published boolean NOT NULL DEFAULT true,
-  featured boolean NOT NULL DEFAULT false, -- Set true for "Dedicated Prayers"
 
   created_at timestamp with time zone DEFAULT timezone('utc'::text, now()) NOT NULL,
-  updated_at timestamp with time zone DEFAULT timezone('utc'::text, now()) NOT NULL
+  updated_at timestamp with time zone DEFAULT timezone('utc'::text, now()) NOT NULL,
+
+  -- Ensure section is either 'archive' or 'dedicated'
+  CONSTRAINT valid_section CHECK (section IN ('archive', 'dedicated'))
 );
 
 -- Enable RLS
@@ -36,8 +42,7 @@ USING (published = true);
 
 -- Create indexes
 CREATE INDEX IF NOT EXISTS idx_prayer_calls_date ON public.prayer_calls(call_date DESC);
-CREATE INDEX IF NOT EXISTS idx_prayer_calls_archived ON public.prayer_calls(is_archived);
-CREATE INDEX IF NOT EXISTS idx_prayer_calls_featured ON public.prayer_calls(featured);
+CREATE INDEX IF NOT EXISTS idx_prayer_calls_section ON public.prayer_calls(section);
 CREATE INDEX IF NOT EXISTS idx_prayer_calls_published ON public.prayer_calls(published);
 
 -- Create a function to automatically set updated_at
@@ -58,100 +63,119 @@ EXECUTE FUNCTION update_prayer_calls_updated_at();
 INSERT INTO public.prayer_calls (
   title,
   call_date,
+  section,
   is_archived,
   audio_url,
+  video_url,
   duration,
   published
 ) VALUES
   (
     'Strength in Community',
     CURRENT_DATE - INTERVAL '0 days',
+    'archive', -- Shows in Prayer Call Archive grid
     true,
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    'https://example.com/videos/day6.mp4', -- Optional video
     '15:32',
     true
   ),
   (
     'Living in Purpose',
     CURRENT_DATE - INTERVAL '1 day',
+    'archive',
     true,
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    NULL, -- No video for this one
     '18:45',
     true
   ),
   (
     'Surrendering Control',
     CURRENT_DATE - INTERVAL '2 days',
+    'archive',
     true,
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    NULL,
     '16:20',
     true
   ),
   (
     'Embracing Gratitude',
     CURRENT_DATE - INTERVAL '3 days',
+    'archive',
     true,
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+    NULL,
     '20:15',
     true
   ),
   (
     'The Power of Stillness',
     CURRENT_DATE - INTERVAL '4 days',
+    'archive',
     true,
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+    NULL,
     '14:50',
     true
   ),
   (
     'Begin with Faith',
     CURRENT_DATE - INTERVAL '5 days',
+    'archive',
     true,
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+    NULL,
     '17:30',
     true
   );
 
--- Example: Insert featured/dedicated prayers (these appear in the "Dedicated Prayers" section)
+-- Example: Insert dedicated prayers (these appear in the "Dedicated Prayers" section)
 INSERT INTO public.prayer_calls (
   title,
   call_date,
+  section,
   is_archived,
   audio_url,
+  video_url,
   duration,
-  featured,
   published
 ) VALUES
   (
     'Prayer for Healing',
     CURRENT_DATE,
+    'dedicated', -- Shows in Dedicated Prayers section
     true,
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+    'https://example.com/videos/healing.mp4', -- Optional video
     '8:45',
-    true,
     true
   ),
   (
     'Prayer for Peace',
     CURRENT_DATE,
+    'dedicated',
     true,
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+    NULL,
     '10:20',
-    true,
     true
   ),
   (
     'Prayer for Reconciliation',
     CURRENT_DATE,
+    'dedicated',
     true,
     'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+    'https://example.com/videos/reconciliation.mp4',
     '12:15',
-    true,
     true
   );
 
 COMMENT ON TABLE public.prayer_calls IS 'Prayer call recordings for SEEK community';
+COMMENT ON COLUMN public.prayer_calls.section IS 'Section to display prayer: "archive" for Prayer Call Archive grid, "dedicated" for Dedicated Prayers section';
 COMMENT ON COLUMN public.prayer_calls.is_archived IS 'True for past calls with recordings available';
-COMMENT ON COLUMN public.prayer_calls.featured IS 'True for dedicated prayers shown in separate section';
-COMMENT ON COLUMN public.prayer_calls.audio_url IS 'URL to audio recording - REQUIRED for screen display';
+COMMENT ON COLUMN public.prayer_calls.audio_url IS 'URL to audio recording - REQUIRED for playback';
+COMMENT ON COLUMN public.prayer_calls.video_url IS 'Optional URL to video recording';
 COMMENT ON COLUMN public.prayer_calls.duration IS 'Display format like "15:32" - shown on cards';

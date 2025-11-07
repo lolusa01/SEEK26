@@ -3,28 +3,16 @@
 ## Overview
 
 The Prayer screen displays two types of recordings:
-1. **Prayer Call Archive** - Daily prayer call recordings displayed in a 3-column grid
-2. **Dedicated Prayers** - Featured prayers shown in a separate section at the bottom
+1. **Prayer Call Archive** - Daily prayer call recordings displayed in a 3-column grid (section = 'archive')
+2. **Dedicated Prayers** - Featured prayers shown in a separate section at the bottom (section = 'dedicated')
 
 ## Database Setup
 
-You have two options for the database table:
-
-### Option 1: Simplified Table (Recommended)
-Use `create-prayer-calls-simple.sql` - Contains only the fields actually used by the screen:
-- ✅ Smaller, simpler table
+Use `create-prayer-calls-simple.sql` - Contains the fields used by the screen:
+- ✅ Clean, simple structure
+- ✅ Easy section assignment with 'archive' or 'dedicated'
+- ✅ Support for both audio and video recordings
 - ✅ Only includes fields shown on screen
-- ✅ Easier to manage
-- ❌ Less flexible for future features
-
-### Option 2: Full Table
-Use `create-prayer-calls-table.sql` - Contains additional fields for future use:
-- ✅ Includes fields for live call info (Zoom URL, phone number, etc.)
-- ✅ Supports video recordings, transcripts, notes
-- ✅ More flexible for future features
-- ❌ More fields to manage (but they're optional)
-
-**Both options will work perfectly with the current screen.** The extra fields in Option 2 are simply ignored by the screen right now.
 
 ## Fields Used by the Screen
 
@@ -36,8 +24,9 @@ The screen displays these fields from the database:
 | `call_date` | Prayer card date | "2025-01-07" |
 | `duration` | Prayer card duration | "15:32" |
 | `audio_url` | Audio player | "https://..." |
+| `video_url` | Video player (optional) | "https://..." |
+| `section` | Determines placement | "archive" or "dedicated" |
 | `is_archived` | Filter (must be true) | true |
-| `featured` | Section placement | false = Archive, true = Dedicated |
 | `published` | Visibility | true = visible, false = hidden |
 
 Optional fields (not shown yet, but available):
@@ -46,14 +35,14 @@ Optional fields (not shown yet, but available):
 
 ## How to Add a New Prayer Recording
 
-### Step 1: Upload Your Audio File
+### Step 1: Upload Your Audio/Video File
 
-Upload your audio file to a public hosting service. Options:
+Upload your files to a public hosting service. Options:
 
 1. **Supabase Storage** (Recommended for Vibecode)
    - Go to Supabase Dashboard → Storage
    - Create a bucket called "prayer-recordings" (make it public)
-   - Upload your audio file
+   - Upload your audio/video file
    - Get the public URL
 
 2. **Other Options**
@@ -70,19 +59,21 @@ Go to Supabase → SQL Editor and run:
 INSERT INTO public.prayer_calls (
   title,
   call_date,
+  section,
   is_archived,
   audio_url,
+  video_url,
   duration,
-  published,
-  featured
+  published
 ) VALUES (
   'Your Prayer Title Here',           -- Title shown on card
   '2025-01-07',                        -- Date of the call
-  true,                                -- Must be true to show in archive
+  'archive',                           -- 'archive' = shows in grid
+  true,                                -- Must be true to show
   'https://your-audio-url.mp3',       -- URL to your audio file
+  'https://your-video-url.mp4',       -- Optional video URL (or NULL)
   '15:32',                             -- Duration in MM:SS format
-  true,                                -- true = visible, false = hidden
-  false                                -- false = archive, true = dedicated section
+  true                                 -- true = visible, false = hidden
 );
 ```
 
@@ -91,19 +82,21 @@ INSERT INTO public.prayer_calls (
 INSERT INTO public.prayer_calls (
   title,
   call_date,
+  section,
   is_archived,
   audio_url,
+  video_url,
   duration,
-  published,
-  featured
+  published
 ) VALUES (
   'Prayer for Breakthrough',           -- Title shown
   CURRENT_DATE,                        -- Use current date for featured prayers
+  'dedicated',                         -- 'dedicated' = shows in dedicated section
   true,                                -- Must be true
   'https://your-audio-url.mp3',       -- URL to your audio file
+  'https://your-video-url.mp4',       -- Optional video URL (or NULL)
   '10:45',                             -- Duration in MM:SS format
-  true,                                -- true = visible
-  true                                 -- true = shows in "Dedicated Prayers" section
+  true                                 -- true = visible
 );
 ```
 
@@ -112,8 +105,8 @@ INSERT INTO public.prayer_calls (
 1. Open the Vibecode app
 2. Go to the Prayer tab
 3. Your recording should appear:
-   - **Archive prayers** → In the 3-column grid sorted by date (newest first)
-   - **Featured prayers** → In the "Dedicated Prayers" section at the bottom
+   - **section = 'archive'** → In the 3-column grid sorted by date (newest first)
+   - **section = 'dedicated'** → In the "Dedicated Prayers" section at the bottom
 
 ## Managing Recordings
 
@@ -124,10 +117,12 @@ SET published = false
 WHERE id = 'your-prayer-id';
 ```
 
-### Update Audio URL
+### Update Audio/Video URL
 ```sql
 UPDATE public.prayer_calls
-SET audio_url = 'https://new-url.mp3'
+SET
+  audio_url = 'https://new-audio-url.mp3',
+  video_url = 'https://new-video-url.mp4'
 WHERE id = 'your-prayer-id';
 ```
 
@@ -140,7 +135,14 @@ WHERE id = 'your-prayer-id';
 ### Move to Dedicated Prayers Section
 ```sql
 UPDATE public.prayer_calls
-SET featured = true
+SET section = 'dedicated'
+WHERE id = 'your-prayer-id';
+```
+
+### Move to Archive Section
+```sql
+UPDATE public.prayer_calls
+SET section = 'archive'
 WHERE id = 'your-prayer-id';
 ```
 
@@ -152,18 +154,48 @@ The screen will only show prayers that meet these criteria:
 - ✅ `published = true`
 - ✅ `is_archived = true`
 - ✅ `audio_url` is not null
-- ✅ `featured = false` (or null)
+- ✅ `section = 'archive'`
 - Sorted by `call_date` DESC (newest first)
 
 ### For Dedicated Prayers:
 - ✅ `published = true`
-- ✅ `featured = true`
+- ✅ `section = 'dedicated'`
 - ✅ `audio_url` is not null
 - Sorted by `call_date` DESC
 
+## Video Support
+
+You can now add video recordings in addition to audio:
+
+### Audio Only (Current Default)
+```sql
+INSERT INTO public.prayer_calls (
+  title, call_date, section, is_archived, audio_url, video_url, duration, published
+) VALUES (
+  'Prayer Title', CURRENT_DATE, 'archive', true,
+  'https://audio.mp3',
+  NULL,  -- No video
+  '15:32', true
+);
+```
+
+### Audio + Video
+```sql
+INSERT INTO public.prayer_calls (
+  title, call_date, section, is_archived, audio_url, video_url, duration, published
+) VALUES (
+  'Prayer Title', CURRENT_DATE, 'archive', true,
+  'https://audio.mp3',
+  'https://video.mp4',  -- Add video
+  '15:32', true
+);
+```
+
+**Note:** The screen currently plays audio only. Video support can be added to the screen later.
+
 ## Current Behavior
 
-The screen is now set up to:
+The screen is set up to:
 1. **Load from database first** - Fetches recordings from Supabase
 2. **Fall back to mock data** - If database is empty or errors, shows hardcoded example prayers
 3. **Auto-refresh** - Loads fresh data each time user opens the Prayer tab
@@ -175,15 +207,19 @@ The screen is now set up to:
 INSERT INTO public.prayer_calls (
   title,
   call_date,
+  section,
   is_archived,
   audio_url,
+  video_url,
   duration,
   published
 ) VALUES (
   'Daily Prayer Call - ' || CURRENT_DATE::text,
   CURRENT_DATE,
+  'archive',  -- Shows in main grid
   true,
   'https://yourbucket.supabase.co/storage/v1/object/public/prayer-recordings/2025-01-07.mp3',
+  NULL,  -- No video for now
   '45:30',
   true
 );
@@ -195,25 +231,23 @@ INSERT INTO public.prayer_calls (
 1. Check if `published = true`
 2. Check if `audio_url` is set
 3. Check if `is_archived = true`
-4. Check Supabase RLS policies allow public read access
-5. Check app logs in `expo.log` for errors
+4. Check if `section` is 'archive' or 'dedicated'
+5. Check Supabase RLS policies allow public read access
+6. Check app logs in `expo.log` for errors
 
-### Audio won't play?
-1. Verify the audio URL is publicly accessible
+### Audio/Video won't play?
+1. Verify the URL is publicly accessible
 2. Try opening the URL in a browser
-3. Make sure the file is in a supported format (MP3, M4A, WAV)
+3. Make sure the file is in a supported format:
+   - Audio: MP3, M4A, WAV
+   - Video: MP4, M4V
 4. Check if CORS is enabled on your storage bucket
 
-## Quick Reference: Which Table to Use?
+## Quick Reference: Section Assignment
 
-**Use the simplified table (`create-prayer-calls-simple.sql`) if:**
-- You only need to show prayer recordings
-- You don't need to track live call info
-- You want simpler database management
+| Section Value | Where It Appears | Use For |
+|--------------|------------------|---------|
+| `'archive'` | 3-column grid at top | Daily prayer calls |
+| `'dedicated'` | List at bottom | Featured/themed prayers |
 
-**Use the full table (`create-prayer-calls-table.sql`) if:**
-- You might add live call features later
-- You want to store notes, transcripts, or video recordings
-- You want maximum flexibility
-
-Both work with the current screen - the extra fields are simply optional!
+Both sections can have audio-only OR audio + video recordings!

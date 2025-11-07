@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { Audio } from "expo-av";
+import { Audio, Video, AVPlaybackStatus, ResizeMode } from "expo-av";
 import { fetchArchivedPrayerCalls, fetchFeaturedPrayers, PrayerCall } from "../api/prayer-service";
 
 interface PrayerCallRecording {
@@ -27,6 +27,7 @@ interface PrayerCallRecording {
 export default function PrayerCallScreen() {
   const [selectedRecording, setSelectedRecording] = useState<PrayerCallRecording | null>(null);
   const [sound, setSound] = useState<Audio.Sound | null>(null);
+  const videoRef = useRef<Video>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -35,6 +36,7 @@ export default function PrayerCallScreen() {
   const [archivedCalls, setArchivedCalls] = useState<PrayerCallRecording[]>([]);
   const [dedicatedPrayers, setDedicatedPrayers] = useState<PrayerCallRecording[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isVideo, setIsVideo] = useState(false);
   const callsPerPage = 9;
 
   const formatDate = (dateString: string) => {
@@ -133,14 +135,23 @@ export default function PrayerCallScreen() {
   });
 
   const handlePlayPause = async () => {
-    if (!sound) return;
-
-    if (isPlaying) {
-      await sound.pauseAsync();
-      setIsPlaying(false);
-    } else {
-      await sound.playAsync();
-      setIsPlaying(true);
+    if (isVideo && videoRef.current) {
+      const status = await videoRef.current.getStatusAsync();
+      if (status.isLoaded) {
+        if (isPlaying) {
+          await videoRef.current.pauseAsync();
+        } else {
+          await videoRef.current.playAsync();
+        }
+      }
+    } else if (sound) {
+      if (isPlaying) {
+        await sound.pauseAsync();
+        setIsPlaying(false);
+      } else {
+        await sound.playAsync();
+        setIsPlaying(true);
+      }
     }
   };
 
@@ -151,7 +162,19 @@ export default function PrayerCallScreen() {
     if (sound) {
       await sound.stopAsync();
       await sound.unloadAsync();
+      setSound(null);
     }
+
+    // Stop video if playing
+    if (videoRef.current) {
+      await videoRef.current.stopAsync();
+      await videoRef.current.unloadAsync();
+    }
+
+    // Reset state
+    setIsPlaying(false);
+    setPosition(0);
+    setDuration(0);
 
     try {
       // Determine which media to use: prefer audio, fallback to video
@@ -169,18 +192,23 @@ export default function PrayerCallScreen() {
       // Check if it's a Zoom URL (which won't work)
       if (mediaUrl.includes('zoom.us')) {
         console.warn("⚠️ Zoom URLs cannot be played directly. Please upload the media file to Supabase Storage or use a direct media file URL.");
-        // Keep modal open but don't try to load sound
         return;
       }
 
-      const { sound: newSound } = await Audio.Sound.createAsync(
-        { uri: mediaUrl },
-        { shouldPlay: false },
-        onPlaybackStatusUpdate
-      );
+      // Set whether we're using video or audio
+      setIsVideo(mediaType === 'video');
 
-      setSound(newSound);
-      setIsPlaying(false);
+      if (mediaType === 'audio') {
+        // Load audio
+        const { sound: newSound } = await Audio.Sound.createAsync(
+          { uri: mediaUrl },
+          { shouldPlay: false },
+          onPlaybackStatusUpdate
+        );
+        setSound(newSound);
+      }
+      // Video will be loaded by the Video component itself
+
       console.log(`✅ ${mediaType} loaded successfully`);
     } catch (error) {
       console.error("❌ Error loading media:", error);
@@ -208,10 +236,15 @@ export default function PrayerCallScreen() {
       await sound.unloadAsync();
       setSound(null);
     }
+    if (videoRef.current) {
+      await videoRef.current.stopAsync();
+      await videoRef.current.unloadAsync();
+    }
     setSelectedRecording(null);
     setIsPlaying(false);
     setPosition(0);
     setDuration(0);
+    setIsVideo(false);
   };
 
   const formatTime = (millis: number) => {
@@ -222,7 +255,9 @@ export default function PrayerCallScreen() {
   };
 
   const handleSeek = async (value: number) => {
-    if (sound) {
+    if (isVideo && videoRef.current) {
+      await videoRef.current.setPositionAsync(value);
+    } else if (sound) {
       await sound.setPositionAsync(value);
     }
   };
@@ -406,7 +441,7 @@ export default function PrayerCallScreen() {
         )}
       </ScrollView>
 
-      {/* Audio Player Modal */}
+      {/* Media Player Modal */}
       <Modal
         visible={selectedRecording !== null}
         animationType="slide"
@@ -421,14 +456,30 @@ export default function PrayerCallScreen() {
             </View>
 
             <View className="flex-1 justify-center px-8">
-              {/* Audio Icon */}
+              {/* Media Display - Video or Audio Icon */}
               <View className="items-center mb-12">
-                <View 
-                  className="w-40 h-40 rounded-full items-center justify-center mb-8"
-                  style={{ backgroundColor: "#3D83A2" }}
-                >
-                  <Ionicons name="headset" size={80} color="white" />
-                </View>
+                {isVideo ? (
+                  // Video Player
+                  <View className="w-full mb-8">
+                    <Video
+                      ref={videoRef}
+                      source={{ uri: selectedRecording?.videoUrl || '' }}
+                      style={{ width: '100%', height: 250, borderRadius: 12 }}
+                      useNativeControls={false}
+                      resizeMode={ResizeMode.CONTAIN}
+                      shouldPlay={false}
+                      onPlaybackStatusUpdate={onPlaybackStatusUpdate}
+                    />
+                  </View>
+                ) : (
+                  // Audio Icon
+                  <View
+                    className="w-40 h-40 rounded-full items-center justify-center mb-8"
+                    style={{ backgroundColor: "#3D83A2" }}
+                  >
+                    <Ionicons name="headset" size={80} color="white" />
+                  </View>
+                )}
 
                 {/* Day and Title */}
                 {selectedRecording?.day ? (

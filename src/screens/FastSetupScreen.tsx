@@ -62,16 +62,26 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
   };
 
   const onDateChange = (event: any, selectedDate?: Date) => {
-    // On iOS, update the temporary date as the user scrolls
-    // Don't close the picker - let them confirm with the button
+    console.log('📅 Date picker event:', event.type, 'Selected date:', selectedDate);
+
+    // Update the temporary date as the user selects
     if (selectedDate) {
       setTempDate(selectedDate);
     }
-    // On Android in default mode, don't auto-close - let user confirm with button
-    // The event.type will be 'set' when user taps OK, or 'dismissed' when cancelled
-    if (Platform.OS === 'android' && event.type === 'dismissed') {
-      setShowDatePicker(false);
+
+    // On Android with native picker, it auto-closes and we should handle it immediately
+    // event.type can be: 'set' (user confirmed), 'dismissed' (user cancelled), or 'neutralButtonPressed'
+    if (Platform.OS === 'android') {
+      if (event.type === 'set' && selectedDate) {
+        // User confirmed the date on Android's native picker
+        setCustomStartDate(selectedDate);
+        setShowDatePicker(false);
+      } else if (event.type === 'dismissed') {
+        // User cancelled
+        setShowDatePicker(false);
+      }
     }
+    // On iOS, don't close - let the user tap our Confirm button
   };
 
   const handleOpenDatePicker = () => {
@@ -395,8 +405,6 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
                 display={Platform.OS === "ios" ? "spinner" : "default"}
                 onChange={onDateChange}
                 textColor="#FFFFFF"
-                maximumDate={undefined}
-                minimumDate={undefined}
               />
               <Pressable
                 onPress={handleConfirmDate}

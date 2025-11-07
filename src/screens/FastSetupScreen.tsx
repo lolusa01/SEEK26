@@ -85,13 +85,18 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
   };
 
   const handleOpenDatePicker = () => {
+    console.log('🔓 Opening date picker. Current date:', customStartDate);
+    console.log('🔓 Temp date being set to:', customStartDate);
     setTempDate(customStartDate); // Initialize temp date with current date
     setShowDatePicker(true);
+    console.log('🔓 showDatePicker set to true');
   };
 
   const handleConfirmDate = () => {
+    console.log('✅ Confirming date. Temp date:', tempDate);
     setCustomStartDate(tempDate); // Commit the temporary date
     setShowDatePicker(false);
+    console.log('✅ Custom start date set to:', tempDate);
   };
 
   const formatDate = (date: Date) => {

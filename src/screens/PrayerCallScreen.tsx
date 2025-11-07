@@ -215,7 +215,7 @@ export default function PrayerCallScreen() {
         <View className="mb-8">
           <ImageBackground
             source={{
-              uri: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=400&fit=crop",
+              uri: "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/AdobeStock_479495905.jpeg",
             }}
             className="h-48 justify-end"
             imageStyle={{ opacity: 0.5 }}

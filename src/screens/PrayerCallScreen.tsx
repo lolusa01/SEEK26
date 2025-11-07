@@ -49,10 +49,22 @@ export default function PrayerCallScreen() {
     const loadPrayerCalls = async () => {
       try {
         setLoading(true);
+        console.log("📞 Fetching prayer calls from Supabase...");
+
         const [archived, dedicated] = await Promise.all([
           fetchArchivedPrayerCalls(),
           fetchFeaturedPrayers(),
         ]);
+
+        console.log("📊 Archived calls fetched:", archived.length);
+        console.log("📊 Dedicated prayers fetched:", dedicated.length);
+
+        if (archived.length > 0) {
+          console.log("📝 Sample archived call:", archived[0]);
+        }
+        if (dedicated.length > 0) {
+          console.log("📝 Sample dedicated prayer:", dedicated[0]);
+        }
 
         // Transform API data to component format
         setArchivedCalls(
@@ -77,8 +89,10 @@ export default function PrayerCallScreen() {
             isDedicated: true,
           }))
         );
+
+        console.log("✅ Prayer calls loaded successfully");
       } catch (error) {
-        console.error("Error loading prayer calls:", error);
+        console.error("❌ Error loading prayer calls:", error);
       } finally {
         setLoading(false);
       }
@@ -113,7 +127,7 @@ export default function PrayerCallScreen() {
 
   const handleCardPress = async (recording: PrayerCallRecording) => {
     setSelectedRecording(recording);
-    
+
     // Stop and unload previous sound if exists
     if (sound) {
       await sound.stopAsync();
@@ -121,16 +135,27 @@ export default function PrayerCallScreen() {
     }
 
     try {
+      console.log("Loading audio from URL:", recording.audioUrl);
+
+      // Validate audio URL
+      if (!recording.audioUrl || recording.audioUrl.trim() === '') {
+        console.error("Invalid audio URL: URL is empty");
+        return;
+      }
+
       const { sound: newSound } = await Audio.Sound.createAsync(
         { uri: recording.audioUrl },
         { shouldPlay: false },
         onPlaybackStatusUpdate
       );
-      
+
       setSound(newSound);
       setIsPlaying(false);
     } catch (error) {
       console.error("Error loading audio:", error);
+      console.error("Failed audio URL:", recording.audioUrl);
+      // Keep the modal open so user can see the error
+      // You might want to show an alert here
     }
   };
 

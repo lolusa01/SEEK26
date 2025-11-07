@@ -143,6 +143,13 @@ export default function PrayerCallScreen() {
         return;
       }
 
+      // Check if it's a Zoom URL (which won't work)
+      if (recording.audioUrl.includes('zoom.us')) {
+        console.warn("⚠️ Zoom URLs cannot be played directly. Please upload the audio file to Supabase Storage or use a direct audio file URL.");
+        // Keep modal open but don't try to load sound
+        return;
+      }
+
       const { sound: newSound } = await Audio.Sound.createAsync(
         { uri: recording.audioUrl },
         { shouldPlay: false },
@@ -152,10 +159,9 @@ export default function PrayerCallScreen() {
       setSound(newSound);
       setIsPlaying(false);
     } catch (error) {
-      console.error("Error loading audio:", error);
+      console.error("❌ Error loading audio:", error);
       console.error("Failed audio URL:", recording.audioUrl);
-      // Keep the modal open so user can see the error
-      // You might want to show an alert here
+      console.error("💡 Audio URLs must be direct links to audio files (mp3, m4a, wav, etc.)");
     }
   };
 

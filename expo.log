@@ -6,4 +6,77 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1335ms index.ts (1644 modules)
+iOS Bundled 1956ms index.ts (1647 modules)
+iOS Bundled 65ms index.ts (1 module)
+ WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideoView_ExpoVideoView, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoVideo_VideoView, ExpoImage, ExpoCamera, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  ✅ Session found, user: hjw@alfredstreet.org
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (302ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  ✅ Session found, user: hjw@alfredstreet.org
+ LOG  📥 Loading user data from Supabase...
+ LOG  ⏭️ loadUserData already in progress, skipping duplicate call
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: dc5a8162-dcaa-406a-a0f6-6590dd5386dc
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: null
+ LOG  HomeScreen - user.profileImage: null
+ LOG  📍 Step 3: Critical data fetched (832ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 0
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 1136ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (1141ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Fetched 0 journal entries, hasMore: false
+ LOG  Loaded 0 journal entries (initial)
+ LOG  Loaded 7 devotionals from Supabase
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  📞 Fetching prayer calls from Supabase...
+ LOG  📊 Archived calls fetched: 6
+ LOG  📊 Dedicated prayers fetched: 3
+ LOG  📝 Sample archived call: {"audioUrl": "https://us02web.zoom.us/rec/play/4LiXftRMgOqncPQyRHjv_h-tl3ThgoasBRRH-3P_TsNdJV6RelLSW9qlrAOMR3wL530x5-b3JMaRHI2M.rPTiNYlGY1fW8i9C", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": undefined, "duration": "15:32", "id": "3bbca4a0-069d-416d-bf3e-0cf2f4195c0f", "section": "archive", "title": "The Grace to Grow"}
+ LOG  📝 Sample dedicated prayer: {"audioUrl": "", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": undefined, "duration": "8:45", "id": "de0a31d2-114b-4807-a3a5-abf848aad21b", "section": "dedicated", "title": "Prayer for Healing"}
+ LOG  ✅ Prayer calls loaded successfully
+ LOG  Loading audio from URL: https://us02web.zoom.us/rec/play/4LiXftRMgOqncPQyRHjv_h-tl3ThgoasBRRH-3P_TsNdJV6RelLSW9qlrAOMR3wL530x5-b3JMaRHI2M.rPTiNYlGY1fW8i9C
+ ERROR  Error loading audio: [Error: The server is not correctly configured. - The AVPlayerItem instance has failed with the error code -11850 and domain "AVFoundationErrorDomain".]
+ LOG  [console.error: Error loading audio: Error: The server is not correctly configured. - The AVPlayerItem instance has failed with the error code -11850 and domain "AVFoundationErrorDomain".]
+ ERROR  Failed audio URL: https://us02web.zoom.us/rec/play/4LiXftRMgOqncPQyRHjv_h-tl3ThgoasBRRH-3P_TsNdJV6RelLSW9qlrAOMR3wL530x5-b3JMaRHI2M.rPTiNYlGY1fW8i9C
+ LOG  [console.error: Failed audio URL: https://us02web.zoom.us/rec/play/4LiXftRMgOqncPQyRHjv_h-tl3ThgoasBRRH-3P_TsNdJV6RelLSW9qlrAOMR3wL530x5-b3JMaRHI2M.rPTiNYlGY1fW8i9C]
+ LOG  📞 Fetching prayer calls from Supabase...
+ LOG  📊 Archived calls fetched: 6
+ LOG  📊 Dedicated prayers fetched: 3
+ LOG  📝 Sample archived call: {"audioUrl": "https://us02web.zoom.us/rec/play/4LiXftRMgOqncPQyRHjv_h-tl3ThgoasBRRH-3P_TsNdJV6RelLSW9qlrAOMR3wL530x5-b3JMaRHI2M.rPTiNYlGY1fW8i9C", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": undefined, "duration": "15:32", "id": "3bbca4a0-069d-416d-bf3e-0cf2f4195c0f", "section": "archive", "title": "The Grace to Grow"}
+ LOG  📝 Sample dedicated prayer: {"audioUrl": "", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": undefined, "duration": "8:45", "id": "de0a31d2-114b-4807-a3a5-abf848aad21b", "section": "dedicated", "title": "Prayer for Healing"}
+ LOG  ✅ Prayer calls loaded successfully

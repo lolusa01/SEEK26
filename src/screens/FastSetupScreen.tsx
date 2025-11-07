@@ -19,6 +19,8 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
   const [customStartDate, setCustomStartDate] = useState(new Date());
   const [tempDate, setTempDate] = useState(new Date()); // Temporary date while picking
   const [showDatePicker, setShowDatePicker] = useState(false);
+
+  console.log('🚀 FastSetupScreen loaded. Current start date:', customStartDate);
   
   // Check if this is edit mode (user already has a configuration)
   const isEditMode = fastConfig?.hasCompletedSetup;

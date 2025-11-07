@@ -447,14 +447,14 @@ export default function HomeScreen({ navigation }: any) {
                   className="w-full h-40"
                 >
                   <LinearGradient
-                    colors={["transparent", "rgba(0,0,0,0.85)"]}
+                    colors={["rgba(0,0,0,0.3)", "rgba(0,0,0,0.9)"]}
                     className="absolute inset-0"
                     start={{ x: 0.5, y: 0 }}
                     end={{ x: 0.5, y: 1 }}
                   />
                   <View className="flex-1 p-4 justify-between">
-                    <View 
-                      className="self-start px-2 py-1 rounded-full" 
+                    <View
+                      className="self-start px-2 py-1 rounded-full"
                       style={{ backgroundColor: getCategoryColor(resource.category) }}
                     >
                       <Text className="text-white text-xs font-semibold uppercase">

@@ -355,7 +355,7 @@ export default function HomeScreen({ navigation }: any) {
           >
             <ImageBackground
               source={{
-                uri: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop",
+                uri: currentDayDevotional?.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop",
               }}
               className="flex-1 justify-end"
               imageStyle={{ opacity: 0.7 }}
@@ -365,11 +365,8 @@ export default function HomeScreen({ navigation }: any) {
                 <Text className="text-white text-2xl font-bold mb-2">
                   {currentDayDevotional?.theme}
                 </Text>
-                <Text className="text-white/90 text-sm leading-5 mb-1">
-                  {currentDayDevotional?.scripture?.split(" - ")[1] || currentDayDevotional?.scripture}
-                </Text>
-                <Text className="text-white/70 text-xs">
-                  {currentDayDevotional?.scripture?.split(" - ")[0] || ""}
+                <Text className="text-white/70 text-sm">
+                  {currentDayDevotional?.scripture?.split(" - ")[0] || currentDayDevotional?.scripture}
                 </Text>
               </View>
             </ImageBackground>

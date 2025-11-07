@@ -132,7 +132,7 @@ export default function DevotionalModal({
         return (
           <ImageBackground
             source={{
-              uri: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop",
+              uri: devotional.backgroundImage || "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=800&fit=crop",
             }}
             className="flex-1"
             imageStyle={{ opacity: 0.8 }}
@@ -143,15 +143,8 @@ export default function DevotionalModal({
               <Text className="text-[#D1FF43] text-4xl font-bold mb-8 text-center">
                 Day {devotional.day}
               </Text>
-              
-              <Text 
-                className="text-white text-2xl text-center leading-9 mb-6"
-                style={{ fontFamily: 'Georgia' }}
-              >
-                "{verse}"
-              </Text>
-              
-              <Text className="text-white/80 text-base text-center font-medium">
+
+              <Text className="text-white/90 text-lg text-center font-medium">
                 {reference}
               </Text>
             </View>

@@ -64,15 +64,13 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
   const onDateChange = (event: any, selectedDate?: Date) => {
     // On iOS, update the temporary date as the user scrolls
     // Don't close the picker - let them confirm with the button
-    if (selectedDate && Platform.OS === 'ios') {
+    if (selectedDate) {
       setTempDate(selectedDate);
     }
-    // On Android, the picker closes automatically after selection
-    if (Platform.OS === 'android') {
+    // On Android in default mode, don't auto-close - let user confirm with button
+    // The event.type will be 'set' when user taps OK, or 'dismissed' when cancelled
+    if (Platform.OS === 'android' && event.type === 'dismissed') {
       setShowDatePicker(false);
-      if (selectedDate) {
-        setCustomStartDate(selectedDate);
-      }
     }
   };
 
@@ -397,6 +395,8 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
                 display={Platform.OS === "ios" ? "spinner" : "default"}
                 onChange={onDateChange}
                 textColor="#FFFFFF"
+                maximumDate={undefined}
+                minimumDate={undefined}
               />
               <Pressable
                 onPress={handleConfirmDate}

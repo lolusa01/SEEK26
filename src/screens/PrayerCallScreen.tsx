@@ -7,6 +7,7 @@ import {
   Modal,
   ImageBackground,
   ActivityIndicator,
+  Dimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -199,15 +200,16 @@ export default function PrayerCallScreen() {
       setIsVideo(mediaType === 'video');
 
       if (mediaType === 'audio') {
-        // Load audio
+        // Load audio with autoplay
         const { sound: newSound } = await Audio.Sound.createAsync(
           { uri: mediaUrl },
-          { shouldPlay: false },
+          { shouldPlay: true },
           onPlaybackStatusUpdate
         );
         setSound(newSound);
+        setIsPlaying(true);
       }
-      // Video will be loaded by the Video component itself
+      // Video will be loaded by the Video component itself with autoplay
 
       console.log(`✅ ${mediaType} loaded successfully`);
     } catch (error) {
@@ -455,95 +457,160 @@ export default function PrayerCallScreen() {
               </Pressable>
             </View>
 
-            <View className="flex-1 justify-center px-8">
-              {/* Media Display - Video or Audio Icon */}
-              <View className="items-center mb-12">
-                {isVideo ? (
-                  // Video Player
-                  <View className="w-full mb-8">
-                    <Video
-                      ref={videoRef}
-                      source={{ uri: selectedRecording?.videoUrl || '' }}
-                      style={{ width: '100%', height: 250, borderRadius: 12 }}
-                      useNativeControls={false}
-                      resizeMode={ResizeMode.CONTAIN}
-                      shouldPlay={false}
-                      onPlaybackStatusUpdate={onPlaybackStatusUpdate}
-                    />
+            {isVideo ? (
+              // Fullscreen Video Player with overlay controls
+              <View className="flex-1">
+                <Video
+                  ref={videoRef}
+                  source={{ uri: selectedRecording?.videoUrl || '' }}
+                  style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height }}
+                  useNativeControls={false}
+                  resizeMode={ResizeMode.COVER}
+                  shouldPlay={true}
+                  onPlaybackStatusUpdate={onPlaybackStatusUpdate}
+                />
+
+                {/* Overlay Controls for Video */}
+                <View className="absolute bottom-0 left-0 right-0 px-6 pb-12" style={{ backgroundColor: 'rgba(0,0,0,0.7)' }}>
+                  {/* Day and Title */}
+                  {selectedRecording?.day ? (
+                    <Text className="text-[#D1FF43] text-lg font-bold mb-1">
+                      Day {selectedRecording.day}
+                    </Text>
+                  ) : null}
+                  <Text className="text-white text-base font-semibold mb-1">
+                    {selectedRecording?.title}
+                  </Text>
+                  <Text className="text-gray-400 text-xs mb-4">
+                    {selectedRecording && formatDate(selectedRecording.date)}
+                  </Text>
+
+                  {/* Progress Bar */}
+                  <View className="mb-4">
+                    <View className="bg-gray-800 h-1 rounded-full">
+                      <View
+                        className="bg-[#D1FF43] h-1 rounded-full"
+                        style={{
+                          width: duration > 0 ? `${(position / duration) * 100}%` : "0%",
+                        }}
+                      />
+                    </View>
+                    <View className="flex-row justify-between mt-1">
+                      <Text className="text-gray-400 text-xs">
+                        {formatTime(position)}
+                      </Text>
+                      <Text className="text-gray-400 text-xs">
+                        {formatTime(duration)}
+                      </Text>
+                    </View>
                   </View>
-                ) : (
-                  // Audio Icon
+
+                  {/* Playback Controls */}
+                  <View className="flex-row items-center justify-center">
+                    <Pressable
+                      onPress={() => handleSeek(Math.max(0, position - 15000))}
+                      className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center mx-3"
+                    >
+                      <Ionicons name="play-back" size={20} color="white" />
+                    </Pressable>
+
+                    <Pressable
+                      onPress={handlePlayPause}
+                      className="w-14 h-14 rounded-full items-center justify-center mx-3"
+                      style={{ backgroundColor: "#D1FF43" }}
+                    >
+                      <Ionicons
+                        name={isPlaying ? "pause" : "play"}
+                        size={28}
+                        color="black"
+                      />
+                    </Pressable>
+
+                    <Pressable
+                      onPress={() => handleSeek(Math.min(duration, position + 15000))}
+                      className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center mx-3"
+                    >
+                      <Ionicons name="play-forward" size={20} color="white" />
+                    </Pressable>
+                  </View>
+                </View>
+              </View>
+            ) : (
+              // Audio Player Layout
+              <View className="flex-1 justify-center px-8">
+                <View className="items-center mb-12">
+                  {/* Audio Icon */}
                   <View
                     className="w-40 h-40 rounded-full items-center justify-center mb-8"
                     style={{ backgroundColor: "#3D83A2" }}
                   >
                     <Ionicons name="headset" size={80} color="white" />
                   </View>
-                )}
 
-                {/* Day and Title */}
-                {selectedRecording?.day ? (
-                  <Text className="text-[#D1FF43] text-3xl font-bold text-center mb-2">
-                    Day {selectedRecording.day}
+                  {/* Day and Title */}
+                  {selectedRecording?.day ? (
+                    <Text className="text-[#D1FF43] text-3xl font-bold text-center mb-2">
+                      Day {selectedRecording.day}
+                    </Text>
+                  ) : null}
+                  <Text className="text-white text-xl font-semibold text-center mb-2">
+                    {selectedRecording?.title}
                   </Text>
-                ) : null}
-                <Text className="text-white text-xl font-semibold text-center mb-2">
-                  {selectedRecording?.title}
-                </Text>
-                <Text className="text-gray-400 text-base text-center">
-                  {selectedRecording && formatDate(selectedRecording.date)}
-                </Text>
-              </View>
-
-              {/* Progress Bar */}
-              <View className="mb-8">
-                <View className="bg-gray-800 h-2 rounded-full">
-                  <View
-                    className="bg-[#D1FF43] h-2 rounded-full"
-                    style={{
-                      width: duration > 0 ? `${(position / duration) * 100}%` : "0%",
-                    }}
-                  />
-                </View>
-                <View className="flex-row justify-between mt-2">
-                  <Text className="text-gray-400 text-sm">
-                    {formatTime(position)}
-                  </Text>
-                  <Text className="text-gray-400 text-sm">
-                    {formatTime(duration)}
+                  <Text className="text-gray-400 text-base text-center">
+                    {selectedRecording && formatDate(selectedRecording.date)}
                   </Text>
                 </View>
+
+                {/* Progress Bar */}
+                <View className="mb-8">
+                  <View className="bg-gray-800 h-2 rounded-full">
+                    <View
+                      className="bg-[#D1FF43] h-2 rounded-full"
+                      style={{
+                        width: duration > 0 ? `${(position / duration) * 100}%` : "0%",
+                      }}
+                    />
+                  </View>
+                  <View className="flex-row justify-between mt-2">
+                    <Text className="text-gray-400 text-sm">
+                      {formatTime(position)}
+                    </Text>
+                    <Text className="text-gray-400 text-sm">
+                      {formatTime(duration)}
+                    </Text>
+                  </View>
+                </View>
+
+                {/* Playback Controls */}
+                <View className="flex-row items-center justify-center space-x-8">
+                  <Pressable
+                    onPress={() => handleSeek(Math.max(0, position - 15000))}
+                    className="w-14 h-14 rounded-full bg-gray-800 items-center justify-center"
+                  >
+                    <Ionicons name="play-back" size={28} color="white" />
+                  </Pressable>
+
+                  <Pressable
+                    onPress={handlePlayPause}
+                    className="w-20 h-20 rounded-full items-center justify-center"
+                    style={{ backgroundColor: "#D1FF43" }}
+                  >
+                    <Ionicons
+                      name={isPlaying ? "pause" : "play"}
+                      size={40}
+                      color="black"
+                    />
+                  </Pressable>
+
+                  <Pressable
+                    onPress={() => handleSeek(Math.min(duration, position + 15000))}
+                    className="w-14 h-14 rounded-full bg-gray-800 items-center justify-center"
+                  >
+                    <Ionicons name="play-forward" size={28} color="white" />
+                  </Pressable>
+                </View>
               </View>
-
-              {/* Playback Controls */}
-              <View className="flex-row items-center justify-center space-x-8">
-                <Pressable
-                  onPress={() => handleSeek(Math.max(0, position - 15000))}
-                  className="w-14 h-14 rounded-full bg-gray-800 items-center justify-center"
-                >
-                  <Ionicons name="play-back" size={28} color="white" />
-                </Pressable>
-
-                <Pressable
-                  onPress={handlePlayPause}
-                  className="w-20 h-20 rounded-full items-center justify-center"
-                  style={{ backgroundColor: "#D1FF43" }}
-                >
-                  <Ionicons
-                    name={isPlaying ? "pause" : "play"}
-                    size={40}
-                    color="black"
-                  />
-                </Pressable>
-
-                <Pressable
-                  onPress={() => handleSeek(Math.min(duration, position + 15000))}
-                  className="w-14 h-14 rounded-full bg-gray-800 items-center justify-center"
-                >
-                  <Ionicons name="play-forward" size={28} color="white" />
-                </Pressable>
-              </View>
-            </View>
+            )}
           </SafeAreaView>
         </View>
       </Modal>

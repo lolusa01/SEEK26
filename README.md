@@ -4,7 +4,7 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 
 ## Recent Updates
 
-### Prayer Call Screen - Connected to Supabase with Video Player Support
+### Prayer Call Screen - Connected to Supabase with Fullscreen Video Player
 - **Date**: Current session
 - **Changes**:
   - Removed all mock/placeholder data from PrayerCallScreen
@@ -12,7 +12,9 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
   - Updated `prayer-service.ts` API to fetch from the simplified table structure
   - Added loading states and empty state handling
   - Updated header background image to: `https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/AdobeStock_479495905.jpeg`
-  - **Added full video player support**: When no audio URL is available, the app displays a video player instead of just playing audio from video files
+  - **Fullscreen video player**: Videos now display fullscreen with ResizeMode.COVER for mobile-optimized viewing
+  - **Compact overlay controls**: Video controls are overlaid at the bottom with smaller, minimal UI
+  - **Autoplay enabled**: Both audio and video files automatically play when opened
 
 ### Database Structure
 The app uses the `prayer_calls_simple` table with the following fields:
@@ -51,12 +53,13 @@ The app uses the `prayer_calls_simple` table with the following fields:
 - Visual video player when video content is available
 
 ### Media Player
-- Play/pause controls
+- Play/pause controls with autoplay on open
 - 15-second skip forward/backward
 - Progress bar with time display
 - Modal interface for focused listening/viewing
 - Supports both audio and video formats
-- Conditional rendering: shows video player for video content, audio icon for audio content
+- **Video**: Fullscreen display with compact overlay controls at the bottom
+- **Audio**: Traditional centered layout with larger controls and audio icon
 
 ## Tech Stack
 - React Native with Expo SDK 53

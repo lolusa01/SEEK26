@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -6,100 +6,22 @@ import {
   Pressable,
   Modal,
   ImageBackground,
+  ActivityIndicator,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Audio } from "expo-av";
+import { fetchArchivedPrayerCalls, fetchFeaturedPrayers, PrayerCall } from "../api/prayer-service";
 
 interface PrayerCallRecording {
   id: string;
-  day?: number; // Optional for dedicated prayers
+  day?: number;
   date: string;
   title: string;
   duration: string;
   audioUrl: string;
-  isDedicated?: boolean; // Flag for dedicated prayers
+  isDedicated?: boolean;
 }
-
-// Mock prayer call recordings - matching devotional days
-const mockPrayerCalls: PrayerCallRecording[] = [
-  {
-    id: "6",
-    day: 6,
-    date: new Date(new Date().getTime() - 0 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Strength in Community",
-    duration: "15:32",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-  },
-  {
-    id: "5",
-    day: 5,
-    date: new Date(new Date().getTime() - 1 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Living in Purpose",
-    duration: "18:45",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-  },
-  {
-    id: "4",
-    day: 4,
-    date: new Date(new Date().getTime() - 2 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Surrendering Control",
-    duration: "16:20",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-  },
-  {
-    id: "3",
-    day: 3,
-    date: new Date(new Date().getTime() - 3 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Embracing Gratitude",
-    duration: "20:15",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
-  },
-  {
-    id: "2",
-    day: 2,
-    date: new Date(new Date().getTime() - 4 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "The Power of Stillness",
-    duration: "14:50",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
-  },
-  {
-    id: "1",
-    day: 1,
-    date: new Date(new Date().getTime() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-    title: "Begin with Faith",
-    duration: "17:30",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
-  },
-];
-
-// Dedicated prayers
-const dedicatedPrayers: PrayerCallRecording[] = [
-  {
-    id: "healing",
-    title: "Prayer for Healing",
-    duration: "8:45",
-    date: new Date().toISOString().split("T")[0],
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3",
-    isDedicated: true,
-  },
-  {
-    id: "peace",
-    title: "Prayer for Peace",
-    duration: "10:20",
-    date: new Date().toISOString().split("T")[0],
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3",
-    isDedicated: true,
-  },
-  {
-    id: "reconciliation",
-    title: "Prayer for Reconciliation",
-    duration: "12:15",
-    date: new Date().toISOString().split("T")[0],
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3",
-    isDedicated: true,
-  },
-];
 
 export default function PrayerCallScreen() {
   const [selectedRecording, setSelectedRecording] = useState<PrayerCallRecording | null>(null);
@@ -109,6 +31,9 @@ export default function PrayerCallScreen() {
   const [duration, setDuration] = useState(0);
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
   const [currentPage, setCurrentPage] = useState(0);
+  const [archivedCalls, setArchivedCalls] = useState<PrayerCallRecording[]>([]);
+  const [dedicatedPrayers, setDedicatedPrayers] = useState<PrayerCallRecording[]>([]);
+  const [loading, setLoading] = useState(true);
   const callsPerPage = 9;
 
   const formatDate = (dateString: string) => {
@@ -119,11 +44,54 @@ export default function PrayerCallScreen() {
     });
   };
 
+  // Fetch data from Supabase
+  useEffect(() => {
+    const loadPrayerCalls = async () => {
+      try {
+        setLoading(true);
+        const [archived, dedicated] = await Promise.all([
+          fetchArchivedPrayerCalls(),
+          fetchFeaturedPrayers(),
+        ]);
+
+        // Transform API data to component format
+        setArchivedCalls(
+          archived.map((call: PrayerCall) => ({
+            id: call.id,
+            day: call.day,
+            date: call.callDate,
+            title: call.title,
+            duration: call.duration,
+            audioUrl: call.audioUrl,
+            isDedicated: false,
+          }))
+        );
+
+        setDedicatedPrayers(
+          dedicated.map((call: PrayerCall) => ({
+            id: call.id,
+            date: call.callDate,
+            title: call.title,
+            duration: call.duration,
+            audioUrl: call.audioUrl,
+            isDedicated: true,
+          }))
+        );
+      } catch (error) {
+        console.error("Error loading prayer calls:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadPrayerCalls();
+  }, []);
+
   const toggleSortOrder = () => {
     setSortOrder(sortOrder === "newest" ? "oldest" : "newest");
   };
 
-  const sortedCalls = [...mockPrayerCalls].sort((a, b) => {
+  const sortedCalls = [...archivedCalls].sort((a, b) => {
     if (sortOrder === "newest") {
       return (b.day || 0) - (a.day || 0);
     } else {
@@ -249,112 +217,138 @@ export default function PrayerCallScreen() {
           </View>
         </View>
 
-        {/* Three Column Grid */}
-        <View className="px-6">
-          <View className="flex-row flex-wrap">
-            {sortedCalls
-              .slice(currentPage * callsPerPage, (currentPage + 1) * callsPerPage)
-              .map((call, index) => (
-                <Pressable
-                  key={call.id}
-                  onPress={() => handleCardPress(call)}
-                  className="w-[31%] mb-4"
-                  style={{ marginRight: (index + 1) % 3 === 0 ? 0 : '3.5%' }}
-                >
-                  <View className="bg-gray-900 rounded-xl p-4 items-center">
-                    <View
-                      className="w-16 h-16 rounded-full items-center justify-center mb-3"
-                      style={{ backgroundColor: "#871A5B" }}
-                    >
-                      <Ionicons name="play" size={28} color="white" />
-                    </View>
-                    
-                    <Text className="text-white text-lg font-bold mb-1">
-                      Day {call.day}
-                    </Text>
-                    
-                    <Text className="text-gray-400 text-xs mb-1">
-                      {formatDate(call.date)}
-                    </Text>
-                    
-                    <Text className="text-gray-400 text-xs">
-                      {call.duration}
-                    </Text>
-                  </View>
-                </Pressable>
-              ))}
+        {/* Loading State */}
+        {loading ? (
+          <View className="px-6 py-20 items-center">
+            <ActivityIndicator size="large" color="#D1FF43" />
+            <Text className="text-white mt-4">Loading prayer calls...</Text>
           </View>
+        ) : (
+          <>
+            {/* Three Column Grid */}
+            <View className="px-6">
+              {sortedCalls.length === 0 ? (
+                <View className="py-20 items-center">
+                  <Text className="text-gray-400 text-center">
+                    No prayer calls available yet.
+                  </Text>
+                </View>
+              ) : (
+                <View className="flex-row flex-wrap">
+                  {sortedCalls
+                    .slice(currentPage * callsPerPage, (currentPage + 1) * callsPerPage)
+                    .map((call, index) => (
+                      <Pressable
+                        key={call.id}
+                        onPress={() => handleCardPress(call)}
+                        className="w-[31%] mb-4"
+                        style={{ marginRight: (index + 1) % 3 === 0 ? 0 : '3.5%' }}
+                      >
+                        <View className="bg-gray-900 rounded-xl p-4 items-center">
+                          <View
+                            className="w-16 h-16 rounded-full items-center justify-center mb-3"
+                            style={{ backgroundColor: "#871A5B" }}
+                          >
+                            <Ionicons name="play" size={28} color="white" />
+                          </View>
 
-          {/* Pagination Controls */}
-          {sortedCalls.length > callsPerPage && (
-            <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 16 }}>
-              <Pressable
-                onPress={() => setCurrentPage(Math.max(0, currentPage - 1))}
-                disabled={currentPage === 0}
-                style={{
-                  padding: 8,
-                  opacity: currentPage === 0 ? 0.3 : 1,
-                }}
-              >
-                <Ionicons name="chevron-back" size={24} color="#D1FF43" />
-              </Pressable>
-              
-              <Text style={{ color: "#D1FF43", fontSize: 14, fontWeight: "600", marginHorizontal: 16 }}>
-                {currentPage + 1} / {Math.ceil(sortedCalls.length / callsPerPage)}
-              </Text>
-              
-              <Pressable
-                onPress={() => setCurrentPage(Math.min(Math.ceil(sortedCalls.length / callsPerPage) - 1, currentPage + 1))}
-                disabled={currentPage >= Math.ceil(sortedCalls.length / callsPerPage) - 1}
-                style={{
-                  padding: 8,
-                  opacity: currentPage >= Math.ceil(sortedCalls.length / callsPerPage) - 1 ? 0.3 : 1,
-                }}
-              >
-                <Ionicons name="chevron-forward" size={24} color="#D1FF43" />
-              </Pressable>
-            </View>
-          )}
-        </View>
+                          <Text className="text-white text-lg font-bold mb-1">
+                            Day {call.day}
+                          </Text>
 
-        {/* Dedicated Prayers Section */}
-        <View className="px-6 mt-8 mb-8">
-          <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">
-            DEDICATED PRAYERS
-          </Text>
-          
-          <View className="space-y-3">
-            {dedicatedPrayers.map((prayer) => {
-              const iconName = 
-                prayer.id === 'healing' ? 'medical' :
-                prayer.id === 'peace' ? 'leaf' : 'people';
-              
-              return (
-                <Pressable 
-                  key={prayer.id}
-                  onPress={() => handleCardPress(prayer)}
-                  className="bg-gray-900 rounded-xl p-4 flex-row items-center mb-3"
-                >
-                  <View
-                    className="w-12 h-12 rounded-full items-center justify-center mr-4"
-                    style={{ backgroundColor: "#3D83A2" }}
+                          <Text className="text-gray-400 text-xs mb-1">
+                            {formatDate(call.date)}
+                          </Text>
+
+                          <Text className="text-gray-400 text-xs">
+                            {call.duration}
+                          </Text>
+                        </View>
+                      </Pressable>
+                    ))}
+                </View>
+              )}
+
+              {/* Pagination Controls */}
+              {sortedCalls.length > callsPerPage && (
+                <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 16 }}>
+                  <Pressable
+                    onPress={() => setCurrentPage(Math.max(0, currentPage - 1))}
+                    disabled={currentPage === 0}
+                    style={{
+                      padding: 8,
+                      opacity: currentPage === 0 ? 0.3 : 1,
+                    }}
                   >
-                    <Ionicons name={iconName as any} size={24} color="white" />
-                  </View>
-                  <View className="flex-1">
-                    <Text className="text-white text-sm font-bold">
-                      {prayer.title}
-                    </Text>
-                    <Text className="text-gray-400 text-xs mt-1">
-                      {prayer.duration}
-                    </Text>
-                  </View>
-                  <Ionicons name="play-circle" size={32} color="#3D83A2" />
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
+                    <Ionicons name="chevron-back" size={24} color="#D1FF43" />
+                  </Pressable>
+
+                  <Text style={{ color: "#D1FF43", fontSize: 14, fontWeight: "600", marginHorizontal: 16 }}>
+                    {currentPage + 1} / {Math.ceil(sortedCalls.length / callsPerPage)}
+                  </Text>
+
+                  <Pressable
+                    onPress={() => setCurrentPage(Math.min(Math.ceil(sortedCalls.length / callsPerPage) - 1, currentPage + 1))}
+                    disabled={currentPage >= Math.ceil(sortedCalls.length / callsPerPage) - 1}
+                    style={{
+                      padding: 8,
+                      opacity: currentPage >= Math.ceil(sortedCalls.length / callsPerPage) - 1 ? 0.3 : 1,
+                    }}
+                  >
+                    <Ionicons name="chevron-forward" size={24} color="#D1FF43" />
+                  </Pressable>
+                </View>
+              )}
+            </View>
+
+            {/* Dedicated Prayers Section */}
+            <View className="px-6 mt-8 mb-8">
+              <Text className="text-white text-lg font-bold mb-4 uppercase tracking-wide">
+                DEDICATED PRAYERS
+              </Text>
+
+              {dedicatedPrayers.length === 0 ? (
+                <View className="py-10 items-center">
+                  <Text className="text-gray-400 text-center">
+                    No dedicated prayers available yet.
+                  </Text>
+                </View>
+              ) : (
+                <View className="space-y-3">
+                  {dedicatedPrayers.map((prayer) => {
+                    const iconName =
+                      prayer.title.toLowerCase().includes('healing') ? 'medical' :
+                      prayer.title.toLowerCase().includes('peace') ? 'leaf' : 'people';
+
+                    return (
+                      <Pressable
+                        key={prayer.id}
+                        onPress={() => handleCardPress(prayer)}
+                        className="bg-gray-900 rounded-xl p-4 flex-row items-center mb-3"
+                      >
+                        <View
+                          className="w-12 h-12 rounded-full items-center justify-center mr-4"
+                          style={{ backgroundColor: "#3D83A2" }}
+                        >
+                          <Ionicons name={iconName as any} size={24} color="white" />
+                        </View>
+                        <View className="flex-1">
+                          <Text className="text-white text-sm font-bold">
+                            {prayer.title}
+                          </Text>
+                          <Text className="text-gray-400 text-xs mt-1">
+                            {prayer.duration}
+                          </Text>
+                        </View>
+                        <Ionicons name="play-circle" size={32} color="#3D83A2" />
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              )}
+            </View>
+          </>
+        )}
       </ScrollView>
 
       {/* Audio Player Modal */}

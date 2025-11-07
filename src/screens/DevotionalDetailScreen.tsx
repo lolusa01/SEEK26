@@ -128,18 +128,11 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
 
               {/* Content - Fixed at bottom with padding */}
               <View className="flex-1 justify-end px-6 pb-12" style={{ zIndex: 1 }}>
-                <Text className="text-[#D1FF43] text-4xl font-bold mb-3 text-center">
+                <Text className="text-[#D1FF43] text-4xl font-bold mb-6 text-center">
                   Day {devotional.day}
                 </Text>
-                
-                <Text 
-                  className="text-white text-xl text-center mb-4 px-4"
-                  style={{ fontFamily: 'Georgia', lineHeight: 28 }}
-                >
-                  "{verse}"
-                </Text>
-                
-                <Text className="text-white/80 text-base text-center font-medium">
+
+                <Text className="text-white/90 text-lg text-center font-medium">
                   {reference}
                 </Text>
               </View>

@@ -365,8 +365,11 @@ export default function HomeScreen({ navigation }: any) {
                 <Text className="text-white text-2xl font-bold mb-2">
                   {currentDayDevotional?.theme}
                 </Text>
+                <Text className="text-white/90 text-sm leading-5 mb-1">
+                  {currentDayDevotional?.scripture?.split(" - ")[1] || currentDayDevotional?.scripture}
+                </Text>
                 <Text className="text-white/70 text-xs">
-                  {currentDayDevotional?.scripture?.split(" - ")[0] || currentDayDevotional?.scripture}
+                  {currentDayDevotional?.scripture?.split(" - ")[0] || ""}
                 </Text>
               </View>
             </ImageBackground>

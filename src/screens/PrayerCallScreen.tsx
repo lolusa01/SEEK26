@@ -451,12 +451,6 @@ export default function PrayerCallScreen() {
       >
         <View className="flex-1 bg-black">
           <SafeAreaView className="flex-1">
-            <View className="px-6 pt-4">
-              <Pressable onPress={handleClose} className="self-end p-2">
-                <Ionicons name="close" size={28} color="white" />
-              </Pressable>
-            </View>
-
             {isVideo ? (
               // Fullscreen Video Player with overlay controls
               <View className="flex-1">
@@ -469,6 +463,13 @@ export default function PrayerCallScreen() {
                   shouldPlay={true}
                   onPlaybackStatusUpdate={onPlaybackStatusUpdate}
                 />
+
+                {/* Close Button Overlay */}
+                <View className="absolute top-12 right-6 z-50">
+                  <Pressable onPress={handleClose} className="p-2 rounded-full" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+                    <Ionicons name="close" size={28} color="white" />
+                  </Pressable>
+                </View>
 
                 {/* Overlay Controls for Video */}
                 <View className="absolute bottom-0 left-0 right-0 px-6 pb-12" style={{ backgroundColor: 'rgba(0,0,0,0.7)' }}>
@@ -538,6 +539,13 @@ export default function PrayerCallScreen() {
             ) : (
               // Audio Player Layout
               <View className="flex-1 justify-center px-8">
+                {/* Close Button for Audio */}
+                <View className="absolute top-4 right-6 z-50">
+                  <Pressable onPress={handleClose} className="p-2">
+                    <Ionicons name="close" size={28} color="white" />
+                  </Pressable>
+                </View>
+
                 <View className="items-center mb-12">
                   {/* Audio Icon */}
                   <View

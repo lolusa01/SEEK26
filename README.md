@@ -4,15 +4,17 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 
 ## Recent Updates
 
-### Fast Setup - Calendar Date Selection Fixed
+### Fast Setup - Calendar Date Selection Fixed (FastProtocolChoiceScreen)
 - **Date**: Current session
 - **Changes**:
-  - **Allow past dates**: Removed minimum date restriction so users can select past, present, or future start dates
-  - **Fixed calendar closing issue**: Calendar modal now stays open after selecting date parameters, allowing users to tap the Confirm button
-  - On iOS: Users can scroll through the date picker and tap Confirm when ready
-  - On Android: Date picker only closes when user dismisses it, not on every date change
+  - **Allow past dates**: Removed `minimumDate={new Date()}` restriction that was blocking past dates
+  - **Fixed calendar closing issue**: On iOS, the date picker modal now stays open while scrolling, allowing users to tap the Confirm button
+  - **Set proper date range**: Calendar allows dates from 10 years in the past to 10 years in the future
+  - **Improved iOS UX**: Added temporary date state so users can scroll without committing changes until they tap Confirm
+  - **Platform-specific handling**: Separated iOS modal with Confirm button from Android's native picker
   - Users can now join an in-progress fast by selecting a past start date
   - App automatically calculates which day of the fast they're on based on the selected date
+- **Location**: This fix applies to the "Set my own start date" option in the FastProtocolChoiceScreen
 
 ### Devotional Enhancements - Author and Prayer Fields
 - **Date**: Current session

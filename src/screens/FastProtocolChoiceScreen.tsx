@@ -21,6 +21,9 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
   const [customDate, setCustomDate] = useState(
     providedStartDate ? new Date(providedStartDate) : new Date()
   );
+  const [tempDate, setTempDate] = useState(
+    providedStartDate ? new Date(providedStartDate) : new Date()
+  );
   const [showDatePicker, setShowDatePicker] = useState(false);
 
   const seek26StartDate = new Date('2026-01-12');
@@ -67,10 +70,33 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
   };
 
   const onDateChange = (event: any, selectedDate?: Date) => {
-    setShowDatePicker(false);
+    // Update the temporary date as the user selects
     if (selectedDate) {
-      setCustomDate(selectedDate);
+      setTempDate(selectedDate);
     }
+
+    // On Android with native picker, handle the event types
+    if (Platform.OS === 'android') {
+      if (event.type === 'set' && selectedDate) {
+        // User confirmed the date on Android's native picker
+        setCustomDate(selectedDate);
+        setShowDatePicker(false);
+      } else if (event.type === 'dismissed') {
+        // User cancelled
+        setShowDatePicker(false);
+      }
+    }
+    // On iOS, don't close - let the user tap our Confirm button
+  };
+
+  const handleConfirmDate = () => {
+    setCustomDate(tempDate); // Commit the temporary date
+    setShowDatePicker(false);
+  };
+
+  const handleOpenDatePicker = () => {
+    setTempDate(customDate); // Initialize temp date with current custom date
+    setShowDatePicker(true);
   };
 
   const formatDate = (date: Date) => {
@@ -304,7 +330,7 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
           {startDateOption === 'custom' && (
             <View className="mt-4">
               <Pressable
-                onPress={() => setShowDatePicker(true)}
+                onPress={handleOpenDatePicker}
                 className="bg-gray-800 rounded-xl p-4 border border-[#D1FF43]"
               >
                 <View className="flex-row items-center justify-between">
@@ -339,39 +365,55 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
         </View>
       </ScrollView>
 
-      {/* Date Picker Modal */}
-      {showDatePicker && (
+      {/* Date Picker Modal (iOS only - Android uses native picker) */}
+      {showDatePicker && Platform.OS === 'ios' && (
         <Modal
           visible={showDatePicker}
           transparent
           animationType="fade"
           onRequestClose={() => setShowDatePicker(false)}
         >
-          <Pressable 
+          <Pressable
             className="flex-1 bg-black/70 justify-center items-center"
             onPress={() => setShowDatePicker(false)}
           >
-            <View className="bg-gray-900 rounded-2xl p-6 mx-6">
+            <Pressable
+              className="bg-gray-900 rounded-2xl p-6 mx-6"
+              onPress={(e) => e.stopPropagation()}
+            >
               <Text className="text-white text-xl font-bold mb-4">Choose Start Date</Text>
               <DateTimePicker
-                value={customDate}
+                value={tempDate}
                 mode="date"
-                display={Platform.OS === "ios" ? "spinner" : "default"}
+                display="spinner"
                 onChange={onDateChange}
                 textColor="#FFFFFF"
-                minimumDate={new Date()}
+                minimumDate={new Date(Date.now() - 365 * 24 * 60 * 60 * 1000 * 10)}
+                maximumDate={new Date(Date.now() + 365 * 24 * 60 * 60 * 1000 * 10)}
               />
               <Pressable
-                onPress={() => setShowDatePicker(false)}
+                onPress={handleConfirmDate}
                 className="bg-[#D1FF43] rounded-xl py-3 mt-4"
               >
                 <Text className="text-black text-center text-base font-bold">
                   Confirm
                 </Text>
               </Pressable>
-            </View>
+            </Pressable>
           </Pressable>
         </Modal>
+      )}
+
+      {/* Android Native Date Picker */}
+      {showDatePicker && Platform.OS === 'android' && (
+        <DateTimePicker
+          value={tempDate}
+          mode="date"
+          display="default"
+          onChange={onDateChange}
+          minimumDate={new Date(Date.now() - 365 * 24 * 60 * 60 * 1000 * 10)}
+          maximumDate={new Date(Date.now() + 365 * 24 * 60 * 60 * 1000 * 10)}
+        />
       )}
     </SafeAreaView>
   );

@@ -54,7 +54,7 @@ export const fetchFastConfig = async (): Promise<{
     }
 
     // Transform database format to app format
-    const fastingItems: FastingItem[] = (itemsData || []).map((item) => ({
+    let fastingItems: FastingItem[] = (itemsData || []).map((item: any) => ({
       id: item.id,
       name: item.name,
       category: item.category as "Food" | "Finances" | "Focus",
@@ -62,6 +62,21 @@ export const fetchFastConfig = async (): Promise<{
       icon: item.icon,
       isAction: item.is_action || false,
     }));
+
+    // Filter fasting items based on selected areas
+    const selectedAreas = fastData.areas || [];
+    if (selectedAreas.length > 0) {
+      fastingItems = fastingItems.filter(item => {
+        const itemCategory = item.category.toLowerCase();
+        return selectedAreas.some((area: string) => {
+          // Match category to area (handle both "Food" and "food", "Finances" and "financial", "Focus" and "focus")
+          if (area === 'food' && itemCategory === 'food') return true;
+          if (area === 'financial' && (itemCategory === 'finances' || itemCategory === 'financial')) return true;
+          if (area === 'focus' && itemCategory === 'focus') return true;
+          return false;
+        });
+      });
+    }
 
     return {
       fastConfig: {

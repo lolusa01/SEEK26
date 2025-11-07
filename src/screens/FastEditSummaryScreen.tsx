@@ -166,39 +166,34 @@ export default function FastEditSummaryScreen({ navigation }: FastEditSummaryScr
               </View>
             )}
 
-            {/* Fasting Items by Category and Week */}
+            {/* Fasting Items by Category */}
             {fastingItems.length > 0 && (
               <View>
                 <Text className="text-gray-400 text-sm mb-4 uppercase tracking-wide">
                   Fasting Items
                 </Text>
-                
+
                 {Object.keys(groupedItems).map((category) => (
                   <View key={category} className="mb-4">
                     <Text className="text-white text-base font-bold mb-3" style={{ color: getAreaColor(category.toLowerCase()) }}>
                       {category}
                     </Text>
-                    
-                    {Object.keys(groupedItems[category])
-                      .sort((a, b) => Number(a) - Number(b))
-                      .map((week) => (
-                        <View key={`${category}-${week}`} className="mb-3">
-                          <Text className="text-gray-400 text-xs mb-2 uppercase tracking-wide">
-                            Week {week}
-                          </Text>
-                          <View className="flex-row flex-wrap">
-                            {groupedItems[category][Number(week)].map((item, index) => (
-                              <View
-                                key={`${item.id}-${index}`}
-                                className="bg-gray-800 rounded-lg px-3 py-2 mr-2 mb-2 flex-row items-center"
-                              >
-                                <Ionicons name={item.icon as any} size={14} color="#D1FF43" />
-                                <Text className="text-white text-xs ml-2">{item.name}</Text>
-                              </View>
-                            ))}
+
+                    {/* Show all items for this category without week grouping */}
+                    <View className="flex-row flex-wrap">
+                      {Object.keys(groupedItems[category])
+                        .sort((a, b) => Number(a) - Number(b))
+                        .flatMap((week) => groupedItems[category][Number(week)])
+                        .map((item, index) => (
+                          <View
+                            key={`${item.id}-${index}`}
+                            className="bg-gray-800 rounded-lg px-3 py-2 mr-2 mb-2 flex-row items-center"
+                          >
+                            <Ionicons name={item.icon as any} size={14} color="#D1FF43" />
+                            <Text className="text-white text-xs ml-2">{item.name}</Text>
                           </View>
-                        </View>
-                      ))}
+                        ))}
+                    </View>
                   </View>
                 ))}
               </View>

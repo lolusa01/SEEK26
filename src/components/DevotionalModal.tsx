@@ -139,15 +139,21 @@ export default function DevotionalModal({
             resizeMode="cover"
           >
             <View className="absolute inset-0 bg-black/35" />
-            <View className="flex-1 items-center justify-center px-8">
-              <Text className="text-[#D1FF43] text-4xl font-bold mb-8 text-center">
-                Day {devotional.day}
-              </Text>
+            <ScrollView
+              className="flex-1"
+              contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingVertical: 60 }}
+              showsVerticalScrollIndicator={false}
+            >
+              <View className="items-center justify-center px-8">
+                <Text className="text-[#D1FF43] text-4xl font-bold mb-8 text-center">
+                  Day {devotional.day}
+                </Text>
 
-              <Text className="text-white/90 text-lg text-center font-medium">
-                {reference}
-              </Text>
-            </View>
+                <Text className="text-white/90 text-lg text-center font-medium">
+                  {reference}
+                </Text>
+              </View>
+            </ScrollView>
             <View className="absolute bottom-8 left-0 right-0 items-center">
               <Text className="text-white/60 text-sm">Tap to continue</Text>
             </View>

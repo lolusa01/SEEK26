@@ -385,8 +385,8 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
         </Pressable>
       </Modal>
 
-      {/* Date Picker Modal */}
-      {showDatePicker && (
+      {/* Date Picker Modal (iOS only - Android uses native picker) */}
+      {showDatePicker && Platform.OS === 'ios' && (
         <Modal
           visible={showDatePicker}
           transparent
@@ -402,7 +402,7 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
               <DateTimePicker
                 value={tempDate}
                 mode="date"
-                display={Platform.OS === "ios" ? "spinner" : "default"}
+                display="spinner"
                 onChange={onDateChange}
                 textColor="#FFFFFF"
               />
@@ -417,6 +417,16 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
             </Pressable>
           </View>
         </Modal>
+      )}
+
+      {/* Android Native Date Picker */}
+      {showDatePicker && Platform.OS === 'android' && (
+        <DateTimePicker
+          value={tempDate}
+          mode="date"
+          display="default"
+          onChange={onDateChange}
+        />
       )}
     </SafeAreaView>
   );

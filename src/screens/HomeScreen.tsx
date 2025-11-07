@@ -329,6 +329,11 @@ export default function HomeScreen({ navigation }: any) {
             >
               <View className="absolute inset-0 bg-black/25" />
               <View className="p-6">
+                {currentDayDevotional?.day && (
+                  <Text className="text-[#D1FF43] text-sm font-semibold mb-2 uppercase tracking-wide">
+                    Day {currentDayDevotional.day}
+                  </Text>
+                )}
                 <Text className="text-white text-2xl font-bold mb-2">
                   {currentDayDevotional?.theme}
                 </Text>

@@ -14,12 +14,11 @@ Notifications.setNotificationHandler({
 });
 
 /**
- * Request notification permissions (for local notifications, no push token needed)
- * 
- * Note: If you need remote push notifications in the future, you'll need to:
- * 1. Get your Expo project ID from app.json or Expo dashboard
- * 2. Call Notifications.getExpoPushTokenAsync({ projectId: 'your-uuid-here' })
- * 3. Send the token to your backend server
+ * Request notification permissions and get push token
+ *
+ * For remote push notifications:
+ * - Returns both permission status and Expo push token
+ * - Token should be stored in your backend (Supabase) for sending notifications
  */
 export async function registerForPushNotificationsAsync() {
   if (Platform.OS === 'android') {
@@ -34,19 +33,39 @@ export async function registerForPushNotificationsAsync() {
   if (Device.isDevice) {
     const { status: existingStatus } = await Notifications.getPermissionsAsync();
     let finalStatus = existingStatus;
-    
+
     if (existingStatus !== 'granted') {
       const { status } = await Notifications.requestPermissionsAsync();
       finalStatus = status;
     }
-    
+
     if (finalStatus !== 'granted') {
       console.log('Failed to get notification permissions!');
       return null;
     }
-    
+
     console.log('Notification permissions granted!');
-    return 'granted';
+
+    // Get Expo push token for remote notifications
+    try {
+      const projectId = process.env.EXPO_PUBLIC_VIBECODE_PROJECT_ID;
+      if (projectId) {
+        const tokenData = await Notifications.getExpoPushTokenAsync({
+          projectId,
+        });
+        console.log('📱 Expo Push Token:', tokenData.data);
+        return {
+          status: 'granted',
+          pushToken: tokenData.data,
+        };
+      } else {
+        console.log('⚠️ No project ID found for push tokens');
+        return { status: 'granted', pushToken: null };
+      }
+    } catch (error) {
+      console.error('Error getting push token:', error);
+      return { status: 'granted', pushToken: null };
+    }
   } else {
     console.log('Must use physical device for Push Notifications');
     return null;

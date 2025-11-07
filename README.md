@@ -4,6 +4,29 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 
 ## Recent Updates
 
+### Push Notifications System
+- **Date**: Current session
+- **Changes**:
+  - **Local notifications** - Fully functional scheduled reminders:
+    - Daily devotional reminders (8:00 AM)
+    - Fast day reminders (7:00 AM)
+    - Journal reminders (8:00 PM)
+    - Custom user-defined reminders
+  - **Remote push notifications** - Infrastructure ready:
+    - Push token registration and storage
+    - Created `pushNotifications.ts` service for token management
+    - Enhanced `notifications.ts` to support Expo push tokens
+    - Complete notification settings UI in `NotificationSettingsScreen`
+  - **User controls**:
+    - Toggle notifications on/off
+    - Individual control for each reminder type
+    - Add/edit/delete custom reminders
+    - Permission handling for iOS and Android
+- **Setup Required**:
+  - Create `push_tokens` table in Supabase (SQL in PUSH_NOTIFICATIONS_SETUP.md)
+  - For remote notifications: Build standalone app with EAS Build
+- **Documentation**: See `PUSH_NOTIFICATIONS_SETUP.md` for complete setup guide
+
 ### PostHog Analytics Integration
 - **Date**: Current session
 - **Changes**:

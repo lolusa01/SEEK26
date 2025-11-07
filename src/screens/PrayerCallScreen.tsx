@@ -19,7 +19,8 @@ interface PrayerCallRecording {
   date: string;
   title: string;
   duration: string;
-  audioUrl: string;
+  audioUrl?: string;
+  videoUrl?: string;
   isDedicated?: boolean;
 }
 
@@ -66,15 +67,21 @@ export default function PrayerCallScreen() {
           console.log("📝 Sample dedicated prayer:", dedicated[0]);
         }
 
-        // Transform API data to component format and filter out calls with invalid audio URLs
-        const validArchivedCalls = archived.filter((call: PrayerCall) => call.audioUrl && call.audioUrl.trim() !== '');
-        const validDedicatedPrayers = dedicated.filter((call: PrayerCall) => call.audioUrl && call.audioUrl.trim() !== '');
+        // Transform API data to component format and filter out calls with no audio or video
+        const validArchivedCalls = archived.filter((call: PrayerCall) =>
+          (call.audioUrl && call.audioUrl.trim() !== '') ||
+          (call.videoUrl && call.videoUrl.trim() !== '')
+        );
+        const validDedicatedPrayers = dedicated.filter((call: PrayerCall) =>
+          (call.audioUrl && call.audioUrl.trim() !== '') ||
+          (call.videoUrl && call.videoUrl.trim() !== '')
+        );
 
         if (validArchivedCalls.length < archived.length) {
-          console.warn(`⚠️ Filtered out ${archived.length - validArchivedCalls.length} archived calls with empty audio URLs`);
+          console.warn(`⚠️ Filtered out ${archived.length - validArchivedCalls.length} archived calls with no audio or video URLs`);
         }
         if (validDedicatedPrayers.length < dedicated.length) {
-          console.warn(`⚠️ Filtered out ${dedicated.length - validDedicatedPrayers.length} dedicated prayers with empty audio URLs`);
+          console.warn(`⚠️ Filtered out ${dedicated.length - validDedicatedPrayers.length} dedicated prayers with no audio or video URLs`);
         }
 
         setArchivedCalls(
@@ -85,6 +92,7 @@ export default function PrayerCallScreen() {
             title: call.title,
             duration: call.duration,
             audioUrl: call.audioUrl,
+            videoUrl: call.videoUrl,
             isDedicated: false,
           }))
         );
@@ -96,6 +104,7 @@ export default function PrayerCallScreen() {
             title: call.title,
             duration: call.duration,
             audioUrl: call.audioUrl,
+            videoUrl: call.videoUrl,
             isDedicated: true,
           }))
         );
@@ -145,33 +154,38 @@ export default function PrayerCallScreen() {
     }
 
     try {
-      console.log("Loading audio from URL:", recording.audioUrl);
+      // Determine which media to use: prefer audio, fallback to video
+      const mediaUrl = recording.audioUrl || recording.videoUrl;
+      const mediaType = recording.audioUrl ? 'audio' : 'video';
 
-      // Validate audio URL
-      if (!recording.audioUrl || recording.audioUrl.trim() === '') {
-        console.error("Invalid audio URL: URL is empty");
+      console.log(`Loading ${mediaType} from URL:`, mediaUrl);
+
+      // Validate media URL
+      if (!mediaUrl || mediaUrl.trim() === '') {
+        console.error("Invalid media URL: URL is empty");
         return;
       }
 
       // Check if it's a Zoom URL (which won't work)
-      if (recording.audioUrl.includes('zoom.us')) {
-        console.warn("⚠️ Zoom URLs cannot be played directly. Please upload the audio file to Supabase Storage or use a direct audio file URL.");
+      if (mediaUrl.includes('zoom.us')) {
+        console.warn("⚠️ Zoom URLs cannot be played directly. Please upload the media file to Supabase Storage or use a direct media file URL.");
         // Keep modal open but don't try to load sound
         return;
       }
 
       const { sound: newSound } = await Audio.Sound.createAsync(
-        { uri: recording.audioUrl },
+        { uri: mediaUrl },
         { shouldPlay: false },
         onPlaybackStatusUpdate
       );
 
       setSound(newSound);
       setIsPlaying(false);
+      console.log(`✅ ${mediaType} loaded successfully`);
     } catch (error) {
-      console.error("❌ Error loading audio:", error);
-      console.error("Failed audio URL:", recording.audioUrl);
-      console.error("💡 Audio URLs must be direct links to audio files (mp3, m4a, wav, etc.)");
+      console.error("❌ Error loading media:", error);
+      console.error("Failed media URL:", recording.audioUrl || recording.videoUrl);
+      console.error("💡 Media URLs must be direct links to audio/video files (mp3, m4a, mp4, wav, etc.)");
     }
   };
 

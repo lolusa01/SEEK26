@@ -3,7 +3,8 @@ import { supabase } from "./supabase";
 export interface PrayerCall {
   id: string;
   title: string;
-  audioUrl: string;
+  audioUrl?: string;
+  videoUrl?: string;
   duration: string;
   callDate: string;
   day?: number;
@@ -20,7 +21,6 @@ export const fetchArchivedPrayerCalls = async (): Promise<PrayerCall[]> => {
       .from("prayer_calls_simple")
       .select("*")
       .eq("section", "archive")
-      .not("audio_url", "is", null) // Only get calls with audio
       .order("call_date", { ascending: false });
 
     if (error) {
@@ -44,7 +44,6 @@ export const fetchFeaturedPrayers = async (): Promise<PrayerCall[]> => {
       .from("prayer_calls_simple")
       .select("*")
       .eq("section", "dedicated")
-      .not("audio_url", "is", null)
       .order("call_date", { ascending: false })
       .limit(10);
 
@@ -68,6 +67,7 @@ function transformPrayerCall(data: any): PrayerCall {
     id: data.id,
     title: data.title,
     audioUrl: data.audio_url,
+    videoUrl: data.video_url,
     duration: data.duration,
     callDate: data.call_date,
     day: data.day,

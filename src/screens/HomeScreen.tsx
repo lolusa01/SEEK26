@@ -25,13 +25,14 @@ import DevotionalModal from "../components/DevotionalModal";
 import ProfileDrawer from "../components/ProfileDrawer";
 import PreFastCountdown from "../components/PreFastCountdown";
 import { supabase } from "../api/supabase";
+import { fetchAllResources, Resource as APIResource } from "../api/resources-service";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
 interface Resource {
   id: string;
   title: string;
-  category: "Guide" | "Article" | "Media" | "Recipe";
+  category: "Guide" | "Article" | "Media" | "Recipe" | "Downloads";
   description: string;
   imageUrl: string;
   content: string;
@@ -39,68 +40,6 @@ interface Resource {
   duration?: string;
   createdAt: string;
 }
-
-// Mock resources - matching ResourcesScreen with full content
-const mockResources: Resource[] = [
-  {
-    id: "1",
-    title: "The Spiritual Discipline of Fasting",
-    category: "Article",
-    description: "Understanding the biblical foundations and practical applications of fasting in modern life.",
-    imageUrl: "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=400&h=300&fit=crop",
-    content: "Fasting is more than just abstaining from food. It is a spiritual discipline that has been practiced for thousands of years by people seeking to draw closer to God.\n\nIn the Bible, fasting is often accompanied by prayer and is used as a way to humble oneself before God, seek His will, and demonstrate dependence on Him rather than on physical sustenance.\n\nWhen we fast, we create space in our lives—both physically and spiritually—for God to work. We remove distractions and appetites that can crowd out our awareness of His presence.\n\nModern fasting can take many forms: from traditional food fasts to fasting from technology, entertainment, or other comforts that have become dependencies in our lives.\n\nThe key is not the specific thing we give up, but the posture of our heart as we do so. Are we seeking God? Are we making room for Him to speak? Are we acknowledging our need for Him above all else?\n\nAs you continue your SEEK journey, remember that fasting is not about earning God's favor—it's about positioning yourself to receive what He is already offering: His presence, His wisdom, and His peace.",
-    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "2",
-    title: "Prayer and Meditation Guide",
-    category: "Guide",
-    description: "A comprehensive guide to deepening your prayer life and developing a meditation practice.",
-    imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop",
-    content: "STEP 1: Find Your Sacred Space\nIdentify a quiet place where you can pray without interruption. This could be a corner of your room, a favorite chair, or even a spot outdoors.\n\nSTEP 2: Set a Regular Time\nConsistency is key. Whether it's morning, midday, or evening, establishing a routine helps make prayer a natural part of your day.\n\nSTEP 3: Start with Gratitude\nBegin by thanking God for His blessings. Gratitude shifts our perspective and opens our hearts to His presence.\n\nSTEP 4: Confession and Honesty\nBring your struggles, failures, and fears to God. He already knows them—confession is for our benefit, not His.\n\nSTEP 5: Intercession\nPray for others—family, friends, community, and even those who have hurt you.\n\nSTEP 6: Listen\nPrayer is not just talking—it's listening. Spend time in silence, allowing God to speak to your heart.\n\nSTEP 7: Meditate on Scripture\nChoose a verse or passage and slowly read it multiple times. Ask God what He wants to reveal to you through His Word.\n\nRemember: There is no 'perfect' way to pray. God desires your authentic heart more than your perfect words.",
-    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "3",
-    title: "Breaking Free from Distractions",
-    category: "Media",
-    description: "Learn practical strategies to minimize distractions and create space for spiritual growth.",
-    imageUrl: "https://images.unsplash.com/photo-1544273677-4c35a72e0d2a?w=400&h=300&fit=crop",
-    duration: "12:45",
-    mediaEmbedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    content: "In today's hyper-connected world, distractions are everywhere. Our phones buzz with notifications, our minds race with to-do lists, and we rarely experience true stillness.\n\nThis video explores practical strategies for creating margin in your life and protecting your attention for what matters most.\n\nWatch the video above to learn how to identify your biggest distractions and develop habits that lead to a more focused, intentional life.",
-    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "4",
-    title: "Healthy Fasting Smoothie Bowl",
-    category: "Recipe",
-    description: "A nutrient-dense breakfast to break your fast gently and nourish your body.",
-    imageUrl: "https://images.unsplash.com/photo-1590301157890-4810ed352733?w=400&h=300&fit=crop",
-    content: "INGREDIENTS:\n- 1 frozen banana\n- 1 cup frozen mixed berries\n- 1/2 cup almond milk\n- 1 tbsp almond butter\n- 1 tsp honey\n- Handful of spinach (optional)\n\nTOPPINGS:\n- Fresh berries\n- Sliced almonds\n- Chia seeds\n- Coconut flakes\n- Granola\n\nINSTRUCTIONS:\n1. Add frozen banana, berries, almond milk, almond butter, honey, and spinach to a blender.\n2. Blend on high until smooth and creamy. The consistency should be thick like soft-serve ice cream.\n3. Pour into a bowl.\n4. Arrange your favorite toppings on top.\n5. Enjoy immediately!\n\nWHY THIS RECIPE:\nWhen breaking a fast, it's important to ease back into eating with gentle, nutrient-rich foods. This smoothie bowl provides natural sugars, fiber, healthy fats, and protein to energize your body without overwhelming your digestive system.\n\nThe combination of fruits provides quick energy, while the almond butter offers sustained fuel. The toppings add texture and additional nutrients to start your day right.",
-    createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "5",
-    title: "Gratitude: Transforming Your Perspective",
-    category: "Media",
-    description: "A conversation about cultivating gratitude and how it changes the way we see the world.",
-    imageUrl: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400&h=300&fit=crop",
-    duration: "28:30",
-    mediaEmbedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    content: "Gratitude is more than just saying 'thank you.' It's a fundamental shift in how we see our lives and circumstances.\n\nIn this podcast episode, we explore:\n- Why gratitude is scientifically proven to improve mental health\n- How gratitude transforms our relationship with God\n- Practical ways to cultivate a grateful heart\n- The difference between toxic positivity and genuine gratitude\n\nListen to the full episode above.",
-    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "6",
-    title: "Simple Quinoa and Vegetable Bowl",
-    category: "Recipe",
-    description: "A light, nourishing meal perfect for your fasting season.",
-    imageUrl: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop",
-    content: "INGREDIENTS:\n- 1 cup quinoa\n- 2 cups vegetable broth\n- 1 cup roasted chickpeas\n- 1 cup cherry tomatoes, halved\n- 1 cucumber, diced\n- 1/4 red onion, thinly sliced\n- 1 avocado, sliced\n- 2 cups mixed greens\n- Lemon tahini dressing\n\nDRESSING:\n- 3 tbsp tahini\n- 2 tbsp lemon juice\n- 1 clove garlic, minced\n- Water to thin\n- Salt and pepper to taste\n\nINSTRUCTIONS:\n1. Cook quinoa in vegetable broth according to package directions. Let cool.\n2. Roast chickpeas with olive oil, salt, and paprika at 400°F for 20 minutes.\n3. Prepare all vegetables and arrange in a bowl over mixed greens.\n4. Top with quinoa and roasted chickpeas.\n5. Whisk together dressing ingredients until smooth.\n6. Drizzle dressing over bowl and enjoy!\n\nNUTRITION BENEFITS:\nThis bowl is packed with plant-based protein, fiber, and healthy fats. It's filling without being heavy, making it ideal for maintaining energy during your fast.",
-    createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-];
 
 export default function HomeScreen({ navigation }: any) {
   const {
@@ -124,11 +63,12 @@ export default function HomeScreen({ navigation }: any) {
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
   const [userEmail, setUserEmail] = useState("");
+  const [resources, setResources] = useState<Resource[]>([]);
 
   useEffect(() => {
     // Update streak when component mounts
     updateLoginStreak();
-    
+
     // Get user email
     const getUserEmail = async () => {
       const { data: { user } } = await supabase.auth.getUser();
@@ -137,13 +77,40 @@ export default function HomeScreen({ navigation }: any) {
       }
     };
     getUserEmail();
-    
+
+    // Fetch resources from Supabase
+    const loadResources = async () => {
+      try {
+        console.log("📚 Fetching resources from Supabase...");
+        const allResources = await fetchAllResources();
+
+        // Transform API resources to component format and take only 6 most recent
+        const transformedResources = allResources.slice(0, 6).map((resource: APIResource) => ({
+          id: resource.id,
+          title: resource.title,
+          category: resource.category,
+          description: resource.description,
+          imageUrl: resource.image_url,
+          content: resource.content,
+          mediaEmbedUrl: resource.media_embed_url,
+          duration: resource.duration,
+          createdAt: resource.created_at,
+        }));
+
+        setResources(transformedResources);
+        console.log("✅ Loaded", transformedResources.length, "resources");
+      } catch (error) {
+        console.error("❌ Error loading resources:", error);
+      }
+    };
+    loadResources();
+
     // Clean up invalid profile images (local file paths)
     if (user.profileImage && !user.profileImage.startsWith('http')) {
       console.log("Cleaning up invalid profile image:", user.profileImage);
       setUser({ profileImage: undefined });
     }
-    
+
     // Debug: Log profile image
     console.log("HomeScreen - user.profileImage:", user.profileImage);
   }, [updateLoginStreak, user.profileImage, setUser]);
@@ -469,7 +436,7 @@ export default function HomeScreen({ navigation }: any) {
             LATEST RESOURCES
           </Text>
           <View className="flex-row flex-wrap justify-between">
-            {mockResources.map((resource) => (
+            {resources.map((resource: Resource) => (
               <Pressable
                 key={resource.id}
                 onPress={() => handleResourcePress(resource)}

@@ -17,6 +17,7 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
   const [selectedJourney, setSelectedJourney] = useState<JourneyType>(null);
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [customStartDate, setCustomStartDate] = useState(new Date());
+  const [tempDate, setTempDate] = useState(new Date()); // Temporary date while picking
   const [showDatePicker, setShowDatePicker] = useState(false);
   
   // Check if this is edit mode (user already has a configuration)
@@ -28,7 +29,9 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
       setSelectedJourney(fastConfig.journeyType);
     }
     if (fastStartDate) {
-      setCustomStartDate(new Date(fastStartDate));
+      const date = new Date(fastStartDate);
+      setCustomStartDate(date);
+      setTempDate(date);
     }
   }, [isEditMode, fastConfig, fastStartDate]);
 
@@ -59,14 +62,28 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
   };
 
   const onDateChange = (event: any, selectedDate?: Date) => {
-    // Only close picker on Android when user confirms or cancels
+    // On iOS, update the temporary date as the user scrolls
+    // Don't close the picker - let them confirm with the button
+    if (selectedDate && Platform.OS === 'ios') {
+      setTempDate(selectedDate);
+    }
+    // On Android, the picker closes automatically after selection
     if (Platform.OS === 'android') {
       setShowDatePicker(false);
+      if (selectedDate) {
+        setCustomStartDate(selectedDate);
+      }
     }
-    // On iOS, keep picker open and update the date in real-time
-    if (selectedDate) {
-      setCustomStartDate(selectedDate);
-    }
+  };
+
+  const handleOpenDatePicker = () => {
+    setTempDate(customStartDate); // Initialize temp date with current date
+    setShowDatePicker(true);
+  };
+
+  const handleConfirmDate = () => {
+    setCustomStartDate(tempDate); // Commit the temporary date
+    setShowDatePicker(false);
   };
 
   const formatDate = (date: Date) => {
@@ -171,7 +188,7 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
             When would you like your fast to begin?
           </Text>
           <Pressable
-            onPress={() => setShowDatePicker(true)}
+            onPress={handleOpenDatePicker}
             className="bg-gray-900 rounded-xl p-5 border-2 border-gray-700"
           >
             <View className="flex-row items-center justify-between">
@@ -375,14 +392,14 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
             >
               <Text className="text-white text-xl font-bold mb-4">Choose Start Date</Text>
               <DateTimePicker
-                value={customStartDate}
+                value={tempDate}
                 mode="date"
                 display={Platform.OS === "ios" ? "spinner" : "default"}
                 onChange={onDateChange}
                 textColor="#FFFFFF"
               />
               <Pressable
-                onPress={() => setShowDatePicker(false)}
+                onPress={handleConfirmDate}
                 className="bg-[#D1FF43] rounded-xl py-3 mt-4"
               >
                 <Text className="text-black text-center text-base font-bold">

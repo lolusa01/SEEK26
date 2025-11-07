@@ -4,6 +4,19 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 
 ## Recent Updates
 
+### Devotional Enhancements - Author and Prayer Fields
+- **Date**: Current session
+- **Changes**:
+  - Added `author` field to devotionals - displays under theme in smaller, unbolded text
+  - Added `prayer` field to devotionals - displays between devotional content and journal prompt
+  - **DevotionalModal**: Now has 4 pages instead of 3:
+    - Page 1: Scripture verse and reference
+    - Page 2: Theme, author, and devotional content
+    - Page 3: Prayer text (if available)
+    - Page 4: Journal prompt with "Add a Reflection" button
+  - **DevotionalDetailScreen**: Prayer section appears between devotional content and reflection
+  - Progress bar updated to show 4 dots for the modal flow
+
 ### Prayer Call Screen - Connected to Supabase with Fullscreen Video Player
 - **Date**: Current session
 - **Changes**:

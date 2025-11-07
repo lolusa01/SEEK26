@@ -144,9 +144,14 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
         <View className="bg-black px-6 py-8">
           {/* Devotional Section */}
           <View className="mb-8">
-            <Text className="text-[#D1FF43] text-2xl font-bold mb-4">
+            <Text className="text-[#D1FF43] text-2xl font-bold mb-1">
               {devotional.theme}
             </Text>
+            {devotional.author && (
+              <Text className="text-gray-400 text-base mb-4">
+                {devotional.author}
+              </Text>
+            )}
             <View className="bg-gray-900 rounded-2xl p-6">
               <Text className="text-white text-base leading-7">
                 {devotionalExpanded ? devotional.content : truncateText(devotional.content, 8)}
@@ -160,6 +165,20 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
               )}
             </View>
           </View>
+
+          {/* Prayer Section */}
+          {devotional.prayer && (
+            <View className="mb-8">
+              <Text className="text-[#D1FF43] text-2xl font-bold mb-4 uppercase tracking-wide">
+                PRAYER
+              </Text>
+              <View className="bg-gray-900 rounded-2xl p-6">
+                <Text className="text-white text-base leading-7 italic">
+                  {devotional.prayer}
+                </Text>
+              </View>
+            </View>
+          )}
 
           {/* Reflection Section */}
           <View>

@@ -37,6 +37,8 @@ export interface DevotionalData {
   scripture: string;
   content: string;
   journalPrompt: string;
+  author?: string; // Author of the devotional
+  prayer?: string; // Prayer text
   backgroundImage?: string;
   audioUrl?: string; // Optional audio content
   videoUrl?: string; // Optional video content

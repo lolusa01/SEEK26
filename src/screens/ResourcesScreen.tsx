@@ -6,7 +6,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useAppStore } from "../state/appStore";
 import { WebView } from "react-native-webview";
 import * as Haptics from "expo-haptics";
-import * as FileSystem from "expo-file-system";
+import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import { fetchAllResources, Resource as DBResource } from "../api/resources-service";
 import Autolink from "react-native-autolink";

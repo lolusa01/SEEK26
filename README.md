@@ -4,6 +4,27 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 
 ## Recent Updates
 
+### PostHog Analytics Integration
+- **Date**: Current session
+- **Changes**:
+  - Added `posthog-react-native` for product analytics and user behavior tracking
+  - Configured PostHog initialization in `index.ts`
+  - Created analytics service wrapper in `src/services/analytics.ts` with pre-built event tracking methods
+  - Integrated user identification on sign in/out
+  - Automatic tracking for:
+    - User authentication (sign up, sign in, sign out)
+    - Devotional views and completions
+    - Prayer call playback
+    - Journal entry creation, updates, and deletions
+    - Resource views and downloads
+    - Fast tracking (start, day completions)
+    - Streak updates
+    - Onboarding flow
+- **Setup Required**: Add the following to your environment variables:
+  - `EXPO_PUBLIC_POSTHOG_API_KEY`: Your PostHog project API key
+  - `EXPO_PUBLIC_POSTHOG_HOST`: (Optional) Defaults to `https://app.posthog.com` for PostHog Cloud
+- **Usage**: Import and use the analytics service: `import { analytics } from '../services/analytics'`
+
 ### Sentry Error Tracking Integration
 - **Date**: Current session
 - **Changes**:

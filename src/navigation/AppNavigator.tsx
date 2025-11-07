@@ -8,6 +8,7 @@ import StreakLoadingScreen from "../components/StreakLoadingScreen";
 import { supabase } from "../api/supabase";
 import { ActivityIndicator, View, Text } from "react-native";
 import * as Linking from "expo-linking";
+import { analytics } from "../services/analytics";
 
 // Import screens
 import HomeScreen from "../screens/HomeScreen";
@@ -536,6 +537,11 @@ export default function AppNavigator() {
         // Handle logout immediately before other updates
         if (!session && prevAuth) {
           console.log("Sign out detected, clearing data immediately");
+
+          // Track sign out before clearing data
+          analytics.userSignedOut();
+          analytics.reset();
+
           // Immediately update auth state to trigger navigation
           setIsAuthenticated(false);
           // Hide the setup screen to prevent flashing
@@ -559,6 +565,17 @@ export default function AppNavigator() {
 
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
+
+          // Identify user in PostHog
+          analytics.identify(session.user.id, {
+            email: session.user.email,
+            created_at: session.user.created_at,
+          });
+
+          // Track sign in event
+          if (_event === "SIGNED_IN") {
+            analytics.userSignedIn(session.user.app_metadata?.provider || "email");
+          }
 
           try {
             // Add timeout to prevent infinite loading (25 seconds for slower connections)

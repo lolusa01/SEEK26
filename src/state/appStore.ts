@@ -820,14 +820,32 @@ export const useAppStore = create<AppState>()(
           let weekItems: FastingItem[] = [];
           
           if (journeyType === 'hiker' && isPreset) {
-            // Progressive fast: only show items up to current week
-            weekItems = hikerFastingItems.filter(item => item.week <= currentWeek);
+            // Progressive fast: only show items up to current week, filtered by selected areas
+            weekItems = hikerFastingItems.filter(item => {
+              const itemCategory = item.category.toLowerCase();
+              return item.week <= currentWeek && areas.some(area => {
+                // Match category to area (handle both "Food" and "food", "Finances" and "financial", "Focus" and "focus")
+                if (area === 'food' && itemCategory === 'food') return true;
+                if (area === 'financial' && (itemCategory === 'finances' || itemCategory === 'financial')) return true;
+                if (area === 'focus' && itemCategory === 'focus') return true;
+                return false;
+              });
+            });
           } else if (journeyType === 'custom' || !isPreset) {
             // Custom items will be set separately via setCustomFastItems
             weekItems = [];
           } else {
-            // Walker/Trekker: use default items (all week 1)
-            weekItems = mockFastingItems;
+            // Walker/Trekker: use default items (all week 1), filtered by selected areas
+            weekItems = mockFastingItems.filter(item => {
+              const itemCategory = item.category.toLowerCase();
+              return areas.some(area => {
+                // Match category to area (handle both "Food" and "food", "Finances" and "financial", "Focus" and "focus")
+                if (area === 'food' && itemCategory === 'food') return true;
+                if (area === 'financial' && (itemCategory === 'finances' || itemCategory === 'financial')) return true;
+                if (area === 'focus' && itemCategory === 'focus') return true;
+                return false;
+              });
+            });
           }
           
           // Get the current day devotional based on start date

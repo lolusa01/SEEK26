@@ -410,6 +410,8 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
                 display="spinner"
                 onChange={onDateChange}
                 textColor="#FFFFFF"
+                minimumDate={new Date(2020, 0, 1)}
+                maximumDate={new Date(2030, 11, 31)}
               />
               <Pressable
                 onPress={handleConfirmDate}
@@ -431,6 +433,8 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
           mode="date"
           display="default"
           onChange={onDateChange}
+          minimumDate={new Date(2020, 0, 1)}
+          maximumDate={new Date(2030, 11, 31)}
         />
       )}
     </SafeAreaView>

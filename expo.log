@@ -6,10 +6,10 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1477ms index.ts (1654 modules)
-iOS Bundled 56ms index.ts (1 module)
+iOS Bundled 1388ms index.ts (1654 modules)
+iOS Bundled 58ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, ExpoMeshGradient_MeshGradientView, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoVideoView_ExpoVideoView, ExpoCamera, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoLivePhoto_LivePhotoView, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, Galeria, ExpoContactAccessButton, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, Galeria_GaleriaView, ExpoVideoView_ExpoVideoView, ExpoLivePhoto_LivePhotoView, ExpoVideo_VideoView, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoCamera_CameraView, ExpoVideoView, ExpoCamera, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
@@ -21,7 +21,7 @@ iOS Bundled 56ms index.ts (1 module)
  LOG  📝 User data already loading from initial check, skipping auth state change load
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (237ms)
+ LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (173ms)
  LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: hjw@alfredstreet.org
  LOG  📥 Loading user data from Supabase...
@@ -36,7 +36,7 @@ iOS Bundled 56ms index.ts (1 module)
  LOG  🎯 Setup check - needsSetup: false
  LOG  ProfileDrawer - profileImage prop: null
  LOG  HomeScreen - user.profileImage: null
- LOG  📍 Step 3: Critical data fetched (933ms)
+ LOG  📍 Step 3: Critical data fetched (934ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 0
@@ -44,18 +44,18 @@ iOS Bundled 56ms index.ts (1 module)
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1172ms
+ LOG  Total load time: 1109ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1177ms total) ===
+ LOG  === END loadUserData (1112ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Loaded 7 devotionals from Supabase
  LOG  Fetched 0 journal entries, hasMore: false
  LOG  Loaded 0 journal entries (initial)
+ LOG  Loaded 7 devotionals from Supabase
  WARN  Request timed out after 2000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
@@ -63,7 +63,6 @@ iOS Bundled 56ms index.ts (1 module)
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  ResourcesScreen mounted - v8 - composite key
  LOG  📞 Fetching prayer calls from Supabase...
  LOG  📊 Archived calls fetched: 6
  LOG  📊 Dedicated prayers fetched: 3
@@ -73,123 +72,11 @@ iOS Bundled 56ms index.ts (1 module)
  LOG  Loading video from URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/SEEK_App_Welcome.mp4
  LOG  ✅ video loaded successfully
  LOG  ⚠️ [33m[expo-av]: Video component from `expo-av` is deprecated in favor of `expo-video`. See the documentation at https://docs.expo.dev/versions/latest/sdk/video/ for the new API reference.
- LOG  📞 Fetching prayer calls from Supabase...
- LOG  📊 Archived calls fetched: 6
- LOG  📊 Dedicated prayers fetched: 3
- LOG  📝 Sample archived call: {"audioUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/GMT20251104-120005_Recording.m4a", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": undefined, "duration": "15:32", "id": "3bbca4a0-069d-416d-bf3e-0cf2f4195c0f", "section": "archive", "title": "The Grace to Grow", "videoUrl": "https://example.com/videos/day6.mp4"}
- LOG  📝 Sample dedicated prayer: {"audioUrl": "", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": undefined, "duration": "0:18", "id": "de0a31d2-114b-4807-a3a5-abf848aad21b", "section": "dedicated", "title": "Prayer for Healing", "videoUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/SEEK_App_Welcome.mp4"}
- LOG  ✅ Prayer calls loaded successfully
- LOG  📞 Fetching prayer calls from Supabase...
-iOS Bundled 160ms index.ts (1 module)
- WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, Galeria, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoVideoView_ExpoVideoView, ExpoVideo_VideoView, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoCamera_CameraView, ExpoLivePhoto_LivePhotoView, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
- LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ✅ Session found, user: hjw@alfredstreet.org
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (267ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  ✅ Session found, user: hjw@alfredstreet.org
- LOG  📥 Loading user data from Supabase...
- LOG  ⏭️ loadUserData already in progress, skipping duplicate call
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: dc5a8162-dcaa-406a-a0f6-6590dd5386dc
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  Auth state changed: INITIAL_SESSION
- LOG  ProfileDrawer - profileImage prop: null
- LOG  HomeScreen - user.profileImage: null
- LOG  📍 Step 3: Critical data fetched (804ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 0
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1072ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1077ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Loaded 7 devotionals from Supabase
- LOG  Fetched 0 journal entries, hasMore: false
- LOG  Loaded 0 journal entries (initial)
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 135ms index.ts (1 module)
- WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, ExpoMeshGradient_MeshGradientView, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoVideoView_ExpoVideoView, ExpoCamera, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoLivePhoto_LivePhotoView, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
- LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ✅ Session found, user: hjw@alfredstreet.org
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ Auth user ID: dc5a8162-dcaa-406a-a0f6-6590dd5386dc (149ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  ✅ Session found, user: hjw@alfredstreet.org
- LOG  📥 Loading user data from Supabase...
- LOG  ⏭️ loadUserData already in progress, skipping duplicate call
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Auth state changed: INITIAL_SESSION
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: dc5a8162-dcaa-406a-a0f6-6590dd5386dc
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: null
- LOG  HomeScreen - user.profileImage: null
- LOG  📍 Step 3: Critical data fetched (860ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 0
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1011ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1013ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Loaded 7 devotionals from Supabase
- LOG  Fetched 0 journal entries, hasMore: false
- LOG  Loaded 0 journal entries (initial)
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  Loading video from URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/A%20Day%20In%20The%20Life%20SEEK%202025%20Seek%20Edition.mp4
+ LOG  ✅ video loaded successfully
+ LOG  Loading audio from URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/GMT20251106-120030_Recording.m4a
+ LOG  ✅ audio loaded successfully
+ LOG  Loading audio from URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/GMT20251104-120005_Recording.m4a
+ LOG  ✅ audio loaded successfully
+ LOG  Loading audio from URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/GMT20251103-120201_Recording.m4a
+ LOG  ✅ audio loaded successfully

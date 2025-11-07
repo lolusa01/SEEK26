@@ -82,13 +82,25 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
       console.log("hasCompletedSetup after init:", currentState.fastConfig.hasCompletedSetup);
       
       if (fromEdit) {
-        // If editing, navigate back using goBack multiple times to exit the setup flow
-        console.log("✅ Update complete! Navigating back to main app...");
-        // We need to pop back through all the setup screens
-        // Use reset to go back to the main tabs
+        // If editing, navigate to My Journey screen to see the updated fast
+        console.log("✅ Update complete! Navigating to My Journey...");
         navigation.reset({
           index: 0,
-          routes: [{ name: 'MainTabs' }],
+          routes: [
+            {
+              name: 'MainTabs',
+              state: {
+                routes: [
+                  { name: 'Home' },
+                  { name: 'Devotional' },
+                  { name: 'Prayer' },
+                  { name: 'Resources' },
+                  { name: 'My Journey' }
+                ],
+                index: 4, // Index of "My Journey" tab
+              }
+            }
+          ],
         });
       } else {
         // If initial setup, wait for AppNavigator to switch

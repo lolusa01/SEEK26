@@ -66,9 +66,19 @@ export default function PrayerCallScreen() {
           console.log("📝 Sample dedicated prayer:", dedicated[0]);
         }
 
-        // Transform API data to component format
+        // Transform API data to component format and filter out calls with invalid audio URLs
+        const validArchivedCalls = archived.filter((call: PrayerCall) => call.audioUrl && call.audioUrl.trim() !== '');
+        const validDedicatedPrayers = dedicated.filter((call: PrayerCall) => call.audioUrl && call.audioUrl.trim() !== '');
+
+        if (validArchivedCalls.length < archived.length) {
+          console.warn(`⚠️ Filtered out ${archived.length - validArchivedCalls.length} archived calls with empty audio URLs`);
+        }
+        if (validDedicatedPrayers.length < dedicated.length) {
+          console.warn(`⚠️ Filtered out ${dedicated.length - validDedicatedPrayers.length} dedicated prayers with empty audio URLs`);
+        }
+
         setArchivedCalls(
-          archived.map((call: PrayerCall) => ({
+          validArchivedCalls.map((call: PrayerCall) => ({
             id: call.id,
             day: call.day,
             date: call.callDate,
@@ -80,7 +90,7 @@ export default function PrayerCallScreen() {
         );
 
         setDedicatedPrayers(
-          dedicated.map((call: PrayerCall) => ({
+          validDedicatedPrayers.map((call: PrayerCall) => ({
             id: call.id,
             date: call.callDate,
             title: call.title,

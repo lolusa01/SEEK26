@@ -410,8 +410,8 @@ export default function FastSetupScreen({ navigation, route }: FastSetupScreenPr
                 display="spinner"
                 onChange={onDateChange}
                 textColor="#FFFFFF"
-                minimumDate={new Date(2020, 0, 1)}
-                maximumDate={new Date(2030, 11, 31)}
+                minimumDate={new Date(Date.now() - 365 * 24 * 60 * 60 * 1000 * 10)}
+                maximumDate={new Date(Date.now() + 365 * 24 * 60 * 60 * 1000 * 10)}
               />
               <Pressable
                 onPress={handleConfirmDate}

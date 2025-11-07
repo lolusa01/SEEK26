@@ -21,13 +21,18 @@ export const fetchAppSetting = async (key: string): Promise<string | null> => {
       .single();
 
     if (error) {
+      // Silently return null if table doesn't exist (PGRST205) or no data found
+      // This is expected when the app_settings table hasn't been created yet
+      if (error.code === "PGRST205" || error.code === "PGRST116") {
+        return null;
+      }
       console.error(`Error fetching app setting '${key}':`, error);
       return null;
     }
 
     return data?.setting_value || null;
   } catch (error) {
-    console.error(`Error in fetchAppSetting for key '${key}':`, error);
+    // Silently handle errors - app_settings is an optional feature
     return null;
   }
 };
@@ -49,6 +54,10 @@ export const fetchAllAppSettings = async (): Promise<Record<string, string>> => 
       .select("setting_key, setting_value");
 
     if (error) {
+      // Silently return empty object if table doesn't exist
+      if (error.code === "PGRST205") {
+        return {};
+      }
       console.error("Error fetching app settings:", error);
       return {};
     }
@@ -61,7 +70,7 @@ export const fetchAllAppSettings = async (): Promise<Record<string, string>> => 
 
     return settings;
   } catch (error) {
-    console.error("Error in fetchAllAppSettings:", error);
+    // Silently handle errors - app_settings is an optional feature
     return {};
   }
 };

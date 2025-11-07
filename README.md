@@ -4,6 +4,18 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 
 ## Recent Updates
 
+### Sentry Error Tracking Integration
+- **Date**: Current session
+- **Changes**:
+  - Added `@sentry/react-native` for error tracking and performance monitoring
+  - Configured Sentry initialization in `index.ts` with React Navigation integration
+  - Added Sentry plugin to `app.json` for Expo integration
+  - Created `SENTRY_SETUP.md` with detailed setup instructions
+  - Errors are automatically captured and sent to Sentry (in production)
+  - Performance monitoring enabled with 100% sample rate
+  - Development mode: errors are NOT sent to Sentry unless explicitly enabled
+- **Setup Required**: Add `EXPO_PUBLIC_SENTRY_DSN` to your environment variables (see SENTRY_SETUP.md)
+
 ### Fast Setup - Calendar Date Selection Fixed (FastProtocolChoiceScreen)
 - **Date**: Current session
 - **Changes**:

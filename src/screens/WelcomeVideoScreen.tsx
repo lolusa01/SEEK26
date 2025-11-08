@@ -46,21 +46,7 @@ export default function WelcomeVideoScreen({ navigation }: any) {
   };
 
   const handleSkip = () => {
-    Alert.alert(
-      "Skip Welcome Video?",
-      "Are you sure you want to skip the welcome video?",
-      [
-        {
-          text: "Cancel",
-          style: "cancel",
-        },
-        {
-          text: "Skip",
-          onPress: handleContinue,
-          style: "destructive",
-        },
-      ]
-    );
+    handleContinue();
   };
 
   const onPlaybackStatusUpdate = (status: AVPlaybackStatus) => {
@@ -163,16 +149,6 @@ export default function WelcomeVideoScreen({ navigation }: any) {
               </View>
             )}
           </Pressable>
-
-          {/* Bottom Hint - Swipe Instructions */}
-          <SafeAreaView className="absolute bottom-0 left-0 right-0" edges={['bottom']}>
-            <View className="px-6 pb-4 items-center">
-              <View className="bg-black/60 px-4 py-2 rounded-full flex-row items-center">
-                <Ionicons name="chevron-down" size={16} color="#D1FF43" />
-                <Text className="text-white text-xs ml-2">Swipe down to skip</Text>
-              </View>
-            </View>
-          </SafeAreaView>
         </View>
       </PanGestureHandler>
     </GestureHandlerRootView>

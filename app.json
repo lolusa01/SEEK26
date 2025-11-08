@@ -20,7 +20,9 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.seekapp.seek",
-      "associatedDomains": ["applinks:seekapp.com"]
+      "associatedDomains": [
+        "applinks:seekapp.com"
+      ]
     },
     "android": {
       "edgeToEdgeEnabled": true,
@@ -46,7 +48,10 @@
               "scheme": "seekapp"
             }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
@@ -71,6 +76,11 @@
           }
         }
       ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "dd9866ee-3f32-48d8-b3b3-b58ba1a9dcd7"
+      }
     }
   }
 }

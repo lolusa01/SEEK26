@@ -450,29 +450,31 @@ export default function PrayerCallScreen() {
         presentationStyle="pageSheet"
       >
         <View className="flex-1 bg-black">
-          <SafeAreaView className="flex-1">
-            {isVideo ? (
-              // Fullscreen Video Player with overlay controls
-              <View className="flex-1">
-                <Video
-                  ref={videoRef}
-                  source={{ uri: selectedRecording?.videoUrl || '' }}
-                  style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height }}
-                  useNativeControls={false}
-                  resizeMode={ResizeMode.COVER}
-                  shouldPlay={true}
-                  onPlaybackStatusUpdate={onPlaybackStatusUpdate}
-                />
+          {isVideo ? (
+            // Fullscreen Video Player with overlay controls (no SafeAreaView for true fullscreen)
+            <View className="flex-1">
+              <Video
+                ref={videoRef}
+                source={{ uri: selectedRecording?.videoUrl || '' }}
+                style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height }}
+                useNativeControls={false}
+                resizeMode={ResizeMode.COVER}
+                shouldPlay={true}
+                onPlaybackStatusUpdate={onPlaybackStatusUpdate}
+              />
 
-                {/* Close Button Overlay */}
-                <View className="absolute top-12 right-6 z-50">
+              {/* Close Button Overlay */}
+              <SafeAreaView className="absolute top-0 right-0 z-50" edges={['top']}>
+                <View className="pr-6 pt-2">
                   <Pressable onPress={handleClose} className="p-2 rounded-full" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
                     <Ionicons name="close" size={28} color="white" />
                   </Pressable>
                 </View>
+              </SafeAreaView>
 
-                {/* Overlay Controls for Video */}
-                <View className="absolute bottom-0 left-0 right-0 px-6 pb-12" style={{ backgroundColor: 'rgba(0,0,0,0.7)' }}>
+              {/* Overlay Controls for Video */}
+              <SafeAreaView className="absolute bottom-0 left-0 right-0" edges={['bottom']}>
+                <View className="px-6 pb-4" style={{ backgroundColor: 'rgba(0,0,0,0.7)' }}>
                   {/* Day and Title */}
                   {selectedRecording?.day ? (
                     <Text className="text-[#D1FF43] text-lg font-bold mb-1">
@@ -535,9 +537,11 @@ export default function PrayerCallScreen() {
                     </Pressable>
                   </View>
                 </View>
-              </View>
-            ) : (
-              // Audio Player Layout
+              </SafeAreaView>
+            </View>
+          ) : (
+            // Audio Player Layout
+            <SafeAreaView className="flex-1">
               <View className="flex-1 justify-center px-8">
                 {/* Close Button for Audio */}
                 <View className="absolute top-4 right-6 z-50">
@@ -618,8 +622,8 @@ export default function PrayerCallScreen() {
                   </Pressable>
                 </View>
               </View>
-            )}
-          </SafeAreaView>
+            </SafeAreaView>
+          )}
         </View>
       </Modal>
     </SafeAreaView>

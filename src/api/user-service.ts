@@ -310,12 +310,13 @@ export const updateStreakData = async (streakData: {
 export const fetchLoginDates = async (): Promise<string[]> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       // No error log - this is expected during logout
       return [];
     }
 
+    console.log(`📅 Fetching login dates for user ${user.id}...`);
     const { data, error } = await supabase
       .from("login_dates")
       .select("login_date")
@@ -323,13 +324,15 @@ export const fetchLoginDates = async (): Promise<string[]> => {
       .order("login_date", { ascending: true });
 
     if (error) {
-      console.error("Error fetching login dates:", error);
+      console.error("❌ Error fetching login dates:", error);
       return [];
     }
 
-    return data?.map(row => row.login_date) || [];
+    const loginDates = data?.map(row => row.login_date) || [];
+    console.log(`✅ Fetched ${loginDates.length} login dates from Supabase:`, loginDates);
+    return loginDates;
   } catch (error) {
-    console.error("Error in fetchLoginDates:", error);
+    console.error("❌ Error in fetchLoginDates:", error);
     return [];
   }
 };

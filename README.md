@@ -53,19 +53,23 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 - **Changes**:
   - **Issue**: Fire icons not appearing for new user accounts on the login calendar
   - **Root Cause 1**: `addLoginDate()` in `user-service.ts` was using `.single()` which throws an error when no record exists, causing the function to exit early without inserting the date
-  - **Root Cause 2**: Insufficient logging made it difficult to debug the streak update flow
+  - **Root Cause 2**: `lastLoginDate` was defaulting to today's date for new users with no streak data, causing `updateLoginStreak()` to skip the update (thinking the user already logged in today)
+  - **Root Cause 3**: Insufficient logging made it difficult to debug the streak update flow
   - **Solution**:
     - Changed `.single()` to `.maybeSingle()` in `addLoginDate()` function to properly handle the case when no existing record is found
-    - Added comprehensive logging to `updateLoginStreak()` function in `appStore.ts` to track:
-      - When the function is called
+    - Changed `lastLoginDate` default from `new Date().toISOString().split("T")[0]` to `""` (empty string) in `loadUserData()` for new users, ensuring `updateLoginStreak()` will run and create the first login date
+    - Added comprehensive logging to `updateLoginStreak()` and `fetchLoginDates()` functions to track:
+      - When functions are called
       - Current vs. last login dates
+      - Data fetched from Supabase
       - Streak calculations
       - Supabase update results
       - Final state after updates
   - **Files Modified**:
-    - `src/api/user-service.ts:340-389` - Fixed `addLoginDate()` to use `maybeSingle()` and added detailed logging
+    - `src/api/user-service.ts:310-389` - Fixed `addLoginDate()` to use `maybeSingle()`, added logging to `fetchLoginDates()` and `addLoginDate()`
+    - `src/state/appStore.ts:588-610` - Fixed `lastLoginDate` default value and added logging
     - `src/state/appStore.ts:761-834` - Enhanced `updateLoginStreak()` with comprehensive logging
-- **Impact**: Fire icons now properly appear in the login calendar for all users, including new accounts
+- **Impact**: Fire icons now properly appear in the login calendar for all users, including new accounts. New users will see their first fire icon on their first login.
 
 ### Timezone Date Calculation Fix
 - **Date**: Current session

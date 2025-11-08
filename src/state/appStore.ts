@@ -587,6 +587,9 @@ export const useAppStore = create<AppState>()(
           
           // Update local state with fetched data
           console.log("📍 Step 6: Setting state with fetched data...");
+          console.log("  - Streak data from DB:", streakData);
+          console.log("  - Login dates from DB:", loginDates);
+
           const newState = {
             userId: finalUserId,
             user: {
@@ -596,7 +599,9 @@ export const useAppStore = create<AppState>()(
             },
             currentStreak: streakData?.currentStreak || 0,
             longestStreak: streakData?.longestStreak || 0,
-            lastLoginDate: streakData?.lastLoginDate || new Date().toISOString().split("T")[0],
+            // IMPORTANT: For new users with no streak data, use empty string for lastLoginDate
+            // This ensures updateLoginStreak will run and add today's date
+            lastLoginDate: streakData?.lastLoginDate || "",
             loginDates,
             journalEntries: [], // Will be loaded separately in background
             journalHasMore: false,

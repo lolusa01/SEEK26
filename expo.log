@@ -3,15 +3,7 @@ env: load .env
 env: export EXPO_PUBLIC_VIBECODE_OPENAI_API_KEY EXPO_PUBLIC_VIBECODE_ANTHROPIC_API_KEY EXPO_PUBLIC_VIBECODE_GROK_API_KEY EXPO_PUBLIC_VIBECODE_GOOGLE_API_KEY EXPO_PUBLIC_VIBECODE_ELEVENLABS_API_KEY EXPO_PUBLIC_SUPABASE_URL EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_SENTRY_DSN EXPO_PUBLIC_SENTRY_ENABLE_IN_DEV EXPO_PUBLIC_POSTHOG_API_KEY EXPO_PUBLIC_POSTHOG_HOST
 [33m› [1m[@sentry/react-native/expo][22m Missing config for [1morganization, project[22m. Environment variables will be used as a fallback during the build. https://docs.sentry.io/platforms/react-native/manual-setup/[0m
 Starting project at /home/user/workspace
-Error [ERR_REQUIRE_ESM]: require() of ES Module /home/user/workspace/metro.config.js from /home/user/workspace/node_modules/cosmiconfig/node_modules/import-fresh/index.js not supported.
-metro.config.js is treated as an ES module file as it is a .js file whose nearest parent package.json contains "type": "module" which declares all .js files in that package scope as ES modules.
-Instead either rename metro.config.js to end in .cjs, change the requiring code to use dynamic import() which is available in all CommonJS modules, or change "type": "module" to "type": "commonjs" in /home/user/workspace/package.json to treat all .js files as CommonJS (using .mjs for all ES modules instead).
-
-Error [ERR_REQUIRE_ESM]: require() of ES Module /home/user/workspace/metro.config.js from /home/user/workspace/node_modules/cosmiconfig/node_modules/import-fresh/index.js not supported.
-metro.config.js is treated as an ES module file as it is a .js file whose nearest parent package.json contains "type": "module" which declares all .js files in that package scope as ES modules.
-Instead either rename metro.config.js to end in .cjs, change the requiring code to use dynamic import() which is available in all CommonJS modules, or change "type": "module" to "type": "commonjs" in /home/user/workspace/package.json to treat all .js files as CommonJS (using .mjs for all ES modules instead).
-
-    at TracingChannel.traceSync (node:diagnostics_channel:315:14)
-    at module.exports (/home/user/workspace/node_modules/cosmiconfig/node_modules/import-fresh/index.js:28:9)
-    at loadJs (/home/user/workspace/node_modules/cosmiconfig/dist/loaders.js:9:18)
-    at Explorer.loadFileContent (/home/user/workspace/node_modules/cosmiconfig/dist/createExplorer.js:230:12)
+Starting Metro Bundler
+Waiting on http://localhost:8081
+Logs for your project will appear below.
+› Detected a change in metro.config.js. Restart the server to see the new results.

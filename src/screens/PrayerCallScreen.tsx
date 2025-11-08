@@ -38,7 +38,7 @@ export default function PrayerCallScreen() {
   const [dedicatedPrayers, setDedicatedPrayers] = useState<PrayerCallRecording[]>([]);
   const [loading, setLoading] = useState(true);
   const [isVideo, setIsVideo] = useState(false);
-  const callsPerPage = 9;
+  const callsPerPage = 6;
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -447,100 +447,100 @@ export default function PrayerCallScreen() {
       <Modal
         visible={selectedRecording !== null}
         animationType="slide"
-        presentationStyle="pageSheet"
+        presentationStyle="fullScreen"
       >
-        <View className="flex-1 bg-black">
-          {isVideo ? (
-            // Fullscreen Video Player with overlay controls (no SafeAreaView for true fullscreen)
-            <View className="flex-1">
-              <Video
-                ref={videoRef}
-                source={{ uri: selectedRecording?.videoUrl || '' }}
-                style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height }}
-                useNativeControls={false}
-                resizeMode={ResizeMode.COVER}
-                shouldPlay={true}
-                onPlaybackStatusUpdate={onPlaybackStatusUpdate}
-              />
+        {isVideo ? (
+          // Fullscreen Video Player with overlay controls (no SafeAreaView for true fullscreen)
+          <View className="flex-1 bg-black">
+            <Video
+              ref={videoRef}
+              source={{ uri: selectedRecording?.videoUrl || '' }}
+              style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height }}
+              useNativeControls={false}
+              resizeMode={ResizeMode.COVER}
+              shouldPlay={true}
+              onPlaybackStatusUpdate={onPlaybackStatusUpdate}
+            />
 
-              {/* Close Button Overlay */}
-              <SafeAreaView className="absolute top-0 right-0 z-50" edges={['top']}>
-                <View className="pr-6 pt-2">
-                  <Pressable onPress={handleClose} className="p-2 rounded-full" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
-                    <Ionicons name="close" size={28} color="white" />
+            {/* Close Button Overlay */}
+            <SafeAreaView className="absolute top-0 right-0 z-50" edges={['top']}>
+              <View className="pr-6 pt-2">
+                <Pressable onPress={handleClose} className="p-2 rounded-full" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+                  <Ionicons name="close" size={28} color="white" />
+                </Pressable>
+              </View>
+            </SafeAreaView>
+
+            {/* Overlay Controls for Video */}
+            <SafeAreaView className="absolute bottom-0 left-0 right-0" edges={['bottom']}>
+              <View className="px-6 pb-4" style={{ backgroundColor: 'rgba(0,0,0,0.7)' }}>
+                {/* Day and Title */}
+                {selectedRecording?.day ? (
+                  <Text className="text-[#D1FF43] text-lg font-bold mb-1">
+                    Day {selectedRecording.day}
+                  </Text>
+                ) : null}
+                <Text className="text-white text-base font-semibold mb-1">
+                  {selectedRecording?.title}
+                </Text>
+                <Text className="text-gray-400 text-xs mb-4">
+                  {selectedRecording && formatDate(selectedRecording.date)}
+                </Text>
+
+                {/* Progress Bar */}
+                <View className="mb-4">
+                  <View className="bg-gray-800 h-1 rounded-full">
+                    <View
+                      className="bg-[#D1FF43] h-1 rounded-full"
+                      style={{
+                        width: duration > 0 ? `${(position / duration) * 100}%` : "0%",
+                      }}
+                    />
+                  </View>
+                  <View className="flex-row justify-between mt-1">
+                    <Text className="text-gray-400 text-xs">
+                      {formatTime(position)}
+                    </Text>
+                    <Text className="text-gray-400 text-xs">
+                      {formatTime(duration)}
+                    </Text>
+                  </View>
+                </View>
+
+                {/* Playback Controls */}
+                <View className="flex-row items-center justify-center">
+                  <Pressable
+                    onPress={() => handleSeek(Math.max(0, position - 15000))}
+                    className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center mx-3"
+                  >
+                    <Ionicons name="play-back" size={20} color="white" />
+                  </Pressable>
+
+                  <Pressable
+                    onPress={handlePlayPause}
+                    className="w-14 h-14 rounded-full items-center justify-center mx-3"
+                    style={{ backgroundColor: "#D1FF43" }}
+                  >
+                    <Ionicons
+                      name={isPlaying ? "pause" : "play"}
+                      size={28}
+                      color="black"
+                    />
+                  </Pressable>
+
+                  <Pressable
+                    onPress={() => handleSeek(Math.min(duration, position + 15000))}
+                    className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center mx-3"
+                  >
+                    <Ionicons name="play-forward" size={20} color="white" />
                   </Pressable>
                 </View>
-              </SafeAreaView>
-
-              {/* Overlay Controls for Video */}
-              <SafeAreaView className="absolute bottom-0 left-0 right-0" edges={['bottom']}>
-                <View className="px-6 pb-4" style={{ backgroundColor: 'rgba(0,0,0,0.7)' }}>
-                  {/* Day and Title */}
-                  {selectedRecording?.day ? (
-                    <Text className="text-[#D1FF43] text-lg font-bold mb-1">
-                      Day {selectedRecording.day}
-                    </Text>
-                  ) : null}
-                  <Text className="text-white text-base font-semibold mb-1">
-                    {selectedRecording?.title}
-                  </Text>
-                  <Text className="text-gray-400 text-xs mb-4">
-                    {selectedRecording && formatDate(selectedRecording.date)}
-                  </Text>
-
-                  {/* Progress Bar */}
-                  <View className="mb-4">
-                    <View className="bg-gray-800 h-1 rounded-full">
-                      <View
-                        className="bg-[#D1FF43] h-1 rounded-full"
-                        style={{
-                          width: duration > 0 ? `${(position / duration) * 100}%` : "0%",
-                        }}
-                      />
-                    </View>
-                    <View className="flex-row justify-between mt-1">
-                      <Text className="text-gray-400 text-xs">
-                        {formatTime(position)}
-                      </Text>
-                      <Text className="text-gray-400 text-xs">
-                        {formatTime(duration)}
-                      </Text>
-                    </View>
-                  </View>
-
-                  {/* Playback Controls */}
-                  <View className="flex-row items-center justify-center">
-                    <Pressable
-                      onPress={() => handleSeek(Math.max(0, position - 15000))}
-                      className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center mx-3"
-                    >
-                      <Ionicons name="play-back" size={20} color="white" />
-                    </Pressable>
-
-                    <Pressable
-                      onPress={handlePlayPause}
-                      className="w-14 h-14 rounded-full items-center justify-center mx-3"
-                      style={{ backgroundColor: "#D1FF43" }}
-                    >
-                      <Ionicons
-                        name={isPlaying ? "pause" : "play"}
-                        size={28}
-                        color="black"
-                      />
-                    </Pressable>
-
-                    <Pressable
-                      onPress={() => handleSeek(Math.min(duration, position + 15000))}
-                      className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center mx-3"
-                    >
-                      <Ionicons name="play-forward" size={20} color="white" />
-                    </Pressable>
-                  </View>
-                </View>
-              </SafeAreaView>
-            </View>
-          ) : (
-            // Audio Player Layout
+              </View>
+            </SafeAreaView>
+          </View>
+        ) : (
+          // Audio Player Layout
+          <View className="flex-1 bg-black">
             <SafeAreaView className="flex-1">
               <View className="flex-1 justify-center px-8">
                 {/* Close Button for Audio */}
@@ -623,8 +623,8 @@ export default function PrayerCallScreen() {
                 </View>
               </View>
             </SafeAreaView>
-          )}
-        </View>
+          </View>
+        )}
       </Modal>
     </SafeAreaView>
   );

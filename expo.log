@@ -7,15 +7,13 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1416ms index.ts (2241 modules)
-Unable to resolve asset "./assets/icon.png" from "icon" in your app.json or app.config.js
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 84ms index.ts (1 module)
+iOS Bundled 1596ms index.ts (2241 modules)
+iOS Bundled 66ms index.ts (1 module)
  WARN  Require cycle: index.ts -> App.tsx -> src/navigation/AppNavigator.tsx -> src/services/analytics.ts -> index.ts
 
 Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoMeshGradient_MeshGradientView, ExpoClipboard, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoGlassEffect, ExpoCamera, ExpoLinearGradient_LinearGradientView, SymbolModule, ExpoVideoView, ExpoVideoView_ExpoVideoView, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoMeshGradient_MeshGradientView, SymbolModule_SymbolView, ExpoClipboard, ExpoContactAccessButton, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoGlassEffect, ExpoLivePhoto_LivePhotoView, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoImage, SymbolModule, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
  LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
@@ -42,27 +40,27 @@ Require cycles are allowed, but can result in uninitialized values. Consider ref
  LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
   op: navigation
   name: Route Change
-  ID: 86ae63ebecd6004c
+  ID: 8ec036c1def964e7
  LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
  LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
  WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
-  ID: 9725d61afd1731ff
-  parent ID: 86ae63ebecd6004c
-  root ID: 86ae63ebecd6004c
+  ID: b231677dab21ff8f
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
   root op: navigation
   root description: Route Change
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: ui.react.mount
   name: <Root>
-  ID: be5084d19a02d64a
-  parent ID: 86ae63ebecd6004c
-  root ID: 86ae63ebecd6004c
+  ID: b7f04e4155276bb5
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "ui.react.mount" span "<Root>" with ID be5084d19a02d64a
+ LOG  Sentry Logger [log]: [Tracing] Finishing "ui.react.mount" span "<Root>" with ID b7f04e4155276bb5
  LOG  Sentry Logger [log]: Integration installed: ReactNativeProfiler
  LOG  Sentry Logger [log]: Integration installed: TouchEventBoundary
  LOG  🔍 Checking authentication state...
@@ -76,76 +74,166 @@ Require cycles are allowed, but can result in uninitialized values. Consider ref
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b39ed7c8aa81dd9a
-  parent ID: 86ae63ebecd6004c
-  root ID: 86ae63ebecd6004c
+  ID: 87f57ceb9110c085
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
   root op: navigation
   root description: Route Change
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 9725d61afd1731ff
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b39ed7c8aa81dd9a
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID b231677dab21ff8f
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 87f57ceb9110c085
  LOG  ✅ Session found, user: gogunhai@gmail.com
  LOG  📥 Loading user data from Supabase...
  LOG  ⏭️ loadUserData already in progress, skipping duplicate call
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (613ms)
+ LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (124ms)
  LOG  📍 Step 2: Fetching all data in parallel...
  LOG  Auth state changed: INITIAL_SESSION
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 9146b94957b8136d
-  parent ID: 86ae63ebecd6004c
-  root ID: 86ae63ebecd6004c
+  ID: b5b83fcc3b767b4b
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
   root op: navigation
   root description: Route Change
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
  LOG  🎯 Setup check - hasCompletedSetup: true
  LOG  🎯 Setup check - needsSetup: false
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b5b83fcc3b767b4b
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
  LOG  📚 Fetching resources from Supabase...
  LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 9146b94957b8136d
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 88ddbc32e87f59c3
-  parent ID: 86ae63ebecd6004c
-  root ID: 86ae63ebecd6004c
+  ID: bcf29905ce2f88ee
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 88ddbc32e87f59c3
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID bcf29905ce2f88ee
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b8f8f929efc51019
-  parent ID: 86ae63ebecd6004c
-  root ID: 86ae63ebecd6004c
+  ID: 85017e98818e1555
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b8f8f929efc51019
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 85017e98818e1555
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 84f148ae5c5ca058
-  parent ID: 86ae63ebecd6004c
-  root ID: 86ae63ebecd6004c
+  ID: a78808a269188644
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
   root op: navigation
   root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a78808a269188644
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: aff6a83de63d8e66
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Profile image loaded successfully
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID aff6a83de63d8e66
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 8ee9df96cc7206a7
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8ee9df96cc7206a7
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: a12643bf8d0d265f
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a12643bf8d0d265f
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources
+  ID: 8413731f9324f6ae
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks
+  ID: 8d53a0ab6b9a26e5
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates
+  ID: 83d95b67109e1c50
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources
+  ID: a50b0a512c6951b6
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts
+  ID: 9f4e007d4c46edfb
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users
+  ID: b0d734c3111ee6a9
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts" with ID 9f4e007d4c46edfb
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources" with ID 8413731f9324f6ae
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasting_items
+  ID: 8051e08a01fc35ab
+  parent ID: 8ec036c1def964e7
+  root ID: 8ec036c1def964e7
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID 8d53a0ab6b9a26e5
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users" with ID b0d734c3111ee6a9
  LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
- LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 86ae63ebecd6004c
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 8ec036c1def964e7
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
  LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 84f148ae5c5ca058
- LOG  Profile image loaded successfully
  LOG  ✅ Loaded 6 resources
- LOG  📍 Step 3: Critical data fetched (1145ms)
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources" with ID a50b0a512c6951b6
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates" with ID 83d95b67109e1c50
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasting_items" with ID 8051e08a01fc35ab
+ LOG  📍 Step 3: Critical data fetched (904ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 8
@@ -153,67 +241,29 @@ Require cycles are allowed, but can result in uninitialized values. Consider ref
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1759ms
+ LOG  Total load time: 1030ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1761ms total) ===
+ LOG  === END loadUserData (1032ms total) ===
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Fetched 3 journal entries, hasMore: false
+ LOG  Loaded 3 journal entries (initial)
  LOG  Loaded 10 devotionals from Supabase
  LOG  📅 Fast start date: 2025-10-17
  LOG  📅 Calculated current day: 25
  LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
  WARN  ⚠️ No devotional found for day 25, falling back to day 1
  LOG  📖 Selected devotional: Day 1 - Live Out Love with COURAGE
- LOG  Fetched 3 journal entries, hasMore: false
- LOG  Loaded 3 journal entries (initial)
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Image
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
  LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
  LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
  LOG  📞 Fetching prayer calls from Supabase...
@@ -222,31 +272,8 @@ Require cycles are allowed, but can result in uninitialized values. Consider ref
  LOG  📝 Sample archived call: {"audioUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/GMT20251104-120005_Recording.m4a", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": 6, "duration": "15:32", "id": "3bbca4a0-069d-416d-bf3e-0cf2f4195c0f", "section": "archive", "title": "The Grace to Grow", "videoUrl": "https://example.com/videos/day6.mp4"}
  LOG  📝 Sample dedicated prayer: {"audioUrl": "", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": null, "duration": "0:18", "id": "de0a31d2-114b-4807-a3a5-abf848aad21b", "section": "dedicated", "title": "Prayer for Healing", "videoUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/SEEK_App_Welcome.mp4"}
  LOG  ✅ Prayer calls loaded successfully
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
  LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
- LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
  LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
  LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
  LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
@@ -259,60 +286,270 @@ Require cycles are allowed, but can result in uninitialized values. Consider ref
  LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
  LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
  LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Loading video from URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/A%20Day%20In%20The%20Life%20SEEK%202025%20Seek%20Edition.mp4
+ LOG  Loading video from URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/SEEK_App_Welcome.mp4
  LOG  ✅ video loaded successfully
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ExpoVideoView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ExpoVideoView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ExpoVideoView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ExpoVideoView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ExpoVideoView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
  LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
  LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
  LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
  LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- LOG  Loading video from URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/A%20Day%20In%20The%20Life%20SEEK%202025%20Seek%20Edition.mp4
- LOG  ✅ video loaded successfully
  LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
  LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
- ERROR  Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Expected corresponding JSX closing tag for <View>. (623:10)
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Image
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  ResourcesScreen mounted - v8 - composite key
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: CssInterop.unknown
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: CssInterop.unknown
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Image
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: ScrollView
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: View
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Image
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  ProfileDrawer: Profile image loaded successfully
+ LOG  Sentry Logger [log]: [TouchEvents] Touch event within element: Text
+ LOG  Sentry Logger [log]: [UserInteraction] User Interaction Tracing is disabled.
+ LOG  Scheduled notifications: 3
+ LOG  📞 Fetching prayer calls from Supabase...
+ LOG  📊 Archived calls fetched: 10
+ LOG  📊 Dedicated prayers fetched: 3
+ LOG  📝 Sample archived call: {"audioUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/GMT20251104-120005_Recording.m4a", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": 6, "duration": "15:32", "id": "3bbca4a0-069d-416d-bf3e-0cf2f4195c0f", "section": "archive", "title": "The Grace to Grow", "videoUrl": "https://example.com/videos/day6.mp4"}
+ LOG  📝 Sample dedicated prayer: {"audioUrl": "", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": null, "duration": "0:18", "id": "de0a31d2-114b-4807-a3a5-abf848aad21b", "section": "dedicated", "title": "Prayer for Healing", "videoUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/SEEK_App_Welcome.mp4"}
+ LOG  ✅ Prayer calls loaded successfully
+ ERROR  Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Expected corresponding JSX closing tag for <Modal>. (626:8)
 
-  621 |               </View>
-  622 |             )}
-> 623 |           </SafeAreaView>
-      |           ^
-  624 |         </View>
-  625 |       </Modal>
-  626 |     </SafeAreaView>
- ERROR  [Error: TransformError Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Expected corresponding JSX closing tag for <View>. (623:10)
+  624 |             </SafeAreaView>
+  625 |           )}
+> 626 |         </View>
+      |         ^
+  627 |       </Modal>
+  628 |     </SafeAreaView>
+  629 |   );
+ ERROR  [Error: TransformError Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Expected corresponding JSX closing tag for <Modal>. (626:8)
 
-  621 |               </View>
-  622 |             )}
-> 623 |           </SafeAreaView>
-      |           ^
-  624 |         </View>
-  625 |       </Modal>
-  626 |     </SafeAreaView>]
- LOG  [Error: TransformError Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Expected corresponding JSX closing tag for <View>. (623:10)
+  624 |             </SafeAreaView>
+  625 |           )}
+> 626 |         </View>
+      |         ^
+  627 |       </Modal>
+  628 |     </SafeAreaView>
+  629 |   );]
+ LOG  [Error: TransformError Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Expected corresponding JSX closing tag for <Modal>. (626:8)
 
-  621 |               </View>
-  622 |             )}
-> 623 |           </SafeAreaView>
-      |           ^
-  624 |         </View>
-  625 |       </Modal>
-  626 |     </SafeAreaView>]
+  624 |             </SafeAreaView>
+  625 |           )}
+> 626 |         </View>
+      |         ^
+  627 |       </Modal>
+  628 |     </SafeAreaView>
+  629 |   );]
  WARN  Sentry Logger [warn]: Possible Unhandled Promise Rejection (id: 0):
 [object Object]
  LOG  Sentry Logger [log]: Captured error event `Cannot read property 'row' of null`
  WARN  Sentry Logger [warn]: Could not fetch native sdk info. [Error: Native is disabled]
-SyntaxError: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Expected corresponding JSX closing tag for <View>. (623:10)
+SyntaxError: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Expected corresponding JSX closing tag for <Modal>. (626:8)
 
-  621 |               </View>
-  622 |             )}
-> 623 |           </SafeAreaView>
-      |           ^
-  624 |         </View>
-  625 |       </Modal>
-  626 |     </SafeAreaView>
+  624 |             </SafeAreaView>
+  625 |           )}
+> 626 |         </View>
+      |         ^
+  627 |       </Modal>
+  628 |     </SafeAreaView>
+  629 |   );
     at toParseError (/home/user/workspace/node_modules/@babel/parser/src/parse-error.ts:95:45)
     at TypeScriptParserMixin.raise (/home/user/workspace/node_modules/@babel/parser/src/tokenizer/index.ts:1503:19)
     at TypeScriptParserMixin.jsxParseElementAt (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:527:18)
-    at TypeScriptParserMixin.jsxParseElementAt (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:483:34)
     at TypeScriptParserMixin.jsxParseElementAt (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:483:34)
     at TypeScriptParserMixin.jsxParseElement (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:559:19)
     at TypeScriptParserMixin.parseExprAtom (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:573:21)
@@ -359,47 +596,48 @@ SyntaxError: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Expected cor
     at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:2614:20)
     at callback (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1662:12)
     at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/user/workspace/node_modules/@babel/parser/src/parser/expression.ts:3110:14)
+    at TypeScriptParserMixin.parseFunction (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1660:10)
  WARN  Sentry Logger [warn]: Unable to symbolicate stack trace: undefined is not a function
- ERROR  Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (627:8)
+ ERROR  Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (628:6)
 
-  625 |             )}
-  626 |           </SafeAreaView>
-> 627 |         </View>
-      |         ^
-  628 |       </Modal>
+  626 |           )}
+  627 |         </View>
+> 628 |       </Modal>
+      |       ^
   629 |     </SafeAreaView>
   630 |   );
- ERROR  [Error: TransformError Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (627:8)
+  631 | }
+ ERROR  [Error: TransformError Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (628:6)
 
-  625 |             )}
-  626 |           </SafeAreaView>
-> 627 |         </View>
-      |         ^
-  628 |       </Modal>
+  626 |           )}
+  627 |         </View>
+> 628 |       </Modal>
+      |       ^
   629 |     </SafeAreaView>
-  630 |   );]
- LOG  [Error: TransformError Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (627:8)
+  630 |   );
+  631 | }]
+ LOG  [Error: TransformError Error: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (628:6)
 
-  625 |             )}
-  626 |           </SafeAreaView>
-> 627 |         </View>
-      |         ^
-  628 |       </Modal>
+  626 |           )}
+  627 |         </View>
+> 628 |       </Modal>
+      |       ^
   629 |     </SafeAreaView>
-  630 |   );]
+  630 |   );
+  631 | }]
  WARN  Sentry Logger [warn]: Possible Unhandled Promise Rejection (id: 1):
 [object Object]
  LOG  Sentry Logger [log]: Captured error event `Cannot read property 'row' of null`
  WARN  Sentry Logger [warn]: Could not fetch native sdk info. [Error: Native is disabled]
-SyntaxError: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (627:8)
+SyntaxError: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (628:6)
 
-  625 |             )}
-  626 |           </SafeAreaView>
-> 627 |         </View>
-      |         ^
-  628 |       </Modal>
+  626 |           )}
+  627 |         </View>
+> 628 |       </Modal>
+      |       ^
   629 |     </SafeAreaView>
   630 |   );
+  631 | }
     at toParseError (/home/user/workspace/node_modules/@babel/parser/src/parse-error.ts:95:45)
     at TypeScriptParserMixin.raise (/home/user/workspace/node_modules/@babel/parser/src/tokenizer/index.ts:1503:19)
     at TypeScriptParserMixin.jsxParseElementAt (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:543:20)
@@ -443,261 +681,17 @@ SyntaxError: /home/user/workspace/src/screens/PrayerCallScreen.tsx: Adjacent JSX
     at TypeScriptParserMixin.jsxParseExpressionContainer (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:376:33)
     at TypeScriptParserMixin.jsxParseElementAt (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:500:24)
     at TypeScriptParserMixin.jsxParseElementAt (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:483:34)
-    at TypeScriptParserMixin.jsxParseElementAt (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:483:34)
     at TypeScriptParserMixin.jsxParseElement (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:559:19)
     at TypeScriptParserMixin.parseExprAtom (/home/user/workspace/node_modules/@babel/parser/src/plugins/jsx/index.ts:573:21)
     at TypeScriptParserMixin.parseExprSubscripts (/home/user/workspace/node_modules/@babel/parser/src/parser/expression.ts:723:23)
     at TypeScriptParserMixin.parseUpdate (/home/user/workspace/node_modules/@babel/parser/src/parser/expression.ts:702:21)
     at TypeScriptParserMixin.parseMaybeUnary (/home/user/workspace/node_modules/@babel/parser/src/parser/expression.ts:664:23)
     at TypeScriptParserMixin.parseMaybeUnary (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:3809:20)
+    at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/home/user/workspace/node_modules/@babel/parser/src/parser/expression.ts:398:14)
  WARN  Sentry Logger [warn]: Unable to symbolicate stack trace: undefined is not a function
- LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
- LOG  Sentry Logger [log]: Integration installed: ReactNativeErrorHandlers
- LOG  Sentry Logger [log]: Integration installed: NativeLinkedErrors
- LOG  Sentry Logger [log]: Integration installed: InboundFilters
- LOG  Sentry Logger [log]: Integration installed: FunctionToString
- LOG  Sentry Logger [log]: Integration installed: Breadcrumbs
- LOG  Sentry Logger [log]: Integration installed: Dedupe
- LOG  Sentry Logger [log]: Integration installed: HttpContext
- LOG  Sentry Logger [log]: Integration installed: Release
- LOG  Sentry Logger [log]: Integration installed: EventOrigin
- LOG  Sentry Logger [log]: Integration installed: SdkInfo
- LOG  Sentry Logger [log]: Integration installed: ReactNativeInfo
- LOG  Sentry Logger [log]: Integration installed: RewriteFrames
- WARN  Sentry Logger [warn]: [NativeFrames] This is not available on the Web, Expo Go and other platforms without native modules.
- LOG  Sentry Logger [log]: Integration installed: NativeFrames
- LOG  Sentry Logger [log]: Integration installed: StallTracking
- LOG  Sentry Logger [log]: Integration installed: AppRegistry
- LOG  Sentry Logger [log]: Integration installed: ReactNativeTracing
- LOG  Sentry Logger [log]: Integration installed: TimeToDisplay
- LOG  Sentry Logger [log]: Integration installed: ExpoContext
- LOG  Sentry Logger [log]: Integration installed: DebugSymbolicator
- LOG  Sentry Logger [log]: Integration installed: PrimitiveTagIntegration
- LOG  Sentry Logger [log]: Integration installed: ReactNavigation
- LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
-  op: navigation
-  name: Route Change
-  ID: ad4db3099d221b3a
- LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
- LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
- WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
-  ID: bdfa80cfba4468d1
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
-  ID: a4c6f2ee4420df94
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID a4c6f2ee4420df94
  LOG  📞 Fetching prayer calls from Supabase...
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/prayer_calls_simple
-  ID: 8da7132e1e429f89
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/prayer_calls_simple
-  ID: b250267de8a915e8
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  ✅ Session found, user: gogunhai@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: bfa12a02143b64e6
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 821bbc968788eafb
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/prayer_calls_simple" with ID b250267de8a915e8
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 821bbc968788eafb
- LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (469ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/prayer_calls_simple
-  ID: 857b13566f3c673a
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/prayer_calls_simple
-  ID: adb656a873039311
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 81d5f1e1b5ce2740
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 91889ed91271bc85
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 91889ed91271bc85
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b92ac92d4cc1c22f
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 8f03f7a0f808e402
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/prayer_calls_simple" with ID adb656a873039311
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8f03f7a0f808e402
  LOG  📊 Archived calls fetched: 10
  LOG  📊 Dedicated prayers fetched: 3
  LOG  📝 Sample archived call: {"audioUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/GMT20251104-120005_Recording.m4a", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": 6, "duration": "15:32", "id": "3bbca4a0-069d-416d-bf3e-0cf2f4195c0f", "section": "archive", "title": "The Grace to Grow", "videoUrl": "https://example.com/videos/day6.mp4"}
  LOG  📝 Sample dedicated prayer: {"audioUrl": "", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": null, "duration": "0:18", "id": "de0a31d2-114b-4807-a3a5-abf848aad21b", "section": "dedicated", "title": "Prayer for Healing", "videoUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/SEEK_App_Welcome.mp4"}
  LOG  ✅ Prayer calls loaded successfully
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b48314ac758d168a
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 849fec6ec58c4ef3
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 849fec6ec58c4ef3
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: a21e822dbc4eca5a
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b82f30aeee640f6e
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b82f30aeee640f6e
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 8c5ded7d98af1022
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 973dd3a56158af85
-  parent ID: ad4db3099d221b3a
-  root ID: ad4db3099d221b3a
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
- LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID ad4db3099d221b3a
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
- LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 973dd3a56158af85
- LOG  📍 Step 3: Critical data fetched (683ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 8
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1155ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1158ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  📚 Fetching resources from Supabase...
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  Profile image loaded successfully
- LOG  Fetched 3 journal entries, hasMore: false
- LOG  Loaded 3 journal entries (initial)
- LOG  Loaded 10 devotionals from Supabase
- LOG  📅 Fast start date: 2025-10-17
- LOG  📅 Calculated current day: 25
- LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
- WARN  ⚠️ No devotional found for day 25, falling back to day 1
- LOG  📖 Selected devotional: Day 1 - Live Out Love with COURAGE
- LOG  ✅ Loaded 6 resources
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session

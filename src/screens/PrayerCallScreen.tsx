@@ -463,12 +463,10 @@ export default function PrayerCallScreen() {
             />
 
             {/* Close Button Overlay */}
-            <SafeAreaView className="absolute top-0 right-0 z-50" edges={['top']}>
-              <View className="pr-6 pt-2">
-                <Pressable onPress={handleClose} className="p-2 rounded-full" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
-                  <Ionicons name="close" size={28} color="white" />
-                </Pressable>
-              </View>
+            <SafeAreaView className="absolute top-0 right-0 z-50" edges={['top', 'right']}>
+              <Pressable onPress={handleClose} className="m-4 p-3 rounded-full" style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}>
+                <Ionicons name="close" size={24} color="white" />
+              </Pressable>
             </SafeAreaView>
 
             {/* Overlay Controls for Video */}

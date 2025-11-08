@@ -137,14 +137,14 @@ export default function WelcomeVideoScreen({ navigation }: any) {
             </Pressable>
           </SafeAreaView>
 
-          {/* Play/Pause Control - Center */}
+          {/* Play/Pause Control - Center (invisible but functional) */}
           <Pressable
             onPress={handlePlayPause}
             className="absolute inset-0 items-center justify-center"
             style={{ backgroundColor: 'transparent' }}
           >
             {!isPlaying && (
-              <View className="w-20 h-20 rounded-full items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}>
+              <View className="w-20 h-20 rounded-full items-center justify-center" style={{ backgroundColor: 'rgba(0,0,0,0)', opacity: 0 }}>
                 <Ionicons name="play" size={40} color="white" />
               </View>
             )}

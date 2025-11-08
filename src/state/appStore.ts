@@ -770,6 +770,12 @@ export const useAppStore = create<AppState>()(
           const today = getTodayLocal();
           const state = get();
 
+          console.log("🔥 updateLoginStreak called");
+          console.log("  - Today:", today);
+          console.log("  - Last login date:", state.lastLoginDate);
+          console.log("  - Current login dates:", state.loginDates);
+          console.log("  - Current streak:", state.currentStreak);
+
           // Only update if it's a new day
           if (state.lastLoginDate !== today) {
             const yesterdayStr = getYesterdayLocal();
@@ -780,34 +786,49 @@ export const useAppStore = create<AppState>()(
             if (state.lastLoginDate === yesterdayStr) {
               // Consecutive day
               newStreak = state.currentStreak + 1;
+              console.log("  ✅ Consecutive login! New streak:", newStreak);
+            } else {
+              console.log("  🔄 Non-consecutive login, resetting streak to 1");
             }
 
             if (!newLoginDates.includes(today)) {
               newLoginDates.push(today);
+              console.log("  📅 Adding today to login dates:", today);
+            } else {
+              console.log("  ⏭️ Today already in login dates");
             }
 
             const newLongestStreak = Math.max(state.longestStreak, newStreak);
 
             // Update streak data in Supabase
-            await UserService.updateStreakData({
+            console.log("  💾 Updating streak data in Supabase...");
+            const streakUpdateSuccess = await UserService.updateStreakData({
               currentStreak: newStreak,
               longestStreak: newLongestStreak,
               lastLoginDate: today,
             });
+            console.log("  Streak update result:", streakUpdateSuccess ? "✅ Success" : "❌ Failed");
 
             // Add today's login date to Supabase
-            await UserService.addLoginDate(today);
+            console.log("  💾 Adding login date to Supabase...");
+            const loginDateSuccess = await UserService.addLoginDate(today);
+            console.log("  Login date add result:", loginDateSuccess ? "✅ Success" : "❌ Failed");
 
             // Update local state
+            console.log("  📝 Updating local state...");
             set({
               currentStreak: newStreak,
               longestStreak: newLongestStreak,
               lastLoginDate: today,
               loginDates: newLoginDates,
             });
+            console.log("  ✅ Local state updated successfully");
+            console.log("  🔥 Final login dates:", newLoginDates);
+          } else {
+            console.log("  ⏭️ Already logged in today, skipping update");
           }
         } catch (error) {
-          console.error("Error updating login streak:", error);
+          console.error("❌ Error updating login streak:", error);
           // Silently fail - don't break the app
         }
       },

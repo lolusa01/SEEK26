@@ -340,25 +340,34 @@ export const fetchLoginDates = async (): Promise<string[]> => {
 export const addLoginDate = async (date: string): Promise<boolean> => {
   try {
     const { data: { user } } = await supabase.auth.getUser();
-    
+
     if (!user) {
       // No error log - this is expected during logout
       return false;
     }
 
-    // Check if the date already exists
-    const { data: existing } = await supabase
+    // Check if the date already exists - use maybeSingle() instead of single()
+    // maybeSingle() returns null if no record exists, instead of throwing an error
+    const { data: existing, error: checkError } = await supabase
       .from("login_dates")
       .select("id")
       .eq("user_id", user.id)
       .eq("login_date", date)
-      .single();
+      .maybeSingle();
+
+    if (checkError) {
+      console.error("Error checking existing login date:", checkError);
+      // Continue with insert attempt anyway
+    }
 
     if (existing) {
       // Date already exists, no need to insert
+      console.log(`Login date ${date} already exists for user ${user.id}`);
       return true;
     }
 
+    // Insert the new login date
+    console.log(`Inserting login date ${date} for user ${user.id}`);
     const { error } = await supabase
       .from("login_dates")
       .insert({
@@ -371,6 +380,7 @@ export const addLoginDate = async (date: string): Promise<boolean> => {
       return false;
     }
 
+    console.log(`✅ Successfully added login date ${date}`);
     return true;
   } catch (error) {
     console.error("Error in addLoginDate:", error);

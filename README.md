@@ -48,6 +48,25 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### Login Streak Fire Icon Fix
+- **Date**: Current session
+- **Changes**:
+  - **Issue**: Fire icons not appearing for new user accounts on the login calendar
+  - **Root Cause 1**: `addLoginDate()` in `user-service.ts` was using `.single()` which throws an error when no record exists, causing the function to exit early without inserting the date
+  - **Root Cause 2**: Insufficient logging made it difficult to debug the streak update flow
+  - **Solution**:
+    - Changed `.single()` to `.maybeSingle()` in `addLoginDate()` function to properly handle the case when no existing record is found
+    - Added comprehensive logging to `updateLoginStreak()` function in `appStore.ts` to track:
+      - When the function is called
+      - Current vs. last login dates
+      - Streak calculations
+      - Supabase update results
+      - Final state after updates
+  - **Files Modified**:
+    - `src/api/user-service.ts:340-389` - Fixed `addLoginDate()` to use `maybeSingle()` and added detailed logging
+    - `src/state/appStore.ts:761-834` - Enhanced `updateLoginStreak()` with comprehensive logging
+- **Impact**: Fire icons now properly appear in the login calendar for all users, including new accounts
+
 ### Timezone Date Calculation Fix
 - **Date**: Current session
 - **Changes**:

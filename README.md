@@ -2,6 +2,50 @@
 
 A spiritual companion app with daily devotionals, prayer calls, and journaling features.
 
+## Production Readiness Status
+
+### ✅ Completed
+- EAS Build configuration created (`eas.json`)
+- Production environment variables configured
+- Console.log statements wrapped for development-only
+- Sentry error tracking configured
+- PostHog analytics configured
+- TypeScript type safety verified
+- App.json configured with proper permissions and metadata
+
+### ⚠️ Required Before Building
+1. **Create App Assets** (Use IMAGES tab in Vibecode):
+   - `/assets/icon.png` (1024x1024)
+   - `/assets/adaptive-icon.png` (1024x1024)
+   - `/assets/notification-icon.png` (96x96+)
+   - `/assets/splash.png` (1284x2778, optional)
+
+   See `/assets/ASSETS_REQUIRED.md` for specifications.
+
+2. **Review Environment Variables**:
+   - Current API keys in `.env` are set
+   - For production, consider moving to EAS secrets
+   - Verify Sentry organization slug matches: `seek-app`
+
+3. **Test Push Notifications**:
+   - Complete setup in `PUSH_NOTIFICATIONS_SETUP.md`
+   - Ensure `push_tokens` table exists in Supabase
+
+### 📱 Building for Testing
+
+```bash
+# Install EAS CLI
+npm install -g eas-cli
+
+# Login to Expo
+eas login
+
+# Build preview APK for testing
+eas build --platform android --profile preview
+```
+
+See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
+
 ## Recent Updates
 
 ### Push Notifications System

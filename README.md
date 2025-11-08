@@ -48,6 +48,24 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### Welcome & Prayer Video Player Improvements
+- **Date**: Current session
+- **Changes**:
+  - **WelcomeVideoScreen** (First-time user experience):
+    - Replaced WebView with expo-av Video component for better control
+    - True fullscreen video display (edge-to-edge)
+    - Auto-advance to next screen when video finishes
+    - Swipe down gesture to skip video
+    - Tap to play/pause functionality
+    - Fixed skip button positioning with proper safe areas
+    - Removed manual "Continue" button - now auto-advances
+  - **PrayerCallScreen** video player:
+    - True fullscreen video display with `presentationStyle="fullScreen"`
+    - Fixed close button positioning with SafeAreaView edges
+    - Close button now properly responsive on all screen sizes
+    - Reduced prayer calls per page from 9 to 6
+- **User Experience**: Seamless video playback with intuitive gesture controls
+
 ### Push Notifications System
 - **Date**: Current session
 - **Changes**:

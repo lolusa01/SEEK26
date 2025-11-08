@@ -216,49 +216,7 @@ const generateMockDevotionals = (): DevotionalData[] => {
   ];
 };
 
-// Mock journal entries with varying completion levels
-const generateMockJournalEntries = (): JournalEntry[] => {
-  const today = new Date();
-  
-  return [
-    {
-      id: "entry-1",
-      devotionalDay: 1,
-      content: "I am excited to begin this journey of faith. I hope to grow closer to God and understand His purpose for my life more clearly. I want to break free from the distractions that have kept me from experiencing His presence fully.",
-      createdAt: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-      updatedAt: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-      isGeneral: false
-    },
-    {
-      id: "entry-2",
-      devotionalDay: 2,
-      content: "Today I sat in silence for 15 minutes. It was harder than I expected. My mind kept wandering to my to-do list and worries. But in those brief moments when I was truly still, I felt a peace I have not experienced in a long time.",
-      createdAt: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString(),
-      updatedAt: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000).toISOString(),
-      isGeneral: false
-    },
-    // Day 3 - no entry (incomplete)
-    {
-      id: "entry-3",
-      devotionalDay: 4,
-      content: "Surrendering control is so difficult for me. I like to have plans and know what is coming next. But today I practiced giving my worries to God. I wrote them down and then prayed over each one, releasing them into His hands.",
-      createdAt: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-      updatedAt: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-      isGeneral: false
-    },
-    // Day 5 - no entry (incomplete)
-    // Day 6 (today) - no entry yet (incomplete)
-    // General entry (not tied to a devotional)
-    {
-      id: "entry-general-1",
-      title: "Unexpected Blessings",
-      content: "Today something amazing happened that I did not expect. I ran into an old friend at the coffee shop and we talked for over an hour. It reminded me how God places people in our lives at just the right moment. Sometimes the best prayers are the ones He answers before we even ask.",
-      createdAt: new Date(today.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-      updatedAt: new Date(today.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-      isGeneral: true
-    },
-  ];
-};
+// NOTE: generateMockJournalEntries() removed - journal entries should come from Supabase only
 
 // Progressive fast items for Hiker/Journeyman journey (traditional SEEK)
 const hikerFastingItems: FastingItem[] = [
@@ -344,18 +302,7 @@ const mockFastingItems: FastingItem[] = [
   { id: "28", name: "Cell Phone", category: "Focus", week: 1, icon: "phone-portrait-outline" },
 ];
 
-// Generate test login dates (4 consecutive days)
-const generateTestLoginDates = (): string[] => {
-  const today = new Date();
-  const dates: string[] = [];
-  
-  for (let i = 3; i >= 0; i--) {
-    const date = new Date(today.getTime() - i * 24 * 60 * 60 * 1000);
-    dates.push(date.toISOString().split("T")[0]);
-  }
-  
-  return dates;
-};
+// NOTE: generateTestLoginDates() removed - was causing issues with new user login streaks
 
 export const useAppStore = create<AppState>()(
   persist(
@@ -369,14 +316,14 @@ export const useAppStore = create<AppState>()(
         firstName: "", // Will be set after registration/login
         lastName: "",
       },
-      
-      currentStreak: 4,
-      longestStreak: 4,
-      lastLoginDate: new Date().toISOString().split("T")[0],
-      loginDates: generateTestLoginDates(),
-      
-      // Set fast start date to 6 days ago
-      fastStartDate: new Date(new Date().getTime() - 5 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+
+      // Clean initial state - all data loaded from Supabase
+      currentStreak: 0,
+      longestStreak: 0,
+      lastLoginDate: "",
+      loginDates: [],
+
+      fastStartDate: "",
       fastDuration: 30,
       currentWeek: 1,
       fastConfig: {
@@ -388,13 +335,14 @@ export const useAppStore = create<AppState>()(
         isPreset: false,
         customItems: undefined,
       },
-      
-      fastingItems: mockFastingItems.filter(item => item.week <= 1),
-      
+
+      fastingItems: [],
+
+      // Devotionals use mock data as fallback when Supabase fails
       devotionals: generateMockDevotionals(),
-      currentDayDevotional: generateMockDevotionals()[5], // Day 6 (today)
-      
-      journalEntries: generateMockJournalEntries(),
+      currentDayDevotional: generateMockDevotionals()[0],
+
+      journalEntries: [],
       journalHasMore: false,
       journalNextCursor: undefined,
       journalLoading: false,

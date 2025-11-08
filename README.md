@@ -48,6 +48,29 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### Test Data Cleanup
+- **Date**: Current session
+- **Changes**:
+  - **Issue**: Test data in initial state was causing issues with new user onboarding and persisting incorrect values
+  - **Removed**:
+    - `generateTestLoginDates()` function - was creating fake login streak data
+    - `generateMockJournalEntries()` function - journal entries should only come from Supabase
+    - Test values from initial state:
+      - `currentStreak: 4` → `0`
+      - `longestStreak: 4` → `0`
+      - `lastLoginDate: today` → `""`
+      - `loginDates: [test data]` → `[]`
+      - `fastStartDate: 6 days ago` → `""`
+      - `fastingItems: [mock items]` → `[]`
+      - `journalEntries: [mock entries]` → `[]`
+  - **Kept** (Essential business logic):
+    - `generateMockDevotionals()` - Used as fallback when Supabase devotionals fail to load
+    - `hikerFastingItems` - Required preset items for Hiker/Journeyman progressive fast
+    - `mockFastingItems` - Selection pool for Walker/Trekker custom protocols
+  - **Files Modified**:
+    - `src/state/appStore.ts:219-348` - Removed test data functions and cleaned initial state
+- **Impact**: App now starts with clean state, all user data loaded exclusively from Supabase. This fixes issues with new users seeing stale test data and ensures consistent behavior across all users.
+
 ### Login Streak Fire Icon Fix
 - **Date**: Current session
 - **Changes**:

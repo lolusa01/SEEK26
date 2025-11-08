@@ -642,10 +642,12 @@ export default function AppNavigator() {
   useEffect(() => {
     // Only update streak if authenticated and it's a new day
     if (isAuthenticated && !hasCheckedToday) {
-      const today = new Date().toISOString().split("T")[0];
-      
+      const today = new Date();
+      const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
       // Show loading screen if it's a new calendar day and user is logged in
-      if (lastLoginDate && lastLoginDate !== today) {
+      // For new users (lastLoginDate is null), we should also update the streak
+      if (!lastLoginDate || lastLoginDate !== todayString) {
         setShowLoadingScreen(true);
         // Call updateLoginStreak which now has auth guards
         updateLoginStreak().catch(err => {

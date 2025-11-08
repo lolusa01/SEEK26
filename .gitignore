@@ -41,3 +41,9 @@ android/
 .env
 .env.*
 !.env.example
+
+# Guide files
+guides/
+
+#SQL files
+sql_snippets/

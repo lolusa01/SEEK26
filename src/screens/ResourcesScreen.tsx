@@ -140,7 +140,8 @@ export default function ResourcesScreen() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedResource, setSelectedResource] = useState<Resource | null>(null);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
-  const [resources, setResources] = useState<Resource[]>(mockResources);
+  // Initialize with empty array to prevent flash of mock data
+  const [resources, setResources] = useState<Resource[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isDownloading, setIsDownloading] = useState(false);
   const saveResource = useAppStore((s) => s.saveResource);

@@ -9,6 +9,29 @@ import * as FastService from "../api/fast-service";
 import * as DevotionalsService from "../api/devotionals-service";
 import { supabase } from "../api/supabase";
 
+/**
+ * Get today's date in YYYY-MM-DD format in local timezone
+ */
+const getTodayLocal = (): string => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+/**
+ * Get yesterday's date in YYYY-MM-DD format in local timezone
+ */
+const getYesterdayLocal = (): string => {
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const year = yesterday.getFullYear();
+  const month = String(yesterday.getMonth() + 1).padStart(2, '0');
+  const day = String(yesterday.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 export type JourneyType = 'walker' | 'trekker' | 'hiker' | 'custom';
 
 export interface FastingItem {
@@ -743,40 +766,38 @@ export const useAppStore = create<AppState>()(
             console.log("No authenticated user, skipping streak update");
             return;
           }
-          
-          const today = new Date().toISOString().split("T")[0];
+
+          const today = getTodayLocal();
           const state = get();
-          
+
           // Only update if it's a new day
           if (state.lastLoginDate !== today) {
-            const yesterday = new Date();
-            yesterday.setDate(yesterday.getDate() - 1);
-            const yesterdayStr = yesterday.toISOString().split("T")[0];
-            
+            const yesterdayStr = getYesterdayLocal();
+
             let newStreak = 1;
             let newLoginDates = [...state.loginDates];
-            
+
             if (state.lastLoginDate === yesterdayStr) {
               // Consecutive day
               newStreak = state.currentStreak + 1;
             }
-            
+
             if (!newLoginDates.includes(today)) {
               newLoginDates.push(today);
             }
-            
+
             const newLongestStreak = Math.max(state.longestStreak, newStreak);
-            
+
             // Update streak data in Supabase
             await UserService.updateStreakData({
               currentStreak: newStreak,
               longestStreak: newLongestStreak,
               lastLoginDate: today,
             });
-            
+
             // Add today's login date to Supabase
             await UserService.addLoginDate(today);
-            
+
             // Update local state
             set({
               currentStreak: newStreak,

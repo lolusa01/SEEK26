@@ -1,16 +1,26 @@
 /**
  * Fast Day Calculation Utilities
- * 
+ *
  * These helpers calculate which day of the fast the user is on
  * based on their personal fast start date.
  */
+
+/**
+ * Parse date string in local timezone (prevents UTC offset issues)
+ */
+const parseLocalDate = (dateString: string): Date => {
+  // Split the date string (format: YYYY-MM-DD)
+  const [year, month, day] = dateString.split('-').map(Number);
+  // Create date in local timezone (month is 0-indexed)
+  return new Date(year, month - 1, day);
+};
 
 /**
  * Get the current day number of the fast (1-30)
  * Based on the user's personal fast start date
  */
 export const getCurrentFastDay = (fastStartDate: string): number => {
-  const start = new Date(fastStartDate);
+  const start = parseLocalDate(fastStartDate);
   const today = new Date();
   
   // Reset time to midnight for accurate day calculation
@@ -65,9 +75,12 @@ export const getFastProgress = (fastStartDate: string, duration: number = 30): n
  * Useful for displaying past or future devotional dates
  */
 export const getDateForFastDay = (fastStartDate: string, dayNumber: number): string => {
-  const start = new Date(fastStartDate);
+  const start = parseLocalDate(fastStartDate);
   const targetDate = new Date(start.getTime() + (dayNumber - 1) * 24 * 60 * 60 * 1000);
-  return targetDate.toISOString().split('T')[0];
+  const year = targetDate.getFullYear();
+  const month = String(targetDate.getMonth() + 1).padStart(2, '0');
+  const day = String(targetDate.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 };
 
 /**
@@ -83,7 +96,7 @@ export const hasFastDayPassed = (fastStartDate: string, dayNumber: number): bool
  * Get formatted date string for display
  */
 export const formatFastDate = (dateString: string): string => {
-  const date = new Date(dateString);
+  const date = parseLocalDate(dateString);
   return date.toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',

@@ -48,6 +48,20 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### Timezone Date Calculation Fix
+- **Date**: Current session
+- **Changes**:
+  - Fixed timezone offset bug causing dates to display one day earlier
+  - **Issue**: When setting fast start date to 11/1, it displayed as 10/31
+  - **Root Cause**: `new Date("2025-11-01")` interprets as UTC, causing timezone shift
+  - **Solution**: Created `parseLocalDate()` helper to parse dates in local timezone
+  - Updated `fastDayCalculations.ts` to use local timezone for all date operations
+  - Updated `appStore.ts` login streak tracking to use local timezone
+  - **Files Modified**:
+    - `src/utils/fastDayCalculations.ts` - Added timezone-safe date parsing
+    - `src/state/appStore.ts` - Fixed streak calculation to use local dates
+- **Impact**: Fast start dates, streak tracking, and fire icons now display correctly
+
 ### Welcome & Prayer Video Player Improvements
 - **Date**: Current session
 - **Changes**:

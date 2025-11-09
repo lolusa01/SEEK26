@@ -9,18 +9,9 @@ import { LogBox } from "react-native";
 LogBox.ignoreLogs(["Expo AV has been deprecated", "Disconnected from Metro"]);
 
 import * as Sentry from "@sentry/react-native";
-import { PostHog } from "posthog-react-native";
 import { registerRootComponent } from "expo";
 
 import App from "./App";
-
-// Initialize PostHog
-export const posthog = new PostHog(
-  process.env.EXPO_PUBLIC_POSTHOG_API_KEY || "",
-  {
-    host: process.env.EXPO_PUBLIC_POSTHOG_HOST || "https://app.posthog.com",
-  }
-);
 
 // Initialize Sentry
 Sentry.init({

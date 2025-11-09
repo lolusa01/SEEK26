@@ -5,3 +5,23 @@ Starting project at /home/user/workspace
 Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 1444ms index.ts (2245 modules)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 79ms index.ts (1 module)
+ WARN  Require cycle: index.ts -> App.tsx -> src/navigation/AppNavigator.tsx -> src/services/analytics.ts -> index.ts
+
+Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+ ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 67ms index.ts (1 module)
+ WARN  Require cycle: index.ts -> App.tsx -> src/navigation/AppNavigator.tsx -> src/services/analytics.ts -> index.ts
+
+Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
+ ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 146ms index.ts (1 module)
+ ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 132ms index.ts (1 module)
+ ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes

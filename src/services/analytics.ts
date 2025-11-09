@@ -1,4 +1,4 @@
-import { posthog } from "../../index";
+import { posthog } from "./posthog";
 
 /**
  * Analytics service for tracking user events with PostHog

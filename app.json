@@ -64,19 +64,19 @@
           "sounds": []
         }
       ],
-      "@sentry/react-native/expo"
-    ],
-    "hooks": {
-      "postPublish": [
-        {
-          "file": "sentry-expo/upload-sourcemaps",
-          "config": {
-            "organization": "seek-app",
-            "project": "seek-mobile"
-          }
-        }
-      ]
-    },
+     // "@sentry/react-native/expo"
+   // ],
+    //"hooks": {
+      //"postPublish": [
+       //{
+           //"file": "sentry-expo/upload-sourcemaps",
+          //"config": {
+           // "organization": "seek-app",
+           // "project": "seek-mobile"
+          //}
+       // }
+      //]
+    //},
     "extra": {
       "eas": {
         "projectId": "dd9866ee-3f32-48d8-b3b3-b58ba1a9dcd7"

@@ -6,167 +6,388 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1434ms index.ts (2233 modules)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 78ms index.ts (1 module)
- ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.0% (2228/2239)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 58ms index.ts (1 module)
- ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+iOS Bundled 3767ms index.ts (2242 modules)
+iOS Bundled 3814ms index.ts (1 module)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 235ms index.ts (1 module)
- ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
-Unable to resolve "./Badge.js" from "node_modules/@react-navigation/elements/lib/module/index.js"
- ERROR  [Error: UnableToResolveError Unable to resolve module ./Badge.js from /home/user/workspace/node_modules/@react-navigation/elements/lib/module/index.js: 
-
-None of these files exist:
-  * node_modules/@react-navigation/elements/lib/module/Badge.js(.ios.ts|.native.ts|.ts|.ios.tsx|.native.tsx|.tsx|.ios.mjs|.native.mjs|.mjs|.ios.js|.native.js|.js|.ios.jsx|.native.jsx|.jsx|.ios.json|.native.json|.json|.ios.cjs|.native.cjs|.cjs|.ios.scss|.native.scss|.scss|.ios.sass|.native.sass|.sass|.ios.css|.native.css|.css|.ios.css|.native.css|.css)
-  * node_modules/@react-navigation/elements/lib/module/Badge.js
-[0m [90m  7 |[39m [36mimport[39m searchIcon [36mfrom[39m [32m'./assets/search-icon.png'[39m[33m;[39m
- [90m  8 |[39m [36mexport[39m { [33mBackground[39m } [36mfrom[39m [32m"./Background.js"[39m[33m;[39m
-[31m[1m>[22m[39m[90m  9 |[39m [36mexport[39m { [33mButton[39m } [36mfrom[39m [32m"./Button.js"[39m[33m;[39m
- [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
- [90m 10 |[39m [36mexport[39m { getDefaultSidebarWidth } [36mfrom[39m [32m"./getDefaultSidebarWidth.js"[39m[33m;[39m
- [90m 11 |[39m [36mexport[39m { getDefaultHeaderHeight } [36mfrom[39m [32m"./Header/getDefaultHeaderHeight.js"[39m[33m;[39m
- [90m 12 |[39m [36mexport[39m { getHeaderTitle } [36mfrom[39m [32m"./Header/getHeaderTitle.js"[39m[33m;[39m[0m]
-Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
- ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
-  node_modules
-[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
- [90m 36 |[39m [90m// @ts-ignore[39m
-[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
- [90m    |[39m                                            [31m[1m^[22m[39m
- [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
- [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
- [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
-Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
- ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
-  node_modules
-[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
- [90m 36 |[39m [90m// @ts-ignore[39m
-[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
- [90m    |[39m                                            [31m[1m^[22m[39m
- [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
- [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
- [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
-Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
- ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
-  node_modules
-[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
- [90m 36 |[39m [90m// @ts-ignore[39m
-[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
- [90m    |[39m                                            [31m[1m^[22m[39m
- [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
- [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
- [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
-Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
- ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
-  node_modules
-[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
- [90m 36 |[39m [90m// @ts-ignore[39m
-[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
- [90m    |[39m                                            [31m[1m^[22m[39m
- [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
- [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
- [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
-Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
- ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
-  node_modules
-[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
- [90m 36 |[39m [90m// @ts-ignore[39m
-[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
- [90m    |[39m                                            [31m[1m^[22m[39m
- [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
- [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
- [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
-Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
- ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
-  node_modules
-[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
- [90m 36 |[39m [90m// @ts-ignore[39m
-[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
- [90m    |[39m                                            [31m[1m^[22m[39m
- [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
- [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
- [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
-Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
- ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
-  node_modules
-[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
- [90m 36 |[39m [90m// @ts-ignore[39m
-[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
- [90m    |[39m                                            [31m[1m^[22m[39m
- [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
- [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
- [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
-Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
- ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
-  node_modules
-[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
- [90m 36 |[39m [90m// @ts-ignore[39m
-[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
- [90m    |[39m                                            [31m[1m^[22m[39m
- [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
- [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
- [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
+iOS Bundled 56ms index.ts (1 module)
+ WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoMeshGradient_MeshGradientView, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoClipboard, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, ExpoImage, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoCamera, ExpoLinearGradient_LinearGradientView, ExpoVideoView_ExpoVideoView, ExpoGlassEffect, Galeria_GaleriaView, ExpoGlassEffect_GlassView, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
+ LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
+ LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeErrorHandlers
+ LOG  Sentry Logger [log]: Integration installed: NativeLinkedErrors
+ LOG  Sentry Logger [log]: Integration installed: InboundFilters
+ LOG  Sentry Logger [log]: Integration installed: FunctionToString
+ LOG  Sentry Logger [log]: Integration installed: Breadcrumbs
+ LOG  Sentry Logger [log]: Integration installed: Dedupe
+ LOG  Sentry Logger [log]: Integration installed: HttpContext
+ LOG  Sentry Logger [log]: Integration installed: Release
+ LOG  Sentry Logger [log]: Integration installed: EventOrigin
+ LOG  Sentry Logger [log]: Integration installed: SdkInfo
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeInfo
+ LOG  Sentry Logger [log]: Integration installed: RewriteFrames
+ LOG  Sentry Logger [log]: Integration installed: StallTracking
+ LOG  Sentry Logger [log]: Integration installed: AppRegistry
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeTracing
+ LOG  Sentry Logger [log]: Integration installed: TimeToDisplay
+ LOG  Sentry Logger [log]: Integration installed: ExpoContext
+ LOG  Sentry Logger [log]: Integration installed: DebugSymbolicator
+ LOG  Sentry Logger [log]: Integration installed: PrimitiveTagIntegration
+ LOG  Sentry Logger [log]: Integration installed: ReactNavigation
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
+  op: navigation
+  name: Route Change
+  ID: b0c1c35d7f76848f
+ LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
+ LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
+ WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
+  ID: 928cd959c509c831
+  parent ID: b0c1c35d7f76848f
+  root ID: b0c1c35d7f76848f
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 928cd959c509c831
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  ✅ Session found, user: testing123@test.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 9c6f8b25919af40c
+  parent ID: b0c1c35d7f76848f
+  root ID: b0c1c35d7f76848f
+  root op: navigation
+  root description: Route Change
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 9c6f8b25919af40c
+ LOG  ✅ Auth user ID: 2c025d8b-90a2-45af-b4a8-22ce180eddde (632ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  ✅ Session found, user: testing123@test.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  ⏭️ loadUserData already in progress, skipping duplicate call
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 89b6ad9e681af6d0
+  parent ID: b0c1c35d7f76848f
+  root ID: b0c1c35d7f76848f
+  root op: navigation
+  root description: Route Change
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: 2c025d8b-90a2-45af-b4a8-22ce180eddde
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 89b6ad9e681af6d0
+ LOG  🔥 updateLoginStreak called
+ LOG    - Today: 2025-11-09
+ LOG    - Last login date: 
+ LOG    - Current login dates: []
+ LOG    - Current streak: 0
+ LOG    🔄 Non-consecutive login, resetting streak to 1
+ LOG    📅 Adding today to login dates: 2025-11-09
+ LOG    💾 Updating streak data in Supabase...
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 8263734137382b3d
+  parent ID: b0c1c35d7f76848f
+  root ID: b0c1c35d7f76848f
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8263734137382b3d
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: a37f67fb6f41534a
+  parent ID: b0c1c35d7f76848f
+  root ID: b0c1c35d7f76848f
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID b0c1c35d7f76848f
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
+ LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a37f67fb6f41534a
+ LOG  📅 Fetching login dates for user 2c025d8b-90a2-45af-b4a8-22ce180eddde...
+ LOG  ✅ Fetched 1 login dates from Supabase: ["2025-11-08"]
+ LOG    Streak update result: ✅ Success
+ LOG    💾 Adding login date to Supabase...
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 450ms index.ts (1 module)
-iOS Bundled 251ms index.ts (1 module)
- WARN  The package /home/user/workspace/node_modules/expo-asset/node_modules/expo-constants contains an invalid package.json configuration. Consider raising this issue with the package maintainer(s).
-Reason: The resolution for "/home/user/workspace/node_modules/expo-asset/node_modules/expo-constants" defined in "exports" is /home/user/workspace/node_modules/expo-asset/node_modules/expo-constants/build/Constants.js, however this file does not exist. Falling back to file-based resolution.
- WARN  The package /home/user/workspace/node_modules/expo-asset/node_modules/expo-constants contains an invalid package.json configuration. Consider raising this issue with the package maintainer(s).
-Reason: The resolution for "/home/user/workspace/node_modules/expo-asset/node_modules/expo-constants" defined in "exports" is /home/user/workspace/node_modules/expo-asset/node_modules/expo-constants/build/Constants.js, however this file does not exist. Falling back to file-based resolution.
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundling failed 3840ms index.ts (1 module)
-Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
-iOS Bundling failed 3088ms index.ts (1 module)
-Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
-iOS Bundling failed 2734ms index.ts (1 module)
-Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
-iOS Bundling failed 907ms index.ts (1 module)
-Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
-iOS Bundling failed 227ms index.ts (1 module)
-Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
-iOS Bundled 1770ms index.ts (1 module)
-iOS Bundled 1775ms index.ts (1 module)
-iOS Bundled 1676ms index.ts (1 module)
-iOS Bundled 929ms index.ts (1 module)
-iOS Bundled 593ms index.ts (1 module)
-iOS Bundled 565ms index.ts (1 module)
-iOS Bundled 574ms index.ts (1 module)
-iOS Bundled 550ms index.ts (1 module)
-iOS Bundled 66ms index.ts (1 module)
-iOS Bundled 58ms index.ts (1 module)
-iOS Bundled 1382ms index.ts (1 module)
-iOS Bundled 61ms index.ts (1 module)
-iOS Bundled 66ms index.ts (1 module)
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 72ms index.ts (1 module)
-iOS Bundled 72ms index.ts (1 module)
-iOS Bundled 75ms index.ts (1 module)
-iOS Bundled 77ms index.ts (1 module)
-iOS Bundled 73ms index.ts (1 module)
-iOS Bundled 72ms index.ts (1 module)
-iOS Bundled 75ms index.ts (1 module)
-iOS Bundled 76ms index.ts (1 module)
-iOS Bundled 73ms index.ts (1 module)
-iOS Bundled 74ms index.ts (1 module)
-iOS Bundled 74ms index.ts (1 module)
-iOS Bundled 75ms index.ts (1 module)
-iOS Bundled 71ms index.ts (1 module)
-iOS Bundled 74ms index.ts (1 module)
-iOS Bundled 71ms index.ts (1 module)
-iOS Bundled 78ms index.ts (1 module)
-iOS Bundled 193ms index.ts (1 module)
-iOS Bundled 72ms index.ts (1 module)
-iOS Bundled 80ms index.ts (1 module)
-iOS Bundled 76ms index.ts (1 module)
-iOS Bundled 85ms index.ts (1 module)
-iOS Bundled 90ms index.ts (1 module)
-iOS Bundled 89ms index.ts (1 module)
-iOS Bundled 84ms index.ts (1 module)
-iOS Bundled 93ms index.ts (1 module)
-iOS Bundled 99ms index.ts (1 module)
+iOS Bundled 69ms index.ts (1 module)
+ WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoMeshGradient_MeshGradientView, ExpoClipboard, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoImage, SymbolModule, ExpoVideoView_ExpoVideoView, ExpoLinearGradient_LinearGradientView, ExpoGlassEffect, ExpoVideo_VideoView, ExpoCamera, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
+ LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
+ LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeErrorHandlers
+ LOG  Sentry Logger [log]: Integration installed: NativeLinkedErrors
+ LOG  Sentry Logger [log]: Integration installed: InboundFilters
+ LOG  Sentry Logger [log]: Integration installed: FunctionToString
+ LOG  Sentry Logger [log]: Integration installed: Breadcrumbs
+ LOG  Sentry Logger [log]: Integration installed: Dedupe
+ LOG  Sentry Logger [log]: Integration installed: HttpContext
+ LOG  Sentry Logger [log]: Integration installed: Release
+ LOG  Sentry Logger [log]: Integration installed: EventOrigin
+ LOG  Sentry Logger [log]: Integration installed: SdkInfo
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeInfo
+ LOG  Sentry Logger [log]: Integration installed: RewriteFrames
+ LOG  Sentry Logger [log]: Integration installed: StallTracking
+ LOG  Sentry Logger [log]: Integration installed: AppRegistry
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeTracing
+ LOG  Sentry Logger [log]: Integration installed: TimeToDisplay
+ LOG  Sentry Logger [log]: Integration installed: ExpoContext
+ LOG  Sentry Logger [log]: Integration installed: DebugSymbolicator
+ LOG  Sentry Logger [log]: Integration installed: PrimitiveTagIntegration
+ LOG  Sentry Logger [log]: Integration installed: ReactNavigation
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
+  op: navigation
+  name: Route Change
+  ID: b8d89c2977f9f412
+ LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
+ LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
+ WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
+  ID: b68010e05ce443d7
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID b68010e05ce443d7
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  ✅ Session found, user: testing123@test.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: b0e81973e7891a15
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b0e81973e7891a15
+ LOG  ✅ Auth user ID: 2c025d8b-90a2-45af-b4a8-22ce180eddde (129ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  ✅ Session found, user: testing123@test.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  ⏭️ loadUserData already in progress, skipping duplicate call
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 8ec06f4153c6ef63
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: 2c025d8b-90a2-45af-b4a8-22ce180eddde
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8ec06f4153c6ef63
+ LOG  🔥 updateLoginStreak called
+ LOG    - Today: 2025-11-09
+ LOG    - Last login date: 
+ LOG    - Current login dates: []
+ LOG    - Current streak: 0
+ LOG    🔄 Non-consecutive login, resetting streak to 1
+ LOG    📅 Adding today to login dates: 2025-11-09
+ LOG    💾 Updating streak data in Supabase...
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 80bc4c5f1d514ae6
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 80bc4c5f1d514ae6
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: bef645951af0f3fd
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID bef645951af0f3fd
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: baaac70d80ae1efe
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID baaac70d80ae1efe
+ LOG  📅 Fetching login dates for user 2c025d8b-90a2-45af-b4a8-22ce180eddde...
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 9051247fce731e45
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 9051247fce731e45
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: a292b6cba7f2a029
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a292b6cba7f2a029
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 8a298a4c8bd35e1e
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8a298a4c8bd35e1e
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users
+  ID: 8fd4f19635eb3ed8
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks
+  ID: 9fee75e710cc613a
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates
+  ID: be5fc74704e7105a
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources
+  ID: 8131be4f21f4c8bc
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts
+  ID: 8820ffee0a427fac
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: PATCH https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks
+  ID: 9593ab514ae699f5
+  parent ID: b8d89c2977f9f412
+  root ID: b8d89c2977f9f412
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID 9fee75e710cc613a
+ LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID b8d89c2977f9f412
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
+ LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "PATCH https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID 9593ab514ae699f5
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources" with ID 8131be4f21f4c8bc
+ LOG    Streak update result: ✅ Success
+ LOG    💾 Adding login date to Supabase...
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates" with ID be5fc74704e7105a
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts" with ID 8820ffee0a427fac
+ LOG  ✅ Fetched 1 login dates from Supabase: ["2025-11-08"]
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users" with ID 8fd4f19635eb3ed8
+ LOG  📍 Step 3: Critical data fetched (1027ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 1
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 1, "lastLoginDate": "2025-11-09", "longestStreak": 1}
+ LOG    - Login dates from DB: ["2025-11-08"]
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 1157ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (1160ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Inserting login date 2025-11-09 for user 2c025d8b-90a2-45af-b4a8-22ce180eddde
+ LOG  Fetched 0 journal entries, hasMore: false
+ LOG  Loaded 0 journal entries (initial)
+ LOG  ✅ Successfully added login date 2025-11-09
+ LOG    Login date add result: ✅ Success
+ LOG    📝 Updating local state...
+ LOG    ✅ Local state updated successfully
+ LOG    🔥 Final login dates: ["2025-11-09"]
+ LOG  Loaded 10 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-11-02
+ LOG  📅 Calculated current day: 9
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+ LOG  📖 Selected devotional: Day 9 - Love is the Response
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 2000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  ProfileDrawer - profileImage prop: null
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: null
+ LOG  🔥 updateLoginStreak called
+ LOG    - Today: 2025-11-09
+ LOG    - Last login date: 2025-11-09
+ LOG    - Current login dates: ["2025-11-09"]
+ LOG    - Current streak: 1
+ LOG    ⏭️ Already logged in today, skipping update
+ LOG  ✅ Loaded 6 resources
+ LOG  ProfileDrawer - profileImage prop: null

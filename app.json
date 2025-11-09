@@ -77,10 +77,10 @@
        // }
       //]
     //},
-    //"extra": {
-      //"eas": {
-        //"projectId": "dd9866ee-3f32-48d8-b3b3-b58ba1a9dcd7"
-      //}
-    //}
+    "extra": {
+      "eas": {
+        "projectId": "dd9866ee-3f32-48d8-b3b3-b58ba1a9dcd7"
+      }
+    }
   }
 }

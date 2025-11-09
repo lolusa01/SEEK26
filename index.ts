@@ -8,29 +8,33 @@ import "react-native-get-random-values";
 import { LogBox } from "react-native";
 LogBox.ignoreLogs(["Expo AV has been deprecated", "Disconnected from Metro"]);
 
-import * as Sentry from "@sentry/react-native";
 import { registerRootComponent } from "expo";
-
 import App from "./App";
 
-// Initialize Sentry
-Sentry.init({
-  dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
-  debug: __DEV__, // Enable debug mode in development
-  tracesSampleRate: 1.0, // Adjust this to control performance monitoring sample rate
-  integrations: [
-    Sentry.reactNavigationIntegration(),
-  ],
-  beforeSend(event) {
-    // Don't send events in development unless explicitly enabled
-    if (__DEV__ && !process.env.EXPO_PUBLIC_SENTRY_ENABLE_IN_DEV) {
-      return null;
-    }
-    return event;
-  },
-});
+// Conditionally initialize Sentry to avoid Hermes runtime errors
+if (!__DEV__ || process.env.EXPO_PUBLIC_SENTRY_ENABLE_IN_DEV) {
+  try {
+    const Sentry = require("@sentry/react-native");
+    Sentry.init({
+      dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
+      debug: __DEV__,
+      tracesSampleRate: 1.0,
+      integrations: [
+        Sentry.reactNavigationIntegration(),
+      ],
+      beforeSend(event: any) {
+        if (__DEV__ && !process.env.EXPO_PUBLIC_SENTRY_ENABLE_IN_DEV) {
+          return null;
+        }
+        return event;
+      },
+    });
+  } catch (error) {
+    console.warn("Failed to initialize Sentry:", error);
+  }
+}
 
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in Expo Go or in a native build,
 // the environment is set up appropriately
-registerRootComponent(Sentry.wrap(App));
+registerRootComponent(App);

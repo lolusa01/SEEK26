@@ -6,22 +6,167 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 1444ms index.ts (2245 modules)
+iOS Bundled 1434ms index.ts (2233 modules)
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 79ms index.ts (1 module)
- WARN  Require cycle: index.ts -> App.tsx -> src/navigation/AppNavigator.tsx -> src/services/analytics.ts -> index.ts
+iOS Bundled 78ms index.ts (1 module)
+ ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 58ms index.ts (1 module)
+ ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 235ms index.ts (1 module)
+ ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+Unable to resolve "./Badge.js" from "node_modules/@react-navigation/elements/lib/module/index.js"
+ ERROR  [Error: UnableToResolveError Unable to resolve module ./Badge.js from /home/user/workspace/node_modules/@react-navigation/elements/lib/module/index.js: 
 
-Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
- ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+None of these files exist:
+  * node_modules/@react-navigation/elements/lib/module/Badge.js(.ios.ts|.native.ts|.ts|.ios.tsx|.native.tsx|.tsx|.ios.mjs|.native.mjs|.mjs|.ios.js|.native.js|.js|.ios.jsx|.native.jsx|.jsx|.ios.json|.native.json|.json|.ios.cjs|.native.cjs|.cjs|.ios.scss|.native.scss|.scss|.ios.sass|.native.sass|.sass|.ios.css|.native.css|.css|.ios.css|.native.css|.css)
+  * node_modules/@react-navigation/elements/lib/module/Badge.js
+[0m [90m  7 |[39m [36mimport[39m searchIcon [36mfrom[39m [32m'./assets/search-icon.png'[39m[33m;[39m
+ [90m  8 |[39m [36mexport[39m { [33mBackground[39m } [36mfrom[39m [32m"./Background.js"[39m[33m;[39m
+[31m[1m>[22m[39m[90m  9 |[39m [36mexport[39m { [33mButton[39m } [36mfrom[39m [32m"./Button.js"[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 10 |[39m [36mexport[39m { getDefaultSidebarWidth } [36mfrom[39m [32m"./getDefaultSidebarWidth.js"[39m[33m;[39m
+ [90m 11 |[39m [36mexport[39m { getDefaultHeaderHeight } [36mfrom[39m [32m"./Header/getDefaultHeaderHeight.js"[39m[33m;[39m
+ [90m 12 |[39m [36mexport[39m { getHeaderTitle } [36mfrom[39m [32m"./Header/getHeaderTitle.js"[39m[33m;[39m[0m]
+Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
+ ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
+  node_modules
+[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
+ [90m 36 |[39m [90m// @ts-ignore[39m
+[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
+ [90m    |[39m                                            [31m[1m^[22m[39m
+ [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
+ [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
+ [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
+Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
+ ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
+  node_modules
+[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
+ [90m 36 |[39m [90m// @ts-ignore[39m
+[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
+ [90m    |[39m                                            [31m[1m^[22m[39m
+ [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
+ [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
+ [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
+Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
+ ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
+  node_modules
+[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
+ [90m 36 |[39m [90m// @ts-ignore[39m
+[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
+ [90m    |[39m                                            [31m[1m^[22m[39m
+ [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
+ [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
+ [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
+Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
+ ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
+  node_modules
+[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
+ [90m 36 |[39m [90m// @ts-ignore[39m
+[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
+ [90m    |[39m                                            [31m[1m^[22m[39m
+ [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
+ [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
+ [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
+Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
+ ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
+  node_modules
+[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
+ [90m 36 |[39m [90m// @ts-ignore[39m
+[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
+ [90m    |[39m                                            [31m[1m^[22m[39m
+ [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
+ [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
+ [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
+Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
+ ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
+  node_modules
+[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
+ [90m 36 |[39m [90m// @ts-ignore[39m
+[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
+ [90m    |[39m                                            [31m[1m^[22m[39m
+ [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
+ [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
+ [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
+Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
+ ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
+  node_modules
+[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
+ [90m 36 |[39m [90m// @ts-ignore[39m
+[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
+ [90m    |[39m                                            [31m[1m^[22m[39m
+ [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
+ [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
+ [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
+Unable to resolve "@supabase/node-fetch" from "node_modules/@supabase/supabase-js/dist/main/lib/fetch.js"
+ ERROR  [Error: UnableToResolveError Unable to resolve module @supabase/node-fetch from /home/user/workspace/node_modules/@supabase/supabase-js/dist/main/lib/fetch.js: @supabase/node-fetch could not be found within the project or in these directories:
+  node_modules
+[0m [90m 35 |[39m exports[33m.[39mfetchWithAuth [33m=[39m exports[33m.[39mresolveHeadersConstructor [33m=[39m exports[33m.[39mresolveFetch [33m=[39m [36mvoid[39m [35m0[39m[33m;[39m
+ [90m 36 |[39m [90m// @ts-ignore[39m
+[31m[1m>[22m[39m[90m 37 |[39m [36mconst[39m node_fetch_1 [33m=[39m __importStar(require([32m"@supabase/node-fetch"[39m))[33m;[39m
+ [90m    |[39m                                            [31m[1m^[22m[39m
+ [90m 38 |[39m [36mconst[39m resolveFetch [33m=[39m (customFetch) [33m=>[39m {
+ [90m 39 |[39m     [36mlet[39m _fetch[33m;[39m
+ [90m 40 |[39m     [36mif[39m (customFetch) {[0m]
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 67ms index.ts (1 module)
- WARN  Require cycle: index.ts -> App.tsx -> src/navigation/AppNavigator.tsx -> src/services/analytics.ts -> index.ts
-
-Require cycles are allowed, but can result in uninitialized values. Consider refactoring to remove the need for a cycle.
- ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+iOS Bundled 450ms index.ts (1 module)
+iOS Bundled 251ms index.ts (1 module)
+ WARN  The package /home/user/workspace/node_modules/expo-asset/node_modules/expo-constants contains an invalid package.json configuration. Consider raising this issue with the package maintainer(s).
+Reason: The resolution for "/home/user/workspace/node_modules/expo-asset/node_modules/expo-constants" defined in "exports" is /home/user/workspace/node_modules/expo-asset/node_modules/expo-constants/build/Constants.js, however this file does not exist. Falling back to file-based resolution.
+ WARN  The package /home/user/workspace/node_modules/expo-asset/node_modules/expo-constants contains an invalid package.json configuration. Consider raising this issue with the package maintainer(s).
+Reason: The resolution for "/home/user/workspace/node_modules/expo-asset/node_modules/expo-constants" defined in "exports" is /home/user/workspace/node_modules/expo-asset/node_modules/expo-constants/build/Constants.js, however this file does not exist. Falling back to file-based resolution.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 146ms index.ts (1 module)
- ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 132ms index.ts (1 module)
- ERROR  [runtime not ready]: ReferenceError: Property '_toString' doesn't exist, js engine: hermes
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundling failed 3840ms index.ts (1 module)
+Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
+iOS Bundling failed 3088ms index.ts (1 module)
+Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
+iOS Bundling failed 2734ms index.ts (1 module)
+Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
+iOS Bundling failed 907ms index.ts (1 module)
+Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
+iOS Bundling failed 227ms index.ts (1 module)
+Unable to resolve "expo-constants" from "node_modules/expo-asset/build/PlatformUtils.js"
+iOS Bundled 1770ms index.ts (1 module)
+iOS Bundled 1775ms index.ts (1 module)
+iOS Bundled 1676ms index.ts (1 module)
+iOS Bundled 929ms index.ts (1 module)
+iOS Bundled 593ms index.ts (1 module)
+iOS Bundled 565ms index.ts (1 module)
+iOS Bundled 574ms index.ts (1 module)
+iOS Bundled 550ms index.ts (1 module)
+iOS Bundled 66ms index.ts (1 module)
+iOS Bundled 58ms index.ts (1 module)
+iOS Bundled 1382ms index.ts (1 module)
+iOS Bundled 61ms index.ts (1 module)
+iOS Bundled 66ms index.ts (1 module)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 72ms index.ts (1 module)
+iOS Bundled 72ms index.ts (1 module)
+iOS Bundled 75ms index.ts (1 module)
+iOS Bundled 77ms index.ts (1 module)
+iOS Bundled 73ms index.ts (1 module)
+iOS Bundled 72ms index.ts (1 module)
+iOS Bundled 75ms index.ts (1 module)
+iOS Bundled 76ms index.ts (1 module)
+iOS Bundled 73ms index.ts (1 module)
+iOS Bundled 74ms index.ts (1 module)
+iOS Bundled 74ms index.ts (1 module)
+iOS Bundled 75ms index.ts (1 module)
+iOS Bundled 71ms index.ts (1 module)
+iOS Bundled 74ms index.ts (1 module)
+iOS Bundled 71ms index.ts (1 module)
+iOS Bundled 78ms index.ts (1 module)
+iOS Bundled 193ms index.ts (1 module)
+iOS Bundled 72ms index.ts (1 module)
+iOS Bundled 80ms index.ts (1 module)
+iOS Bundled 76ms index.ts (1 module)
+iOS Bundled 85ms index.ts (1 module)
+iOS Bundled 90ms index.ts (1 module)
+iOS Bundled 89ms index.ts (1 module)
+iOS Bundled 84ms index.ts (1 module)
+iOS Bundled 93ms index.ts (1 module)
+iOS Bundled 99ms index.ts (1 module)

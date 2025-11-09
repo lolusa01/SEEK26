@@ -48,10 +48,16 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
-### November 9, 2025
+### November 9, 2025 - Android Build Fix
+- **Fixed:** Resolved C++ naming conflict between `react-native-worklets` and `react-native-reanimated`
+  - Added package resolution to force all worklets dependencies to use `react-native-worklets-core`
+  - Updated `babel.config.js` to properly include `react-native-reanimated/plugin`
+  - This fixes the `NativeWorkletsModuleSpecJSI` redefinition error during Android builds
 - **Fixed:** Resolved Hermes runtime error (`_toString` property error)
-- **Changed:** Switched to Backup branch which contains stable, working version
-- **Status:** App is now running without errors on Metro bundler
+  - Created separate PostHog service file to break circular dependency
+  - Updated analytics service to import from dedicated PostHog file
+  - Made Sentry initialization conditional to avoid runtime issues
+- **Status:** App is now running without errors and ready for Android builds
 
 ### Test Data Cleanup
 - **Date**: Current session

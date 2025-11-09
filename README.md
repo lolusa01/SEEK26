@@ -48,6 +48,11 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 9, 2025
+- **Fixed:** Resolved Hermes runtime error (`_toString` property error)
+- **Changed:** Switched to Backup branch which contains stable, working version
+- **Status:** App is now running without errors on Metro bundler
+
 ### Test Data Cleanup
 - **Date**: Current session
 - **Changes**:

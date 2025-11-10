@@ -502,7 +502,7 @@ export const useAppStore = create<AppState>()(
             loginDates,
             savedResources,
             fastData,
-          ] = await Promise.all([
+          ]: [any | null, any | null, string[], any[], any | null] = await Promise.all([
             withTimeout(
               UserService.fetchUserProfile(),
               3000,
@@ -593,6 +593,14 @@ export const useAppStore = create<AppState>()(
               longestStreak,
               lastLoginDate: today,
             }).catch(err => console.error("Failed to update streak in DB:", err));
+          }
+
+          // IMPORTANT: If lastLoginDate is today but today is not in loginDates, add it
+          // This fixes the case where the database was updated but login_dates table wasn't
+          const todayStr = getTodayLocal();
+          if (streakData?.lastLoginDate === todayStr && !loginDates.includes(todayStr)) {
+            console.log(`  ⚠️ lastLoginDate is today but today not in loginDates - adding it now`);
+            UserService.addLoginDate(todayStr).catch(err => console.error("Failed to add today's login date:", err));
           }
 
           const newState = {

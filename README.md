@@ -49,27 +49,38 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 ## Recent Updates
 
 ### November 10, 2025 - Login Streak Calculation Fix
-- **Fixed:** Login streak not updating correctly when user has consecutive login days
-  - **Issue**: User with 3 consecutive login days (Nov 8, 9, 10) was showing streak count of 1
+- **Fixed:** Login streak showing incorrect values (1 instead of 3, or 0 when it should be 1)
+  - **Issues**:
+    1. User with 3 consecutive login days (Nov 8, 9, 10) was showing streak count of 1
+    2. User logging in after a gap was showing streak of 0 instead of 1
+    3. Streak animation was showing every time the app opened
   - **Root Causes**:
     1. The app was loading streak data directly from database without verifying it against actual login dates
     2. Race condition: `updateLoginStreak` was being called before `loadUserData` completed, causing it to read empty `lastLoginDate` and reset the streak to 1
     3. HomeScreen was calling `updateLoginStreak` on mount, creating additional race conditions
-    4. Timezone issues in date calculations were causing incorrect streak counting
+    4. Database inconsistency: `lastLoginDate` was set to today but today's date wasn't added to `login_dates` table
+    5. `hasCheckedToday` flag was persisting across data loads, preventing streak checks from running
+    6. Timezone issues in date calculations were causing incorrect streak counting
   - **Solution**:
     - Created `calculateStreakFromDates()` helper function to calculate current streak from login dates array
     - Modified `loadUserData()` to recalculate streak on every app load based on actual login dates
     - If calculated streak differs from database value, automatically updates Supabase with correct value
+    - Added check in `loadUserData()` to add today's date to `login_dates` if it's missing but `lastLoginDate` is today
     - Fixed timezone issue in date calculations to use local timezone consistently
     - Fixed race condition in AppNavigator by waiting for `isLoadingUserData` to complete before checking streak
+    - Added logic to reset `hasCheckedToday` flag when `lastLoginDate` changes
     - Removed redundant `updateLoginStreak` call from HomeScreen that was causing interference
     - Modified animation trigger to only show when user returns on a new day (not for first-time loads)
   - **Files Modified**:
     - `src/state/appStore.ts:35-70` - Added streak calculation helper function with timezone fix
+    - `src/state/appStore.ts:505` - Added type annotation for Promise.all destructuring
+    - `src/state/appStore.ts:598-604` - Added logic to fix inconsistent login_dates table
     - `src/state/appStore.ts:577-595` - Added streak recalculation and auto-correction logic in loadUserData
-    - `src/navigation/AppNavigator.tsx:642-666` - Fixed race condition by waiting for data load and checking lastLoginDate is not empty
+    - `src/navigation/AppNavigator.tsx:394` - Added lastSeenLoginDate state to track changes
+    - `src/navigation/AppNavigator.tsx:405-412` - Added useEffect to reset hasCheckedToday when lastLoginDate changes
+    - `src/navigation/AppNavigator.tsx:652-676` - Fixed race condition and animation trigger logic
     - `src/screens/HomeScreen.tsx:68-113` - Removed redundant updateLoginStreak call from useEffect
-- **Impact**: Streak counts now accurately reflect consecutive login days. Any existing incorrect streak data will be automatically corrected when user opens the app. Animation only shows for returning users on new days, not on every app load.
+- **Impact**: Streak counts now accurately reflect consecutive login days. Database inconsistencies are automatically fixed on app load. Animation only shows for returning users on new days, not on every app load.
 
 ### November 9, 2025 - Android Build Fix
 - **Fixed:** Resolved C++ naming conflict between `react-native-worklets` and `react-native-reanimated`

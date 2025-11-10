@@ -640,30 +640,28 @@ export default function AppNavigator() {
   }, [isAuthenticated, hasCompletedSetup, isLoadingUserData]);
 
   useEffect(() => {
-    // Show streak animation only if authenticated, data is loaded, and it's a new day
-    // IMPORTANT: Wait for isLoadingUserData to be false to avoid race conditions
-    // loadUserData already calculates the correct streak and adds today's date
-    if (isAuthenticated && !hasCheckedToday && !isLoadingUserData) {
+    // Only update streak if authenticated and it's a new day
+    if (isAuthenticated && !hasCheckedToday) {
       const today = new Date();
       const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
-      // Show animation only if lastLoginDate is different from today
-      // This means either: 1) new user (lastLoginDate is empty), or 2) returning user on a new day
-      if (lastLoginDate && lastLoginDate !== todayString) {
-        console.log("📍 Showing streak animation - returning user on new day");
+      // Show loading screen if it's a new calendar day and user is logged in
+      // For new users (lastLoginDate is null), we should also update the streak
+      if (!lastLoginDate || lastLoginDate !== todayString) {
         setShowLoadingScreen(true);
-        // Update the streak (this should happen after loadUserData)
+        // Call updateLoginStreak which now has auth guards
         updateLoginStreak().catch(err => {
           console.error("Error updating streak:", err);
+          // Still hide loading screen even if update fails
           setShowLoadingScreen(false);
         });
+        setHasCheckedToday(true);
       }
-      setHasCheckedToday(true);
     } else if (!isAuthenticated) {
       // Reset the flag when user logs out
       setHasCheckedToday(false);
     }
-  }, [lastLoginDate, updateLoginStreak, isAuthenticated, hasCheckedToday, isLoadingUserData]);
+  }, [lastLoginDate, updateLoginStreak, isAuthenticated, hasCheckedToday]);
 
   const handleAnimationComplete = () => {
     setShowLoadingScreen(false);

@@ -53,16 +53,23 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
   - **Issue**: User with 3 consecutive login days (Nov 8, 9, 10) was showing streak count of 1
   - **Root Causes**:
     1. The app was loading streak data directly from database without verifying it against actual login dates
-    2. Timezone issues in date calculations were causing incorrect streak counting
+    2. Race condition: `updateLoginStreak` was being called before `loadUserData` completed, causing it to read empty `lastLoginDate` and reset the streak to 1
+    3. HomeScreen was calling `updateLoginStreak` on mount, creating additional race conditions
+    4. Timezone issues in date calculations were causing incorrect streak counting
   - **Solution**:
     - Created `calculateStreakFromDates()` helper function to calculate current streak from login dates array
     - Modified `loadUserData()` to recalculate streak on every app load based on actual login dates
     - If calculated streak differs from database value, automatically updates Supabase with correct value
     - Fixed timezone issue in date calculations to use local timezone consistently
+    - Fixed race condition in AppNavigator by waiting for `isLoadingUserData` to complete before checking streak
+    - Removed redundant `updateLoginStreak` call from HomeScreen that was causing interference
+    - Modified animation trigger to only show when user returns on a new day (not for first-time loads)
   - **Files Modified**:
     - `src/state/appStore.ts:35-70` - Added streak calculation helper function with timezone fix
     - `src/state/appStore.ts:577-595` - Added streak recalculation and auto-correction logic in loadUserData
-- **Impact**: Streak counts now accurately reflect consecutive login days. Any existing incorrect streak data will be automatically corrected when user opens the app.
+    - `src/navigation/AppNavigator.tsx:642-666` - Fixed race condition by waiting for data load and checking lastLoginDate is not empty
+    - `src/screens/HomeScreen.tsx:68-113` - Removed redundant updateLoginStreak call from useEffect
+- **Impact**: Streak counts now accurately reflect consecutive login days. Any existing incorrect streak data will be automatically corrected when user opens the app. Animation only shows for returning users on new days, not on every app load.
 
 ### November 9, 2025 - Android Build Fix
 - **Fixed:** Resolved C++ naming conflict between `react-native-worklets` and `react-native-reanimated`

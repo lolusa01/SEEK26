@@ -50,7 +50,6 @@ export default function HomeScreen({ navigation }: any) {
     fastStartDate,
     fastDuration,
     currentDayDevotional,
-    updateLoginStreak,
     saveResource,
     unsaveResource,
     isResourceSaved,
@@ -66,9 +65,6 @@ export default function HomeScreen({ navigation }: any) {
   const [resources, setResources] = useState<Resource[]>([]);
 
   useEffect(() => {
-    // Update streak when component mounts
-    updateLoginStreak();
-
     // Get user email
     const getUserEmail = async () => {
       const { data: { user } } = await supabase.auth.getUser();
@@ -113,7 +109,7 @@ export default function HomeScreen({ navigation }: any) {
 
     // Debug: Log profile image
     console.log("HomeScreen - user.profileImage:", user.profileImage);
-  }, [updateLoginStreak, user.profileImage, setUser]);
+  }, [user.profileImage, setUser]);
 
   const handleDevotionalPress = () => {
     setShowDevotionalModal(true);

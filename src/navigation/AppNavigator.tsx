@@ -640,14 +640,16 @@ export default function AppNavigator() {
   }, [isAuthenticated, hasCompletedSetup, isLoadingUserData]);
 
   useEffect(() => {
-    // Only update streak if authenticated and it's a new day
-    if (isAuthenticated && !hasCheckedToday) {
+    // Only update streak if authenticated, user data is loaded, and it's a new day
+    // IMPORTANT: Wait for isLoadingUserData to complete to avoid race conditions
+    if (isAuthenticated && !hasCheckedToday && !isLoadingUserData) {
       const today = new Date();
       const todayString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
       // Show loading screen if it's a new calendar day and user is logged in
-      // For new users (lastLoginDate is null), we should also update the streak
-      if (!lastLoginDate || lastLoginDate !== todayString) {
+      // For new users (lastLoginDate is empty), loadUserData already handles the first login
+      if (lastLoginDate && lastLoginDate !== todayString) {
+        console.log("📍 Showing streak animation for returning user on new day");
         setShowLoadingScreen(true);
         // Call updateLoginStreak which now has auth guards
         updateLoginStreak().catch(err => {
@@ -655,13 +657,13 @@ export default function AppNavigator() {
           // Still hide loading screen even if update fails
           setShowLoadingScreen(false);
         });
-        setHasCheckedToday(true);
       }
+      setHasCheckedToday(true);
     } else if (!isAuthenticated) {
       // Reset the flag when user logs out
       setHasCheckedToday(false);
     }
-  }, [lastLoginDate, updateLoginStreak, isAuthenticated, hasCheckedToday]);
+  }, [lastLoginDate, updateLoginStreak, isAuthenticated, hasCheckedToday, isLoadingUserData]);
 
   const handleAnimationComplete = () => {
     setShowLoadingScreen(false);

@@ -32,6 +32,43 @@ const getYesterdayLocal = (): string => {
   return `${year}-${month}-${day}`;
 };
 
+/**
+ * Calculate the current streak from an array of login dates
+ * @param loginDates - Array of login dates in YYYY-MM-DD format (must be sorted)
+ * @returns The current consecutive login streak
+ */
+const calculateStreakFromDates = (loginDates: string[]): number => {
+  if (loginDates.length === 0) return 0;
+
+  // Sort dates in descending order (most recent first)
+  const sortedDates = [...loginDates].sort((a, b) => b.localeCompare(a));
+
+  const today = getTodayLocal();
+  let streak = 0;
+
+  // Start from today and count backwards
+  let checkDate = today;
+
+  for (let i = 0; i < sortedDates.length; i++) {
+    if (sortedDates[i] === checkDate) {
+      streak++;
+      // Move to previous day (using local timezone to avoid UTC issues)
+      const [year, month, day] = checkDate.split('-').map(Number);
+      const date = new Date(year, month - 1, day); // month is 0-indexed in Date constructor
+      date.setDate(date.getDate() - 1);
+      const prevYear = date.getFullYear();
+      const prevMonth = String(date.getMonth() + 1).padStart(2, '0');
+      const prevDay = String(date.getDate()).padStart(2, '0');
+      checkDate = `${prevYear}-${prevMonth}-${prevDay}`;
+    } else {
+      // If we find a gap, stop counting
+      break;
+    }
+  }
+
+  return streak;
+};
+
 export type JourneyType = 'walker' | 'trekker' | 'hiker' | 'custom';
 
 export interface FastingItem {
@@ -538,6 +575,26 @@ export const useAppStore = create<AppState>()(
           console.log("  - Streak data from DB:", streakData);
           console.log("  - Login dates from DB:", loginDates);
 
+          // Recalculate current streak from login dates (don't trust DB value)
+          const calculatedStreak = calculateStreakFromDates(loginDates);
+          console.log("  - Calculated streak from dates:", calculatedStreak);
+
+          // Use the calculated streak if it's different from DB
+          const currentStreak = calculatedStreak;
+          const longestStreak = Math.max(streakData?.longestStreak || 0, calculatedStreak);
+
+          // If calculated streak differs from DB, update Supabase
+          if (streakData && calculatedStreak !== streakData.currentStreak) {
+            console.log(`  ⚠️ Streak mismatch! DB: ${streakData.currentStreak}, Calculated: ${calculatedStreak}`);
+            console.log("  🔄 Updating Supabase with correct streak...");
+            const today = getTodayLocal();
+            UserService.updateStreakData({
+              currentStreak: calculatedStreak,
+              longestStreak,
+              lastLoginDate: today,
+            }).catch(err => console.error("Failed to update streak in DB:", err));
+          }
+
           const newState = {
             userId: finalUserId,
             user: {
@@ -545,8 +602,8 @@ export const useAppStore = create<AppState>()(
               lastName: finalProfile?.lastName || "",
               profileImage: finalProfile?.profileImageUrl,
             },
-            currentStreak: streakData?.currentStreak || 0,
-            longestStreak: streakData?.longestStreak || 0,
+            currentStreak,
+            longestStreak,
             // IMPORTANT: For new users with no streak data, use empty string for lastLoginDate
             // This ensures updateLoginStreak will run and add today's date
             lastLoginDate: streakData?.lastLoginDate || "",

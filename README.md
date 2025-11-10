@@ -48,6 +48,20 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 10, 2025 - Login Streak Calculation Fix
+- **Fixed:** Login streak not updating correctly when user has consecutive login days
+  - **Issue**: User with 3 consecutive login days (Nov 8, 9, 10) was showing streak count of 1
+  - **Root Cause**: The app was loading streak data directly from database without verifying it against actual login dates
+  - **Solution**:
+    - Created `calculateStreakFromDates()` helper function to calculate current streak from login dates array
+    - Modified `loadUserData()` to recalculate streak on every app load based on actual login dates
+    - If calculated streak differs from database value, automatically updates Supabase with correct value
+    - Fixed timezone issue in date calculations to use local timezone consistently
+  - **Files Modified**:
+    - `src/state/appStore.ts:35-70` - Added streak calculation helper function
+    - `src/state/appStore.ts:577-595` - Added streak recalculation and auto-correction logic
+- **Impact**: Streak counts now accurately reflect consecutive login days. Any existing incorrect streak data will be automatically corrected when user opens the app.
+
 ### November 9, 2025 - Android Build Fix
 - **Fixed:** Resolved C++ naming conflict between `react-native-worklets` and `react-native-reanimated`
   - Added package resolution to force all worklets dependencies to use `react-native-worklets-core`

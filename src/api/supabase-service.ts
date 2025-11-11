@@ -139,16 +139,24 @@ export const getUserLoginDates = async (userId: string) => {
  */
 export const addLoginDate = async (userId: string, date: string) => {
   try {
-    const { error } = await supabase.from("login_dates").insert({
-      user_id: userId,
-      login_date: date,
-    });
+    // Use upsert to handle duplicates gracefully
+    const { error } = await supabase.from("login_dates").upsert(
+      {
+        user_id: userId,
+        login_date: date,
+      },
+      {
+        onConflict: 'user_id,login_date',
+        ignoreDuplicates: true,
+      }
+    );
 
     if (error) {
-      // Ignore duplicate error (user already logged in today)
-      if (!error.message.includes("duplicate")) {
-        console.error("Error adding login date:", error);
+      // If it's a duplicate key error, treat it as success
+      if (error.code === '23505') {
+        return { error: null };
       }
+      console.error("Error adding login date:", error);
       return { error };
     }
 

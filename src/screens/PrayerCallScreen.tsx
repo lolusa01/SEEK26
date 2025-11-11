@@ -541,9 +541,13 @@ export default function PrayerCallScreen() {
           <View className="flex-1 bg-black">
             <SafeAreaView className="flex-1">
               {/* Close Button for Audio */}
-              <View className="flex-row justify-end px-6 pt-2">
-                <Pressable onPress={handleClose} className="p-2">
-                  <Ionicons name="close" size={28} color="white" />
+              <View className="flex-row justify-end px-4 pt-6 pb-4">
+                <Pressable
+                  onPress={handleClose}
+                  className="p-4"
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                >
+                  <Ionicons name="close" size={32} color="white" />
                 </Pressable>
               </View>
 

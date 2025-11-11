@@ -296,7 +296,12 @@ export default function HomeScreen({ navigation }: any) {
 
           {/* Countdown Timer */}
           <View className="mt-3">
-            {parseLocalDate(fastStartDate) > new Date() ? (
+            {(() => {
+              const startDate = parseLocalDate(fastStartDate);
+              const today = new Date();
+              today.setHours(0, 0, 0, 0); // Reset to midnight for date comparison
+              return startDate > today;
+            })() ? (
               <>
                 <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
                   YOUR SEEK JOURNEY BEGINS IN:

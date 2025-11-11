@@ -472,7 +472,7 @@ export default function MyJourneyScreen({ navigation }: any) {
               <Text className="text-white text-lg font-bold uppercase tracking-wide">
                 YOUR FAST
               </Text>
-              {parseLocalDate(fastStartDate) > new Date() ? null : (
+              {parseLocalDate(fastStartDate) > (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })() ? null : (
                 <View className="bg-[#871A5B] rounded-full px-3 py-1">
                   <Text className="text-white text-sm font-bold">Week {currentWeek}</Text>
                 </View>
@@ -480,7 +480,12 @@ export default function MyJourneyScreen({ navigation }: any) {
             </View>
 
             {/* Check if fast has started */}
-            {parseLocalDate(fastStartDate) > new Date() ? (
+            {(() => {
+              const startDate = parseLocalDate(fastStartDate);
+              const today = new Date();
+              today.setHours(0, 0, 0, 0); // Reset to midnight for date comparison
+              return startDate > today;
+            })() ? (
               <>
                 <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
                   YOUR FAST WILL BEGIN IN:

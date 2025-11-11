@@ -540,13 +540,14 @@ export default function PrayerCallScreen() {
           // Audio Player Layout
           <View className="flex-1 bg-black">
             <SafeAreaView className="flex-1">
+              {/* Close Button for Audio */}
+              <View className="flex-row justify-end px-6 pt-2">
+                <Pressable onPress={handleClose} className="p-2">
+                  <Ionicons name="close" size={28} color="white" />
+                </Pressable>
+              </View>
+
               <View className="flex-1 justify-center px-8">
-                {/* Close Button for Audio */}
-                <View className="absolute top-4 right-6 z-50">
-                  <Pressable onPress={handleClose} className="p-2">
-                    <Ionicons name="close" size={28} color="white" />
-                  </Pressable>
-                </View>
 
                 <View className="items-center mb-12">
                   {/* Audio Icon */}

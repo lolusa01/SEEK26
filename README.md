@@ -169,6 +169,10 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
     - Fixed close button positioning with SafeAreaView edges
     - Close button now properly responsive on all screen sizes
     - Reduced prayer calls per page from 9 to 6
+  - **PrayerCallScreen** audio player:
+    - Fixed close button positioning - changed from absolute to relative positioning
+    - Button now properly positioned at the top right with consistent spacing
+    - Ensures button is always tappable on all device sizes and screen types
 - **User Experience**: Seamless video playback with intuitive gesture controls
 
 ### Push Notifications System

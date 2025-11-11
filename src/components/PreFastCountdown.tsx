@@ -5,6 +5,16 @@ interface PreFastCountdownProps {
   startDate: string;
 }
 
+/**
+ * Parse date string in local timezone (prevents UTC offset issues)
+ */
+const parseLocalDate = (dateString: string): Date => {
+  // Split the date string (format: YYYY-MM-DD)
+  const [year, month, day] = dateString.split('-').map(Number);
+  // Create date in local timezone at midnight (month is 0-indexed)
+  return new Date(year, month - 1, day, 0, 0, 0, 0);
+};
+
 export default function PreFastCountdown({ startDate }: PreFastCountdownProps) {
   const [timeUntilStart, setTimeUntilStart] = useState({
     days: 0,
@@ -15,7 +25,7 @@ export default function PreFastCountdown({ startDate }: PreFastCountdownProps) {
 
   useEffect(() => {
     const calculateTimeUntilStart = () => {
-      const start = new Date(startDate);
+      const start = parseLocalDate(startDate);
       const now = new Date();
       const diff = start.getTime() - now.getTime();
 

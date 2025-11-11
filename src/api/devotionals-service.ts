@@ -2,6 +2,16 @@ import { supabase } from "./supabase";
 import { DevotionalData } from "../state/appStore";
 
 /**
+ * Parse date string in local timezone (prevents UTC offset issues)
+ */
+const parseLocalDate = (dateString: string): Date => {
+  // Split the date string (format: YYYY-MM-DD)
+  const [year, month, day] = dateString.split('-').map(Number);
+  // Create date in local timezone at midnight (month is 0-indexed)
+  return new Date(year, month - 1, day, 0, 0, 0, 0);
+};
+
+/**
  * Fetch all published devotionals from Supabase
  */
 export const fetchDevotionals = async (): Promise<DevotionalData[]> => {
@@ -88,13 +98,19 @@ export const fetchDevotionalByDay = async (day: number): Promise<DevotionalData 
  */
 export const fetchCurrentDayDevotional = async (fastStartDate: string): Promise<DevotionalData | null> => {
   try {
-    const startDate = new Date(fastStartDate);
+    const startDate = parseLocalDate(fastStartDate);
     const today = new Date();
-    const diffTime = Math.abs(today.getTime() - startDate.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    const currentDay = Math.min(diffDays, 30); // Cap at 30 days
 
-    return await fetchDevotionalByDay(currentDay);
+    // Reset time to midnight for accurate day calculation
+    startDate.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+
+    const diffTime = today.getTime() - startDate.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const currentDay = diffDays + 1; // Day 1 is the start date
+    const cappedDay = Math.max(1, Math.min(currentDay, 30)); // Clamp between 1 and 30
+
+    return await fetchDevotionalByDay(cappedDay);
   } catch (error) {
     console.error("Error in fetchCurrentDayDevotional:", error);
     return null;

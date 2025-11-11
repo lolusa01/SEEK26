@@ -12,6 +12,16 @@ interface FastSetupScreenProps {
 
 type JourneyType = 'walker' | 'trekker' | 'hiker' | 'custom' | null;
 
+/**
+ * Parse date string in local timezone (prevents UTC offset issues)
+ */
+const parseLocalDate = (dateString: string): Date => {
+  // Split the date string (format: YYYY-MM-DD)
+  const [year, month, day] = dateString.split('-').map(Number);
+  // Create date in local timezone at midnight (month is 0-indexed)
+  return new Date(year, month - 1, day, 0, 0, 0, 0);
+};
+
 export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
   const { fastConfig, fastStartDate } = useAppStore();
   const [selectedJourney, setSelectedJourney] = useState<JourneyType>(null);
@@ -21,17 +31,17 @@ export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
   const [showDatePicker, setShowDatePicker] = useState(false);
 
   console.log('🚀 FastSetupScreen loaded. Current start date:', customStartDate);
-  
+
   // Check if this is edit mode (user already has a configuration)
   const isEditMode = fastConfig?.hasCompletedSetup;
-  
+
   // Pre-select current journey and date if in edit mode
   useEffect(() => {
     if (isEditMode && fastConfig?.journeyType) {
       setSelectedJourney(fastConfig.journeyType);
     }
     if (fastStartDate) {
-      const date = new Date(fastStartDate);
+      const date = parseLocalDate(fastStartDate);
       setCustomStartDate(date);
       setTempDate(date);
     }

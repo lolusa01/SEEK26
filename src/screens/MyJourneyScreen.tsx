@@ -30,6 +30,16 @@ import PreFastCountdown from "../components/PreFastCountdown";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
+/**
+ * Parse date string in local timezone (prevents UTC offset issues)
+ */
+const parseLocalDate = (dateString: string): Date => {
+  // Split the date string (format: YYYY-MM-DD)
+  const [year, month, day] = dateString.split('-').map(Number);
+  // Create date in local timezone at midnight (month is 0-indexed)
+  return new Date(year, month - 1, day, 0, 0, 0, 0);
+};
+
 // Full resource data (matching ResourcesScreen)
 const fullResourcesData = [
   {
@@ -462,7 +472,7 @@ export default function MyJourneyScreen({ navigation }: any) {
               <Text className="text-white text-lg font-bold uppercase tracking-wide">
                 YOUR FAST
               </Text>
-              {new Date(fastStartDate) > new Date() ? null : (
+              {parseLocalDate(fastStartDate) > new Date() ? null : (
                 <View className="bg-[#871A5B] rounded-full px-3 py-1">
                   <Text className="text-white text-sm font-bold">Week {currentWeek}</Text>
                 </View>
@@ -470,7 +480,7 @@ export default function MyJourneyScreen({ navigation }: any) {
             </View>
 
             {/* Check if fast has started */}
-            {new Date(fastStartDate) > new Date() ? (
+            {parseLocalDate(fastStartDate) > new Date() ? (
               <>
                 <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
                   YOUR FAST WILL BEGIN IN:

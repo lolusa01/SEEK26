@@ -29,6 +29,16 @@ import { fetchAllResources, Resource as APIResource } from "../api/resources-ser
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
 
+/**
+ * Parse date string in local timezone (prevents UTC offset issues)
+ */
+const parseLocalDate = (dateString: string): Date => {
+  // Split the date string (format: YYYY-MM-DD)
+  const [year, month, day] = dateString.split('-').map(Number);
+  // Create date in local timezone at midnight (month is 0-indexed)
+  return new Date(year, month - 1, day, 0, 0, 0, 0);
+};
+
 interface Resource {
   id: string;
   title: string;
@@ -286,7 +296,7 @@ export default function HomeScreen({ navigation }: any) {
 
           {/* Countdown Timer */}
           <View className="mt-3">
-            {new Date(fastStartDate) > new Date() ? (
+            {parseLocalDate(fastStartDate) > new Date() ? (
               <>
                 <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
                   YOUR SEEK JOURNEY BEGINS IN:

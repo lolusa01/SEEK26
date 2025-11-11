@@ -48,6 +48,33 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 11, 2025 - Fast Countdown Timezone Fix
+- **Fixed:** Fast countdown showing incorrect time (e.g., "begins in 6 hours" when it should start today)
+- **Issue**: When user set start date to today (11/11), countdown showed it would begin in several hours instead of recognizing it as today
+- **Root Cause**: `new Date(dateString)` interprets date strings as UTC midnight, causing timezone offset issues. For US East Coast users, "2025-11-11" was treated as 11/11 at UTC midnight, which is still 11/10 in EST/EDT
+- **Solution**:
+  - Created `parseLocalDate()` helper function that parses dates in local timezone
+  - Updated all date comparison logic to use local timezone parsing
+  - Fixed in multiple files:
+    - `src/components/PreFastCountdown.tsx` - Countdown timer calculations
+    - `src/screens/MyJourneyScreen.tsx` - Fast status checks
+    - `src/screens/HomeScreen.tsx` - Journey countdown display
+    - `src/screens/FastSetupScreen.tsx` - Date picker initialization
+    - `src/api/devotionals-service.ts` - Current day devotional calculation
+- **Impact**: All date comparisons now use the user's local timezone, ensuring accurate countdown timers and fast status regardless of user location
+
+### November 11, 2025 - Prayer Audio Player Fixes
+- **Fixed:** Audio playback routing and close button positioning issues
+- **Changes**:
+  - Added audio session configuration with `Audio.setAudioModeAsync()` to ensure audio plays through device speakers (not just bluetooth)
+  - Fixed close button positioning on audio player - changed from absolute to relative positioning with increased padding and tap area
+  - Added `hitSlop` prop to close button for easier tapping
+  - Increased button size and padding for better usability
+- **Files Modified**:
+  - `src/screens/PrayerCallScreen.tsx:43-57` - Added audio mode configuration
+  - `src/screens/PrayerCallScreen.tsx:544-552` - Improved close button layout and tap area
+- **Impact**: Audio now plays correctly through device speakers, and close button is reliably tappable on all devices
+
 ### November 10, 2025 - Login Streak Calculation Fix
 - **Fixed:** Login streak showing incorrect values (1 instead of 3, or 0 when it should be 1)
   - **Issues**:

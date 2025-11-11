@@ -366,10 +366,13 @@ export const addLoginDate = async (date: string): Promise<boolean> => {
       );
 
     if (error) {
-      // Only log if it's not a duplicate key error
-      if (error.code !== '23505') {
-        console.error("Error adding login date:", error);
+      // If it's a duplicate key error, treat it as success (date already exists)
+      if (error.code === '23505') {
+        console.log(`Login date ${date} already exists for user ${user.id} - treating as success`);
+        return true;
       }
+      // Log other errors
+      console.error("Error adding login date:", error);
       return false;
     }
 

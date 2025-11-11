@@ -8,21 +8,31 @@ interface FastEditSummaryScreenProps {
   navigation: any;
 }
 
+/**
+ * Parse date string in local timezone (prevents UTC offset issues)
+ */
+const parseLocalDate = (dateString: string): Date => {
+  // Split the date string (format: YYYY-MM-DD)
+  const [year, month, day] = dateString.split('-').map(Number);
+  // Create date in local timezone at midnight (month is 0-indexed)
+  return new Date(year, month - 1, day, 0, 0, 0, 0);
+};
+
 export default function FastEditSummaryScreen({ navigation }: FastEditSummaryScreenProps) {
-  const { 
-    fastStartDate, 
-    fastConfig, 
+  const {
+    fastStartDate,
+    fastConfig,
     fastingItems,
     fastDuration,
   } = useAppStore();
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
+    const date = parseLocalDate(dateString);
+    return date.toLocaleDateString('en-US', {
       weekday: 'long',
-      month: 'long', 
-      day: 'numeric', 
-      year: 'numeric' 
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric'
     });
   };
 

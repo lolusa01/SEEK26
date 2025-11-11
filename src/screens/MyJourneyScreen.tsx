@@ -14,7 +14,6 @@ import {
   Image,
   FlatList,
   ActivityIndicator,
-  RefreshControl,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -145,7 +144,6 @@ export default function MyJourneyScreen({ navigation }: any) {
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
   const [isBold, setIsBold] = useState(false);
   const [isItalic, setIsItalic] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
   const [selectedResource, setSelectedResource] = useState<any>(null);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
@@ -161,13 +159,6 @@ export default function MyJourneyScreen({ navigation }: any) {
     };
     getUserEmail();
   }, []);
-
-  // Handle pull-to-refresh
-  const handleRefresh = useCallback(async () => {
-    setRefreshing(true);
-    await loadJournalEntries(false); // Refresh from the beginning
-    setRefreshing(false);
-  }, [loadJournalEntries]);
 
   // Handle load more
   const handleLoadMore = useCallback(() => {
@@ -312,9 +303,6 @@ export default function MyJourneyScreen({ navigation }: any) {
     }
     itemsByWeek[item.week][item.category].push(item);
   });
-  
-  // Get weeks in descending order (newest first)
-  const weeks = Object.keys(itemsByWeek).map(Number).sort((a, b) => b - a);
 
   const getCategoryColor = (category: string) => {
     switch (category) {

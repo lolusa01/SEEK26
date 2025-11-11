@@ -92,11 +92,6 @@ export default function LoginCalendar({ loginDates }: LoginCalendarProps) {
 
   const calendarDays = generateCalendarDays();
 
-  const today = new Date();
-  const todayString = getLocalDateString(today);
-  const pastLogins = loginDates.filter(date => date < todayString);
-  const hasPreviousLogins = pastLogins.length > 0;
-
   return (
     <View className="mt-4 items-center">
       <ScrollView

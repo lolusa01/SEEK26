@@ -12,8 +12,8 @@ interface FastSetupScreenProps {
 
 type JourneyType = 'walker' | 'trekker' | 'hiker' | 'custom' | null;
 
-export default function FastSetupScreen({ navigation, route }: FastSetupScreenProps) {
-  const { initializeFast, fastConfig, fastStartDate, setCustomFastItems } = useAppStore();
+export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
+  const { fastConfig, fastStartDate } = useAppStore();
   const [selectedJourney, setSelectedJourney] = useState<JourneyType>(null);
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [customStartDate, setCustomStartDate] = useState(new Date());

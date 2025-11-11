@@ -84,7 +84,7 @@ export default function DevotionalDetailScreen({ route, navigation }: any) {
     return { verse, reference };
   };
 
-  const { verse, reference } = parseScripture(devotional.scripture);
+  const { reference } = parseScripture(devotional.scripture);
 
   return (
     <View className="flex-1 bg-black">

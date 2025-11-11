@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { Audio, Video, AVPlaybackStatus, ResizeMode } from "expo-av";
+import { Audio, Video, ResizeMode } from "expo-av";
 import { fetchArchivedPrayerCalls, fetchFeaturedPrayers, PrayerCall } from "../api/prayer-service";
 
 interface PrayerCallRecording {

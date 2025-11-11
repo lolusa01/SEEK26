@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, ScrollView, Pressable, ImageBackground, Modal, Dimensions, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -142,7 +142,6 @@ export default function ResourcesScreen() {
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   // Initialize with empty array to prevent flash of mock data
   const [resources, setResources] = useState<Resource[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [isDownloading, setIsDownloading] = useState(false);
   const saveResource = useAppStore((s) => s.saveResource);
   const unsaveResource = useAppStore((s) => s.unsaveResource);
@@ -156,7 +155,6 @@ export default function ResourcesScreen() {
 
   const loadResources = async () => {
     try {
-      setIsLoading(true);
       const dbResources = await fetchAllResources();
 
       if (dbResources.length > 0) {
@@ -170,8 +168,6 @@ export default function ResourcesScreen() {
       console.error("Error loading resources:", error);
       // Fall back to mock resources on error
       setResources(mockResources);
-    } finally {
-      setIsLoading(false);
     }
   };
 

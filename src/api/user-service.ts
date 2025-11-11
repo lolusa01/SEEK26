@@ -88,7 +88,7 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
     console.log("Binary array size:", bytes.length, "bytes (~" + (bytes.length / 1024).toFixed(2) + " KB)");
 
     // Upload to Supabase Storage using ArrayBuffer
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('profile-images')
       .upload(filePath, bytes.buffer, {
         contentType: 'image/jpeg',

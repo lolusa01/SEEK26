@@ -303,7 +303,7 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
     return `${displayHour}:${displayMinute} ${period}`;
   };
 
-  const onTimeChange = (event: any, selectedDate?: Date) => {
+  const onTimeChange = (_event: any, selectedDate?: Date) => {
     setShowTimePicker(false);
     if (selectedDate) {
       setSelectedTime(selectedDate);

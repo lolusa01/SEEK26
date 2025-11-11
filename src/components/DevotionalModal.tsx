@@ -124,8 +124,8 @@ export default function DevotionalModal({
 
   const renderPage = () => {
     if (!devotional) return null;
-    
-    const { verse, reference } = parseScripture(devotional.scripture);
+
+    const { reference } = parseScripture(devotional.scripture);
 
     switch (currentPage) {
       case 0:

@@ -10,7 +10,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { signOut } from "../api/auth-service";
-import { useAppStore } from "../state/appStore";
 import * as Sentry from "@sentry/react-native";
 
 interface SettingsScreenProps {
@@ -19,7 +18,6 @@ interface SettingsScreenProps {
 
 export default function SettingsScreen({ navigation }: SettingsScreenProps) {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
   const handleLogout = () => {
     Alert.alert(

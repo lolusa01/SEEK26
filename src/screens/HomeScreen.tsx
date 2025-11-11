@@ -39,6 +39,16 @@ const parseLocalDate = (dateString: string): Date => {
   return new Date(year, month - 1, day, 0, 0, 0, 0);
 };
 
+/**
+ * Check if fast has started (comparing dates at midnight only, not time of day)
+ */
+const hasFastStarted = (fastStartDate: string): boolean => {
+  const startDate = parseLocalDate(fastStartDate);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0); // Reset to midnight for date-only comparison
+  return startDate <= today; // Fast has started if start date is today or in the past
+};
+
 interface Resource {
   id: string;
   title: string;
@@ -296,12 +306,7 @@ export default function HomeScreen({ navigation }: any) {
 
           {/* Countdown Timer */}
           <View className="mt-3">
-            {(() => {
-              const startDate = parseLocalDate(fastStartDate);
-              const today = new Date();
-              today.setHours(0, 0, 0, 0); // Reset to midnight for date comparison
-              return startDate > today;
-            })() ? (
+            {!hasFastStarted(fastStartDate) ? (
               <>
                 <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
                   YOUR SEEK JOURNEY BEGINS IN:

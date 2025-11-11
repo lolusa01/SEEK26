@@ -40,6 +40,22 @@ export default function PrayerCallScreen() {
   const [isVideo, setIsVideo] = useState(false);
   const callsPerPage = 6;
 
+  // Configure audio mode to play through speakers
+  useEffect(() => {
+    const configureAudio = async () => {
+      try {
+        await Audio.setAudioModeAsync({
+          playsInSilentModeIOS: true,
+          staysActiveInBackground: false,
+          shouldDuckAndroid: true,
+        });
+      } catch (error) {
+        console.error("Error configuring audio mode:", error);
+      }
+    };
+    configureAudio();
+  }, []);
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {

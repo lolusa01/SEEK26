@@ -349,37 +349,27 @@ export const addLoginDate = async (date: string): Promise<boolean> => {
       return false;
     }
 
-    // Check if the date already exists - use maybeSingle() instead of single()
-    // maybeSingle() returns null if no record exists, instead of throwing an error
-    const { data: existing, error: checkError } = await supabase
-      .from("login_dates")
-      .select("id")
-      .eq("user_id", user.id)
-      .eq("login_date", date)
-      .maybeSingle();
-
-    if (checkError) {
-      console.error("Error checking existing login date:", checkError);
-      // Continue with insert attempt anyway
-    }
-
-    if (existing) {
-      // Date already exists, no need to insert
-      console.log(`Login date ${date} already exists for user ${user.id}`);
-      return true;
-    }
-
-    // Insert the new login date
-    console.log(`Inserting login date ${date} for user ${user.id}`);
+    // Use upsert with onConflict to handle duplicate key constraint gracefully
+    // This prevents race conditions when multiple calls happen simultaneously
+    console.log(`Upserting login date ${date} for user ${user.id}`);
     const { error } = await supabase
       .from("login_dates")
-      .insert({
-        user_id: user.id,
-        login_date: date,
-      });
+      .upsert(
+        {
+          user_id: user.id,
+          login_date: date,
+        },
+        {
+          onConflict: 'user_id,login_date',
+          ignoreDuplicates: true, // Don't throw error if record already exists
+        }
+      );
 
     if (error) {
-      console.error("Error adding login date:", error);
+      // Only log if it's not a duplicate key error
+      if (error.code !== '23505') {
+        console.error("Error adding login date:", error);
+      }
       return false;
     }
 

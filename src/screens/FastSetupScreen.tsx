@@ -22,6 +22,17 @@ const parseLocalDate = (dateString: string): Date => {
   return new Date(year, month - 1, day, 0, 0, 0, 0);
 };
 
+/**
+ * Convert Date object to YYYY-MM-DD string in LOCAL timezone
+ * (NOT UTC - prevents timezone shift when saving dates)
+ */
+const formatDateToLocalString = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
   const { fastConfig, fastStartDate } = useAppStore();
   const [selectedJourney, setSelectedJourney] = useState<JourneyType>(null);
@@ -53,7 +64,7 @@ export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
       return;
     }
 
-    const startDate = customStartDate.toISOString().split('T')[0];
+    const startDate = formatDateToLocalString(customStartDate);
 
     if (selectedJourney === 'custom') {
       // Navigate to the full custom flow starting with protocol choice (steady vs progressive)

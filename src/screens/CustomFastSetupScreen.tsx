@@ -9,6 +9,17 @@ interface CustomFastSetupScreenProps {
   route?: any;
 }
 
+/**
+ * Convert Date object to YYYY-MM-DD string in LOCAL timezone
+ * (NOT UTC - prevents timezone shift when saving dates)
+ */
+const formatDateToLocalString = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 // Available items to choose from in each category
 const availableFastingItems = {
   Food: [
@@ -108,7 +119,7 @@ export default function CustomFastSetupScreen({ navigation, route }: CustomFastS
     });
 
     // Initialize or update fast with custom journey type
-    const startDate = startDateFromRoute || (isEditMode ? fastStartDate : new Date().toISOString().split('T')[0]);
+    const startDate = startDateFromRoute || (isEditMode ? fastStartDate : formatDateToLocalString(new Date()));
     const journeyType = journeyTypeFromRoute || 'custom';
     
     // Save the changes

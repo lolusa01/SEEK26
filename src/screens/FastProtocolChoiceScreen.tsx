@@ -9,6 +9,17 @@ interface FastProtocolChoiceScreenProps {
   route: any;
 }
 
+/**
+ * Convert Date object to YYYY-MM-DD string in LOCAL timezone
+ * (NOT UTC - prevents timezone shift when saving dates)
+ */
+const formatDateToLocalString = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 export default function FastProtocolChoiceScreen({ navigation, route }: FastProtocolChoiceScreenProps) {
   // Journey type is no longer required - default to 'walker' if not provided
   const journeyType = route?.params?.journeyType || 'walker';
@@ -45,9 +56,9 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
     if (protocolType === 'custom' && !fastType) return;
     if (!startDateOption) return;
 
-    const startDate = startDateOption === 'seek26' 
-      ? seek26StartDate.toISOString().split('T')[0]
-      : customDate.toISOString().split('T')[0];
+    const startDate = startDateOption === 'seek26'
+      ? formatDateToLocalString(seek26StartDate)
+      : formatDateToLocalString(customDate);
 
     if (protocolType === 'preset') {
       // Navigate to area selection

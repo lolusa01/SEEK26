@@ -185,3 +185,30 @@ iOS Bundled 56ms index.ts (1 module)
  WARN  Request timed out after 3000ms, using default
  WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
+ LOG  === Begin My Journey clicked ===
+ LOG  Journey type: trekker
+ LOG  From edit: true
+ LOG  Calling initializeFast...
+ LOG  === START initializeFast ===
+ LOG  Journey type: trekker
+ LOG  Start date: 2025-11-11
+ LOG  Setting hasCompletedSetup to true
+ LOG  Local state updated, hasCompletedSetup: true
+ LOG  Loading devotionals from Supabase...
+ LOG  Loaded 10 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-11-11
+ LOG  📅 Calculated current day: 1
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+ LOG  📖 Selected devotional: Day 1 - Live Out Love with COURAGE
+ LOG  Saving fast config to Supabase...
+ LOG  ✅ Fast config saved to Supabase successfully
+ LOG  === END initializeFast ===
+ LOG  initializeFast completed
+ LOG  hasCompletedSetup after init: true
+ LOG  ✅ Update complete! Navigating to My Journey...
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
+ LOG  Profile image loaded successfully
+ LOG  ✅ Loaded 6 resources

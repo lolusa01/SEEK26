@@ -48,24 +48,29 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
-### November 11, 2025 - Fast Countdown Timezone Fix
-- **Fixed:** Fast countdown showing incorrect time (e.g., "begins in 6 hours" when it should start today)
-- **Issue**: When user set start date to today (11/11), countdown showed it would begin in several hours instead of recognizing the fast has already begun
+### November 11, 2025 - Fast Countdown Timezone Fix (CRITICAL)
+- **Fixed:** Fast countdown showing incorrect time (e.g., "begins in 6 hours" when set to start today)
+- **Issue**: When user selected start date as today (11/11), it was saved as tomorrow (11/12) in the database, causing countdown to show "will begin in X hours"
 - **Root Causes**:
-  1. `new Date(dateString)` interprets date strings as UTC midnight, causing timezone offset issues. For US East Coast users, "2025-11-11" was treated as 11/11 at UTC midnight, which is still 11/10 in EST/EDT
-  2. Date comparison was comparing start date at midnight to current time (e.g., noon), so if user set start date to today at noon, it compared "today at 00:00" to "today at 12:00" and concluded the fast hadn't started yet
+  1. `new Date(dateString)` interprets date strings as UTC midnight, causing timezone offset issues when reading dates
+  2. **CRITICAL**: `date.toISOString().split('T')[0]` converts Date to UTC when SAVING, causing selected date to shift by 1 day. When US East Coast user selected Nov 11 at noon, it became Nov 12 in UTC
+  3. Date comparison was comparing start date at midnight to current time (e.g., noon), showing countdown even when fast had started
 - **Solution**:
-  - Created `parseLocalDate()` helper function that parses dates in local timezone
+  - Created `parseLocalDate()` helper function that parses dates in local timezone when READING from database
+  - Created `formatDateToLocalString()` helper function that formats dates in local timezone when SAVING to database (replaces `toISOString()`)
   - Updated all date comparisons to compare dates at midnight (not including time of day)
   - When checking if fast has started: compare start date at 00:00 to today at 00:00
   - This ensures that if start date = today, the fast is considered to have already begun (at midnight)
   - Fixed in multiple files:
-    - `src/components/PreFastCountdown.tsx` - Countdown timer calculations
-    - `src/screens/MyJourneyScreen.tsx` - Fast status checks (compare dates at midnight)
-    - `src/screens/HomeScreen.tsx` - Journey countdown display (compare dates at midnight)
-    - `src/screens/FastSetupScreen.tsx` - Date picker initialization
-    - `src/api/devotionals-service.ts` - Current day devotional calculation
-- **Impact**: When user sets fast start date to "today", the app immediately recognizes the fast has begun (at midnight) rather than showing a countdown. All date comparisons now use the user's local timezone, ensuring accurate behavior regardless of user location
+    - `src/components/PreFastCountdown.tsx` - Countdown timer calculations (reading)
+    - `src/screens/MyJourneyScreen.tsx` - Fast status checks with hasFastStarted() helper
+    - `src/screens/HomeScreen.tsx` - Journey countdown display with hasFastStarted() helper
+    - `src/screens/FastSetupScreen.tsx` - Date saving (reading and writing)
+    - `src/screens/FastProtocolChoiceScreen.tsx` - Date saving (writing)
+    - `src/screens/CustomFastSetupScreen.tsx` - Date saving (writing)
+    - `src/api/devotionals-service.ts` - Current day devotional calculation (reading)
+- **IMPORTANT**: Users who already have a fast configured may have incorrect dates stored. They need to edit their fast start date and re-save to fix the stored value.
+- **Impact**: When user sets fast start date to "today", it now correctly saves as today (not tomorrow), and the app immediately recognizes the fast has begun (at midnight) rather than showing a countdown. All date operations now use the user's local timezone, ensuring accurate behavior regardless of user location
 
 ### November 11, 2025 - Prayer Audio Player Fixes
 - **Fixed:** Audio playback routing and close button positioning issues

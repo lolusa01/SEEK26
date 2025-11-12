@@ -48,6 +48,22 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 12, 2025 - Analytics Network Error Handling
+- **Fixed:** Network request failed error during sign-out process
+- **Issue**: PostHog analytics calls (`analytics.userSignedOut()`, `analytics.reset()`) were failing with "Network request failed" error when connectivity to PostHog servers was unavailable
+- **Root Cause**: Analytics service methods had no error handling, causing unhandled promise rejections when network requests failed
+- **Solution**:
+  - Added try-catch blocks to all core analytics methods in `analytics.ts`:
+    - `identify()` - User identification
+    - `track()` - Event tracking
+    - `reset()` - Session reset
+  - Wrapped analytics calls in `AppNavigator.tsx` with try-catch blocks during sign-in and sign-out flows
+  - Analytics errors now log warnings instead of throwing unhandled exceptions
+- **Files Modified**:
+  - `src/services/analytics.ts:10-38` - Added error handling to core analytics methods
+  - `src/navigation/AppNavigator.tsx:551-596` - Added try-catch blocks around analytics calls during auth state changes
+- **Impact**: App now handles analytics network failures gracefully without showing errors to users. Sign-out and sign-in flows work reliably even when PostHog is unreachable.
+
 ### November 11, 2025 - Fast Countdown Timezone Fix (CRITICAL)
 - **Fixed:** Fast countdown showing incorrect time (e.g., "begins in 6 hours" when set to start today)
 - **Issue**: When user selected start date as today (11/11), it was saved as tomorrow (11/12) in the database, causing countdown to show "will begin in X hours"

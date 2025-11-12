@@ -6,10 +6,10 @@ Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░ 85.2% (1640/1777)
-iOS Bundled 4919ms index.ts (2239 modules)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (2239/2239)
+iOS Bundled 3589ms index.ts (2239 modules)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, ExpoMeshGradient_MeshGradientView, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, ExpoLivePhoto_LivePhotoView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoCamera, ExpoLinearGradient_LinearGradientView, ExpoGlassEffect, ExpoImage, Galeria_GaleriaView, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, Galeria, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoClipboard, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, ExpoLivePhoto_LivePhotoView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoCamera, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, Galeria_GaleriaView, ExpoVideoView, ExpoVideo_VideoView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
  LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
@@ -36,30 +36,30 @@ iOS Bundled 4919ms index.ts (2239 modules)
  LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
   op: navigation
   name: Route Change
-  ID: b4d720666aad03ab
+  ID: a1e6ca9d2597c7d2
  LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
  LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
  WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
-  ID: a5e6510fee317e75
-  parent ID: b4d720666aad03ab
-  root ID: b4d720666aad03ab
+  ID: 97bda1a7fe9d2fc5
+  parent ID: a1e6ca9d2597c7d2
+  root ID: a1e6ca9d2597c7d2
   root op: navigation
   root description: Route Change
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: POST https://shnnvfvxltmameujbnam.supabase.co/auth/v1/token
-  ID: 8c66cd517e1ae4df
-  parent ID: b4d720666aad03ab
-  root ID: b4d720666aad03ab
+  ID: 988d929dd333f4f8
+  parent ID: a1e6ca9d2597c7d2
+  root ID: a1e6ca9d2597c7d2
   root op: navigation
   root description: Route Change
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID a5e6510fee317e75
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "POST https://shnnvfvxltmameujbnam.supabase.co/auth/v1/token" with ID 8c66cd517e1ae4df
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 97bda1a7fe9d2fc5
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "POST https://shnnvfvxltmameujbnam.supabase.co/auth/v1/token" with ID 988d929dd333f4f8
  LOG  Auth state changed: TOKEN_REFRESHED
  LOG  Sign in detected, loading user data...
  LOG  === START loadUserData ===
@@ -67,7 +67,7 @@ iOS Bundled 4919ms index.ts (2239 modules)
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
  LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
- LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID b4d720666aad03ab
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID a1e6ca9d2597c7d2
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
@@ -97,7 +97,7 @@ iOS Bundled 4919ms index.ts (2239 modules)
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
  LOG  Auth state changed: INITIAL_SESSION
- LOG  ✅ Got user from session: 0a79a909-c8be-47a0-8204-c14e71cd1958 (25289ms)
+ LOG  ✅ Got user from session: 0a79a909-c8be-47a0-8204-c14e71cd1958 (25271ms)
  LOG  📍 Step 2: Fetching all data in parallel...
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: 0a79a909-c8be-47a0-8204-c14e71cd1958
@@ -110,52 +110,34 @@ iOS Bundled 4919ms index.ts (2239 modules)
  LOG  📅 Fetching login dates for user 0a79a909-c8be-47a0-8204-c14e71cd1958...
  LOG  ✅ Loaded 6 resources
  LOG  ✅ Loaded 6 resources
- LOG  ✅ Fetched 4 login dates from Supabase: ["2025-10-17", "2025-10-30", "2025-11-07", "2025-11-11"]
- LOG  📍 Step 3: Critical data fetched (1061ms)
+ LOG  ✅ Fetched 5 login dates from Supabase: ["2025-10-17", "2025-10-30", "2025-11-07", "2025-11-11", "2025-11-12"]
+ LOG  📍 Step 3: Critical data fetched (1008ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
- LOG  - Login dates: 4
+ LOG  - Login dates: 5
  LOG  - Saved resources: 2
  LOG  - Fast config: ✅
  LOG  📍 Step 6: Setting state with fetched data...
- LOG    - Streak data from DB: {"currentStreak": 1, "lastLoginDate": "2025-11-11", "longestStreak": 1}
- LOG    - Login dates from DB: ["2025-10-17", "2025-10-30", "2025-11-07", "2025-11-11"]
- LOG    - Calculated streak from dates: 0
- LOG    ⚠️ Streak mismatch! DB: 1, Calculated: 0
+ LOG    - Streak data from DB: {"currentStreak": 1, "lastLoginDate": "2025-11-12", "longestStreak": 1}
+ LOG    - Login dates from DB: ["2025-10-17", "2025-10-30", "2025-11-07", "2025-11-11", "2025-11-12"]
+ LOG    - Calculated streak from dates: 2
+ LOG    ⚠️ Streak mismatch! DB: 1, Calculated: 2
  LOG    🔄 Updating Supabase with correct streak...
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 26353ms
+ LOG  Total load time: 26281ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (26355ms total) ===
- LOG  📍 lastLoginDate changed from  to 2025-11-11 - resetting hasCheckedToday
- LOG  📍 Showing streak animation for returning user on new day
+ LOG  === END loadUserData (26284ms total) ===
+ LOG  📍 lastLoginDate changed from  to 2025-11-12 - resetting hasCheckedToday
  LOG  Loaded 10 devotionals from Supabase
  LOG  📅 Fast start date: 2025-11-11
  LOG  📅 Calculated current day: 2
  LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
  LOG  📖 Selected devotional: Day 2 - Don’t Be a Bystander
- LOG  🔥 updateLoginStreak called
- LOG    - Today: 2025-11-12
- LOG    - Last login date: 2025-11-11
- LOG    - Current login dates: ["2025-10-17", "2025-10-30", "2025-11-07", "2025-11-11"]
- LOG    - Current streak: 0
- LOG    ✅ Consecutive login! New streak: 1
- LOG    📅 Adding today to login dates: 2025-11-12
- LOG    💾 Updating streak data in Supabase...
  LOG  Fetched 4 journal entries, hasMore: false
  LOG  Loaded 4 journal entries (initial)
- LOG    Streak update result: ✅ Success
- LOG    💾 Adding login date to Supabase...
- LOG  Upserting login date 2025-11-12 for user 0a79a909-c8be-47a0-8204-c14e71cd1958
- LOG  ✅ Successfully added login date 2025-11-12
- LOG    Login date add result: ✅ Success
- LOG    📝 Updating local state...
- LOG    ✅ Local state updated successfully
- LOG    🔥 Final login dates: ["2025-10-17", "2025-10-30", "2025-11-07", "2025-11-11", "2025-11-12"]
- LOG  📍 lastLoginDate changed from 2025-11-11 to 2025-11-12 - resetting hasCheckedToday
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
@@ -163,8 +145,245 @@ iOS Bundled 4919ms index.ts (2239 modules)
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
- LOG  📚 Fetching resources from Supabase...
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
- LOG  Profile image loaded successfully
- LOG  ✅ Loaded 6 resources
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/0a79a909-c8be-47a0-8204-c14e71cd1958/1761837884949.jpg
+ LOG  ProfileDrawer: Profile image loaded successfully
+ LOG  Auth state changed: SIGNED_OUT
+ LOG  Sign out detected, clearing data immediately
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  ❌ No session found
+ LOG  User logged out successfully
+ LOG  Auth state changed: INITIAL_SESSION
+ ERROR  [TypeError: Network request failed]
+ LOG  [TypeError: Network request failed]
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 84ms index.ts (1 module)
+ WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, Galeria, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoCamera_CameraView, ExpoLivePhoto_LivePhotoView, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoVideoView_ExpoVideoView, ExpoVideo_VideoView, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
+ LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
+ LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeErrorHandlers
+ LOG  Sentry Logger [log]: Integration installed: NativeLinkedErrors
+ LOG  Sentry Logger [log]: Integration installed: InboundFilters
+ LOG  Sentry Logger [log]: Integration installed: FunctionToString
+ LOG  Sentry Logger [log]: Integration installed: Breadcrumbs
+ LOG  Sentry Logger [log]: Integration installed: Dedupe
+ LOG  Sentry Logger [log]: Integration installed: HttpContext
+ LOG  Sentry Logger [log]: Integration installed: Release
+ LOG  Sentry Logger [log]: Integration installed: EventOrigin
+ LOG  Sentry Logger [log]: Integration installed: SdkInfo
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeInfo
+ LOG  Sentry Logger [log]: Integration installed: RewriteFrames
+ LOG  Sentry Logger [log]: Integration installed: StallTracking
+ LOG  Sentry Logger [log]: Integration installed: AppRegistry
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeTracing
+ LOG  Sentry Logger [log]: Integration installed: TimeToDisplay
+ LOG  Sentry Logger [log]: Integration installed: ExpoContext
+ LOG  Sentry Logger [log]: Integration installed: DebugSymbolicator
+ LOG  Sentry Logger [log]: Integration installed: PrimitiveTagIntegration
+ LOG  Sentry Logger [log]: Integration installed: ReactNavigation
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
+  op: navigation
+  name: Route Change
+  ID: 8ce030abf0852544
+ LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
+ LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
+ WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
+  ID: bd3fcf2211d76ca5
+  parent ID: 8ce030abf0852544
+  root ID: 8ce030abf0852544
+  root op: navigation
+  root description: Route Change
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  ❌ No session found
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  ❌ No session found
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID bd3fcf2211d76ca5
+ LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 8ce030abf0852544
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
+ LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
+ LOG  Auth state changed: SIGNED_IN
+ LOG  Sign in detected, loading user data...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  ✅ Session found, user: gogunhai@alfredstreet.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  ⏭️ loadUserData already in progress, skipping duplicate call
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: false
+ LOG  📊 Setup status - hasSeenWelcome: false
+ LOG  ✅ Auth user ID: d3a9cfd6-aed7-4278-a138-ae28f0da3f15 (89ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: d3a9cfd6-aed7-4278-a138-ae28f0da3f15
+ LOG  🎯 Setup check - hasCompletedSetup: false
+ LOG  🎯 Setup check - needsSetup: true
+ LOG  📅 Fetching login dates for user d3a9cfd6-aed7-4278-a138-ae28f0da3f15...
+ LOG  No fast found for user - they haven't completed setup
+ LOG  ✅ Fetched 0 login dates from Supabase: []
+ LOG  📍 Step 3: Critical data fetched (1002ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 0
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ❌
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 0, "lastLoginDate": "2025-11-12", "longestStreak": 0}
+ LOG    - Login dates from DB: []
+ LOG    - Calculated streak from dates: 0
+ LOG    ⚠️ lastLoginDate is today but today not in loginDates - adding it now
+ LOG  Setting new state - hasCompletedSetup: false
+ LOG  Total load time: 1095ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (1098ms total) ===
+ LOG  📍 lastLoginDate changed from  to 2025-11-12 - resetting hasCheckedToday
+ LOG  User data loaded successfully after sign in
+ LOG  ⚠️ [33m[expo-av]: Video component from `expo-av` is deprecated in favor of `expo-video`. See the documentation at https://docs.expo.dev/versions/latest/sdk/video/ for the new API reference.
+ LOG  Upserting login date 2025-11-12 for user d3a9cfd6-aed7-4278-a138-ae28f0da3f15
+ LOG  Loaded 10 devotionals from Supabase
+ LOG  📅 Fast start date:
+ LOG  📅 Calculated current day: NaN
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+ WARN  ⚠️ No devotional found for day NaN, falling back to day 1
+ LOG  📖 Selected devotional: Day 1 - Live Out Love with COURAGE
+ LOG  Fetched 0 journal entries, hasMore: false
+ LOG  Loaded 0 journal entries (initial)
+ LOG  ✅ Successfully added login date 2025-11-12
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 2000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: d3a9cfd6-aed7-4278-a138-ae28f0da3f15
+ LOG  🎯 Setup check - hasCompletedSetup: false
+ LOG  🎯 Setup check - needsSetup: true
+ LOG  ✅ Session found, user: gogunhai@alfredstreet.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  ✅ Auth user ID: d3a9cfd6-aed7-4278-a138-ae28f0da3f15 (90ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  📅 Fetching login dates for user d3a9cfd6-aed7-4278-a138-ae28f0da3f15...
+ LOG  No fast found for user - they haven't completed setup
+ LOG  ✅ Fetched 1 login dates from Supabase: ["2025-11-12"]
+ LOG  📍 Step 3: Critical data fetched (460ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 1
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ❌
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 0, "lastLoginDate": "2025-11-12", "longestStreak": 0}
+ LOG    - Login dates from DB: ["2025-11-12"]
+ LOG    - Calculated streak from dates: 1
+ LOG    ⚠️ Streak mismatch! DB: 0, Calculated: 1
+ LOG    🔄 Updating Supabase with correct streak...
+ LOG  Setting new state - hasCompletedSetup: false
+ LOG  Total load time: 553ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (555ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: false
+ LOG  📊 Setup status - hasSeenWelcome: false
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: d3a9cfd6-aed7-4278-a138-ae28f0da3f15
+ LOG  🎯 Setup check - hasCompletedSetup: false
+ LOG  🎯 Setup check - needsSetup: true
+ LOG  Loaded 10 devotionals from Supabase
+ LOG  📅 Fast start date:
+ LOG  📅 Calculated current day: NaN
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+ WARN  ⚠️ No devotional found for day NaN, falling back to day 1
+ LOG  📖 Selected devotional: Day 1 - Live Out Love with COURAGE
+ LOG  Fetched 0 journal entries, hasMore: false
+ LOG  Loaded 0 journal entries (initial)
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: d3a9cfd6-aed7-4278-a138-ae28f0da3f15
+ LOG  🎯 Setup check - hasCompletedSetup: false
+ LOG  🎯 Setup check - needsSetup: true
+ LOG  ✅ Session found, user: gogunhai@alfredstreet.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  ✅ Auth user ID: d3a9cfd6-aed7-4278-a138-ae28f0da3f15 (87ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  📅 Fetching login dates for user d3a9cfd6-aed7-4278-a138-ae28f0da3f15...
+ LOG  No fast found for user - they haven't completed setup
+ LOG  ✅ Fetched 1 login dates from Supabase: ["2025-11-12"]
+ LOG  📍 Step 3: Critical data fetched (494ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 1
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ❌
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 1, "lastLoginDate": "2025-11-12", "longestStreak": 1}
+ LOG    - Login dates from DB: ["2025-11-12"]
+ LOG    - Calculated streak from dates: 1
+ LOG  Setting new state - hasCompletedSetup: false
+ LOG  Total load time: 586ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (588ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: false
+ LOG  📊 Setup status - hasSeenWelcome: false
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: d3a9cfd6-aed7-4278-a138-ae28f0da3f15
+ LOG  🎯 Setup check - hasCompletedSetup: false
+ LOG  🎯 Setup check - needsSetup: true
+ LOG  Loaded 10 devotionals from Supabase
+ LOG  📅 Fast start date:
+ LOG  📅 Calculated current day: NaN
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+ WARN  ⚠️ No devotional found for day NaN, falling back to day 1
+ LOG  📖 Selected devotional: Day 1 - Live Out Love with COURAGE
+ LOG  Fetched 0 journal entries, hasMore: false
+ LOG  Loaded 0 journal entries (initial)
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  Created placeholder fast record with has_seen_welcome=true

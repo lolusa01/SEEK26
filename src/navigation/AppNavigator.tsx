@@ -548,9 +548,13 @@ export default function AppNavigator() {
         if (!session && prevAuth) {
           console.log("Sign out detected, clearing data immediately");
 
-          // Track sign out before clearing data
-          analytics.userSignedOut();
-          analytics.reset();
+          // Track sign out before clearing data (with error handling)
+          try {
+            analytics.userSignedOut();
+            analytics.reset();
+          } catch (error) {
+            console.warn("Analytics error during sign out:", error);
+          }
 
           // Immediately update auth state to trigger navigation
           setIsAuthenticated(false);
@@ -576,15 +580,19 @@ export default function AppNavigator() {
           // Set userId first to ensure proper persistence
           useAppStore.getState().setUserId(session.user.id);
 
-          // Identify user in PostHog
-          analytics.identify(session.user.id, {
-            email: session.user.email,
-            created_at: session.user.created_at,
-          });
+          // Identify user in PostHog (with error handling)
+          try {
+            analytics.identify(session.user.id, {
+              email: session.user.email,
+              created_at: session.user.created_at,
+            });
 
-          // Track sign in event
-          if (_event === "SIGNED_IN") {
-            analytics.userSignedIn(session.user.app_metadata?.provider || "email");
+            // Track sign in event
+            if (_event === "SIGNED_IN") {
+              analytics.userSignedIn(session.user.app_metadata?.provider || "email");
+            }
+          } catch (error) {
+            console.warn("Analytics error during sign in:", error);
           }
 
           try {

@@ -48,6 +48,22 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 13, 2025 - Analytics Promise Handling Fix
+- **Fixed:** "Network request failed" error appearing during user sign-out
+- **Issue**: PostHog analytics methods (`identify()`, `track()`, `reset()`) were making async network calls but weren't being awaited, causing unhandled promise rejections when PostHog servers were unreachable
+- **Root Cause**:
+  - Analytics service methods were marked as synchronous but were calling async PostHog methods
+  - Try-catch blocks were exiting before async operations completed, leaving promise rejections unhandled
+  - Network failures to PostHog during sign-out/sign-in were surfacing as errors to users
+- **Solution**:
+  - Made `identify()`, `track()`, and `reset()` methods async and added `await` for PostHog calls
+  - Updated `AppNavigator.tsx` to properly await analytics calls during authentication flows
+  - All analytics operations now properly handle network failures without throwing unhandled promise rejections
+- **Files Modified**:
+  - `src/services/analytics.ts:10-38` - Made core methods async with proper await statements
+  - `src/navigation/AppNavigator.tsx:551-596` - Added await for analytics calls during sign-in/sign-out
+- **Impact**: Network errors from PostHog no longer appear in logs or crash the app. Sign-out and sign-in flows are completely silent when analytics fails.
+
 ### November 12, 2025 - Analytics Network Error Handling
 - **Fixed:** Network request failed error during sign-out process
 - **Issue**: PostHog analytics calls (`analytics.userSignedOut()`, `analytics.reset()`) were failing with "Network request failed" error when connectivity to PostHog servers was unavailable

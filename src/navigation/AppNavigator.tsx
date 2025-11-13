@@ -550,8 +550,8 @@ export default function AppNavigator() {
 
           // Track sign out before clearing data (with error handling)
           try {
-            analytics.userSignedOut();
-            analytics.reset();
+            await analytics.userSignedOut();
+            await analytics.reset();
           } catch (error) {
             console.warn("Analytics error during sign out:", error);
           }
@@ -582,14 +582,14 @@ export default function AppNavigator() {
 
           // Identify user in PostHog (with error handling)
           try {
-            analytics.identify(session.user.id, {
+            await analytics.identify(session.user.id, {
               email: session.user.email,
               created_at: session.user.created_at,
             });
 
             // Track sign in event
             if (_event === "SIGNED_IN") {
-              analytics.userSignedIn(session.user.app_metadata?.provider || "email");
+              await analytics.userSignedIn(session.user.app_metadata?.provider || "email");
             }
           } catch (error) {
             console.warn("Analytics error during sign in:", error);

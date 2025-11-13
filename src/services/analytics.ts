@@ -7,9 +7,9 @@ class AnalyticsService {
   /**
    * Identify the current user
    */
-  identify(userId: string, properties?: Record<string, any>) {
+  async identify(userId: string, properties?: Record<string, any>) {
     try {
-      posthog.identify(userId, properties);
+      await posthog.identify(userId, properties);
     } catch (error) {
       console.warn("Analytics identify error:", error);
     }
@@ -18,9 +18,9 @@ class AnalyticsService {
   /**
    * Track a custom event
    */
-  track(eventName: string, properties?: Record<string, any>) {
+  async track(eventName: string, properties?: Record<string, any>) {
     try {
-      posthog.capture(eventName, properties);
+      await posthog.capture(eventName, properties);
     } catch (error) {
       console.warn("Analytics track error:", error);
     }
@@ -29,9 +29,9 @@ class AnalyticsService {
   /**
    * Reset the user identity (e.g., on logout)
    */
-  reset() {
+  async reset() {
     try {
-      posthog.reset();
+      await posthog.reset();
     } catch (error) {
       console.warn("Analytics reset error:", error);
     }

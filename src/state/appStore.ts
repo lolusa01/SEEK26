@@ -44,10 +44,17 @@ const calculateStreakFromDates = (loginDates: string[]): number => {
   const sortedDates = [...loginDates].sort((a, b) => b.localeCompare(a));
 
   const today = getTodayLocal();
-  let streak = 0;
+  const yesterday = getYesterdayLocal();
+  const mostRecentLogin = sortedDates[0];
 
-  // Start from today and count backwards
-  let checkDate = today;
+  // If the most recent login is not today or yesterday, streak is broken
+  if (mostRecentLogin !== today && mostRecentLogin !== yesterday) {
+    return 0;
+  }
+
+  let streak = 0;
+  // Start from the most recent login date (could be today or yesterday)
+  let checkDate = mostRecentLogin;
 
   for (let i = 0; i < sortedDates.length; i++) {
     if (sortedDates[i] === checkDate) {

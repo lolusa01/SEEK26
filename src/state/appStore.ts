@@ -756,7 +756,7 @@ export const useAppStore = create<AppState>()(
           const cursor = loadMore ? state.journalNextCursor : undefined;
           console.log(`Loading journal entries ${loadMore ? "(load more)" : "(initial)"}...`);
 
-          const result = await JournalService.fetchJournalEntries(6, cursor);
+          const result = await JournalService.fetchJournalEntries(100, cursor);
           
           if (loadMore) {
             // Append to existing entries

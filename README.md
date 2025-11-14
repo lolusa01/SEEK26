@@ -52,7 +52,8 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 - **Changed:** Reflections section navigation on My Journey screen
 - **Update**: Replaced lazy-loading pagination with chevron navigation similar to devotionals
 - **Implementation**:
-  - Displays 6 journal entries per page
+  - Loads all journal entries upfront (up to 100 entries)
+  - Displays 6 journal entries per page with client-side pagination
   - Chevron navigation buttons (back/forward) to browse through pages
   - Page indicator shows "1 / 3" format
   - Removed FlatList lazy loading and replaced with simple pagination
@@ -64,6 +65,7 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
   - `src/screens/MyJourneyScreen.tsx:171-172` - Added `currentPage` and `entriesPerPage` state
   - `src/screens/MyJourneyScreen.tsx:306-314` - Added pagination logic to slice entries
   - `src/screens/MyJourneyScreen.tsx:877-934` - Replaced FlatList with mapped entries and chevron navigation
+  - `src/state/appStore.ts:759` - Changed initial fetch limit from 6 to 100 entries
 - **Impact**: Users navigate through journal entries using familiar chevron controls, matching the devotionals UX pattern
 
 ### November 13, 2025 - Analytics Promise Handling Fix

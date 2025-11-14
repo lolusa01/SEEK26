@@ -5,10 +5,11 @@ Starting project at /home/user/workspace
 Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 3384ms index.ts (2239 modules)
+iOS ./index.ts ▓▓▓▓▓▓▓▓░░░░░░░░ 52.5% ( 763/1053)
+iOS Bundled 1340ms index.ts (2130 modules)
+iOS Bundled 75ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoMeshGradient_MeshGradientView, ExpoContactAccessButton, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoVideoView_ExpoVideoView, ExpoVideo_VideoView, ExpoCamera, ExpoLivePhoto_LivePhotoView, ExpoGlassEffect, SymbolModule, ExpoCamera_CameraView, ExpoLinearGradient_LinearGradientView, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, ExpoMeshGradient_MeshGradientView, ExpoContactAccessButton, SymbolModule_SymbolView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, ExpoLivePhoto_LivePhotoView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoGlassEffect, SymbolModule, ExpoLinearGradient_LinearGradientView, ExpoCamera, Galeria_GaleriaView, ExpoImage, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
  LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
@@ -35,18 +36,19 @@ iOS Bundled 3384ms index.ts (2239 modules)
  LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
   op: navigation
   name: Route Change
-  ID: 8cf120947e684950
+  ID: 8eb4a354767c727d
  LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
  LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
  WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
-  ID: ad7d58080ca904a8
-  parent ID: 8cf120947e684950
-  root ID: 8cf120947e684950
+  ID: 9d932f66e95e0ed2
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
   root op: navigation
   root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 9d932f66e95e0ed2
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
  LOG  ✅ Session found, user: gogunhai@gmail.com
@@ -58,96 +60,149 @@ iOS Bundled 3384ms index.ts (2239 modules)
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 9c237c98b82ce1a1
-  parent ID: 8cf120947e684950
-  root ID: 8cf120947e684950
+  ID: 8e5e041739cd832f
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
   root op: navigation
   root description: Route Change
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID ad7d58080ca904a8
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 9c237c98b82ce1a1
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8e5e041739cd832f
+ LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (151ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: gogunhai@gmail.com
  LOG  📥 Loading user data from Supabase...
  LOG  ⏭️ loadUserData already in progress, skipping duplicate call
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (381ms)
- LOG  📍 Step 2: Fetching all data in parallel...
  LOG  Auth state changed: INITIAL_SESSION
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: a963be0d9c0ce3ba
-  parent ID: 8cf120947e684950
-  root ID: 8cf120947e684950
+  ID: 83c51dde9ec3c353
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
   root op: navigation
   root description: Route Change
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
  LOG  🎯 Setup check - hasCompletedSetup: true
  LOG  🎯 Setup check - needsSetup: false
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 83c51dde9ec3c353
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
  LOG  📚 Fetching resources from Supabase...
  LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a963be0d9c0ce3ba
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b8867300d414eb7e
-  parent ID: 8cf120947e684950
-  root ID: 8cf120947e684950
+  ID: aebd86c28435210c
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b8867300d414eb7e
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID aebd86c28435210c
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b1d3b2ddff634797
-  parent ID: 8cf120947e684950
-  root ID: 8cf120947e684950
+  ID: 8885cd9f37b94300
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b1d3b2ddff634797
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8885cd9f37b94300
  LOG  📅 Fetching login dates for user ede67d17-8d13-40e9-bdf3-e11563cba2fb...
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b5ed7ba8270dff22
-  parent ID: 8cf120947e684950
-  root ID: 8cf120947e684950
+  ID: 85052c2b79438b0e
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 85052c2b79438b0e
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 838286f738c80693
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
   root op: navigation
   root description: Route Change
  LOG  Profile image loaded successfully
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b5ed7ba8270dff22
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 838286f738c80693
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: ae00099507582e0e
-  parent ID: 8cf120947e684950
-  root ID: 8cf120947e684950
+  ID: a8f0682107adbad6
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID ae00099507582e0e
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a8f0682107adbad6
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: aae5986b0a3c89b8
-  parent ID: 8cf120947e684950
-  root ID: 8cf120947e684950
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources
+  ID: ad74a2cb8ef687ac
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
   root op: navigation
   root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users
+  ID: af0e600bb5b0dc03
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks
+  ID: 833f77032aed1a8f
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates
+  ID: 818c77e538eedf44
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources
+  ID: a51519be1d3345cc
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts
+  ID: be6881f0d2aae670
+  parent ID: 8eb4a354767c727d
+  root ID: 8eb4a354767c727d
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources" with ID ad74a2cb8ef687ac
+ LOG  ✅ Loaded 6 resources
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID 833f77032aed1a8f
  LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
- LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 8cf120947e684950
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 8eb4a354767c727d
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
  LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID aae5986b0a3c89b8
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates" with ID 818c77e538eedf44
  LOG  ✅ Fetched 10 login dates from Supabase: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
- LOG  ✅ Loaded 6 resources
- LOG  📍 Step 3: Critical data fetched (1226ms)
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources" with ID a51519be1d3345cc
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts" with ID be6881f0d2aae670
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users" with ID af0e600bb5b0dc03
+ LOG  📍 Step 3: Critical data fetched (1036ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 10
@@ -158,12 +213,12 @@ iOS Bundled 3384ms index.ts (2239 modules)
  LOG    - Login dates from DB: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
  LOG    - Calculated streak from dates: 1
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1610ms
+ LOG  Total load time: 1191ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1612ms total) ===
+ LOG  === END loadUserData (1194ms total) ===
  LOG  📍 lastLoginDate changed from  to 2025-11-14 - resetting hasCheckedToday
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
@@ -181,8 +236,8 @@ iOS Bundled 3384ms index.ts (2239 modules)
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
  LOG  Loading journal entries (load more)...
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
  LOG  Fetched 1 journal entries, hasMore: false
  LOG  Loaded 1 more journal entries

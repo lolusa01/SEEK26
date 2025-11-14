@@ -9,7 +9,7 @@
  * This is the church-wide start date for the SEEK fast.
  * Format: YYYY-MM-DD
  */
-export const SEEK_START_DATE = "2025-01-01";
+export const SEEK_START_DATE = "2025-12-03";
 
 /**
  * Fast Duration (in days)

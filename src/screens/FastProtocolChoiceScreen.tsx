@@ -37,7 +37,7 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
   );
   const [showDatePicker, setShowDatePicker] = useState(false);
 
-  const seek26StartDate = new Date('2026-01-12');
+  const seek26StartDate = new Date('2025-12-03');
 
   const handleBack = () => {
     if (navigation.canGoBack()) {
@@ -298,7 +298,7 @@ export default function FastProtocolChoiceScreen({ navigation, route }: FastProt
                     At the start of SEEK26
                   </Text>
                   <Text className="text-gray-400 text-sm">
-                    January 12, 2026
+                    December 3, 2025
                   </Text>
                 </View>
               </View>

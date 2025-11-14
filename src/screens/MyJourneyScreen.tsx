@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -12,8 +12,6 @@ import {
   ImageBackground,
   Dimensions,
   Image,
-  FlatList,
-  ActivityIndicator,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -140,9 +138,6 @@ export default function MyJourneyScreen({ navigation }: any) {
     loginDates,
     fastingItems,
     journalEntries,
-    journalHasMore,
-    journalLoading,
-    loadJournalEntries,
     devotionals,
     savedResources,
     updateJournalEntry,
@@ -168,6 +163,8 @@ export default function MyJourneyScreen({ navigation }: any) {
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
   const [userEmail, setUserEmail] = useState("");
+  const [currentPage, setCurrentPage] = useState(0);
+  const entriesPerPage = 6;
 
   useEffect(() => {
     // Get user email
@@ -180,12 +177,6 @@ export default function MyJourneyScreen({ navigation }: any) {
     getUserEmail();
   }, []);
 
-  // Handle load more
-  const handleLoadMore = useCallback(() => {
-    if (journalHasMore && !journalLoading) {
-      loadJournalEntries(true);
-    }
-  }, [journalHasMore, journalLoading, loadJournalEntries]);
 
   const handleCardPress = (entry: any) => {
     if (entry.isGeneral) {
@@ -310,9 +301,15 @@ export default function MyJourneyScreen({ navigation }: any) {
 
   // Entries come pre-sorted from API (newest first)
   // Only re-sort if user wants oldest first
-  const displayEntries = sortOrder === "oldest" 
+  const sortedEntries = sortOrder === "oldest"
     ? [...journalEntries].reverse()
     : journalEntries;
+
+  // Paginate entries
+  const displayEntries = sortedEntries.slice(
+    currentPage * entriesPerPage,
+    (currentPage + 1) * entriesPerPage
+  );
 
   // Group fasting items by week (newest first), then by category
   const itemsByWeek: { [week: number]: { Food: any[], Finances: any[], Focus: any[] } } = {};
@@ -877,39 +874,43 @@ export default function MyJourneyScreen({ navigation }: any) {
 
           <View>
             {/* Journal Entry Cards */}
-            {displayEntries.length > 0 ? (
-              <View style={{ marginBottom: 16 }}>
-                <FlatList
-                  data={displayEntries}
-                  renderItem={({ item }) => renderEntryCard(item)}
-                  keyExtractor={(item) => item.id}
-                  scrollEnabled={false} // Disable FlatList scroll (parent ScrollView handles it)
-                  onEndReached={handleLoadMore}
-                  onEndReachedThreshold={0.5}
-                  ListFooterComponent={() => {
-                    if (journalLoading) {
-                      return (
-                        <View style={{ padding: 20, alignItems: "center" }}>
-                          <ActivityIndicator size="small" color="#D1FF43" />
-                          <Text style={{ color: "#666666", marginTop: 8, fontSize: 12 }}>
-                            Loading more entries...
-                          </Text>
-                        </View>
-                      );
-                    }
-                    if (!journalHasMore && displayEntries.length > 0) {
-                      return (
-                        <View style={{ padding: 20, alignItems: "center" }}>
-                          <Text style={{ color: "#666666", fontSize: 12 }}>
-                            You've reached the end
-                          </Text>
-                        </View>
-                      );
-                    }
-                    return null;
-                  }}
-                />
-              </View>
+            {journalEntries.length > 0 ? (
+              <>
+                <View style={{ marginBottom: 16 }}>
+                  {displayEntries.map((entry) => renderEntryCard(entry))}
+                </View>
+
+                {/* Pagination Controls */}
+                {sortedEntries.length > entriesPerPage && (
+                  <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", marginBottom: 16 }}>
+                    <Pressable
+                      onPress={() => setCurrentPage(Math.max(0, currentPage - 1))}
+                      disabled={currentPage === 0}
+                      style={{
+                        padding: 8,
+                        opacity: currentPage === 0 ? 0.3 : 1,
+                      }}
+                    >
+                      <Ionicons name="chevron-back" size={24} color="#D1FF43" />
+                    </Pressable>
+
+                    <Text style={{ color: "#D1FF43", fontSize: 14, fontWeight: "600", marginHorizontal: 16 }}>
+                      {currentPage + 1} / {Math.ceil(sortedEntries.length / entriesPerPage)}
+                    </Text>
+
+                    <Pressable
+                      onPress={() => setCurrentPage(Math.min(Math.ceil(sortedEntries.length / entriesPerPage) - 1, currentPage + 1))}
+                      disabled={currentPage >= Math.ceil(sortedEntries.length / entriesPerPage) - 1}
+                      style={{
+                        padding: 8,
+                        opacity: currentPage >= Math.ceil(sortedEntries.length / entriesPerPage) - 1 ? 0.3 : 1,
+                      }}
+                    >
+                      <Ionicons name="chevron-forward" size={24} color="#D1FF43" />
+                    </Pressable>
+                  </View>
+                )}
+              </>
             ) : (
               <View className="bg-gray-900 rounded-xl p-8 items-center mb-4">
                 <Ionicons name="book-outline" size={48} color="#666666" />
@@ -918,7 +919,7 @@ export default function MyJourneyScreen({ navigation }: any) {
                 </Text>
               </View>
             )}
-            
+
             {/* Write Entry Button */}
             <Pressable
               onPress={handleWriteEntry}

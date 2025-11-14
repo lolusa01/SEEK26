@@ -48,17 +48,23 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
-### November 14, 2025 - Journal Entry Pagination Update
-- **Changed:** Reflections section pagination on My Journey screen
-- **Update**: Modified pagination to display 6 entries at a time (changed from 20)
+### November 14, 2025 - Journal Entry Pagination Navigation Update
+- **Changed:** Reflections section navigation on My Journey screen
+- **Update**: Replaced lazy-loading pagination with chevron navigation similar to devotionals
 - **Implementation**:
-  - Updated `loadJournalEntries()` in `appStore.ts` to fetch 6 entries per page
-  - Lazy loading automatically loads next batch when scrolling near end of list
-  - Loading indicator appears while fetching more entries
-  - "You've reached the end" message when all entries loaded
+  - Displays 6 journal entries per page
+  - Chevron navigation buttons (back/forward) to browse through pages
+  - Page indicator shows "1 / 3" format
+  - Removed FlatList lazy loading and replaced with simple pagination
+  - Navigation controls only appear when there are more than 6 entries
 - **Files Modified**:
-  - `src/state/appStore.ts:759` - Changed pagination limit from 20 to 6
-- **Impact**: Users see smaller, more manageable batches of journal entries with smooth lazy loading as they scroll
+  - `src/screens/MyJourneyScreen.tsx:1` - Removed `useCallback` import (no longer needed)
+  - `src/screens/MyJourneyScreen.tsx:2-15` - Removed `FlatList` and `ActivityIndicator` imports
+  - `src/screens/MyJourneyScreen.tsx:142-143` - Removed `journalHasMore`, `journalLoading`, `loadJournalEntries` from store
+  - `src/screens/MyJourneyScreen.tsx:171-172` - Added `currentPage` and `entriesPerPage` state
+  - `src/screens/MyJourneyScreen.tsx:306-314` - Added pagination logic to slice entries
+  - `src/screens/MyJourneyScreen.tsx:877-934` - Replaced FlatList with mapped entries and chevron navigation
+- **Impact**: Users navigate through journal entries using familiar chevron controls, matching the devotionals UX pattern
 
 ### November 13, 2025 - Analytics Promise Handling Fix
 - **Fixed:** "Network request failed" error appearing during user sign-out

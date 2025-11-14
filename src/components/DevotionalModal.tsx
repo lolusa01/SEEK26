@@ -56,22 +56,6 @@ export default function DevotionalModal({
     }
   };
 
-  const handleTap = (event: any) => {
-    const tapX = event.nativeEvent.locationX;
-    const screenWidth = Dimensions.get('window').width;
-
-    // If tapped on left half, go backward
-    if (tapX < screenWidth / 2) {
-      if (currentPage > 0) {
-        handlePrevious();
-      }
-    } else {
-      // If tapped on right half, go forward
-      if (currentPage < 3) {
-        handleNext();
-      }
-    }
-  };
 
   // Gesture handler for swipe functionality
   const panGesture = Gesture.Pan()
@@ -154,9 +138,6 @@ export default function DevotionalModal({
                 </Text>
               </View>
             </ScrollView>
-            <View className="absolute bottom-8 left-0 right-0 items-center">
-              <Text className="text-white/60 text-sm">Tap to continue</Text>
-            </View>
           </ImageBackground>
         );
 
@@ -304,11 +285,34 @@ export default function DevotionalModal({
 
             <GestureDetector gesture={panGesture}>
               <Animated.View style={[{ flex: 1 }, animatedStyle]}>
-                <Pressable onPress={handleTap} style={{ flex: 1 }}>
-                  {renderPage()}
-                </Pressable>
+                {renderPage()}
               </Animated.View>
             </GestureDetector>
+
+            {/* Navigation buttons */}
+            <View className="absolute bottom-8 left-0 right-0 flex-row justify-between px-8 pointer-events-box-none">
+              {currentPage > 0 ? (
+                <Pressable
+                  onPress={handlePrevious}
+                  className="bg-white/20 rounded-full p-3 pointer-events-auto"
+                >
+                  <Ionicons name="chevron-back" size={24} color="#D1FF43" />
+                </Pressable>
+              ) : (
+                <View className="w-12" />
+              )}
+
+              {currentPage < 3 ? (
+                <Pressable
+                  onPress={handleNext}
+                  className="bg-white/20 rounded-full p-3 pointer-events-auto"
+                >
+                  <Ionicons name="chevron-forward" size={24} color="#D1FF43" />
+                </Pressable>
+              ) : (
+                <View className="w-12" />
+              )}
+            </View>
           </SafeAreaView>
         </View>
       </GestureHandlerRootView>

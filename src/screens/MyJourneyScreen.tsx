@@ -138,6 +138,9 @@ export default function MyJourneyScreen({ navigation }: any) {
     loginDates,
     fastingItems,
     journalEntries,
+    journalHasMore,
+    journalLoading,
+    loadJournalEntries,
     devotionals,
     savedResources,
     updateJournalEntry,
@@ -177,6 +180,21 @@ export default function MyJourneyScreen({ navigation }: any) {
     getUserEmail();
   }, []);
 
+  // Entries come pre-sorted from API (newest first)
+  // Only re-sort if user wants oldest first
+  const sortedEntries = sortOrder === "oldest"
+    ? [...journalEntries].reverse()
+    : journalEntries;
+
+  // Load more entries when reaching last page
+  useEffect(() => {
+    const totalPages = Math.ceil(sortedEntries.length / entriesPerPage);
+    const isOnLastPage = currentPage === totalPages - 1;
+
+    if (isOnLastPage && journalHasMore && !journalLoading) {
+      loadJournalEntries(true);
+    }
+  }, [currentPage, sortedEntries.length, journalHasMore, journalLoading, loadJournalEntries, entriesPerPage]);
 
   const handleCardPress = (entry: any) => {
     if (entry.isGeneral) {
@@ -299,17 +317,15 @@ export default function MyJourneyScreen({ navigation }: any) {
     );
   };
 
-  // Entries come pre-sorted from API (newest first)
-  // Only re-sort if user wants oldest first
-  const sortedEntries = sortOrder === "oldest"
-    ? [...journalEntries].reverse()
-    : journalEntries;
-
   // Paginate entries
   const displayEntries = sortedEntries.slice(
     currentPage * entriesPerPage,
     (currentPage + 1) * entriesPerPage
   );
+
+  // Total pages calculation
+  const totalPages = Math.ceil(sortedEntries.length / entriesPerPage);
+  const hasNavigation = sortedEntries.length > entriesPerPage || journalHasMore;
 
   // Group fasting items by week (newest first), then by category
   const itemsByWeek: { [week: number]: { Food: any[], Finances: any[], Focus: any[] } } = {};
@@ -881,7 +897,7 @@ export default function MyJourneyScreen({ navigation }: any) {
                 </View>
 
                 {/* Pagination Controls */}
-                {sortedEntries.length > entriesPerPage && (
+                {hasNavigation && (
                   <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", marginBottom: 16 }}>
                     <Pressable
                       onPress={() => setCurrentPage(Math.max(0, currentPage - 1))}
@@ -895,15 +911,15 @@ export default function MyJourneyScreen({ navigation }: any) {
                     </Pressable>
 
                     <Text style={{ color: "#D1FF43", fontSize: 14, fontWeight: "600", marginHorizontal: 16 }}>
-                      {currentPage + 1} / {Math.ceil(sortedEntries.length / entriesPerPage)}
+                      {currentPage + 1} / {journalHasMore ? `${totalPages}+` : totalPages}
                     </Text>
 
                     <Pressable
-                      onPress={() => setCurrentPage(Math.min(Math.ceil(sortedEntries.length / entriesPerPage) - 1, currentPage + 1))}
-                      disabled={currentPage >= Math.ceil(sortedEntries.length / entriesPerPage) - 1}
+                      onPress={() => setCurrentPage(currentPage + 1)}
+                      disabled={currentPage >= totalPages - 1 && !journalHasMore}
                       style={{
                         padding: 8,
-                        opacity: currentPage >= Math.ceil(sortedEntries.length / entriesPerPage) - 1 ? 0.3 : 1,
+                        opacity: (currentPage >= totalPages - 1 && !journalHasMore) ? 0.3 : 1,
                       }}
                     >
                       <Ionicons name="chevron-forward" size={24} color="#D1FF43" />

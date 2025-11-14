@@ -50,23 +50,23 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ### November 14, 2025 - Journal Entry Pagination Navigation Update
 - **Changed:** Reflections section navigation on My Journey screen
-- **Update**: Replaced lazy-loading pagination with chevron navigation similar to devotionals
+- **Update**: Replaced scroll-based lazy loading with chevron navigation similar to devotionals
 - **Implementation**:
-  - Loads all journal entries upfront (up to 100 entries)
   - Displays 6 journal entries per page with client-side pagination
   - Chevron navigation buttons (back/forward) to browse through pages
-  - Page indicator shows "1 / 3" format
-  - Removed FlatList lazy loading and replaced with simple pagination
-  - Navigation controls only appear when there are more than 6 entries
+  - Page indicator shows "1 / 3" or "1 / 3+" format (+ indicates more entries available)
+  - Smart lazy loading: automatically fetches next batch when user reaches last page
+  - Navigation controls appear when there are more than 6 entries OR more entries available to load
+  - Maintains efficient loading: only fetches 6 entries at a time from database
 - **Files Modified**:
-  - `src/screens/MyJourneyScreen.tsx:1` - Removed `useCallback` import (no longer needed)
-  - `src/screens/MyJourneyScreen.tsx:2-15` - Removed `FlatList` and `ActivityIndicator` imports
-  - `src/screens/MyJourneyScreen.tsx:142-143` - Removed `journalHasMore`, `journalLoading`, `loadJournalEntries` from store
-  - `src/screens/MyJourneyScreen.tsx:171-172` - Added `currentPage` and `entriesPerPage` state
-  - `src/screens/MyJourneyScreen.tsx:306-314` - Added pagination logic to slice entries
-  - `src/screens/MyJourneyScreen.tsx:877-934` - Replaced FlatList with mapped entries and chevron navigation
-  - `src/state/appStore.ts:759` - Changed initial fetch limit from 6 to 100 entries
-- **Impact**: Users navigate through journal entries using familiar chevron controls, matching the devotionals UX pattern
+  - `src/screens/MyJourneyScreen.tsx:141-143` - Re-added `journalHasMore`, `journalLoading`, `loadJournalEntries` from store
+  - `src/screens/MyJourneyScreen.tsx:169-170` - Added `currentPage` and `entriesPerPage` state
+  - `src/screens/MyJourneyScreen.tsx:183-197` - Added auto-load effect when reaching last page
+  - `src/screens/MyJourneyScreen.tsx:320-328` - Added pagination and navigation logic
+  - `src/screens/MyJourneyScreen.tsx:901-929` - Implemented chevron navigation controls
+  - `src/state/appStore.ts:759` - Kept efficient 6-entry per batch loading
+- **Performance**: Fast initial load (6 entries), seamless auto-loading as user navigates, no memory overhead from loading all entries upfront
+- **Impact**: Users navigate through journal entries using familiar chevron controls, matching the devotionals UX pattern, with efficient background loading
 
 ### November 13, 2025 - Analytics Promise Handling Fix
 - **Fixed:** "Network request failed" error appearing during user sign-out

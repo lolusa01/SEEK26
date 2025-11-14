@@ -744,19 +744,19 @@ export const useAppStore = create<AppState>()(
       loadJournalEntries: async (loadMore = false) => {
         try {
           const state = get();
-          
+
           // Prevent multiple simultaneous loads
           if (state.journalLoading) {
             console.log("Journal entries already loading, skipping...");
             return;
           }
-          
+
           set({ journalLoading: true });
-          
+
           const cursor = loadMore ? state.journalNextCursor : undefined;
           console.log(`Loading journal entries ${loadMore ? "(load more)" : "(initial)"}...`);
-          
-          const result = await JournalService.fetchJournalEntries(20, cursor);
+
+          const result = await JournalService.fetchJournalEntries(6, cursor);
           
           if (loadMore) {
             // Append to existing entries

@@ -48,6 +48,18 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 14, 2025 - Journal Entry Pagination Update
+- **Changed:** Reflections section pagination on My Journey screen
+- **Update**: Modified pagination to display 6 entries at a time (changed from 20)
+- **Implementation**:
+  - Updated `loadJournalEntries()` in `appStore.ts` to fetch 6 entries per page
+  - Lazy loading automatically loads next batch when scrolling near end of list
+  - Loading indicator appears while fetching more entries
+  - "You've reached the end" message when all entries loaded
+- **Files Modified**:
+  - `src/state/appStore.ts:759` - Changed pagination limit from 20 to 6
+- **Impact**: Users see smaller, more manageable batches of journal entries with smooth lazy loading as they scroll
+
 ### November 13, 2025 - Analytics Promise Handling Fix
 - **Fixed:** "Network request failed" error appearing during user sign-out
 - **Issue**: PostHog analytics methods (`identify()`, `track()`, `reset()`) were making async network calls but weren't being awaited, causing unhandled promise rejections when PostHog servers were unreachable

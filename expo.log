@@ -5,29 +5,14 @@ Starting project at /home/user/workspace
 Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
-iOS ./index.ts ▓▓░░░░░░░░░░░░░░ 16.4% (352/870)
-iOS Bundled 1449ms index.ts (2130 modules)
-iOS Bundled 69ms index.ts (1 module)
-iOS Bundled 56ms index.ts (1 module)
-iOS Bundled 56ms index.ts (1 module)
-Error: Could not extract asset path from URL
-    at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:327:13)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-Error: invalid asset file path: images/
-    at Object.parse (/home/user/workspace/node_modules/metro/src/node-haste/lib/AssetPaths.js:44:11)
-    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:176:32)
-    at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:26)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
+iOS ./index.ts ▓▓▓░░░░░░░░░░░░░ 22.4% (418/883)
+iOS Bundled 1414ms index.ts (2239 modules)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 72ms index.ts (1 module)
+iOS Bundled 134ms index.ts (1 module)
+iOS Bundled 79ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, Galeria, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, Galeria_GaleriaView, ExpoVideoView_ExpoVideoView, ExpoLivePhoto_LivePhotoView, ExpoCamera, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoCamera_CameraView, ExpoVideoView, ExpoVideo_VideoView, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, ExpoImage, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoLivePhoto_LivePhotoView, Galeria_GaleriaView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
  LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
@@ -54,21 +39,21 @@ Error: invalid asset file path: images/
  LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
   op: navigation
   name: Route Change
-  ID: 95ff4b6d1ca9fa4d
+  ID: a840ff41f66047a8
  LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
  LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
  WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
-  ID: 9e0573df9a4e1711
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: 8b0cfbdc211abb2c
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 9e0573df9a4e1711
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 8b0cfbdc211abb2c
  LOG  ✅ Session found, user: gogunhai@gmail.com
  LOG  📥 Loading user data from Supabase...
  LOG  === START loadUserData ===
@@ -78,15 +63,15 @@ Error: invalid asset file path: images/
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 81fd3ac28ec41462
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: 8177c987bd7bbc2f
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 81fd3ac28ec41462
- LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (286ms)
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8177c987bd7bbc2f
+ LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (231ms)
  LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: gogunhai@gmail.com
  LOG  📥 Loading user data from Supabase...
@@ -98,129 +83,129 @@ Error: invalid asset file path: images/
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b684a2b89bd0f670
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: 84489aaa6809b3fc
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
  LOG  🎯 Setup check - hasCompletedSetup: true
  LOG  🎯 Setup check - needsSetup: false
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b684a2b89bd0f670
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 84489aaa6809b3fc
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
  LOG  📚 Fetching resources from Supabase...
  LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b4f31bd8744fd123
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: beb7e42c50ca36ae
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b4f31bd8744fd123
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID beb7e42c50ca36ae
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 987e92272bb6223e
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: a496676092efb383
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 987e92272bb6223e
+ LOG  Profile image loaded successfully
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a496676092efb383
  LOG  📅 Fetching login dates for user ede67d17-8d13-40e9-bdf3-e11563cba2fb...
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: a0d2008f431f4a9a
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: 94edcd34814cac99
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a0d2008f431f4a9a
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 94edcd34814cac99
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b823999004051ba5
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: 868b912ab20a6fc7
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
- LOG  Profile image loaded successfully
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b823999004051ba5
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 868b912ab20a6fc7
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b1971483f2d4d204
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: ba9c16c7ae7fcf98
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b1971483f2d4d204
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID ba9c16c7ae7fcf98
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources
-  ID: 8f80ac71a37c8fef
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: 8ce8b83fc44f4b15
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users
-  ID: 8e50d04c97370bc8
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: a84838ffe8a16a94
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks
-  ID: 9b0b0d06381b24e2
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: 80533ae1ad57b1eb
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates
-  ID: 8ce4c98456e630c8
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: 90c2e20d4d518f76
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources
-  ID: 94030b44fbedd2dd
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: b2256d339fd2b4b5
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts
-  ID: a387069708e8fd52
-  parent ID: 95ff4b6d1ca9fa4d
-  root ID: 95ff4b6d1ca9fa4d
+  ID: 81625ab13fa9f6d2
+  parent ID: a840ff41f66047a8
+  root ID: a840ff41f66047a8
   root op: navigation
   root description: Route Change
  LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
- LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 95ff4b6d1ca9fa4d
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID a840ff41f66047a8
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
  LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
  LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources" with ID 94030b44fbedd2dd
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users" with ID 8e50d04c97370bc8
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID 9b0b0d06381b24e2
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources" with ID 8f80ac71a37c8fef
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts" with ID a387069708e8fd52
- LOG  ✅ Loaded 6 resources
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates" with ID 8ce4c98456e630c8
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users" with ID a84838ffe8a16a94
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts" with ID 81625ab13fa9f6d2
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates" with ID 90c2e20d4d518f76
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID 80533ae1ad57b1eb
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources" with ID 8ce8b83fc44f4b15
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources" with ID b2256d339fd2b4b5
  LOG  ✅ Fetched 10 login dates from Supabase: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
- LOG  📍 Step 3: Critical data fetched (938ms)
+ LOG  ✅ Loaded 6 resources
+ LOG  📍 Step 3: Critical data fetched (864ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 10
@@ -231,18 +216,18 @@ Error: invalid asset file path: images/
  LOG    - Login dates from DB: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
  LOG    - Calculated streak from dates: 1
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1229ms
+ LOG  Total load time: 1098ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1233ms total) ===
+ LOG  === END loadUserData (1100ms total) ===
  LOG  📍 lastLoginDate changed from  to 2025-11-14 - resetting hasCheckedToday
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Fetched 7 journal entries, hasMore: false
- LOG  Loaded 7 journal entries (initial)
+ LOG  Fetched 6 journal entries, hasMore: true
+ LOG  Loaded 6 journal entries (initial)
  LOG  Loaded 30 devotionals from Supabase
  LOG  📅 Fast start date: 2025-10-17
  LOG  📅 Calculated current day: 30
@@ -256,80 +241,27 @@ Error: invalid asset file path: images/
  WARN  Request timed out after 3000ms, using default
  WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-    at runNextTicks (node:internal/process/task_queues:65:5)
-    at processImmediate (node:internal/timers:459:9)
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-    at runNextTicks (node:internal/process/task_queues:65:5)
-    at processImmediate (node:internal/timers:459:9)
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-    at runNextTicks (node:internal/process/task_queues:65:5)
-    at processImmediate (node:internal/timers:459:9)
-Error: invalid asset file path: plugins/
-    at Object.parse (/home/user/workspace/node_modules/metro/src/node-haste/lib/AssetPaths.js:44:11)
-    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:176:32)
+ LOG  Loading journal entries (load more)...
+ LOG  Fetched 1 journal entries, hasMore: false
+ LOG  Loaded 1 more journal entries
+Error: 'js/adminlte.js' cannot be loaded as its extension is not registered in assetExts
+    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:182:11)
     at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:26)
     at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
     at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
     at call (/home/user/workspace/node_modules/connect/index.js:239:7)
     at next (/home/user/workspace/node_modules/connect/index.js:183:5)
     at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-Error: invalid asset file path: sifr/js/
-    at Object.parse (/home/user/workspace/node_modules/metro/src/node-haste/lib/AssetPaths.js:44:11)
-    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:176:32)
+Error: 'js/require-backend.js' cannot be loaded as its extension is not registered in assetExts
+    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:182:11)
+    at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:26)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
+    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
+    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
+    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
+    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
+Error: 'css/backend.css' cannot be loaded as its extension is not registered in assetExts
+    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:182:11)
     at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:26)
     at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
     at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
@@ -358,20 +290,8 @@ TypeError: Invalid URL
     at next (/home/user/workspace/node_modules/connect/index.js:183:5)
     at middleware (/home/user/workspace/node_modules/@expo/cli/src/start/server/middleware/ExpoMiddleware.ts:62:16)
     at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 61ms index.ts (1 module)
 TypeError: Invalid URL
     at new URL (node:internal/url:816:29)
     at coerceUrl (/home/user/workspace/node_modules/@expo/cli/src/start/server/middleware/DomComponentsMiddleware.ts:101:12)
@@ -383,147 +303,570 @@ TypeError: Invalid URL
     at next (/home/user/workspace/node_modules/connect/index.js:183:5)
     at middleware (/home/user/workspace/node_modules/@expo/cli/src/start/server/middleware/ExpoMiddleware.ts:62:16)
     at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
+Error: 'php/_core/calendar.php' cannot be loaded as its extension is not registered in assetExts
+    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:182:11)
+    at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:26)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
     at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
     at call (/home/user/workspace/node_modules/connect/index.js:239:7)
     at next (/home/user/workspace/node_modules/connect/index.js:183:5)
     at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-TypeError: Invalid URL
-    at new URL (node:internal/url:816:29)
-    at coerceUrl (/home/user/workspace/node_modules/@expo/cli/src/start/server/middleware/DomComponentsMiddleware.ts:101:12)
-    at /home/user/workspace/node_modules/@expo/cli/src/start/server/middleware/DomComponentsMiddleware.ts:44:17
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at middleware (/home/user/workspace/node_modules/@expo/cli/src/start/server/middleware/ExpoMiddleware.ts:62:16)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at middleware (/home/user/workspace/node_modules/@expo/cli/src/start/server/middleware/ExpoMiddleware.ts:62:16)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-    at runNextTicks (node:internal/process/task_queues:65:5)
-    at processImmediate (node:internal/timers:459:9)
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-    at runNextTicks (node:internal/process/task_queues:65:5)
-    at processImmediate (node:internal/timers:459:9)
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-    at runNextTicks (node:internal/process/task_queues:65:5)
-    at processImmediate (node:internal/timers:459:9)
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-    at runNextTicks (node:internal/process/task_queues:65:5)
-    at processImmediate (node:internal/timers:459:9)
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
-URIError: URI malformed
-    at decodeURI (<anonymous>)
-    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:371:30)
-    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
-    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
-    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
-    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
+ WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, Galeria, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoVideoView_ExpoVideoView, ExpoCamera, SymbolModule, ExpoLivePhoto_LivePhotoView, ExpoLinearGradient_LinearGradientView, ExpoGlassEffect, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
+ LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
+ LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeErrorHandlers
+ LOG  Sentry Logger [log]: Integration installed: NativeLinkedErrors
+ LOG  Sentry Logger [log]: Integration installed: InboundFilters
+ LOG  Sentry Logger [log]: Integration installed: FunctionToString
+ LOG  Sentry Logger [log]: Integration installed: Breadcrumbs
+ LOG  Sentry Logger [log]: Integration installed: Dedupe
+ LOG  Sentry Logger [log]: Integration installed: HttpContext
+ LOG  Sentry Logger [log]: Integration installed: Release
+ LOG  Sentry Logger [log]: Integration installed: EventOrigin
+ LOG  Sentry Logger [log]: Integration installed: SdkInfo
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeInfo
+ LOG  Sentry Logger [log]: Integration installed: RewriteFrames
+ LOG  Sentry Logger [log]: Integration installed: StallTracking
+ LOG  Sentry Logger [log]: Integration installed: AppRegistry
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeTracing
+ LOG  Sentry Logger [log]: Integration installed: TimeToDisplay
+ LOG  Sentry Logger [log]: Integration installed: ExpoContext
+ LOG  Sentry Logger [log]: Integration installed: DebugSymbolicator
+ LOG  Sentry Logger [log]: Integration installed: PrimitiveTagIntegration
+ LOG  Sentry Logger [log]: Integration installed: ReactNavigation
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
+  op: navigation
+  name: Route Change
+  ID: 9ea4f4abd1f34de5
+ LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
+ LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
+ WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
+  ID: 826a68e81b79f279
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 826a68e81b79f279
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  ✅ Session found, user: gogunhai@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 86131b76d8ba0ee5
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 86131b76d8ba0ee5
+ LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (301ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  ✅ Session found, user: gogunhai@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  ⏭️ loadUserData already in progress, skipping duplicate call
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: a3addb92c4f620b0
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a3addb92c4f620b0
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  [TypeError: Cannot read property 'length' of undefined]
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: aba8124d762be5ee
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID aba8124d762be5ee
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 8b7af684f99a9d4e
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8b7af684f99a9d4e
+ LOG  📅 Fetching login dates for user ede67d17-8d13-40e9-bdf3-e11563cba2fb...
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: a0ddc0cf55dc552a
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a0ddc0cf55dc552a
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: b41ed28d29f74fe1
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b41ed28d29f74fe1
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 8ec445672f1dc33f
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Profile image loaded successfully
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8ec445672f1dc33f
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources
+  ID: bf57e9413df69ae4
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users
+  ID: b3dbe4f8d5de8bd9
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks
+  ID: 9897d8c1e43dc06b
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates
+  ID: b23e58803b7c0033
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources
+  ID: 85a4e4c74a16a851
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts
+  ID: bade02fa89918040
+  parent ID: 9ea4f4abd1f34de5
+  root ID: 9ea4f4abd1f34de5
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 9ea4f4abd1f34de5
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
+ LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users" with ID b3dbe4f8d5de8bd9
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts" with ID bade02fa89918040
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources" with ID bf57e9413df69ae4
+ LOG  ✅ Loaded 6 resources
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources" with ID 85a4e4c74a16a851
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID 9897d8c1e43dc06b
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates" with ID b23e58803b7c0033
+ LOG  ✅ Fetched 10 login dates from Supabase: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
+ LOG  📍 Step 3: Critical data fetched (789ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 10
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 1, "lastLoginDate": "2025-11-14", "longestStreak": 5}
+ LOG    - Login dates from DB: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
+ LOG    - Calculated streak from dates: 1
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 1092ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (1094ms total) ===
  LOG  📍 lastLoginDate changed from  to 2025-11-14 - resetting hasCheckedToday
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Fetched 6 journal entries, hasMore: true
+ LOG  Loaded 6 journal entries (initial)
+ LOG  Loaded 30 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-10-17
+ LOG  📅 Calculated current day: 30
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+ LOG  📖 Selected devotional: Day 30 - Risk
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+Error: 'php/_core/error_already_rendered_page.php' cannot be loaded as its extension is not registered in assetExts
+    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:182:11)
+    at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:26)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
+    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
+    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
+    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
+    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 70ms index.ts (1 module)
+Error: ENOENT: no such file or directory, scandir '/home/user/workspace/plugins/managermanager/widgets'
+    at Object.readdir (node:internal/fs/promises:950:18)
+    at getAbsoluteAssetRecord (/home/user/workspace/node_modules/metro/src/Assets.js:77:17)
+    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:191:18)
+    at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:20)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:7)
+Error: 'modules/docmanager/templates/documentgroups.tpl' cannot be loaded as its extension is not registered in assetExts
+    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:182:11)
+    at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:26)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
+    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
+    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
+    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
+    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
+Error: 'plugins/managermanager/widgets/tags/tags.css' cannot be loaded as its extension is not registered in assetExts
+    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:182:11)
+    at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:26)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
+    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
+    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
+    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
+    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
+Error: 'plugins/managermanager/widgets/colors/LICENSE.txt' cannot be loaded as its extension is not registered in assetExts
+    at getAsset (/home/user/workspace/node_modules/metro/src/Assets.js:182:11)
+    at Server._processSingleAssetRequest (/home/user/workspace/node_modules/metro/src/Server.js:336:26)
+    at Server._processRequest (/home/user/workspace/node_modules/metro/src/Server.js:418:18)
+    at processRequest (/home/user/workspace/node_modules/metro/src/Server.js:358:10)
+    at call (/home/user/workspace/node_modules/connect/index.js:239:7)
+    at next (/home/user/workspace/node_modules/connect/index.js:183:5)
+    at /home/user/workspace/node_modules/react-native-css-interop/src/metro/index.ts:238:15
+ WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoMeshGradient_MeshGradientView, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoClipboard, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoVideoView_ExpoVideoView, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoGlassEffect, ExpoImage, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoLivePhoto_LivePhotoView, SymbolModule, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
+ LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
+ LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeErrorHandlers
+ LOG  Sentry Logger [log]: Integration installed: NativeLinkedErrors
+ LOG  Sentry Logger [log]: Integration installed: InboundFilters
+ LOG  Sentry Logger [log]: Integration installed: FunctionToString
+ LOG  Sentry Logger [log]: Integration installed: Breadcrumbs
+ LOG  Sentry Logger [log]: Integration installed: Dedupe
+ LOG  Sentry Logger [log]: Integration installed: HttpContext
+ LOG  Sentry Logger [log]: Integration installed: Release
+ LOG  Sentry Logger [log]: Integration installed: EventOrigin
+ LOG  Sentry Logger [log]: Integration installed: SdkInfo
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeInfo
+ LOG  Sentry Logger [log]: Integration installed: RewriteFrames
+ LOG  Sentry Logger [log]: Integration installed: StallTracking
+ LOG  Sentry Logger [log]: Integration installed: AppRegistry
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeTracing
+ LOG  Sentry Logger [log]: Integration installed: TimeToDisplay
+ LOG  Sentry Logger [log]: Integration installed: ExpoContext
+ LOG  Sentry Logger [log]: Integration installed: DebugSymbolicator
+ LOG  Sentry Logger [log]: Integration installed: PrimitiveTagIntegration
+ LOG  Sentry Logger [log]: Integration installed: ReactNavigation
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
+  op: navigation
+  name: Route Change
+  ID: 80b6bbededea3ac3
+ LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
+ LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
+ WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
+  ID: 8770e7f84a8266d1
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 8770e7f84a8266d1
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  ✅ Session found, user: gogunhai@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 92fec1b156aa3bab
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 92fec1b156aa3bab
+ LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (107ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  ✅ Session found, user: gogunhai@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  ⏭️ loadUserData already in progress, skipping duplicate call
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: ad375613335c48c8
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID ad375613335c48c8
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 9a287dca50f0d711
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 9a287dca50f0d711
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: a38c10964e6a4d5b
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a38c10964e6a4d5b
+ LOG  📅 Fetching login dates for user ede67d17-8d13-40e9-bdf3-e11563cba2fb...
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: bd0628487b69a148
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Profile image loaded successfully
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID bd0628487b69a148
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 8f974f6009147a2c
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8f974f6009147a2c
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 81d4d154ec4ecf40
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 81d4d154ec4ecf40
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources
+  ID: a8e8d7b831741e65
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users
+  ID: 9eeca5f167133c62
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks
+  ID: 8b2c4bf735cba4ec
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates
+  ID: 87b088c73792be07
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources
+  ID: 8e4305307a130070
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts
+  ID: 8bc36dfb0c6798a6
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates" with ID 87b088c73792be07
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources" with ID a8e8d7b831741e65
+ LOG  ✅ Fetched 10 login dates from Supabase: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
+ LOG  ✅ Loaded 6 resources
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources" with ID 8e4305307a130070
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID 8b2c4bf735cba4ec
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts" with ID 8bc36dfb0c6798a6
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users" with ID 9eeca5f167133c62
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasting_items
+  ID: b1792e5fec62fb02
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasting_items" with ID b1792e5fec62fb02
+ LOG  📍 Step 3: Critical data fetched (770ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 10
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 1, "lastLoginDate": "2025-11-14", "longestStreak": 5}
+ LOG    - Login dates from DB: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
+ LOG    - Calculated streak from dates: 1
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 881ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (883ms total) ===
+ LOG  📍 lastLoginDate changed from  to 2025-11-14 - resetting hasCheckedToday
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: a419c0f1b0f9f2e4
+  parent ID: 80b6bbededea3ac3
+  root ID: 80b6bbededea3ac3
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 80b6bbededea3ac3
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
+ LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a419c0f1b0f9f2e4
+ LOG  Fetched 6 journal entries, hasMore: true
+ LOG  Loaded 6 journal entries (initial)
+ LOG  Loaded 30 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-10-17
+ LOG  📅 Calculated current day: 30
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+ LOG  📖 Selected devotional: Day 30 - Risk
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
+ LOG  Loading journal entries (load more)...
+ LOG  Fetched 1 journal entries, hasMore: false
+ LOG  Loaded 1 more journal entries
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+Web ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web ./index.ts ▓▓▓▓▓▓▓▓░░░░░░░░ 53.7% (1011/1379)
+Web Bundled 4495ms index.ts (1835 modules)
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 68ms index.ts (1 module)
+iOS Bundled 61ms index.ts (1 module)
+iOS Bundled 91ms index.ts (1 module)
+ WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, Galeria, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, ExpoImage, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideoView_ExpoVideoView, SymbolModule, Galeria_GaleriaView, ExpoLinearGradient_LinearGradientView, ExpoGlassEffect, ExpoCamera, ExpoVideo_VideoView, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
+ LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
+ LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeErrorHandlers
+ LOG  Sentry Logger [log]: Integration installed: NativeLinkedErrors
+ LOG  Sentry Logger [log]: Integration installed: InboundFilters
+ LOG  Sentry Logger [log]: Integration installed: FunctionToString
+ LOG  Sentry Logger [log]: Integration installed: Breadcrumbs
+ LOG  Sentry Logger [log]: Integration installed: Dedupe
+ LOG  Sentry Logger [log]: Integration installed: HttpContext
+ LOG  Sentry Logger [log]: Integration installed: Release
+ LOG  Sentry Logger [log]: Integration installed: EventOrigin
+ LOG  Sentry Logger [log]: Integration installed: SdkInfo
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeInfo
+ LOG  Sentry Logger [log]: Integration installed: RewriteFrames
+ LOG  Sentry Logger [log]: Integration installed: StallTracking
+ LOG  Sentry Logger [log]: Integration installed: AppRegistry
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeTracing
+ LOG  Sentry Logger [log]: Integration installed: TimeToDisplay
+ LOG  Sentry Logger [log]: Integration installed: ExpoContext
+ LOG  Sentry Logger [log]: Integration installed: DebugSymbolicator
+ LOG  Sentry Logger [log]: Integration installed: PrimitiveTagIntegration
+ LOG  Sentry Logger [log]: Integration installed: ReactNavigation
+ LOG  Sentry Logger [log]: [startIdleSpan] App is already in background, not starting span for Route Change
+ LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
+ WARN  Sentry Logger [warn]: Not sampling empty back spans only works for Sentry Transactions (Root Spans).
+ WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
  LOG  ✅ Session found, user: gogunhai@gmail.com
@@ -534,14 +877,14 @@ URIError: URI malformed
  LOG  📝 User data already loading from initial check, skipping auth state change load
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (553ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: gogunhai@gmail.com
  LOG  📥 Loading user data from Supabase...
  LOG  ⏭️ loadUserData already in progress, skipping duplicate call
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (93ms)
- LOG  📍 Step 2: Fetching all data in parallel...
  LOG  Auth state changed: INITIAL_SESSION
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
@@ -550,11 +893,11 @@ URIError: URI malformed
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
  LOG  📚 Fetching resources from Supabase...
  LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  Profile image loaded successfully
  LOG  📅 Fetching login dates for user ede67d17-8d13-40e9-bdf3-e11563cba2fb...
- LOG  ✅ Loaded 6 resources
+ LOG  Profile image loaded successfully
  LOG  ✅ Fetched 10 login dates from Supabase: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
- LOG  📍 Step 3: Critical data fetched (866ms)
+ LOG  ✅ Loaded 6 resources
+ LOG  📍 Step 3: Critical data fetched (1831ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 10
@@ -565,179 +908,27 @@ URIError: URI malformed
  LOG    - Login dates from DB: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
  LOG    - Calculated streak from dates: 1
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 965ms
+ LOG  Total load time: 2400ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (967ms total) ===
+ LOG  === END loadUserData (2417ms total) ===
+ LOG  📍 lastLoginDate changed from  to 2025-11-14 - resetting hasCheckedToday
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Fetched 7 journal entries, hasMore: false
- LOG  Loaded 7 journal entries (initial)
- LOG  Loaded 30 devotionals from Supabase
- LOG  📅 Fast start date: 2025-10-17
- LOG  📅 Calculated current day: 30
- LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
- LOG  📖 Selected devotional: Day 30 - Risk
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- ERROR  Error: /home/user/workspace/src/screens/MyJourneyScreen.tsx: Identifier 'sortedEntries' has already been declared. (322:8)
-
-  320 |   // Entries come pre-sorted from API (newest first)
-  321 |   // Only re-sort if user wants oldest first
-> 322 |   const sortedEntries = sortOrder === "oldest"
-      |         ^
-  323 |     ? [...journalEntries].reverse()
-  324 |     : journalEntries;
-  325 |
- ERROR  [Error: TransformError Error: /home/user/workspace/src/screens/MyJourneyScreen.tsx: Identifier 'sortedEntries' has already been declared. (322:8)
-
-  320 |   // Entries come pre-sorted from API (newest first)
-  321 |   // Only re-sort if user wants oldest first
-> 322 |   const sortedEntries = sortOrder === "oldest"
-      |         ^
-  323 |     ? [...journalEntries].reverse()
-  324 |     : journalEntries;
-  325 |]
- LOG  [Error: TransformError Error: /home/user/workspace/src/screens/MyJourneyScreen.tsx: Identifier 'sortedEntries' has already been declared. (322:8)
-
-  320 |   // Entries come pre-sorted from API (newest first)
-  321 |   // Only re-sort if user wants oldest first
-> 322 |   const sortedEntries = sortOrder === "oldest"
-      |         ^
-  323 |     ? [...journalEntries].reverse()
-  324 |     : journalEntries;
-  325 |]
- WARN  Sentry Logger [warn]: Possible Unhandled Promise Rejection (id: 0):
-[object Object]
- LOG  Sentry Logger [log]: Captured error event `Cannot read property 'row' of null`
- WARN  Sentry Logger [warn]: Could not fetch native sdk info. [Error: Native is disabled]
-SyntaxError: /home/user/workspace/src/screens/MyJourneyScreen.tsx: Identifier 'sortedEntries' has already been declared. (322:8)
-
-  320 |   // Entries come pre-sorted from API (newest first)
-  321 |   // Only re-sort if user wants oldest first
-> 322 |   const sortedEntries = sortOrder === "oldest"
-      |         ^
-  323 |     ? [...journalEntries].reverse()
-  324 |     : journalEntries;
-  325 |
-    at toParseError (/home/user/workspace/node_modules/@babel/parser/src/parse-error.ts:95:45)
-    at TypeScriptParserMixin.raise (/home/user/workspace/node_modules/@babel/parser/src/tokenizer/index.ts:1503:19)
-    at TypeScriptScopeHandler.checkRedeclarationInScope (/home/user/workspace/node_modules/@babel/parser/src/util/scope.ts:155:19)
-    at TypeScriptScopeHandler.declareName (/home/user/workspace/node_modules/@babel/parser/src/util/scope.ts:109:12)
-    at TypeScriptScopeHandler.declareName (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/scope.ts:89:11)
-    at TypeScriptParserMixin.declareNameFromIdentifier (/home/user/workspace/node_modules/@babel/parser/src/parser/lval.ts:753:16)
-    at TypeScriptParserMixin.checkIdentifier (/home/user/workspace/node_modules/@babel/parser/src/parser/lval.ts:748:12)
-    at TypeScriptParserMixin.checkLVal (/home/user/workspace/node_modules/@babel/parser/src/parser/lval.ts:650:12)
-    at TypeScriptParserMixin.parseVarId (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1600:10)
-    at TypeScriptParserMixin.parseVarId (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:3617:13)
-    at TypeScriptParserMixin.parseVar (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1553:12)
-    at TypeScriptParserMixin.parseVarStatement (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1222:10)
-    at TypeScriptParserMixin.parseVarStatement (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:3093:33)
-    at TypeScriptParserMixin.parseStatementContent (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:578:21)
-    at TypeScriptParserMixin.parseStatementContent (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:3142:20)
-    at TypeScriptParserMixin.parseStatementLike (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:449:17)
-    at TypeScriptParserMixin.parseStatementListItem (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:398:17)
-    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1415:16)
-    at TypeScriptParserMixin.parseBlockBody (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1388:10)
-    at TypeScriptParserMixin.parseBlock (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1356:10)
-    at TypeScriptParserMixin.parseFunctionBody (/home/user/workspace/node_modules/@babel/parser/src/parser/expression.ts:2579:24)
-    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/user/workspace/node_modules/@babel/parser/src/parser/expression.ts:2548:10)
-    at TypeScriptParserMixin.parseFunctionBodyAndFinish (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:2614:20)
-    at callback (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1662:12)
-    at TypeScriptParserMixin.withSmartMixTopicForbiddingContext (/home/user/workspace/node_modules/@babel/parser/src/parser/expression.ts:3110:14)
-    at TypeScriptParserMixin.parseFunction (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1660:10)
-    at TypeScriptParserMixin.parseExportDefaultExpression (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:2536:19)
-    at TypeScriptParserMixin.parseExportDefaultExpression (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:3084:20)
-    at TypeScriptParserMixin.parseExport (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:2418:25)
-    at TypeScriptParserMixin.parseExport (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:3054:22)
-    at TypeScriptParserMixin.parseStatementContent (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:615:25)
-    at TypeScriptParserMixin.parseStatementContent (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:3142:20)
-    at TypeScriptParserMixin.parseStatementLike (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:449:17)
-    at TypeScriptParserMixin.parseModuleItem (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:386:17)
-    at TypeScriptParserMixin.parseBlockOrModuleBlockBody (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1414:16)
-    at TypeScriptParserMixin.parseBlockBody (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:1388:10)
-    at TypeScriptParserMixin.parseProgram (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:225:10)
-    at TypeScriptParserMixin.parseTopLevel (/home/user/workspace/node_modules/@babel/parser/src/parser/statement.ts:203:25)
-    at TypeScriptParserMixin.parse (/home/user/workspace/node_modules/@babel/parser/src/parser/index.ts:93:10)
-    at TypeScriptParserMixin.parse (/home/user/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:4263:20)
-    at parse (/home/user/workspace/node_modules/@babel/parser/src/index.ts:54:26)
-    at parser (/home/user/workspace/node_modules/@babel/core/src/parser/index.ts:28:19)
-    at parser.next (<anonymous>)
-    at normalizeFile (/home/user/workspace/node_modules/@babel/core/src/transformation/normalize-file.ts:49:24)
-    at normalizeFile.next (<anonymous>)
-    at run (/home/user/workspace/node_modules/@babel/core/src/transformation/index.ts:40:36)
-    at run.next (<anonymous>)
-    at transform (/home/user/workspace/node_modules/@babel/core/src/transform.ts:29:20)
-    at transform.next (<anonymous>)
-    at evaluateSync (/home/user/workspace/node_modules/gensync/index.js:251:28)
- WARN  Sentry Logger [warn]: Unable to symbolicate stack trace: undefined is not a function
- LOG  📚 Fetching resources from Supabase...
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ✅ Session found, user: gogunhai@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  ✅ Loaded 6 resources
- LOG  ✅ Auth user ID: ede67d17-8d13-40e9-bdf3-e11563cba2fb (173ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  📅 Fetching login dates for user ede67d17-8d13-40e9-bdf3-e11563cba2fb...
- LOG  ✅ Fetched 10 login dates from Supabase: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
- LOG  📍 Step 3: Critical data fetched (855ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 10
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG    - Streak data from DB: {"currentStreak": 1, "lastLoginDate": "2025-11-14", "longestStreak": 5}
- LOG    - Login dates from DB: ["2025-10-14", "2025-10-15", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-23", "2025-11-07", "2025-11-08", "2025-11-10", "2025-11-14"]
- LOG    - Calculated streak from dates: 1
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1035ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1041ms total) ===
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: ede67d17-8d13-40e9-bdf3-e11563cba2fb
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  📚 Fetching resources from Supabase...
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/ede67d17-8d13-40e9-bdf3-e11563cba2fb/1761241262936.jpg
- LOG  Profile image loaded successfully
  LOG  Fetched 6 journal entries, hasMore: true
  LOG  Loaded 6 journal entries (initial)
- LOG  ✅ Loaded 6 resources
  LOG  Loaded 30 devotionals from Supabase
  LOG  📅 Fast start date: 2025-10-17
  LOG  📅 Calculated current day: 30
  LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
  LOG  📖 Selected devotional: Day 30 - Risk
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
  WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session

@@ -48,6 +48,16 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 14, 2025 - Devotional Scripture Display Fix
+- **Fixed:** Scripture displaying twice in the devotional header
+- **Issue**: When scripture text didn't contain " - " separator, it was being displayed in both the verse text and reference text fields
+- **Solution**: Added conditional rendering to check if scripture contains " - " before splitting
+  - If scripture has " - ": splits and displays verse text and reference separately
+  - If scripture doesn't have " - ": displays full scripture text once
+- **Files Modified**:
+  - `src/screens/DevotionalScreen.tsx:93-106` - Added conditional logic for scripture display
+- **Impact**: Scripture now displays correctly without duplication
+
 ### November 14, 2025 - Journal Entry Pagination Navigation Update
 - **Changed:** Reflections section navigation on My Journey screen
 - **Update**: Replaced scroll-based lazy loading with chevron navigation similar to devotionals

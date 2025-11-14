@@ -21,8 +21,6 @@ export default function JournalScreen({ navigation, route }: any) {
 
   const [title, setTitle] = useState(existingEntry?.title || "");
   const [content, setContent] = useState(existingEntry?.content || "");
-  const [isBold, setIsBold] = useState(false);
-  const [isItalic, setIsItalic] = useState(false);
 
   const MAX_CHARACTERS = 10000;
   const characterCount = content.length;
@@ -137,36 +135,8 @@ export default function JournalScreen({ navigation, route }: any) {
               </View>
             )}
 
-            {/* WYSIWYG Toolbar */}
-            <View className="flex-row bg-gray-800 rounded-t-xl px-4 py-3 space-x-3 border-b border-gray-700">
-              <Pressable
-                onPress={() => setIsBold(!isBold)}
-                className="px-3 py-2 rounded-lg"
-                style={{ backgroundColor: isBold ? "#D1FF43" : "transparent" }}
-              >
-                <Text 
-                  className="font-bold text-base"
-                  style={{ color: isBold ? "#000" : "#D1FF43" }}
-                >
-                  B
-                </Text>
-              </Pressable>
-              <Pressable
-                onPress={() => setIsItalic(!isItalic)}
-                className="px-3 py-2 rounded-lg"
-                style={{ backgroundColor: isItalic ? "#D1FF43" : "transparent" }}
-              >
-                <Text 
-                  className="italic text-base"
-                  style={{ color: isItalic ? "#000" : "#D1FF43" }}
-                >
-                  I
-                </Text>
-              </Pressable>
-            </View>
-
             {/* Content Input */}
-            <View className="bg-gray-900 rounded-b-xl p-4 mb-2">
+            <View className="bg-gray-900 rounded-xl p-4 mb-2">
               <TextInput
                 value={content}
                 onChangeText={setContent}
@@ -179,8 +149,6 @@ export default function JournalScreen({ navigation, route }: any) {
                 style={{
                   fontSize: 16,
                   lineHeight: 24,
-                  fontWeight: isBold ? "bold" : "normal",
-                  fontStyle: isItalic ? "italic" : "normal",
                   color: isOverLimit ? "#EF4444" : "#FFFFFF",
                 }}
               />

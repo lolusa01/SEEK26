@@ -5,192 +5,11 @@ Starting project at /home/user/workspace
 Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
-iOS ./index.ts ▓▓▓▓▓▓░░░░░░░░░░ 39.1% (589/942)
-iOS Bundled 1380ms index.ts (2130 modules)
-iOS Bundled 71ms index.ts (1 module)
- WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, ExpoLivePhoto_LivePhotoView, ExpoVideoView, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoGlassEffect, SymbolModule, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoVideoView_ExpoVideoView, Galeria_GaleriaView, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
- LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
- LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
- LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
- LOG  Sentry Logger [log]: Integration installed: ReactNativeErrorHandlers
- LOG  Sentry Logger [log]: Integration installed: NativeLinkedErrors
- LOG  Sentry Logger [log]: Integration installed: InboundFilters
- LOG  Sentry Logger [log]: Integration installed: FunctionToString
- LOG  Sentry Logger [log]: Integration installed: Breadcrumbs
- LOG  Sentry Logger [log]: Integration installed: Dedupe
- LOG  Sentry Logger [log]: Integration installed: HttpContext
- LOG  Sentry Logger [log]: Integration installed: Release
- LOG  Sentry Logger [log]: Integration installed: EventOrigin
- LOG  Sentry Logger [log]: Integration installed: SdkInfo
- LOG  Sentry Logger [log]: Integration installed: ReactNativeInfo
- LOG  Sentry Logger [log]: Integration installed: RewriteFrames
- LOG  Sentry Logger [log]: Integration installed: StallTracking
- LOG  Sentry Logger [log]: Integration installed: AppRegistry
- LOG  Sentry Logger [log]: Integration installed: ReactNativeTracing
- LOG  Sentry Logger [log]: Integration installed: TimeToDisplay
- LOG  Sentry Logger [log]: Integration installed: ExpoContext
- LOG  Sentry Logger [log]: Integration installed: DebugSymbolicator
- LOG  Sentry Logger [log]: Integration installed: PrimitiveTagIntegration
- LOG  Sentry Logger [log]: Integration installed: ReactNavigation
- LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
-  op: navigation
-  name: Route Change
-  ID: a1be09a45c5c0d47
- LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
- LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
- WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
-  ID: 994f269fe0ad94ec
-  parent ID: a1be09a45c5c0d47
-  root ID: a1be09a45c5c0d47
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 994f269fe0ad94ec
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ✅ Session found, user: gogunhai@alfredstreet.com
- LOG  📥 Loading user data from Supabase...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 8cf56a3a27002403
-  parent ID: a1be09a45c5c0d47
-  root ID: a1be09a45c5c0d47
-  root op: navigation
-  root description: Route Change
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8cf56a3a27002403
- LOG  ✅ Auth user ID: d3a9cfd6-aed7-4278-a138-ae28f0da3f15 (239ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  ✅ Session found, user: gogunhai@alfredstreet.com
- LOG  📥 Loading user data from Supabase...
- LOG  ⏭️ loadUserData already in progress, skipping duplicate call
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Auth state changed: INITIAL_SESSION
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 8f84e5725c451aca
-  parent ID: a1be09a45c5c0d47
-  root ID: a1be09a45c5c0d47
-  root op: navigation
-  root description: Route Change
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: d3a9cfd6-aed7-4278-a138-ae28f0da3f15
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: null
- LOG  📚 Fetching resources from Supabase...
- LOG  HomeScreen - user.profileImage: null
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8f84e5725c451aca
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 9f9b51e41afdb9e9
-  parent ID: a1be09a45c5c0d47
-  root ID: a1be09a45c5c0d47
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 9f9b51e41afdb9e9
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: bdd1f5549fb2361b
-  parent ID: a1be09a45c5c0d47
-  root ID: a1be09a45c5c0d47
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID bdd1f5549fb2361b
- LOG  📅 Fetching login dates for user d3a9cfd6-aed7-4278-a138-ae28f0da3f15...
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: b9b5241624a75ba6
-  parent ID: a1be09a45c5c0d47
-  root ID: a1be09a45c5c0d47
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b9b5241624a75ba6
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 9896ad2a79eb3b16
-  parent ID: a1be09a45c5c0d47
-  root ID: a1be09a45c5c0d47
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 9896ad2a79eb3b16
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: a203d6c2193e5a17
-  parent ID: a1be09a45c5c0d47
-  root ID: a1be09a45c5c0d47
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a203d6c2193e5a17
- LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
- LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID a1be09a45c5c0d47
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
- LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
- LOG  ✅ Fetched 2 login dates from Supabase: ["2025-11-12", "2025-11-13"]
- LOG  ✅ Loaded 6 resources
- LOG  📍 Step 3: Critical data fetched (1001ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 2
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG    - Streak data from DB: {"currentStreak": 2, "lastLoginDate": "2025-11-13", "longestStreak": 2}
- LOG    - Login dates from DB: ["2025-11-12", "2025-11-13"]
- LOG    - Calculated streak from dates: 2
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1243ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1244ms total) ===
- LOG  📍 lastLoginDate changed from  to 2025-11-13 - resetting hasCheckedToday
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Fetched 0 journal entries, hasMore: false
- LOG  Loaded 0 journal entries (initial)
- LOG  Loaded 30 devotionals from Supabase
- LOG  📅 Fast start date: 2025-11-12
- LOG  📅 Calculated current day: 2
- LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
- LOG  📖 Selected devotional: Day 2 - Don’t Be a Bystander
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  📞 Fetching prayer calls from Supabase...
- LOG  📊 Archived calls fetched: 0
- LOG  📊 Dedicated prayers fetched: 0
- LOG  ✅ Prayer calls loaded successfully
- LOG  ResourcesScreen mounted - v8 - composite key
 iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 61ms index.ts (1 module)
+iOS Bundled 3550ms index.ts (2239 modules)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (2239/2239)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, ExpoImage, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoGlassEffect, ExpoCamera, ExpoLinearGradient_LinearGradientView, SymbolModule, ExpoVideoView_ExpoVideoView, Galeria_GaleriaView, ExpoGlassEffect_GlassView, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, Galeria, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoVideoView_ExpoVideoView, ExpoCamera, SymbolModule, ExpoGlassEffect, ExpoLinearGradient_LinearGradientView, ExpoCamera_CameraView, ExpoVideo_VideoView, ExpoLivePhoto_LivePhotoView, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
  LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
@@ -217,118 +36,81 @@ iOS Bundled 61ms index.ts (1 module)
  LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
   op: navigation
   name: Route Change
-  ID: 931511bf2a9187bb
+  ID: b90a9202ab2cf0df
  LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
  LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
  WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
-  ID: 8880801d142d0e82
-  parent ID: 931511bf2a9187bb
-  root ID: 931511bf2a9187bb
+  ID: b05669d19c3bab62
+  parent ID: b90a9202ab2cf0df
+  root ID: b90a9202ab2cf0df
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: POST https://shnnvfvxltmameujbnam.supabase.co/auth/v1/token
+  ID: a46185354b82b324
+  parent ID: b90a9202ab2cf0df
+  root ID: b90a9202ab2cf0df
   root op: navigation
   root description: Route Change
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  ✅ Session found, user: gogunhai@alfredstreet.com
- LOG  📥 Loading user data from Supabase...
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID b05669d19c3bab62
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "POST https://shnnvfvxltmameujbnam.supabase.co/auth/v1/token" with ID a46185354b82b324
+ LOG  Auth state changed: TOKEN_REFRESHED
+ LOG  Sign in detected, loading user data...
  LOG  === START loadUserData ===
  LOG  📍 Step 1: Getting auth user...
- LOG  Auth state changed: INITIAL_SESSION
- LOG  📝 User data already loading from initial check, skipping auth state change load
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 863cf7a355269fce
-  parent ID: 931511bf2a9187bb
-  root ID: 931511bf2a9187bb
-  root op: navigation
-  root description: Route Change
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 8880801d142d0e82
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 863cf7a355269fce
- LOG  ✅ Auth user ID: d3a9cfd6-aed7-4278-a138-ae28f0da3f15 (351ms)
- LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID b90a9202ab2cf0df
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
+ LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ WARN  ⚠️ No auth user from getUser() - attempting to get from session instead
+ WARN  User data loading timed out after sign in: [Error: Data loading is taking longer than expected]
+ LOG  📝 App will continue with default/cached values
  LOG  ✅ Session found, user: gogunhai@alfredstreet.com
  LOG  📥 Loading user data from Supabase...
  LOG  ⏭️ loadUserData already in progress, skipping duplicate call
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Auth state changed: INITIAL_SESSION
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: d3a9cfd6-aed7-4278-a138-ae28f0da3f15
  LOG  🎯 Setup check - hasCompletedSetup: true
  LOG  🎯 Setup check - needsSetup: false
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 9e3fcb17fe066c97
-  parent ID: 931511bf2a9187bb
-  root ID: 931511bf2a9187bb
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 9e3fcb17fe066c97
  LOG  ProfileDrawer - profileImage prop: null
  LOG  📚 Fetching resources from Supabase...
  LOG  HomeScreen - user.profileImage: null
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: a2a68750e774b814
-  parent ID: 931511bf2a9187bb
-  root ID: 931511bf2a9187bb
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a2a68750e774b814
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: ba0b653812d7f6f4
-  parent ID: 931511bf2a9187bb
-  root ID: 931511bf2a9187bb
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID ba0b653812d7f6f4
+ LOG  ✅ Session found, user: gogunhai@alfredstreet.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  ⏭️ loadUserData already in progress, skipping duplicate call
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  ✅ Got user from session: d3a9cfd6-aed7-4278-a138-ae28f0da3f15 (25196ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: d3a9cfd6-aed7-4278-a138-ae28f0da3f15
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: null
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: null
  LOG  📅 Fetching login dates for user d3a9cfd6-aed7-4278-a138-ae28f0da3f15...
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 89042b26372720d1
-  parent ID: 931511bf2a9187bb
-  root ID: 931511bf2a9187bb
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 89042b26372720d1
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: afe9d44c7c8aaf12
-  parent ID: 931511bf2a9187bb
-  root ID: 931511bf2a9187bb
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID afe9d44c7c8aaf12
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
-  ID: 8fe9b7e3100c6948
-  parent ID: 931511bf2a9187bb
-  root ID: 931511bf2a9187bb
-  root op: navigation
-  root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
- LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 931511bf2a9187bb
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
- LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8fe9b7e3100c6948
+ LOG  ✅ Loaded 6 resources
  LOG  ✅ Loaded 6 resources
  LOG  ✅ Fetched 2 login dates from Supabase: ["2025-11-12", "2025-11-13"]
- LOG  📍 Step 3: Critical data fetched (917ms)
+ LOG  📍 Step 3: Critical data fetched (1326ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 2
@@ -339,16 +121,13 @@ iOS Bundled 61ms index.ts (1 module)
  LOG    - Login dates from DB: ["2025-11-12", "2025-11-13"]
  LOG    - Calculated streak from dates: 2
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1271ms
+ LOG  Total load time: 26528ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1275ms total) ===
+ LOG  === END loadUserData (26534ms total) ===
  LOG  📍 lastLoginDate changed from  to 2025-11-13 - resetting hasCheckedToday
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
  LOG  Fetched 0 journal entries, hasMore: false
  LOG  Loaded 0 journal entries (initial)
  LOG  Loaded 30 devotionals from Supabase
@@ -356,18 +135,9 @@ iOS Bundled 61ms index.ts (1 module)
  LOG  📅 Calculated current day: 2
  LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
  LOG  📖 Selected devotional: Day 2 - Don’t Be a Bystander
- LOG  📞 Fetching prayer calls from Supabase...
- LOG  📊 Archived calls fetched: 0
- LOG  📊 Dedicated prayers fetched: 3
- LOG  📝 Sample dedicated prayer: {"audioUrl": "", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": null, "duration": "0:18", "id": "de0a31d2-114b-4807-a3a5-abf848aad21b", "section": "dedicated", "title": "Prayer for Healing", "videoUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/SEEK_App_Welcome.mp4"}
- LOG  ✅ Prayer calls loaded successfully
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 2000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- LOG  Loading video from URL: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/SEEK_App_Welcome.mp4
- LOG  ✅ video loaded successfully
- LOG  ⚠️ [33m[expo-av]: Video component from `expo-av` is deprecated in favor of `expo-video`. See the documentation at https://docs.expo.dev/versions/latest/sdk/video/ for the new API reference.

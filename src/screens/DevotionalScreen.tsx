@@ -16,7 +16,7 @@ export default function DevotionalScreen({ navigation }: any) {
   const { devotionals, currentDayDevotional } = useAppStore();
   const [showDevotionalModal, setShowDevotionalModal] = useState(false);
   const [selectedDevotional, setSelectedDevotional] = useState(currentDayDevotional);
-  const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
+  const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("oldest");
   const [currentPage, setCurrentPage] = useState(0);
   const devotionalsPerPage = 6;
 
@@ -105,7 +105,7 @@ export default function DevotionalScreen({ navigation }: any) {
         <View className="px-6 mb-8">
           <View className="flex-row justify-between items-center mb-4">
             <Text className="text-white text-lg font-bold uppercase tracking-wide">
-              PAST DEVOTIONALS
+              ALL DEVOTIONALS
             </Text>
             <Pressable onPress={toggleSortOrder} className="p-2">
               <Ionicons

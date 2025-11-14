@@ -167,7 +167,7 @@ export default function MyJourneyScreen({ navigation }: any) {
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
   const [userEmail, setUserEmail] = useState("");
   const [currentPage, setCurrentPage] = useState(0);
-  const entriesPerPage = 6;
+  const entriesPerPage = 3;
 
   useEffect(() => {
     // Get user email

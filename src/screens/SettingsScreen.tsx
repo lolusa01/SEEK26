@@ -10,7 +10,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { signOut } from "../api/auth-service";
-import * as Sentry from "@sentry/react-native";
 
 interface SettingsScreenProps {
   navigation: any;
@@ -86,28 +85,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
       "By using SEEK, you agree to our terms of service. For full terms, visit seekapp.com/terms",
       [{ text: "OK" }]
     );
-  };
-
-  const handleTestSentry = () => {
-    try {
-      // Send a test error to Sentry
-      Sentry.captureException(new Error("Test error from Settings screen"));
-
-      // Also send a test message
-      Sentry.captureMessage("Test message: Sentry integration is working!", "info");
-
-      Alert.alert(
-        "Test Sent",
-        "A test error and message have been sent to Sentry. Check your Sentry dashboard to verify the integration is working.",
-        [{ text: "OK" }]
-      );
-    } catch (error) {
-      Alert.alert(
-        "Error",
-        "Failed to send test to Sentry. Please check your configuration.",
-        [{ text: "OK" }]
-      );
-    }
   };
 
   if (loading) {
@@ -219,28 +196,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
                   <Ionicons name="document-text-outline" size={20} color="#D1FF43" />
                 </View>
                 <Text className="text-white text-base ml-3">Terms of Service</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color="#6b7280" />
-            </Pressable>
-          </View>
-        </View>
-
-        {/* Developer Section */}
-        <View className="px-6 mb-8">
-          <Text className="text-gray-400 text-sm font-semibold mb-3 uppercase tracking-wide">
-            Developer
-          </Text>
-
-          <View className="bg-gray-900 rounded-2xl overflow-hidden">
-            <Pressable
-              onPress={handleTestSentry}
-              className="flex-row items-center justify-between px-4 py-4"
-            >
-              <View className="flex-row items-center">
-                <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
-                  <Ionicons name="bug-outline" size={20} color="#D1FF43" />
-                </View>
-                <Text className="text-white text-base ml-3">Test Sentry</Text>
               </View>
               <Ionicons name="chevron-forward" size={20} color="#6b7280" />
             </Pressable>

@@ -48,6 +48,13 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 15, 2025 - Settings Screen Cleanup
+- **Removed:** Developer section and "Test Sentry" button from Settings screen
+- **Reason**: Preparing for production app store submission - developer testing features should not be visible to end users
+- **Files Modified**:
+  - `src/screens/SettingsScreen.tsx` - Removed Developer section, handleTestSentry function, and Sentry import
+- **Impact**: Settings screen now only shows user-facing options (Account, About, and Logout sections). Cleaner interface for production.
+
 ### November 15, 2025 - Account Deletion Feature
 - **Added:** Users can now delete their account from within the app
 - **Implementation**:

@@ -25,11 +25,10 @@ interface ProfileEditScreenProps {
 }
 
 export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps) {
-  const { user, setUser, fastStartDate, updateFastStartDate } = useAppStore();
+  const { user, setUser } = useAppStore();
   const [firstName, setFirstName] = useState(user.firstName || "");
   const [lastName, setLastName] = useState(user.lastName || "");
   const [email, setEmail] = useState("");
-  const [startDate, setStartDate] = useState(fastStartDate || "");
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
@@ -62,11 +61,10 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
   useEffect(() => {
     // Track if there are unsaved changes
     setHasChanges(
-      firstName !== user.firstName || 
-      lastName !== user.lastName ||
-      startDate !== fastStartDate
+      firstName !== user.firstName ||
+      lastName !== user.lastName
     );
-  }, [firstName, lastName, startDate, user.firstName, user.lastName, fastStartDate]);
+  }, [firstName, lastName, user.firstName, user.lastName]);
 
   const handleSave = async () => {
     if (!firstName.trim()) {
@@ -102,12 +100,7 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
     } else {
       // Update local state
       setUser({ firstName: firstName.trim(), lastName: lastName.trim() });
-      
-      // Update fast start date if changed
-      if (startDate !== fastStartDate) {
-        updateFastStartDate(startDate);
-      }
-      
+
       setHasChanges(false);
       Alert.alert("Success", "Profile updated successfully", [
         {
@@ -354,26 +347,6 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
               </View>
               <Text className="text-gray-600 text-xs mt-2">
                 Email cannot be changed
-              </Text>
-            </View>
-
-            {/* Fast Start Date */}
-            <View className="mb-6">
-              <Text className="text-gray-400 text-sm mb-2 font-medium">
-                Fast Start Date
-              </Text>
-              <View className="bg-gray-900 rounded-xl border border-gray-800">
-                <TextInput
-                  className="text-white px-4 py-4 text-base"
-                  placeholder="YYYY-MM-DD"
-                  placeholderTextColor="#6b7280"
-                  value={startDate}
-                  onChangeText={setStartDate}
-                  editable={!saving}
-                />
-              </View>
-              <Text className="text-gray-600 text-xs mt-2">
-                Format: YYYY-MM-DD (e.g., 2025-10-14)
               </Text>
             </View>
 

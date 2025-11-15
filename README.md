@@ -48,6 +48,13 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 15, 2025 - Profile Edit Screen Update
+- **Removed:** Fast Start Date field from Edit Profile screen
+- **Reason**: Fast start date should be managed through the dedicated Fast Setup flow, not in profile settings
+- **Files Modified**:
+  - `src/screens/ProfileEditScreen.tsx` - Removed Fast Start Date input field, state variables, and related change tracking logic
+- **Impact**: Edit Profile screen now only manages user's name, email (read-only), profile photo, and password changes.
+
 ### November 15, 2025 - Fast Completion Video
 - **Added:** Celebration video plays automatically when fast countdown reaches zero
 - **Implementation**:

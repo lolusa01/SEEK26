@@ -7,6 +7,9 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "description": "SEEK is your spiritual companion for daily devotionals, prayer calls, and personal reflection. Join a community of faith through guided fasting programs, journaling, and live prayer sessions.",
+    "primaryColor": "#D1FF43",
+    "privacy": "public",
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash.png",
@@ -22,7 +25,19 @@
       "bundleIdentifier": "com.seekapp.seek",
       "associatedDomains": [
         "applinks:seekapp.com"
-      ]
+      ],
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "SEEK needs access to your photo library to allow you to upload and update your profile picture.",
+        "NSCameraUsageDescription": "SEEK needs access to your camera to allow you to take and upload profile pictures.",
+        "NSMicrophoneUsageDescription": "SEEK may need microphone access for future audio features in prayer sessions.",
+        "NSUserTrackingUsageDescription": "This allows SEEK to provide you with personalized content and improve your experience. Your privacy is important to us.",
+        "UIBackgroundModes": ["audio", "remote-notification"],
+        "NSCalendarsUsageDescription": "SEEK would like to add prayer call reminders to your calendar.",
+        "NSRemindersUsageDescription": "SEEK would like to create reminders for your daily devotionals and fasting schedule."
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "edgeToEdgeEnabled": true,
@@ -31,7 +46,9 @@
       "permissions": [
         "NOTIFICATIONS",
         "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE"
+        "WRITE_EXTERNAL_STORAGE",
+        "CAMERA",
+        "READ_MEDIA_IMAGES"
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -60,20 +77,8 @@
           "color": "#D1FF43",
           "sounds": []
         }
-      ],
-     // "@sentry/react-native/expo"
-   ],
-    //"hooks": {
-      //"postPublish": [
-       //{
-           //"file": "sentry-expo/upload-sourcemaps",
-          //"config": {
-           // "organization": "seek-app",
-           // "project": "seek-mobile"
-          //}
-       // }
-      //]
-    //},
+      ]
+    ],
     "extra": {
       "eas": {
         "projectId": "dd9866ee-3f32-48d8-b3b3-b58ba1a9dcd7"

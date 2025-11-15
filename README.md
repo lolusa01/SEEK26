@@ -8,27 +8,20 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 - EAS Build configuration created (`eas.json`)
 - Production environment variables configured
 - **All console.log statements wrapped in __DEV__ checks** (Nov 15, 2025)
-- Sentry error tracking configured
+- Sentry error tracking configured (code-level, plugin disabled)
 - PostHog analytics configured
 - TypeScript type safety verified
-- App.json configured with proper permissions and metadata
+- **App.json metadata complete** (description, permissions, iOS infoPlist) - Nov 15, 2025
 - **App assets created** (icon.png, adaptive-icon.png, notification-icon.png, splash.png)
 
 ### ⚠️ Required Before App Store Submission
-1. **Add App Store Metadata to app.json**:
-   - App description
-   - Privacy policy URL
-   - iOS infoPlist usage descriptions
-
-2. **Review Sentry Configuration**:
-   - Decide whether to enable Sentry plugin in app.json
-   - Currently commented out (line 64)
-
-3. **Create Privacy Policy**:
+1. **Create Privacy Policy** ⚠️ CRITICAL:
    - Required by Apple and Google for apps collecting user data
    - Must be hosted on a public URL
+   - Once created, update app.json `"privacy"` field with the URL
+   - **Current status**: Field set to "public" - needs actual URL for submission
 
-4. **Google Play Service Account** (optional for auto-submission):
+2. **Google Play Service Account** (optional for auto-submission):
    - Create service account in Google Cloud Console
    - Download JSON key file
    - Place in root as `google-service-account.json`
@@ -59,6 +52,25 @@ eas build --platform android --profile preview
 See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
+
+### November 15, 2025 - App Store Metadata Completed
+- **Added:** Complete app store metadata to app.json for iOS and Android submission
+- **Changes**:
+  - App description: "SEEK is your spiritual companion for daily devotionals, prayer calls, and personal reflection..."
+  - iOS infoPlist usage descriptions for all permissions:
+    - NSPhotoLibraryUsageDescription (profile pictures)
+    - NSCameraUsageDescription (profile pictures)
+    - NSMicrophoneUsageDescription (future audio features)
+    - NSUserTrackingUsageDescription (analytics opt-in)
+    - NSCalendarsUsageDescription (prayer reminders)
+    - NSRemindersUsageDescription (devotional reminders)
+  - Android permissions expanded: CAMERA, READ_MEDIA_IMAGES
+  - Primary color defined: #D1FF43
+  - Privacy field: "public"
+  - iOS config: usesNonExemptEncryption = false (required for App Store Connect)
+  - **Removed invalid JSON comments** - Sentry plugin hooks removed from app.json
+- **Sentry Status**: Error tracking remains active in code (index.ts), but Expo plugin disabled in app.json. Errors still logged to Sentry, but sourcemaps won't be automatically uploaded.
+- **Impact**: app.json is now valid JSON and contains all required metadata for app store submission.
 
 ### November 15, 2025 - Console.log Production Fix
 - **Fixed:** All console.log/warn/error statements wrapped in `__DEV__` checks

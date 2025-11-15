@@ -77,7 +77,8 @@
           "color": "#D1FF43",
           "sounds": []
         }
-      ]
+      ],
+      "@sentry/react-native/expo"
     ],
     "extra": {
       "eas": {

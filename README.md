@@ -8,7 +8,7 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 - EAS Build configuration created (`eas.json`)
 - Production environment variables configured
 - **All console.log statements wrapped in __DEV__ checks** (Nov 15, 2025)
-- Sentry error tracking configured (code-level, plugin disabled)
+- **Sentry error tracking fully configured** (code + plugins activated) - Nov 15, 2025
 - PostHog analytics configured
 - TypeScript type safety verified
 - **App.json metadata complete** (description, permissions, iOS infoPlist) - Nov 15, 2025
@@ -52,6 +52,18 @@ eas build --platform android --profile preview
 See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
+
+### November 15, 2025 - Sentry Plugin Reactivation
+- **Activated:** Sentry Expo and Babel plugins for complete error tracking
+- **Changes**:
+  - Added `@sentry/react-native/expo` plugin to app.json plugins array
+  - Added `@sentry/react-native/babel` plugin to babel.config.js plugins array (before reanimated plugin)
+  - Sourcemaps will now be automatically uploaded during builds
+  - Enhanced debugging symbols for production error tracking
+- **Files Modified**:
+  - `app.json:81` - Added Sentry Expo plugin
+  - `babel.config.js:9` - Added Sentry Babel plugin
+- **Impact**: Complete Sentry integration with automatic sourcemap uploads. Production errors will now include full stack traces with original source code locations.
 
 ### November 15, 2025 - App Store Metadata Completed
 - **Added:** Complete app store metadata to app.json for iOS and Android submission

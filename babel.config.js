@@ -6,6 +6,7 @@ module.exports = function (api) {
       'nativewind/babel'
     ],
     plugins: [
+      '@sentry/react-native/babel',
       'react-native-reanimated/plugin', // Must be last
     ],
   };

@@ -156,6 +156,7 @@ export interface AppState {
   fastDuration: number; // in days
   currentWeek: number;
   fastConfig: FastConfig;
+  hasSeenCompletionVideo: boolean; // Track if user has seen the fast completion video
   
   // Fasting items
   fastingItems: FastingItem[];
@@ -189,6 +190,7 @@ export interface AppState {
   setCustomFastItems: (items: FastingItem[]) => void;
   markWelcomeAsSeen: () => void;
   markWelcomeVideoAsSeen: () => Promise<void>;
+  markCompletionVideoAsSeen: () => void;
   addJournalEntry: (entry: Omit<JournalEntry, "id" | "createdAt" | "updatedAt">) => Promise<void>;
   updateJournalEntry: (id: string, content: string, title?: string) => Promise<void>;
   deleteJournalEntry: (id: string) => Promise<void>;
@@ -379,6 +381,7 @@ export const useAppStore = create<AppState>()(
         isPreset: false,
         customItems: undefined,
       },
+      hasSeenCompletionVideo: false,
 
       fastingItems: [],
 
@@ -426,6 +429,7 @@ export const useAppStore = create<AppState>()(
             isPreset: false,
             customItems: undefined,
           },
+          hasSeenCompletionVideo: false,
           fastingItems: [],
           devotionals: generateMockDevotionals(),
           currentDayDevotional: generateMockDevotionals()[0],
@@ -1063,6 +1067,10 @@ export const useAppStore = create<AppState>()(
 
         // Save to Supabase
         await FastService.markWelcomeVideoSeen();
+      },
+
+      markCompletionVideoAsSeen: () => {
+        set({ hasSeenCompletionVideo: true });
       },
 
       addJournalEntry: async (entry) => {

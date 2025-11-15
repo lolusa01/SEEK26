@@ -24,6 +24,7 @@ import LoginCalendar from "../components/LoginCalendar";
 import DevotionalModal from "../components/DevotionalModal";
 import ProfileDrawer from "../components/ProfileDrawer";
 import PreFastCountdown from "../components/PreFastCountdown";
+import FastCompletionVideo from "../components/FastCompletionVideo";
 import { supabase } from "../api/supabase";
 import { fetchAllResources, Resource as APIResource } from "../api/resources-service";
 
@@ -75,6 +76,8 @@ export default function HomeScreen({ navigation }: any) {
     isResourceSaved,
     setUser,
     fastConfig,
+    hasSeenCompletionVideo,
+    markCompletionVideoAsSeen,
   } = useAppStore();
 
   const [showDevotionalModal, setShowDevotionalModal] = useState(false);
@@ -83,6 +86,7 @@ export default function HomeScreen({ navigation }: any) {
   const [showProfileDrawer, setShowProfileDrawer] = useState(false);
   const [userEmail, setUserEmail] = useState("");
   const [resources, setResources] = useState<Resource[]>([]);
+  const [showCompletionVideo, setShowCompletionVideo] = useState(false);
 
   useEffect(() => {
     // Get user email
@@ -157,6 +161,18 @@ export default function HomeScreen({ navigation }: any) {
 
   const handleMerchPress = () => {
     Linking.openURL("https://seek25.myspreadshop.com/");
+  };
+
+  const handleFastCompletion = () => {
+    // Only show video if user hasn't seen it yet
+    if (!hasSeenCompletionVideo) {
+      setShowCompletionVideo(true);
+    }
+  };
+
+  const handleCloseCompletionVideo = () => {
+    setShowCompletionVideo(false);
+    markCompletionVideoAsSeen();
   };
 
   const getCategoryColor = (category: string) => {
@@ -321,6 +337,7 @@ export default function HomeScreen({ navigation }: any) {
                 <CountdownTimer
                   startDate={fastStartDate}
                   duration={fastDuration}
+                  onComplete={handleFastCompletion}
                 />
               </>
             )}
@@ -688,6 +705,12 @@ export default function HomeScreen({ navigation }: any) {
         }}
         onLogoutPress={handleLogout}
         onProfileImageChange={handleProfileImageChange}
+      />
+
+      {/* Fast Completion Video */}
+      <FastCompletionVideo
+        visible={showCompletionVideo}
+        onClose={handleCloseCompletionVideo}
       />
     </SafeAreaView>
   );

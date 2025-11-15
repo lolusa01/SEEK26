@@ -4,11 +4,13 @@ import { View, Text } from "react-native";
 interface CountdownTimerProps {
   startDate: string;
   duration: number; // in days
+  onComplete?: () => void; // Callback when countdown reaches zero
 }
 
 export default function CountdownTimer({
   startDate,
   duration,
+  onComplete,
 }: CountdownTimerProps) {
   const [timeRemaining, setTimeRemaining] = useState({
     days: 0,
@@ -16,6 +18,7 @@ export default function CountdownTimer({
     minutes: 0,
     seconds: 0,
   });
+  const [hasCompleted, setHasCompleted] = useState(false);
 
   useEffect(() => {
     const calculateTimeRemaining = () => {
@@ -35,6 +38,12 @@ export default function CountdownTimer({
         setTimeRemaining({ days, hours, minutes, seconds });
       } else {
         setTimeRemaining({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+        // Trigger completion callback only once
+        if (!hasCompleted && onComplete) {
+          setHasCompleted(true);
+          onComplete();
+        }
       }
     };
 
@@ -42,7 +51,7 @@ export default function CountdownTimer({
     const interval = setInterval(calculateTimeRemaining, 1000);
 
     return () => clearInterval(interval);
-  }, [startDate, duration]);
+  }, [startDate, duration, hasCompleted, onComplete]);
 
   return (
     <View className="p-3">

@@ -5,10 +5,11 @@ Starting project at /home/user/workspace
 Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
-iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
-iOS Bundled 3394ms index.ts (2239 modules)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓░░░░░░░ 58.3% ( 795/1041)
+iOS Bundled 1384ms index.ts (2115 modules)
+iOS Bundled 69ms index.ts (1 module)
  WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
- WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoClipboard, SymbolModule_SymbolView, ExpoMeshGradient_MeshGradientView, ExpoContactAccessButton, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoVideoView, Galeria_GaleriaView, ExpoImage, ExpoCamera_CameraView, ExpoLivePhoto_LivePhotoView, ExpoVideoView_ExpoVideoView, SymbolModule, ExpoLinearGradient_LinearGradientView, ExpoGlassEffect, ExpoCamera, ExpoVideo_VideoView, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoLivePhoto, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, Galeria, ExpoMeshGradient_MeshGradientView, SymbolModule_SymbolView, ExpoContactAccessButton, ExpoClipboard, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, Galeria_GaleriaView, ExpoLivePhoto_LivePhotoView, ExpoCamera_CameraView, ExpoVideo_VideoView, SymbolModule, ExpoCamera, ExpoLinearGradient_LinearGradientView, ExpoVideoView_ExpoVideoView, ExpoVideoView, ExpoGlassEffect, ExpoLivePhoto, ExpoGlassEffect_GlassView, ExpoBlurView_BlurView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
  LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
  LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
  LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
@@ -35,148 +36,18 @@ iOS Bundled 3394ms index.ts (2239 modules)
  LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
   op: navigation
   name: Route Change
-  ID: a8a3f24682ba21d3
+  ID: 992177f5734af70c
  LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
  LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
  WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
  LOG  Sentry Logger [log]: [Tracing] Starting sampled span
   op: http.client
   name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
-  ID: 8367fb688f1fbd43
-  parent ID: a8a3f24682ba21d3
-  root ID: a8a3f24682ba21d3
+  ID: 8d6a9c83e417e8c7
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
   root op: navigation
   root description: Route Change
- LOG  Sentry Logger [log]: [Tracing] Starting sampled span
-  op: http.client
-  name: POST https://shnnvfvxltmameujbnam.supabase.co/auth/v1/token
-  ID: b336284a64a57284
-  parent ID: a8a3f24682ba21d3
-  root ID: a8a3f24682ba21d3
-  root op: navigation
-  root description: Route Change
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - not authenticated, hiding setup
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 8367fb688f1fbd43
- LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "POST https://shnnvfvxltmameujbnam.supabase.co/auth/v1/token" with ID b336284a64a57284
- LOG  Auth state changed: TOKEN_REFRESHED
- LOG  Sign in detected, loading user data...
- LOG  === START loadUserData ===
- LOG  📍 Step 1: Getting auth user...
- LOG  🔍 Checking authentication state...
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
- LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID a8a3f24682ba21d3
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
- LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
- LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
- WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
- WARN  ⚠️ No auth user from getUser() - attempting to get from session instead
- WARN  User data loading timed out after sign in: [Error: Data loading is taking longer than expected]
- LOG  📝 App will continue with default/cached values
- LOG  ✅ Session found, user: birfdaygurl@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  ⏭️ loadUserData already in progress, skipping duplicate call
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
- LOG  📚 Fetching resources from Supabase...
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
- LOG  ✅ Session found, user: birfdaygurl@gmail.com
- LOG  📥 Loading user data from Supabase...
- LOG  ⏭️ loadUserData already in progress, skipping duplicate call
- LOG  🎯 Setup check - still loading user data, waiting...
- LOG  ✅ User data loaded successfully
- LOG  📊 Setup status - hasCompletedSetup: true
- LOG  📊 Setup status - hasSeenWelcome: true
- LOG  Auth state changed: INITIAL_SESSION
- LOG  ✅ Got user from session: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9 (25261ms)
- LOG  📍 Step 2: Fetching all data in parallel...
- LOG  🎯 Setup check - isAuthenticated: true
- LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
- LOG  🎯 Setup check - hasCompletedSetup: true
- LOG  🎯 Setup check - needsSetup: false
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
- LOG  📚 Fetching resources from Supabase...
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
- LOG  Profile image loaded successfully
- LOG  📅 Fetching login dates for user e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9...
- LOG  ✅ Loaded 6 resources
- LOG  ✅ Loaded 6 resources
- LOG  ✅ Fetched 13 login dates from Supabase: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14"]
- LOG  📍 Step 3: Critical data fetched (1108ms)
- LOG  - Profile: ✅
- LOG  - Streak: ✅
- LOG  - Login dates: 13
- LOG  - Saved resources: 0
- LOG  - Fast config: ✅
- LOG  📍 Step 6: Setting state with fetched data...
- LOG    - Streak data from DB: {"currentStreak": 1, "lastLoginDate": "2025-11-14", "longestStreak": 5}
- LOG    - Login dates from DB: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14"]
- LOG    - Calculated streak from dates: 1
- LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 26373ms
- LOG  📍 Step 7: Loading devotionals (non-blocking)...
- LOG  Loading devotionals from Supabase...
- LOG  📍 Step 8: Loading journal entries (background)...
- LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (26377ms total) ===
- LOG  📍 lastLoginDate changed from  to 2025-11-14 - resetting hasCheckedToday
- LOG  📍 Showing streak animation for returning user on new day
- LOG  🔥 updateLoginStreak called
- LOG    - Today: 2025-11-15
- LOG    - Last login date: 2025-11-14
- LOG    - Current login dates: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14"]
- LOG    - Current streak: 1
- LOG    ✅ Consecutive login! New streak: 2
- LOG    📅 Adding today to login dates: 2025-11-15
- LOG    💾 Updating streak data in Supabase...
- LOG    Streak update result: ✅ Success
- LOG    💾 Adding login date to Supabase...
- LOG  Fetched 2 journal entries, hasMore: false
- LOG  Loaded 2 journal entries (initial)
- LOG  Upserting login date 2025-11-15 for user e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
- LOG  Loaded 30 devotionals from Supabase
- LOG  📅 Fast start date: 2025-10-18
- LOG  📅 Calculated current day: 30
- LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
- LOG  📖 Selected devotional: Day 30 - Risk
- LOG  ✅ Successfully added login date 2025-11-15
- LOG    Login date add result: ✅ Success
- LOG    📝 Updating local state...
- LOG    ✅ Local state updated successfully
- LOG    🔥 Final login dates: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
- LOG  📍 lastLoginDate changed from 2025-11-14 to 2025-11-15 - resetting hasCheckedToday
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 3000ms, using default
- WARN  Request timed out after 2000ms, using default
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
- LOG  📚 Fetching resources from Supabase...
- LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
- LOG  Profile image loaded successfully
- LOG  ✅ Loaded 6 resources
- LOG  📞 Fetching prayer calls from Supabase...
- LOG  📊 Archived calls fetched: 0
- LOG  📊 Dedicated prayers fetched: 3
- LOG  📝 Sample dedicated prayer: {"audioUrl": "", "callDate": "2025-11-07", "createdAt": "2025-11-07T07:58:23.671709+00:00", "day": null, "duration": "0:18", "id": "de0a31d2-114b-4807-a3a5-abf848aad21b", "section": "dedicated", "title": "Prayer for Healing", "videoUrl": "https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/Media%20Resources/SEEK_App_Welcome.mp4"}
- LOG  ✅ Prayer calls loaded successfully
- LOG  ResourcesScreen mounted - v8 - composite key
- LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
- LOG  ProfileDrawer: Profile image loaded successfully
- LOG  ProfileDrawer: Profile image loaded successfully
- LOG  Scheduled notifications: 3
- LOG  [ReferenceError: Property 'devotionalReminder' doesn't exist]
- LOG  Scheduled notifications: 3
- LOG  📍 lastLoginDate changed from  to 2025-11-15 - resetting hasCheckedToday
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - not authenticated, hiding setup
  LOG  ✅ Session found, user: birfdaygurl@gmail.com
@@ -185,29 +56,156 @@ iOS Bundled 3394ms index.ts (2239 modules)
  LOG  📍 Step 1: Getting auth user...
  LOG  Auth state changed: INITIAL_SESSION
  LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 8d6a9c83e417e8c7
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: b1f5534c05bfc238
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
  LOG  🔍 Checking authentication state...
  LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b1f5534c05bfc238
+ LOG  ✅ Auth user ID: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9 (273ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
  LOG  ✅ Session found, user: birfdaygurl@gmail.com
  LOG  📥 Loading user data from Supabase...
  LOG  ⏭️ loadUserData already in progress, skipping duplicate call
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
- LOG  ✅ Auth user ID: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9 (530ms)
- LOG  📍 Step 2: Fetching all data in parallel...
  LOG  Auth state changed: INITIAL_SESSION
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 848df80253f1f361
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
  LOG  🎯 Setup check - isAuthenticated: true
  LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
  LOG  🎯 Setup check - hasCompletedSetup: true
  LOG  🎯 Setup check - needsSetup: false
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 848df80253f1f361
  LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
  LOG  📚 Fetching resources from Supabase...
  LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 85142870e484f260
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
  LOG  Profile image loaded successfully
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 85142870e484f260
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 8ef2f2e621823be1
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8ef2f2e621823be1
  LOG  📅 Fetching login dates for user e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9...
- LOG  ✅ Fetched 14 login dates from Supabase: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: a46d719922e8e05d
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a46d719922e8e05d
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: a6c07fa7a99af253
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID a6c07fa7a99af253
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 9ef80952c62fd7ac
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 9ef80952c62fd7ac
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources
+  ID: a88920dc5a9ac9a2
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users
+  ID: b51b75253dffef96
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks
+  ID: aea93e3ad5a7cdb6
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates
+  ID: 8ad70387145667fe
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources
+  ID: 817818b9a081056d
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts
+  ID: a9994701663e183c
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources" with ID a88920dc5a9ac9a2
  LOG  ✅ Loaded 6 resources
- LOG  📍 Step 3: Critical data fetched (904ms)
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users" with ID b51b75253dffef96
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID aea93e3ad5a7cdb6
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts" with ID a9994701663e183c
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources" with ID 817818b9a081056d
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates" with ID 8ad70387145667fe
+ LOG  ✅ Fetched 14 login dates from Supabase: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasting_items
+  ID: b196265243a042d8
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasting_items" with ID b196265243a042d8
+ LOG  📍 Step 3: Critical data fetched (634ms)
  LOG  - Profile: ✅
  LOG  - Streak: ✅
  LOG  - Login dates: 14
@@ -218,12 +216,263 @@ iOS Bundled 3394ms index.ts (2239 modules)
  LOG    - Login dates from DB: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
  LOG    - Calculated streak from dates: 2
  LOG  Setting new state - hasCompletedSetup: true
- LOG  Total load time: 1438ms
+ LOG  Total load time: 913ms
  LOG  📍 Step 7: Loading devotionals (non-blocking)...
  LOG  Loading devotionals from Supabase...
  LOG  📍 Step 8: Loading journal entries (background)...
  LOG  Loading journal entries (initial)...
- LOG  === END loadUserData (1440ms total) ===
+ LOG  === END loadUserData (915ms total) ===
+ LOG  📍 lastLoginDate changed from  to 2025-11-15 - resetting hasCheckedToday
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 979a980869b5e956
+  parent ID: 992177f5734af70c
+  root ID: 992177f5734af70c
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID 992177f5734af70c
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
+ LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 979a980869b5e956
+ LOG  Fetched 2 journal entries, hasMore: false
+ LOG  Loaded 2 journal entries (initial)
+ LOG  Loaded 30 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-10-18
+ LOG  📅 Calculated current day: 30
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+ LOG  📖 Selected devotional: Day 30 - Risk
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  ProfileDrawer: Profile image loaded successfully
+ LOG  Scheduled notifications: 3
+ LOG  ProfileDrawer: Profile image loaded successfully
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+iOS ./index.ts ░░░░░░░░░░░░░░░░  0.0% (0/1)
+iOS Bundled 155ms index.ts (1 module)
+ WARN  [expo-av]: Expo AV has been deprecated and will be removed in SDK 54. Please use the `expo-audio` and `expo-video` packages to replace the required functionality.
+ WARN  The native view manager for module(ExpoAppleAuthentication) ) from NativeViewManagerAdapter isn't exported by expo-modules-core. Views of this type may not render correctly. Exported view managers: [ExpoVideo, ExpoContactAccessButton_ExpoContactAccessButton, ExpoMeshGradient_MeshGradientView, ExpoClipboard, SymbolModule_SymbolView, ExpoContactAccessButton, Galeria, ExponentGLView_GLView, ExponentGLView, ExpoLinearGradient, ExpoBlurView, ExpoImage_ImageView, ExpoClipboard_ClipboardPasteButton, ExpoImage, Galeria_GaleriaView, ExpoVideoView_ExpoVideoView, ExpoLivePhoto_LivePhotoView, ExpoVideo_VideoView, SymbolModule, ExpoVideoView, ExpoLinearGradient_LinearGradientView, ExpoCamera, ExpoGlassEffect, ExpoCamera_CameraView, ExpoLivePhoto, ExpoBlurView_BlurView, ExpoGlassEffect_GlassView, ExpoGlassEffect_GlassContainer, ExpoMeshGradient].
+ LOG  [index] Project ID is:  4d1114be-7ae6-4192-97ec-f1e7bac0c4df
+ LOG  Sentry Logger [log]: Using Hermes native promise rejection tracking
+ LOG  Sentry Logger [log]: Unhandled promise rejections will be caught by Sentry.
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeErrorHandlers
+ LOG  Sentry Logger [log]: Integration installed: NativeLinkedErrors
+ LOG  Sentry Logger [log]: Integration installed: InboundFilters
+ LOG  Sentry Logger [log]: Integration installed: FunctionToString
+ LOG  Sentry Logger [log]: Integration installed: Breadcrumbs
+ LOG  Sentry Logger [log]: Integration installed: Dedupe
+ LOG  Sentry Logger [log]: Integration installed: HttpContext
+ LOG  Sentry Logger [log]: Integration installed: Release
+ LOG  Sentry Logger [log]: Integration installed: EventOrigin
+ LOG  Sentry Logger [log]: Integration installed: SdkInfo
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeInfo
+ LOG  Sentry Logger [log]: Integration installed: RewriteFrames
+ LOG  Sentry Logger [log]: Integration installed: StallTracking
+ LOG  Sentry Logger [log]: Integration installed: AppRegistry
+ LOG  Sentry Logger [log]: Integration installed: ReactNativeTracing
+ LOG  Sentry Logger [log]: Integration installed: TimeToDisplay
+ LOG  Sentry Logger [log]: Integration installed: ExpoContext
+ LOG  Sentry Logger [log]: Integration installed: DebugSymbolicator
+ LOG  Sentry Logger [log]: Integration installed: PrimitiveTagIntegration
+ LOG  Sentry Logger [log]: Integration installed: ReactNavigation
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled root span
+  op: navigation
+  name: Route Change
+  ID: ba98e1d5a46879eb
+ LOG  Sentry Logger [log]: [Tracing] Started span is an idle span
+ LOG  Sentry Logger [log]: [startIdleNavigationSpan] Starting navigation transaction "Route Change" on scope
+ WARN  Sentry Logger [warn]: Note: Native Sentry SDK is disabled.
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config
+  ID: 840d9984fbe0600a
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - not authenticated, hiding setup
+ LOG  ✅ Session found, user: birfdaygurl@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 86e7e28a2572c806
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://app.posthog.com/array/phc_FiTDzWXlIXb6plVEkihwgLMsQ1k21evPUVCMpaTR9Ax/config" with ID 840d9984fbe0600a
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 86e7e28a2572c806
+ LOG  ✅ Auth user ID: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9 (232ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  ✅ Session found, user: birfdaygurl@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  ⏭️ loadUserData already in progress, skipping duplicate call
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 8156b604f2e9f1be
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 8156b604f2e9f1be
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  Profile image loaded successfully
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: bb4ea22f65a9309c
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID bb4ea22f65a9309c
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: b2343baddb0b43ea
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID b2343baddb0b43ea
+ LOG  📅 Fetching login dates for user e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9...
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 919015235d22b877
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 919015235d22b877
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 98fb0f8bb2422f85
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 98fb0f8bb2422f85
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user
+  ID: 981782ce77004e2f
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/auth/v1/user" with ID 981782ce77004e2f
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources
+  ID: b287e1497942b667
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users
+  ID: 844e490ee17c2523
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks
+  ID: ab069aed8a793c5a
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates
+  ID: 8fd34a6c645654ad
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources
+  ID: 9dcb22cd07138ff7
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Starting sampled span
+  op: http.client
+  name: GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts
+  ID: 8f897e667597c633
+  parent ID: ba98e1d5a46879eb
+  root ID: ba98e1d5a46879eb
+  root op: navigation
+  root description: Route Change
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/users" with ID 844e490ee17c2523
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/login_dates" with ID 8fd34a6c645654ad
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/resources" with ID b287e1497942b667
+ LOG  Sentry Logger [log]: [Tracing] Idle span "navigation" finished
+ LOG  Sentry Logger [log]: [Tracing] Finishing "navigation" root span "Route Change" with ID ba98e1d5a46879eb
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_count
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_total_time
+ LOG  Sentry Logger [log]: [Tracing] Adding an event to span: stall_longest_time
+ LOG  Sentry Logger [log]: Removing AppState listener for navigation transaction.
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/saved_resources" with ID 9dcb22cd07138ff7
+ LOG  ✅ Fetched 14 login dates from Supabase: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG  ✅ Loaded 6 resources
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/streaks" with ID ab069aed8a793c5a
+ LOG  Sentry Logger [log]: [Tracing] Finishing "http.client" span "GET https://shnnvfvxltmameujbnam.supabase.co/rest/v1/fasts" with ID 8f897e667597c633
+ LOG  📍 Step 3: Critical data fetched (814ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 14
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 2, "lastLoginDate": "2025-11-15", "longestStreak": 5}
+ LOG    - Login dates from DB: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG    - Calculated streak from dates: 2
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 1051ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (1054ms total) ===
+ LOG  📍 lastLoginDate changed from  to 2025-11-15 - resetting hasCheckedToday
  LOG  ✅ User data loaded successfully
  LOG  📊 Setup status - hasCompletedSetup: true
  LOG  📊 Setup status - hasSeenWelcome: true
@@ -241,3 +490,330 @@ iOS Bundled 3394ms index.ts (2239 modules)
  WARN  Request timed out after 3000ms, using default
  WARN  Request timed out after 3000ms, using default
  WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ✅ Session found, user: birfdaygurl@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  ✅ Loaded 6 resources
+ LOG  ✅ Auth user ID: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9 (94ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  📅 Fetching login dates for user e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9...
+ LOG  ✅ Fetched 14 login dates from Supabase: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG  📍 Step 3: Critical data fetched (482ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 14
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 2, "lastLoginDate": "2025-11-15", "longestStreak": 5}
+ LOG    - Login dates from DB: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG    - Calculated streak from dates: 2
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 581ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (584ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  Profile image loaded successfully
+ LOG  Fetched 2 journal entries, hasMore: false
+ LOG  Loaded 2 journal entries (initial)
+ LOG  ✅ Loaded 6 resources
+ LOG  Loaded 30 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-10-18
+ LOG  📅 Calculated current day: 30
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+ LOG  📖 Selected devotional: Day 30 - Risk
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ✅ Session found, user: birfdaygurl@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  ✅ Loaded 6 resources
+ LOG  ✅ Auth user ID: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9 (65ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  📅 Fetching login dates for user e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9...
+ LOG  ✅ Fetched 14 login dates from Supabase: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG  📍 Step 3: Critical data fetched (536ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 14
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 2, "lastLoginDate": "2025-11-15", "longestStreak": 5}
+ LOG    - Login dates from DB: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG    - Calculated streak from dates: 2
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 606ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (608ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  Profile image loaded successfully
+ LOG  ✅ Loaded 6 resources
+ LOG  Loaded 30 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-10-18
+ LOG  📅 Calculated current day: 30
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+ LOG  📖 Selected devotional: Day 30 - Risk
+ LOG  Fetched 2 journal entries, hasMore: false
+ LOG  Loaded 2 journal entries (initial)
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ✅ Session found, user: birfdaygurl@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  ✅ Loaded 6 resources
+ LOG  ✅ Auth user ID: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9 (53ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  📅 Fetching login dates for user e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9...
+ LOG  ✅ Fetched 14 login dates from Supabase: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG  📍 Step 3: Critical data fetched (508ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 14
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 2, "lastLoginDate": "2025-11-15", "longestStreak": 5}
+ LOG    - Login dates from DB: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG    - Calculated streak from dates: 2
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 566ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (569ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  Profile image loaded successfully
+ LOG  Fetched 2 journal entries, hasMore: false
+ LOG  Loaded 2 journal entries (initial)
+ LOG  ✅ Loaded 6 resources
+ LOG  Loaded 30 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-10-18
+ LOG  📅 Calculated current day: 30
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+ LOG  📖 Selected devotional: Day 30 - Risk
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ✅ Session found, user: birfdaygurl@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  ✅ Auth user ID: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9 (144ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  ✅ Loaded 6 resources
+ LOG  📅 Fetching login dates for user e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9...
+ LOG  ✅ Fetched 14 login dates from Supabase: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG  📍 Step 3: Critical data fetched (764ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 14
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 2, "lastLoginDate": "2025-11-15", "longestStreak": 5}
+ LOG    - Login dates from DB: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG    - Calculated streak from dates: 2
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 916ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (919ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  Profile image loaded successfully
+ LOG  ✅ Loaded 6 resources
+ LOG  Fetched 2 journal entries, hasMore: false
+ LOG  Loaded 2 journal entries (initial)
+ LOG  Loaded 30 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-10-18
+ LOG  📅 Calculated current day: 30
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+ LOG  📖 Selected devotional: Day 30 - Risk
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  🔍 Checking authentication state...
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ✅ Session found, user: birfdaygurl@gmail.com
+ LOG  📥 Loading user data from Supabase...
+ LOG  === START loadUserData ===
+ LOG  📍 Step 1: Getting auth user...
+ LOG  🎯 Setup check - still loading user data, waiting...
+ LOG  Auth state changed: INITIAL_SESSION
+ LOG  📝 User data already loading from initial check, skipping auth state change load
+ LOG  ✅ Auth user ID: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9 (68ms)
+ LOG  📍 Step 2: Fetching all data in parallel...
+ LOG  ✅ Loaded 6 resources
+ LOG  📅 Fetching login dates for user e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9...
+ LOG  ✅ Fetched 14 login dates from Supabase: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG  📍 Step 3: Critical data fetched (542ms)
+ LOG  - Profile: ✅
+ LOG  - Streak: ✅
+ LOG  - Login dates: 14
+ LOG  - Saved resources: 0
+ LOG  - Fast config: ✅
+ LOG  📍 Step 6: Setting state with fetched data...
+ LOG    - Streak data from DB: {"currentStreak": 2, "lastLoginDate": "2025-11-15", "longestStreak": 5}
+ LOG    - Login dates from DB: ["2025-10-08", "2025-10-14", "2025-10-16", "2025-10-17", "2025-10-18", "2025-10-19", "2025-10-20", "2025-10-23", "2025-10-30", "2025-11-01", "2025-11-10", "2025-11-11", "2025-11-14", "2025-11-15"]
+ LOG    - Calculated streak from dates: 2
+ LOG  Setting new state - hasCompletedSetup: true
+ LOG  Total load time: 615ms
+ LOG  📍 Step 7: Loading devotionals (non-blocking)...
+ LOG  Loading devotionals from Supabase...
+ LOG  📍 Step 8: Loading journal entries (background)...
+ LOG  Loading journal entries (initial)...
+ LOG  === END loadUserData (619ms total) ===
+ LOG  ✅ User data loaded successfully
+ LOG  📊 Setup status - hasCompletedSetup: true
+ LOG  📊 Setup status - hasSeenWelcome: true
+ LOG  🎯 Setup check - isAuthenticated: true
+ LOG  🎯 Setup check - userId: e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9
+ LOG  🎯 Setup check - hasCompletedSetup: true
+ LOG  🎯 Setup check - needsSetup: false
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  Profile image loaded successfully
+ LOG  ✅ Loaded 6 resources
+ LOG  Fetched 2 journal entries, hasMore: false
+ LOG  Loaded 2 journal entries (initial)
+ LOG  Loaded 30 devotionals from Supabase
+ LOG  📅 Fast start date: 2025-10-18
+ LOG  📅 Calculated current day: 30
+ LOG  📚 Available devotional days: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+ LOG  📖 Selected devotional: Day 30 - Risk
+ WARN  Request timed out after 2000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  Request timed out after 3000ms, using default
+ WARN  ⏱️ Auth user fetch timed out after 5s, continuing with cached session
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  ✅ Loaded 6 resources
+ LOG  ProfileDrawer - profileImage prop: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  Profile image loaded successfully
+ LOG  ✅ Loaded 6 resources
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  ✅ Loaded 6 resources
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  ✅ Loaded 6 resources
+ LOG  📚 Fetching resources from Supabase...
+ LOG  HomeScreen - user.profileImage: https://shnnvfvxltmameujbnam.supabase.co/storage/v1/object/public/profile-images/e3d4acae-1e9d-4e87-bfd8-11d9a7493fd9/1761243919588.jpg
+ LOG  ✅ Loaded 6 resources

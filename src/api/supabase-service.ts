@@ -13,13 +13,17 @@ export const getUserProfile = async (userId: string) => {
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching user profile:", error);
+      }
       return null;
     }
 
     return data;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error fetching user profile:", error);
+    }
     return null;
   }
 };
@@ -43,13 +47,17 @@ export const updateUserProfile = async (
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error updating user profile:", error);
+      }
       return { error };
     }
 
     return { data };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error updating user profile:", error);
+    }
     return { error };
   }
 };
@@ -66,13 +74,17 @@ export const getUserStreaks = async (userId: string) => {
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching user streaks:", error);
+      }
       return null;
     }
 
     return data;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error fetching user streaks:", error);
+    }
     return null;
   }
 };
@@ -100,13 +112,17 @@ export const updateUserStreaks = async (
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error updating user streaks:", error);
+      }
       return { error };
     }
 
     return { data };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error updating user streaks:", error);
+    }
     return { error };
   }
 };
@@ -123,13 +139,17 @@ export const getUserLoginDates = async (userId: string) => {
       .order("login_date", { ascending: false });
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching login dates:", error);
+      }
       return [];
     }
 
     return data.map((item) => item.login_date);
   } catch (error) {
+    if (__DEV__) {
     console.error("Error fetching login dates:", error);
+    }
     return [];
   }
 };
@@ -156,13 +176,17 @@ export const addLoginDate = async (userId: string, date: string) => {
       if (error.code === '23505') {
         return { error: null };
       }
+      if (__DEV__) {
       console.error("Error adding login date:", error);
+      }
       return { error };
     }
 
     return { error: null };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error adding login date:", error);
+    }
     return { error };
   }
 };
@@ -179,13 +203,17 @@ export const getUserJournalEntries = async (userId: string) => {
       .order("created_at", { ascending: false });
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching journal entries:", error);
+      }
       return [];
     }
 
     return data;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error fetching journal entries:", error);
+    }
     return [];
   }
 };
@@ -213,13 +241,17 @@ export const createJournalEntry = async (
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error creating journal entry:", error);
+      }
       return { error };
     }
 
     return { data };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error creating journal entry:", error);
+    }
     return { error };
   }
 };
@@ -243,13 +275,17 @@ export const updateJournalEntry = async (
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error updating journal entry:", error);
+      }
       return { error };
     }
 
     return { data };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error updating journal entry:", error);
+    }
     return { error };
   }
 };
@@ -265,13 +301,17 @@ export const deleteJournalEntry = async (entryId: string) => {
       .eq("id", entryId);
 
     if (error) {
+      if (__DEV__) {
       console.error("Error deleting journal entry:", error);
+      }
       return { error };
     }
 
     return { error: null };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error deleting journal entry:", error);
+    }
     return { error };
   }
 };
@@ -288,13 +328,17 @@ export const getUserSavedResources = async (userId: string) => {
       .order("saved_at", { ascending: false });
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching saved resources:", error);
+      }
       return [];
     }
 
     return data;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error fetching saved resources:", error);
+    }
     return [];
   }
 };
@@ -329,16 +373,22 @@ export const saveResource = async (
     if (error) {
       // Check if it's a duplicate error (resource already saved)
       if (error.code === "23505") {
+        if (__DEV__) {
         console.log("Resource already saved");
+        }
         return { data: null };
       }
+      if (__DEV__) {
       console.error("Error saving resource:", error);
+      }
       return { error };
     }
 
     return { data };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error saving resource:", error);
+    }
     return { error };
   }
 };
@@ -355,13 +405,17 @@ export const unsaveResource = async (userId: string, resourceId: string) => {
       .eq("user_id", userId);
 
     if (error) {
+      if (__DEV__) {
       console.error("Error unsaving resource:", error);
+      }
       return { error };
     }
 
     return { error: null };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error unsaving resource:", error);
+    }
     return { error };
   }
 };
@@ -380,13 +434,17 @@ export const getUserFast = async (userId: string) => {
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching user fast:", error);
+      }
       return null;
     }
 
     return data;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error fetching user fast:", error);
+    }
     return null;
   }
 };
@@ -416,7 +474,9 @@ export const createOrUpdateFast = async (
         .single();
 
       if (error) {
+        if (__DEV__) {
         console.error("Error updating fast:", error);
+        }
         return { error };
       }
 
@@ -433,14 +493,18 @@ export const createOrUpdateFast = async (
         .single();
 
       if (error) {
+        if (__DEV__) {
         console.error("Error creating fast:", error);
+        }
         return { error };
       }
 
       return { data };
     }
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error creating/updating fast:", error);
+    }
     return { error };
   }
 };
@@ -510,7 +574,9 @@ export const syncLocalToSupabase = async (localData: {
       errors: errors.length > 0 ? errors : undefined,
     };
   } catch (error) {
+    if (__DEV__) {
     console.error("Error syncing local data:", error);
+    }
     return { success: false, errors: ["Unexpected error during sync"] };
   }
 };
@@ -562,14 +628,18 @@ export const deleteUserAccount = async () => {
 
     // If admin delete fails, try regular account deletion
     if (authError) {
+      if (__DEV__) {
       console.log("Admin delete failed, trying regular delete");
+      }
       // Sign out the user
       await supabase.auth.signOut();
     }
 
     return { success: true, error: null };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Error deleting user account:", error);
+    }
     return { success: false, error: error.message || "Failed to delete account" };
   }
 };

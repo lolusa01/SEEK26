@@ -20,14 +20,18 @@ export const syncUserData = async () => {
     // Check if user is authenticated
     const user = await getCurrentUser();
     if (!user) {
+      if (__DEV__) {
       console.log('User not authenticated, skipping sync');
+      }
       return { success: false, error: 'Not authenticated' };
     }
 
     // Get current local state
     const state = useAppStore.getState();
 
+    if (__DEV__) {
     console.log('📤 Starting data sync to Supabase...');
+    }
 
     // Sync data to Supabase
     const result = await syncLocalToSupabase({
@@ -39,10 +43,14 @@ export const syncUserData = async () => {
     });
 
     if (result.success) {
+      if (__DEV__) {
       console.log('✅ Data synced successfully!');
+      }
       return { success: true };
     } else {
+      if (__DEV__) {
       console.error('⚠️ Some data failed to sync:', result.errors);
+      }
       return { 
         success: false, 
         errors: result.errors,
@@ -50,7 +58,9 @@ export const syncUserData = async () => {
       };
     }
   } catch (error) {
+    if (__DEV__) {
     console.error('❌ Sync error:', error);
+    }
     return { success: false, error };
   }
 };

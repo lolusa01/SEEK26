@@ -125,8 +125,12 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
     // Use explicit URL scheme for redirect
     const redirectUrl = "seekapp://auth/callback";
     
+    if (__DEV__) {
     console.log("Starting Google OAuth flow...");
+    }
+    if (__DEV__) {
     console.log("Redirect URL:", redirectUrl);
+    }
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
@@ -137,13 +141,17 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
     });
 
     if (error) {
+      if (__DEV__) {
       console.error("OAuth initialization error:", error);
+      }
       return { error: { message: error.message } };
     }
 
     // Open the OAuth URL
     if (data.url) {
+      if (__DEV__) {
       console.log("Opening OAuth URL in browser...");
+      }
       
       try {
         const result = await WebBrowser.openAuthSessionAsync(
@@ -151,10 +159,14 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
           redirectUrl
         );
 
+        if (__DEV__) {
         console.log("WebBrowser result type:", result.type);
+        }
 
         if (result.type === "success" && result.url) {
+          if (__DEV__) {
           console.log("OAuth success, parsing URL...");
+          }
           // Parse the URL to extract tokens
           const url = result.url;
           
@@ -173,10 +185,14 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
             hashParams?.get("refresh_token") || 
             queryParams?.get("refresh_token");
 
+          if (__DEV__) {
           console.log("OAuth result:", { hasAccessToken: !!accessToken, hasRefreshToken: !!refreshToken });
+          }
 
           if (accessToken && refreshToken) {
+            if (__DEV__) {
             console.log("Setting session with tokens...");
+            }
             const { data: sessionData, error: sessionError } =
               await supabase.auth.setSession({
                 access_token: accessToken,
@@ -184,17 +200,23 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
               });
 
             if (sessionError) {
+              if (__DEV__) {
               console.error("Session error:", sessionError);
+              }
               return { error: { message: sessionError.message } };
             }
 
             // Create user profile if it doesn't exist
             if (sessionData.user) {
+              if (__DEV__) {
               console.log("Creating user profile if needed...");
+              }
               await createUserProfileIfNeeded(sessionData.user);
             }
 
+            if (__DEV__) {
             console.log("Google OAuth login successful!");
+            }
             return { data: sessionData };
           }
           
@@ -202,26 +224,36 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
         }
 
         if (result.type === "cancel") {
+          if (__DEV__) {
           console.log("User cancelled OAuth");
+          }
           return { error: { message: "Authentication was cancelled" } };
         }
 
         if (result.type === "dismiss") {
+          if (__DEV__) {
           console.log("OAuth browser dismissed");
+          }
           return { error: { message: "Authentication was cancelled" } };
         }
 
+        if (__DEV__) {
         console.log("Unknown OAuth result type:", result.type);
+        }
         return { error: { message: "Authentication failed or was cancelled" } };
       } catch (browserError: any) {
+        if (__DEV__) {
         console.error("WebBrowser error:", browserError);
+        }
         return { error: { message: `Browser error: ${browserError.message || "Failed to open authentication browser"}` } };
       }
     }
 
     return { error: { message: "Failed to get OAuth URL from Supabase. Please check your Supabase Google OAuth configuration." } };
   } catch (error: any) {
+    if (__DEV__) {
     console.error("Google OAuth error:", error);
+    }
     
     // Provide more specific error messages
     let errorMessage = "An unexpected error occurred during Google sign in";
@@ -426,7 +458,9 @@ const createUserProfileIfNeeded = async (
     if (!retryProfile) {
       // Still no profile - this shouldn't happen with the trigger
       // but we'll log it for debugging
+      if (__DEV__) {
       console.error("Profile was not created by database trigger for user:", user.id);
+      }
     }
   }
 };

@@ -417,11 +417,15 @@ export default function MyJourneyScreen({ navigation }: any) {
     try {
       // Sign out from Supabase - AppNavigator will detect this and clear data
       await supabase.auth.signOut();
+      if (__DEV__) {
       console.log("User logged out successfully");
+      }
       
       // Navigation will be handled by AppNavigator auth state listener
     } catch (error) {
+      if (__DEV__) {
       console.error("Logout error:", error);
+      }
     }
   };
 

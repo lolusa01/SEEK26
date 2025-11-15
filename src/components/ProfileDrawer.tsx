@@ -48,7 +48,9 @@ export default function ProfileDrawer({
 
   // Debug: Log profile image prop
   React.useEffect(() => {
+    if (__DEV__) {
     console.log("ProfileDrawer - profileImage prop:", profileImage);
+    }
   }, [profileImage]);
 
   React.useEffect(() => {
@@ -123,7 +125,9 @@ export default function ProfileDrawer({
       }
     } catch (error) {
       setIsUploading(false);
+      if (__DEV__) {
       console.error("Profile image upload error:", error);
+      }
       Alert.alert("Error", "Failed to upload image. Please try again.");
     }
   };
@@ -253,13 +257,19 @@ export default function ProfileDrawer({
                         borderRadius: 40 
                       }}
                       onError={(error) => {
+                        if (__DEV__) {
                         console.error("ProfileDrawer: Failed to load profile image:", error.nativeEvent.error);
+                        }
+                        if (__DEV__) {
                         console.log("ProfileDrawer: Image URI was:", profileImage);
+                        }
                         // Clear invalid image
                         onProfileImageChange('');
                       }}
                       onLoad={() => {
+                        if (__DEV__) {
                         console.log("ProfileDrawer: Profile image loaded successfully");
+                        }
                       }}
                     />
                   ) : (

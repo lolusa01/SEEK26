@@ -7,7 +7,9 @@ import { supabase } from '../api/supabase';
  * Run this once to verify everything is set up correctly.
  */
 export const testSupabaseConnection = async () => {
+  if (__DEV__) {
   console.log('🔄 Testing Supabase connection...');
+  }
   
   try {
     // Try to query the users table (will return empty, but proves connection works)
@@ -17,16 +19,24 @@ export const testSupabaseConnection = async () => {
       .limit(1);
     
     if (error) {
+      if (__DEV__) {
       console.error('❌ Supabase connection FAILED:', error.message);
+      }
       return { success: false, error };
     }
     
+    if (__DEV__) {
     console.log('✅ Supabase connected successfully!');
+    }
+    if (__DEV__) {
     console.log('📊 Database tables are accessible');
+    }
     return { success: true };
     
   } catch (err) {
+    if (__DEV__) {
     console.error('❌ Connection error:', err);
+    }
     return { success: false, error: err };
   }
 };

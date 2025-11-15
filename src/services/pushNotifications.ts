@@ -19,7 +19,9 @@ export async function registerDeviceForPushNotifications(userId: string): Promis
     const result = await registerForPushNotificationsAsync();
 
     if (!result || !result.pushToken) {
-      console.log('No push token received');
+      if (__DEV__) {
+        console.log('No push token received');
+      }
       return null;
     }
 
@@ -37,14 +39,20 @@ export async function registerDeviceForPushNotifications(userId: string): Promis
       });
 
     if (error) {
-      console.error('Error storing push token:', error);
+      if (__DEV__) {
+        console.error('Error storing push token:', error);
+      }
       return null;
     }
 
-    console.log('✅ Push token registered successfully');
+    if (__DEV__) {
+      console.log('✅ Push token registered successfully');
+    }
     return pushToken;
   } catch (error) {
-    console.error('Error in registerDeviceForPushNotifications:', error);
+    if (__DEV__) {
+      console.error('Error in registerDeviceForPushNotifications:', error);
+    }
     return null;
   }
 }
@@ -60,12 +68,18 @@ export async function unregisterDeviceForPushNotifications(userId: string): Prom
       .eq('user_id', userId);
 
     if (error) {
-      console.error('Error removing push token:', error);
+      if (__DEV__) {
+        console.error('Error removing push token:', error);
+      }
     } else {
-      console.log('✅ Push token removed successfully');
+      if (__DEV__) {
+        console.log('✅ Push token removed successfully');
+      }
     }
   } catch (error) {
-    console.error('Error in unregisterDeviceForPushNotifications:', error);
+    if (__DEV__) {
+      console.error('Error in unregisterDeviceForPushNotifications:', error);
+    }
   }
 }
 
@@ -79,13 +93,17 @@ export function setupPushNotificationHandlers(
 ) {
   // Handle notification received while app is in foreground
   const receivedSubscription = Notifications.addNotificationReceivedListener((notification) => {
-    console.log('📬 Notification received:', notification);
+    if (__DEV__) {
+      console.log('📬 Notification received:', notification);
+    }
     onNotificationReceived?.(notification);
   });
 
   // Handle notification tapped (opens the app)
   const responseSubscription = Notifications.addNotificationResponseReceivedListener((response) => {
-    console.log('👆 Notification tapped:', response);
+    if (__DEV__) {
+      console.log('👆 Notification tapped:', response);
+    }
     onNotificationTapped?.(response);
   });
 
@@ -133,10 +151,14 @@ export async function sendPushNotification(
     });
 
     const result = await response.json();
-    console.log('Push notification sent:', result);
+    if (__DEV__) {
+      console.log('Push notification sent:', result);
+    }
     return result;
   } catch (error) {
-    console.error('Error sending push notification:', error);
+    if (__DEV__) {
+      console.error('Error sending push notification:', error);
+    }
     throw error;
   }
 }

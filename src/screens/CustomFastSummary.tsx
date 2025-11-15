@@ -30,13 +30,27 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
     
     try {
       setIsLoading(true);
+      if (__DEV__) {
       console.log("=== Begin My Journey clicked (Custom) ===");
+      }
+      if (__DEV__) {
       console.log("Start date:", startDate);
+      }
+      if (__DEV__) {
       console.log("From edit:", fromEdit);
+      }
+      if (__DEV__) {
       console.log("Areas:", areas);
+      }
+      if (__DEV__) {
       console.log("Food items:", foodItems.length);
+      }
+      if (__DEV__) {
       console.log("Financial items:", financialItems.length);
+      }
+      if (__DEV__) {
       console.log("Focus items:", focusItems.length);
+      }
       
       // Combine all custom items into a single array with proper category mapping
       const allCustomItems = [
@@ -54,40 +68,62 @@ export default function CustomFastSummaryScreen({ navigation, route }: CustomFas
         })),
       ];
       
+      if (__DEV__) {
       console.log("Total custom items:", allCustomItems.length);
+      }
       
       // Initialize the fast with custom selections
+      if (__DEV__) {
       console.log("Calling initializeFast...");
+      }
       await initializeFast(startDate, 30, 'custom', areas, false);
+      if (__DEV__) {
       console.log("initializeFast completed");
+      }
       
       // Store custom items (including action items with isAction property)
+      if (__DEV__) {
       console.log("Setting custom fast items...");
+      }
       const { setCustomFastItems } = useAppStore.getState();
       await setCustomFastItems(allCustomItems);
+      if (__DEV__) {
       console.log("Custom items set");
+      }
       
       // Check if state was updated
       const currentState = useAppStore.getState();
+      if (__DEV__) {
       console.log("hasCompletedSetup after init:", currentState.fastConfig.hasCompletedSetup);
+      }
+      if (__DEV__) {
       console.log("Fasting items count:", currentState.fastingItems.length);
+      }
       
       if (fromEdit) {
         // If editing, use reset to navigate back to main app
+        if (__DEV__) {
         console.log("✅ Update complete! Navigating back to main app...");
+        }
         navigation.reset({
           index: 0,
           routes: [{ name: 'MainTabs' }],
         });
       } else {
         // If initial setup, wait for AppNavigator to switch
+        if (__DEV__) {
         console.log("✅ Setup complete! Waiting for app to transition...");
+        }
         await new Promise(resolve => setTimeout(resolve, 500));
+        if (__DEV__) {
         console.log("🎉 Transition complete!");
+        }
       }
       
     } catch (error) {
+      if (__DEV__) {
       console.error("Error in handleBeginJourney:", error);
+      }
       alert("There was an error completing setup. Please try again.");
     } finally {
       setIsLoading(false);

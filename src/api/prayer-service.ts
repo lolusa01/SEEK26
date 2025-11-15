@@ -24,13 +24,17 @@ export const fetchArchivedPrayerCalls = async (): Promise<PrayerCall[]> => {
       .order("call_date", { ascending: false });
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching archived prayer calls:", error);
+      }
       return [];
     }
 
     return (data || []).map(transformPrayerCall);
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in fetchArchivedPrayerCalls:", error);
+    }
     return [];
   }
 };
@@ -48,13 +52,17 @@ export const fetchFeaturedPrayers = async (): Promise<PrayerCall[]> => {
       .limit(10);
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching featured prayers:", error);
+      }
       return [];
     }
 
     return (data || []).map(transformPrayerCall);
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in fetchFeaturedPrayers:", error);
+    }
     return [];
   }
 };

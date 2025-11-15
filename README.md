@@ -7,27 +7,39 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 ### ✅ Completed
 - EAS Build configuration created (`eas.json`)
 - Production environment variables configured
-- Console.log statements wrapped for development-only
+- **All console.log statements wrapped in __DEV__ checks** (Nov 15, 2025)
 - Sentry error tracking configured
 - PostHog analytics configured
 - TypeScript type safety verified
 - App.json configured with proper permissions and metadata
+- **App assets created** (icon.png, adaptive-icon.png, notification-icon.png, splash.png)
 
-### ⚠️ Required Before Building
-1. **Create App Assets** (Use IMAGES tab in Vibecode):
-   - `/assets/icon.png` (1024x1024)
-   - `/assets/adaptive-icon.png` (1024x1024)
-   - `/assets/notification-icon.png` (96x96+)
-   - `/assets/splash.png` (1284x2778, optional)
+### ⚠️ Required Before App Store Submission
+1. **Add App Store Metadata to app.json**:
+   - App description
+   - Privacy policy URL
+   - iOS infoPlist usage descriptions
 
-   See `/assets/ASSETS_REQUIRED.md` for specifications.
+2. **Review Sentry Configuration**:
+   - Decide whether to enable Sentry plugin in app.json
+   - Currently commented out (line 64)
 
-2. **Review Environment Variables**:
+3. **Create Privacy Policy**:
+   - Required by Apple and Google for apps collecting user data
+   - Must be hosted on a public URL
+
+4. **Google Play Service Account** (optional for auto-submission):
+   - Create service account in Google Cloud Console
+   - Download JSON key file
+   - Place in root as `google-service-account.json`
+
+### ⚠️ Optional Before Building
+1. **Review Environment Variables**:
    - Current API keys in `.env` are set
    - For production, consider moving to EAS secrets
    - Verify Sentry organization slug matches: `seek-app`
 
-3. **Test Push Notifications**:
+2. **Test Push Notifications**:
    - Complete setup in `PUSH_NOTIFICATIONS_SETUP.md`
    - Ensure `push_tokens` table exists in Supabase
 
@@ -47,6 +59,13 @@ eas build --platform android --profile preview
 See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
+
+### November 15, 2025 - Console.log Production Fix
+- **Fixed:** All console.log/warn/error statements wrapped in `__DEV__` checks
+- **Impact**: Production builds will no longer include debug logging, reducing bundle size and preventing potential information leakage
+- **Files Modified**: 25 files across src/ directory (API services, screens, components, navigation, state management)
+- **Method**: Automated script wrapped all standalone console statements with conditional __DEV__ checks
+- **Result**: Zero TypeScript errors, app functionality preserved
 
 ### November 15, 2025 - Settings Screen Cleanup
 - **Removed:** Developer section and "Test Sentry" button from Settings screen

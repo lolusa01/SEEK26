@@ -15,7 +15,9 @@ export const fetchFastConfig = async (): Promise<{
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return null;
     }
 
@@ -31,10 +33,14 @@ export const fetchFastConfig = async (): Promise<{
     if (fastError) {
       // If no fast exists yet, return null (user hasn't completed setup)
       if (fastError.code === "PGRST116") {
+        if (__DEV__) {
         console.log("No fast found for user - they haven't completed setup");
+        }
         return null;
       }
+      if (__DEV__) {
       console.error("Error fetching fast config:", fastError);
+      }
       return null;
     }
 
@@ -50,7 +56,9 @@ export const fetchFastConfig = async (): Promise<{
       .order("week", { ascending: true });
 
     if (itemsError) {
+      if (__DEV__) {
       console.error("Error fetching fasting items:", itemsError);
+      }
     }
 
     // Transform database format to app format
@@ -94,7 +102,9 @@ export const fetchFastConfig = async (): Promise<{
       fastingItems,
     };
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in fetchFastConfig:", error);
+    }
     return null;
   }
 };
@@ -113,7 +123,9 @@ export const saveFastConfig = async (
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return false;
     }
 
@@ -127,7 +139,9 @@ export const saveFastConfig = async (
       .maybeSingle();
 
     if (fetchError && fetchError.code !== "PGRST116") {
+      if (__DEV__) {
       console.error("Error checking existing fast:", fetchError);
+      }
       return false;
     }
 
@@ -153,7 +167,9 @@ export const saveFastConfig = async (
         .single();
 
       if (updateError) {
+        if (__DEV__) {
         console.error("Error updating fast:", updateError);
+        }
         return false;
       }
 
@@ -183,7 +199,9 @@ export const saveFastConfig = async (
         .single();
 
       if (createError) {
+        if (__DEV__) {
         console.error("Error creating fast:", createError);
+        }
         return false;
       }
 
@@ -207,14 +225,18 @@ export const saveFastConfig = async (
         .insert(itemsToInsert);
 
       if (itemsError) {
+        if (__DEV__) {
         console.error("Error inserting fasting items:", itemsError);
+        }
         // Don't return false - fast was saved, just items failed
       }
     }
 
     return true;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in saveFastConfig:", error);
+    }
     return false;
   }
 };
@@ -227,7 +249,9 @@ export const markSetupComplete = async (): Promise<boolean> => {
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return false;
     }
 
@@ -242,13 +266,17 @@ export const markSetupComplete = async (): Promise<boolean> => {
       .limit(1);
 
     if (error) {
+      if (__DEV__) {
       console.error("Error marking setup complete:", error);
+      }
       return false;
     }
 
     return true;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in markSetupComplete:", error);
+    }
     return false;
   }
 };
@@ -261,7 +289,9 @@ export const markWelcomeSeen = async (): Promise<boolean> => {
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return false;
     }
 
@@ -275,7 +305,9 @@ export const markWelcomeSeen = async (): Promise<boolean> => {
       .maybeSingle();
 
     if (fetchError && fetchError.code !== "PGRST116") {
+      if (__DEV__) {
       console.error("Error checking existing fast:", fetchError);
+      }
       return false;
     }
 
@@ -290,7 +322,9 @@ export const markWelcomeSeen = async (): Promise<boolean> => {
         .eq("id", existingFast.id);
 
       if (error) {
+        if (__DEV__) {
         console.error("Error marking welcome as seen:", error);
+        }
         return false;
       }
     } else {
@@ -311,16 +345,22 @@ export const markWelcomeSeen = async (): Promise<boolean> => {
         });
 
       if (createError) {
+        if (__DEV__) {
         console.error("Error creating fast record:", createError);
+        }
         return false;
       }
 
+      if (__DEV__) {
       console.log("Created placeholder fast record with has_seen_welcome=true");
+      }
     }
 
     return true;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in markWelcomeSeen:", error);
+    }
     return false;
   }
 };

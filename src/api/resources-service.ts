@@ -33,13 +33,17 @@ export const fetchAllResources = async (): Promise<Resource[]> => {
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.error("Error fetching resources:", error);
+      if (__DEV__) {
+        console.error("Error fetching resources:", error);
+      }
       return [];
     }
 
     return data || [];
   } catch (error) {
-    console.error("Error in fetchAllResources:", error);
+    if (__DEV__) {
+      console.error("Error in fetchAllResources:", error);
+    }
     return [];
   }
 };
@@ -59,13 +63,17 @@ export const fetchResourcesByCategory = async (
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.error("Error fetching resources by category:", error);
+      if (__DEV__) {
+        console.error("Error fetching resources by category:", error);
+      }
       return [];
     }
 
     return data || [];
   } catch (error) {
-    console.error("Error in fetchResourcesByCategory:", error);
+    if (__DEV__) {
+      console.error("Error in fetchResourcesByCategory:", error);
+    }
     return [];
   }
 };
@@ -78,7 +86,9 @@ export const fetchSavedResources = async (): Promise<SavedResource[]> => {
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
-      console.error("No authenticated user");
+      if (__DEV__) {
+        console.error("No authenticated user");
+      }
       return [];
     }
 
@@ -89,7 +99,9 @@ export const fetchSavedResources = async (): Promise<SavedResource[]> => {
       .order("saved_at", { ascending: false });
 
     if (error) {
-      console.error("Error fetching saved resources:", error);
+      if (__DEV__) {
+        console.error("Error fetching saved resources:", error);
+      }
       return [];
     }
 
@@ -103,7 +115,9 @@ export const fetchSavedResources = async (): Promise<SavedResource[]> => {
       savedAt: resource.saved_at,
     }));
   } catch (error) {
-    console.error("Error in fetchSavedResources:", error);
+    if (__DEV__) {
+      console.error("Error in fetchSavedResources:", error);
+    }
     return [];
   }
 };
@@ -118,17 +132,23 @@ export const saveResource = async (
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
-      console.error("No authenticated user");
+      if (__DEV__) {
+        console.error("No authenticated user");
+      }
       return false;
     }
 
     // Validate that resource has an ID
     if (!resource.id) {
-      console.error("Cannot save resource: resource.id is null or undefined", resource);
+      if (__DEV__) {
+        console.error("Cannot save resource: resource.id is null or undefined", resource);
+      }
       return false;
     }
 
-    console.log("Saving resource with ID:", resource.id);
+    if (__DEV__) {
+      console.log("Saving resource with ID:", resource.id);
+    }
 
     const { error } = await supabase
       .from("saved_resources")
@@ -144,16 +164,22 @@ export const saveResource = async (
     if (error) {
       // Check if it's a duplicate error (resource already saved)
       if (error.code === "23505") {
-        console.log("Resource already saved");
+        if (__DEV__) {
+          console.log("Resource already saved");
+        }
         return true;
       }
-      console.error("Error saving resource:", error);
+      if (__DEV__) {
+        console.error("Error saving resource:", error);
+      }
       return false;
     }
 
     return true;
   } catch (error) {
-    console.error("Error in saveResource:", error);
+    if (__DEV__) {
+      console.error("Error in saveResource:", error);
+    }
     return false;
   }
 };
@@ -166,7 +192,9 @@ export const unsaveResource = async (resourceId: string): Promise<boolean> => {
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
-      console.error("No authenticated user");
+      if (__DEV__) {
+        console.error("No authenticated user");
+      }
       return false;
     }
 
@@ -177,13 +205,17 @@ export const unsaveResource = async (resourceId: string): Promise<boolean> => {
       .eq("user_id", user.id);
 
     if (error) {
-      console.error("Error unsaving resource:", error);
+      if (__DEV__) {
+        console.error("Error unsaving resource:", error);
+      }
       return false;
     }
 
     return true;
   } catch (error) {
-    console.error("Error in unsaveResource:", error);
+    if (__DEV__) {
+      console.error("Error in unsaveResource:", error);
+    }
     return false;
   }
 };
@@ -211,13 +243,17 @@ export const isResourceSaved = async (resourceId: string): Promise<boolean> => {
       if (error.code === "PGRST116") {
         return false;
       }
-      console.error("Error checking saved resource:", error);
+      if (__DEV__) {
+        console.error("Error checking saved resource:", error);
+      }
       return false;
     }
 
     return !!data;
   } catch (error) {
-    console.error("Error in isResourceSaved:", error);
+    if (__DEV__) {
+      console.error("Error in isResourceSaved:", error);
+    }
     return false;
   }
 };

@@ -405,7 +405,9 @@ export default function AppNavigator() {
   // Reset hasCheckedToday when lastLoginDate changes (new user or data refresh)
   useEffect(() => {
     if (lastLoginDate && lastLoginDate !== lastSeenLoginDate) {
+      if (__DEV__) {
       console.log("📍 lastLoginDate changed from", lastSeenLoginDate, "to", lastLoginDate, "- resetting hasCheckedToday");
+      }
       setLastSeenLoginDate(lastLoginDate);
       setHasCheckedToday(false);
     }
@@ -416,7 +418,9 @@ export default function AppNavigator() {
     const handleDeepLink = async (event: { url: string }) => {
       const { url } = event;
       
+      if (__DEV__) {
       console.log("Deep link received:", url);
+      }
       
       // Handle OAuth callback or password reset
       if (url.includes("auth/callback") || url.includes("reset-password") || url.includes("#access_token") || url.includes("type=recovery")) {
@@ -429,7 +433,9 @@ export default function AppNavigator() {
         const refreshToken = fragmentParams.refresh_token || queryParams.refresh_token;
         const type = fragmentParams.type || queryParams.type;
 
+        if (__DEV__) {
         console.log("Link type:", type, "Has tokens:", !!accessToken, !!refreshToken);
+        }
 
         if (accessToken && refreshToken) {
           const { error } = await supabase.auth.setSession({
@@ -438,13 +444,19 @@ export default function AppNavigator() {
           });
           
           if (error) {
+            if (__DEV__) {
             console.error("Error setting session:", error);
+            }
           } else {
+            if (__DEV__) {
             console.log("Session set successfully");
+            }
             
             // If it's a password recovery, you could navigate to a password reset screen here
             if (type === "recovery") {
+              if (__DEV__) {
               console.log("Password recovery link - user is now authenticated");
+              }
               // You could navigate to a password change screen here if you have one
             }
           }
@@ -455,7 +467,9 @@ export default function AppNavigator() {
     // Handle initial URL (app opened from link)
     Linking.getInitialURL().then((url) => {
       if (url) {
+        if (__DEV__) {
         console.log("Initial URL:", url);
+        }
         handleDeepLink({ url });
       }
     });
@@ -474,20 +488,28 @@ export default function AppNavigator() {
 
     const checkAuth = async () => {
       try {
+        if (__DEV__) {
         console.log("🔍 Checking authentication state...");
+        }
         const { data: { session } } = await supabase.auth.getSession();
         const wasAuthenticated = isAuthenticated;
         setIsAuthenticated(!!session);
 
         if (session) {
+          if (__DEV__) {
           console.log("✅ Session found, user:", session.user.email);
+          }
         } else {
+          if (__DEV__) {
           console.log("❌ No session found");
+          }
         }
 
         // Load user data from Supabase if authenticated
         if (session && !isLoadingData) {
+          if (__DEV__) {
           console.log("📥 Loading user data from Supabase...");
+          }
           isLoadingData = true;
           setIsLoadingUserData(true);
 
@@ -505,30 +527,46 @@ export default function AppNavigator() {
               timeoutPromise
             ]);
 
+            if (__DEV__) {
             console.log("✅ User data loaded successfully");
+            }
 
             // Check setup status after loading
             const state = useAppStore.getState();
+            if (__DEV__) {
             console.log("📊 Setup status - hasCompletedSetup:", state.fastConfig.hasCompletedSetup);
+            }
+            if (__DEV__) {
             console.log("📊 Setup status - hasSeenWelcome:", state.fastConfig.hasSeenWelcome);
+            }
           } catch (error) {
+            if (__DEV__) {
             console.warn("⚠️ User data loading timed out:", error);
+            }
+            if (__DEV__) {
             console.log("📝 App will continue with cached values");
+            }
             // Continue anyway - app will use defaults/cached values
           } finally {
             setIsLoadingUserData(false);
             isLoadingData = false;
           }
         } else if (session && isLoadingData) {
+          if (__DEV__) {
           console.log("📝 User data already loading, skipping duplicate call");
+          }
         } else if (wasAuthenticated === true && !session) {
           // User just logged out - clear store
+          if (__DEV__) {
           console.log("🧹 No session, clearing user data");
+          }
           setShouldShowFastSetup(false);
           useAppStore.getState().clearUserData();
         }
       } catch (error) {
+        if (__DEV__) {
         console.error("💥 Error in checkAuth:", error);
+        }
         // Reset auth state on error
         setIsAuthenticated(false);
         setIsLoadingUserData(false);
@@ -541,19 +579,25 @@ export default function AppNavigator() {
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
+        if (__DEV__) {
         console.log("Auth state changed:", _event);
+        }
         const prevAuth = isAuthenticated;
 
         // Handle logout immediately before other updates
         if (!session && prevAuth) {
+          if (__DEV__) {
           console.log("Sign out detected, clearing data immediately");
+          }
 
           // Track sign out before clearing data (with error handling)
           try {
             await analytics.userSignedOut();
             await analytics.reset();
           } catch (error) {
+            if (__DEV__) {
             console.warn("Analytics error during sign out:", error);
+            }
           }
 
           // Immediately update auth state to trigger navigation
@@ -573,7 +617,9 @@ export default function AppNavigator() {
 
         // Handle login or registration - but only if we're not already loading
         if (session && (_event === "SIGNED_IN" || _event === "TOKEN_REFRESHED") && !isLoadingData) {
+          if (__DEV__) {
           console.log("Sign in detected, loading user data...");
+          }
           isLoadingData = true;
           setIsLoadingUserData(true);
 
@@ -592,7 +638,9 @@ export default function AppNavigator() {
               await analytics.userSignedIn(session.user.app_metadata?.provider || "email");
             }
           } catch (error) {
+            if (__DEV__) {
             console.warn("Analytics error during sign in:", error);
+            }
           }
 
           try {
@@ -606,17 +654,25 @@ export default function AppNavigator() {
               timeoutPromise
             ]);
 
+            if (__DEV__) {
             console.log("User data loaded successfully after sign in");
+            }
           } catch (error) {
+            if (__DEV__) {
             console.warn("User data loading timed out after sign in:", error);
+            }
+            if (__DEV__) {
             console.log("📝 App will continue with default/cached values");
+            }
             // Continue anyway - app will use defaults
           } finally {
             setIsLoadingUserData(false);
             isLoadingData = false;
           }
         } else if (session && isLoadingData) {
+          if (__DEV__) {
           console.log("📝 User data already loading from initial check, skipping auth state change load");
+          }
         }
       }
     );
@@ -630,7 +686,9 @@ export default function AppNavigator() {
   useEffect(() => {
     // Wait for user data to be loaded before checking setup status
     if (isLoadingUserData) {
+      if (__DEV__) {
       console.log("🎯 Setup check - still loading user data, waiting...");
+      }
       return;
     }
     
@@ -641,18 +699,30 @@ export default function AppNavigator() {
       
       if (currentUserId) {
         const needsSetup = !hasCompletedSetup;
+        if (__DEV__) {
         console.log("🎯 Setup check - isAuthenticated:", isAuthenticated);
+        }
+        if (__DEV__) {
         console.log("🎯 Setup check - userId:", currentUserId);
+        }
+        if (__DEV__) {
         console.log("🎯 Setup check - hasCompletedSetup:", hasCompletedSetup);
+        }
+        if (__DEV__) {
         console.log("🎯 Setup check - needsSetup:", needsSetup);
+        }
         setShouldShowFastSetup(needsSetup);
       } else {
         // User is authenticated but userId is null (during logout transition)
+        if (__DEV__) {
         console.log("🎯 Setup check - authenticated but no userId, hiding setup");
+        }
         setShouldShowFastSetup(false);
       }
     } else {
+      if (__DEV__) {
       console.log("🎯 Setup check - not authenticated, hiding setup");
+      }
       setShouldShowFastSetup(false);
     }
   }, [isAuthenticated, hasCompletedSetup, isLoadingUserData]);
@@ -667,12 +737,16 @@ export default function AppNavigator() {
       // Show loading screen if it's a new calendar day and user is logged in
       // For new users (lastLoginDate is empty), loadUserData already handles the first login
       if (lastLoginDate && lastLoginDate !== todayString && !hasCheckedToday) {
+        if (__DEV__) {
         console.log("📍 Showing streak animation for returning user on new day");
+        }
         setShowLoadingScreen(true);
         setHasCheckedToday(true); // Set flag ONLY when we actually trigger the update
         // Call updateLoginStreak which now has auth guards
         updateLoginStreak().catch(err => {
+          if (__DEV__) {
           console.error("Error updating streak:", err);
+          }
           // Still hide loading screen even if update fails
           setShowLoadingScreen(false);
         });

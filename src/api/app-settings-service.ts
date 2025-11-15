@@ -26,7 +26,9 @@ export const fetchAppSetting = async (key: string): Promise<string | null> => {
       if (error.code === "PGRST205" || error.code === "PGRST116") {
         return null;
       }
-      console.error(`Error fetching app setting '${key}':`, error);
+      if (__DEV__) {
+        console.error(`Error fetching app setting '${key}':`, error);
+      }
       return null;
     }
 
@@ -58,7 +60,9 @@ export const fetchAllAppSettings = async (): Promise<Record<string, string>> => 
       if (error.code === "PGRST205") {
         return {};
       }
-      console.error("Error fetching app settings:", error);
+      if (__DEV__) {
+        console.error("Error fetching app settings:", error);
+      }
       return {};
     }
 

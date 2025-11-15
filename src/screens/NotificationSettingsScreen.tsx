@@ -48,9 +48,13 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
       
       // Check if there are scheduled notifications
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+      if (__DEV__) {
       console.log("Scheduled notifications:", scheduled.length);
+      }
     } catch (error) {
+      if (__DEV__) {
       console.error("Error loading notification settings:", error);
+      }
     }
   };
 

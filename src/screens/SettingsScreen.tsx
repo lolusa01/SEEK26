@@ -42,7 +42,9 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
               return;
             }
             
+            if (__DEV__) {
             console.log("User logged out successfully from Supabase");
+            }
             setLoading(false);
             
             // AppNavigator will automatically:

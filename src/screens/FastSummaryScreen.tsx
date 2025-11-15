@@ -69,22 +69,36 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
     
     try {
       setIsLoading(true);
+      if (__DEV__) {
       console.log("=== Begin My Journey clicked ===");
+      }
+      if (__DEV__) {
       console.log("Journey type:", journeyType);
+      }
+      if (__DEV__) {
       console.log("From edit:", fromEdit);
+      }
       
       // Initialize the fast with all selections
+      if (__DEV__) {
       console.log("Calling initializeFast...");
+      }
       await initializeFast(startDate, 30, journeyType, areas, isPreset);
+      if (__DEV__) {
       console.log("initializeFast completed");
+      }
       
       // Check if state was updated
       const currentState = useAppStore.getState();
+      if (__DEV__) {
       console.log("hasCompletedSetup after init:", currentState.fastConfig.hasCompletedSetup);
+      }
       
       if (fromEdit) {
         // If editing, navigate to My Journey screen to see the updated fast
+        if (__DEV__) {
         console.log("✅ Update complete! Navigating to My Journey...");
+        }
         navigation.reset({
           index: 0,
           routes: [
@@ -105,13 +119,19 @@ export default function FastSummaryScreen({ navigation, route }: FastSummaryScre
         });
       } else {
         // If initial setup, wait for AppNavigator to switch
+        if (__DEV__) {
         console.log("✅ Setup complete! Waiting for app to transition...");
+        }
         await new Promise(resolve => setTimeout(resolve, 500));
+        if (__DEV__) {
         console.log("🎉 Transition complete!");
+        }
       }
       
     } catch (error) {
+      if (__DEV__) {
       console.error("Error in handleBeginJourney:", error);
+      }
       alert("There was an error completing setup. Please try again.");
     } finally {
       setIsLoading(false);

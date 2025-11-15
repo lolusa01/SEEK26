@@ -50,7 +50,9 @@ export default function PrayerCallScreen() {
           shouldDuckAndroid: true,
         });
       } catch (error) {
+        if (__DEV__) {
         console.error("Error configuring audio mode:", error);
+        }
       }
     };
     configureAudio();
@@ -69,21 +71,31 @@ export default function PrayerCallScreen() {
     const loadPrayerCalls = async () => {
       try {
         setLoading(true);
+        if (__DEV__) {
         console.log("📞 Fetching prayer calls from Supabase...");
+        }
 
         const [archived, dedicated] = await Promise.all([
           fetchArchivedPrayerCalls(),
           fetchFeaturedPrayers(),
         ]);
 
+        if (__DEV__) {
         console.log("📊 Archived calls fetched:", archived.length);
+        }
+        if (__DEV__) {
         console.log("📊 Dedicated prayers fetched:", dedicated.length);
+        }
 
         if (archived.length > 0) {
+          if (__DEV__) {
           console.log("📝 Sample archived call:", archived[0]);
+          }
         }
         if (dedicated.length > 0) {
+          if (__DEV__) {
           console.log("📝 Sample dedicated prayer:", dedicated[0]);
+          }
         }
 
         // Transform API data to component format and filter out calls with no audio or video
@@ -97,10 +109,14 @@ export default function PrayerCallScreen() {
         );
 
         if (validArchivedCalls.length < archived.length) {
+          if (__DEV__) {
           console.warn(`⚠️ Filtered out ${archived.length - validArchivedCalls.length} archived calls with no audio or video URLs`);
+          }
         }
         if (validDedicatedPrayers.length < dedicated.length) {
+          if (__DEV__) {
           console.warn(`⚠️ Filtered out ${dedicated.length - validDedicatedPrayers.length} dedicated prayers with no audio or video URLs`);
+          }
         }
 
         setArchivedCalls(
@@ -128,9 +144,13 @@ export default function PrayerCallScreen() {
           }))
         );
 
+        if (__DEV__) {
         console.log("✅ Prayer calls loaded successfully");
+        }
       } catch (error) {
+        if (__DEV__) {
         console.error("❌ Error loading prayer calls:", error);
+        }
       } finally {
         setLoading(false);
       }
@@ -198,17 +218,23 @@ export default function PrayerCallScreen() {
       const mediaUrl = recording.audioUrl || recording.videoUrl;
       const mediaType = recording.audioUrl ? 'audio' : 'video';
 
+      if (__DEV__) {
       console.log(`Loading ${mediaType} from URL:`, mediaUrl);
+      }
 
       // Validate media URL
       if (!mediaUrl || mediaUrl.trim() === '') {
+        if (__DEV__) {
         console.error("Invalid media URL: URL is empty");
+        }
         return;
       }
 
       // Check if it's a Zoom URL (which won't work)
       if (mediaUrl.includes('zoom.us')) {
+        if (__DEV__) {
         console.warn("⚠️ Zoom URLs cannot be played directly. Please upload the media file to Supabase Storage or use a direct media file URL.");
+        }
         return;
       }
 
@@ -227,11 +253,19 @@ export default function PrayerCallScreen() {
       }
       // Video will be loaded by the Video component itself with autoplay
 
+      if (__DEV__) {
       console.log(`✅ ${mediaType} loaded successfully`);
+      }
     } catch (error) {
+      if (__DEV__) {
       console.error("❌ Error loading media:", error);
+      }
+      if (__DEV__) {
       console.error("Failed media URL:", recording.audioUrl || recording.videoUrl);
+      }
+      if (__DEV__) {
       console.error("💡 Media URLs must be direct links to audio/video files (mp3, m4a, mp4, wav, etc.)");
+      }
     }
   };
 

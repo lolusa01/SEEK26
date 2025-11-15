@@ -41,7 +41,9 @@ export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
   const [tempDate, setTempDate] = useState(new Date()); // Temporary date while picking
   const [showDatePicker, setShowDatePicker] = useState(false);
 
+  if (__DEV__) {
   console.log('🚀 FastSetupScreen loaded. Current start date:', customStartDate);
+  }
 
   // Check if this is edit mode (user already has a configuration)
   const isEditMode = fastConfig?.hasCompletedSetup;
@@ -85,7 +87,9 @@ export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
   };
 
   const onDateChange = (event: any, selectedDate?: Date) => {
+    if (__DEV__) {
     console.log('📅 Date picker event:', event.type, 'Selected date:', selectedDate);
+    }
 
     // Update the temporary date as the user selects
     if (selectedDate) {
@@ -108,18 +112,28 @@ export default function FastSetupScreen({ navigation }: FastSetupScreenProps) {
   };
 
   const handleOpenDatePicker = () => {
+    if (__DEV__) {
     console.log('🔓 Opening date picker. Current date:', customStartDate);
+    }
+    if (__DEV__) {
     console.log('🔓 Temp date being set to:', customStartDate);
+    }
     setTempDate(customStartDate); // Initialize temp date with current date
     setShowDatePicker(true);
+    if (__DEV__) {
     console.log('🔓 showDatePicker set to true');
+    }
   };
 
   const handleConfirmDate = () => {
+    if (__DEV__) {
     console.log('✅ Confirming date. Temp date:', tempDate);
+    }
     setCustomStartDate(tempDate); // Commit the temporary date
     setShowDatePicker(false);
+    if (__DEV__) {
     console.log('✅ Custom start date set to:', tempDate);
+    }
   };
 
   const formatDate = (date: Date) => {

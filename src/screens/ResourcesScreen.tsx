@@ -165,7 +165,9 @@ export default function ResourcesScreen() {
         setResources(mockResources);
       }
     } catch (error) {
+      if (__DEV__) {
       console.error("Error loading resources:", error);
+      }
       // Fall back to mock resources on error
       setResources(mockResources);
     }
@@ -177,7 +179,9 @@ export default function ResourcesScreen() {
 
   // Force refresh v8
   React.useEffect(() => {
+    if (__DEV__) {
     console.log('ResourcesScreen mounted - v8 - composite key');
+    }
   }, []);
 
   const getCategoryColor = (category: string) => {
@@ -280,7 +284,9 @@ export default function ResourcesScreen() {
         throw new Error("Download failed");
       }
     } catch (error) {
+      if (__DEV__) {
       console.error("Download error:", error);
+      }
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       Alert.alert("Error", "Failed to download file. Please try again.");
     } finally {

@@ -20,7 +20,9 @@ export const fetchJournalEntries = async (
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return { entries: [], hasMore: false };
     }
 
@@ -40,7 +42,9 @@ export const fetchJournalEntries = async (
     const { data, error } = await query;
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching journal entries:", error);
+      }
       return { entries: [], hasMore: false };
     }
 
@@ -68,7 +72,9 @@ export const fetchJournalEntries = async (
       ? entries[entries.length - 1].created_at 
       : undefined;
 
+    if (__DEV__) {
     console.log(`Fetched ${transformedEntries.length} journal entries, hasMore: ${hasMore}`);
+    }
 
     return {
       entries: transformedEntries,
@@ -76,7 +82,9 @@ export const fetchJournalEntries = async (
       nextCursor,
     };
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in fetchJournalEntries:", error);
+    }
     return { entries: [], hasMore: false };
   }
 };
@@ -91,23 +99,31 @@ export const createJournalEntry = async (
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return null;
     }
 
     // Input validation for security
     if (entry.content.length > 10000) {
+      if (__DEV__) {
       console.error("Journal entry content too long (max 10,000 characters)");
+      }
       return null;
     }
 
     if (entry.content.length === 0) {
+      if (__DEV__) {
       console.error("Journal entry content cannot be empty");
+      }
       return null;
     }
 
     if (entry.title && entry.title.length > 200) {
+      if (__DEV__) {
       console.error("Journal entry title too long (max 200 characters)");
+      }
       return null;
     }
 
@@ -124,7 +140,9 @@ export const createJournalEntry = async (
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error creating journal entry:", error);
+      }
       return null;
     }
 
@@ -138,7 +156,9 @@ export const createJournalEntry = async (
       isGeneral: data.is_general,
     };
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in createJournalEntry:", error);
+    }
     return null;
   }
 };
@@ -155,23 +175,31 @@ export const updateJournalEntry = async (
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return false;
     }
 
     // Input validation for security
     if (content.length > 10000) {
+      if (__DEV__) {
       console.error("Journal entry content too long (max 10,000 characters)");
+      }
       return false;
     }
 
     if (content.length === 0) {
+      if (__DEV__) {
       console.error("Journal entry content cannot be empty");
+      }
       return false;
     }
 
     if (title && title.length > 200) {
+      if (__DEV__) {
       console.error("Journal entry title too long (max 200 characters)");
+      }
       return false;
     }
 
@@ -191,13 +219,17 @@ export const updateJournalEntry = async (
       .eq("user_id", user.id);
 
     if (error) {
+      if (__DEV__) {
       console.error("Error updating journal entry:", error);
+      }
       return false;
     }
 
     return true;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in updateJournalEntry:", error);
+    }
     return false;
   }
 };
@@ -210,7 +242,9 @@ export const deleteJournalEntry = async (id: string): Promise<boolean> => {
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return false;
     }
 
@@ -221,13 +255,17 @@ export const deleteJournalEntry = async (id: string): Promise<boolean> => {
       .eq("user_id", user.id);
 
     if (error) {
+      if (__DEV__) {
       console.error("Error deleting journal entry:", error);
+      }
       return false;
     }
 
     return true;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in deleteJournalEntry:", error);
+    }
     return false;
   }
 };
@@ -240,7 +278,9 @@ export const getJournalEntry = async (id: string): Promise<JournalEntry | null> 
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return null;
     }
 
@@ -252,7 +292,9 @@ export const getJournalEntry = async (id: string): Promise<JournalEntry | null> 
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching journal entry:", error);
+      }
       return null;
     }
 
@@ -266,7 +308,9 @@ export const getJournalEntry = async (id: string): Promise<JournalEntry | null> 
       isGeneral: data.is_general,
     };
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in getJournalEntry:", error);
+    }
     return null;
   }
 };

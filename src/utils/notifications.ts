@@ -40,11 +40,15 @@ export async function registerForPushNotificationsAsync() {
     }
 
     if (finalStatus !== 'granted') {
+      if (__DEV__) {
       console.log('Failed to get notification permissions!');
+      }
       return null;
     }
 
+    if (__DEV__) {
     console.log('Notification permissions granted!');
+    }
 
     // Get Expo push token for remote notifications
     try {
@@ -53,21 +57,29 @@ export async function registerForPushNotificationsAsync() {
         const tokenData = await Notifications.getExpoPushTokenAsync({
           projectId,
         });
+        if (__DEV__) {
         console.log('📱 Expo Push Token:', tokenData.data);
+        }
         return {
           status: 'granted',
           pushToken: tokenData.data,
         };
       } else {
+        if (__DEV__) {
         console.log('⚠️ No project ID found for push tokens');
+        }
         return { status: 'granted', pushToken: null };
       }
     } catch (error) {
+      if (__DEV__) {
       console.error('Error getting push token:', error);
+      }
       return { status: 'granted', pushToken: null };
     }
   } else {
+    if (__DEV__) {
     console.log('Must use physical device for Push Notifications');
+    }
     return null;
   }
 }
@@ -100,7 +112,9 @@ export async function scheduleNotification(
     });
     return id;
   } catch (error) {
+    if (__DEV__) {
     console.error('Error scheduling notification:', error);
+    }
     return null;
   }
 }

@@ -59,36 +59,56 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
     setDetailedError("");
 
     try {
+      if (__DEV__) {
       console.log("=== START Google Login ===");
+      }
+      if (__DEV__) {
       console.log("Step 1: Calling signInWithGoogle()");
+      }
       
       const { data, error: authError } = await signInWithGoogle();
 
+      if (__DEV__) {
       console.log("Step 2: signInWithGoogle() returned");
+      }
+      if (__DEV__) {
       console.log("Has data:", !!data);
+      }
+      if (__DEV__) {
       console.log("Has error:", !!authError);
+      }
 
       if (authError) {
         // Check if user cancelled the authentication
         if (authError.message === "Authentication was cancelled") {
           // User cancelled - just reset loading state, no error
+          if (__DEV__) {
           console.log("User cancelled Google sign in");
+          }
           setLoading(false);
           return;
         }
         
         // Actual error occurred
+        if (__DEV__) {
         console.error("Google auth error:", authError);
+        }
         setLoading(false);
         setError("Google Sign In Failed");
         setDetailedError(authError.message || "Unknown error occurred");
         setShowErrorModal(true);
       } else if (data) {
+        if (__DEV__) {
         console.log("Google login successful");
+        }
+        if (__DEV__) {
         console.log("=== END Google Login (Success) ===");
+        }
       } else {
         // No data and no error - unexpected state
+        if (__DEV__) {
         console.warn("Google login returned no data and no error");
+        }
         setLoading(false);
         setError("Google Sign In Failed");
         setDetailedError("Unexpected response from authentication service");
@@ -97,11 +117,21 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
       // If successful, the onAuthStateChange listener in AppNavigator will handle navigation
       // We keep loading=true to show the spinner while the app transitions
     } catch (err: any) {
+      if (__DEV__) {
       console.error("=== EXCEPTION in Google Login ===");
+      }
+      if (__DEV__) {
       console.error("Exception type:", err?.name);
+      }
+      if (__DEV__) {
       console.error("Exception message:", err?.message);
+      }
+      if (__DEV__) {
       console.error("Exception stack:", err?.stack);
+      }
+      if (__DEV__) {
       console.error("Full error object:", JSON.stringify(err, null, 2));
+      }
       
       setLoading(false);
       setError("Google Sign In Failed");

@@ -445,21 +445,29 @@ export const useAppStore = create<AppState>()(
         // Prevent duplicate calls
         const state = get();
         if (state.isLoadingUserData) {
+          if (__DEV__) {
           console.log("⏭️ loadUserData already in progress, skipping duplicate call");
+          }
           return;
         }
 
         try {
           set({ isLoadingUserData: true });
+          if (__DEV__) {
           console.log("=== START loadUserData ===");
+          }
           const startTime = Date.now();
 
           // Get the current user ID with timeout
+          if (__DEV__) {
           console.log("📍 Step 1: Getting auth user...");
+          }
           const authUserPromise = supabase.auth.getUser();
           const authUserTimeout = new Promise<{ data: { user: null } }>((resolve) =>
             setTimeout(() => {
+              if (__DEV__) {
               console.warn("⏱️ Auth user fetch timed out after 5s, continuing with cached session");
+              }
               resolve({ data: { user: null } });
             }, 5000)
           );
@@ -472,18 +480,26 @@ export const useAppStore = create<AppState>()(
           let finalUserId: string;
 
           if (!authUser) {
+            if (__DEV__) {
             console.warn("⚠️ No auth user from getUser() - attempting to get from session instead");
+            }
             // Try to get user from session as fallback
             const { data: { session } } = await supabase.auth.getSession();
             if (!session?.user) {
+              if (__DEV__) {
               console.log("ℹ️ No authenticated user found - user may have logged out");
+              }
               set({ isLoadingUserData: false });
               return;
             }
+            if (__DEV__) {
             console.log(`✅ Got user from session: ${session.user.id} (${Date.now() - startTime}ms)`);
+            }
             finalUserId = session.user.id;
           } else {
+            if (__DEV__) {
             console.log(`✅ Auth user ID: ${authUser.id} (${Date.now() - startTime}ms)`);
+            }
             finalUserId = authUser.id;
           }
 
@@ -491,7 +507,9 @@ export const useAppStore = create<AppState>()(
           set({ userId: finalUserId });
           
           // Load all data in parallel for faster loading with individual timeouts
+          if (__DEV__) {
           console.log("📍 Step 2: Fetching all data in parallel...");
+          }
           const fetchStartTime = Date.now();
           
           // Helper to add timeout to any promise
@@ -500,7 +518,9 @@ export const useAppStore = create<AppState>()(
               promise,
               new Promise<T>((resolve) =>
                 setTimeout(() => {
+                  if (__DEV__) {
                   console.warn(`Request timed out after ${timeoutMs}ms, using default`);
+                  }
                   resolve(defaultValue);
                 }, timeoutMs)
               )
@@ -519,7 +539,9 @@ export const useAppStore = create<AppState>()(
               3000,
               null
             ).catch(err => {
+              if (__DEV__) {
               console.error("Error fetching profile:", err);
+              }
               return null;
             }),
             withTimeout(
@@ -527,7 +549,9 @@ export const useAppStore = create<AppState>()(
               3000,
               null
             ).catch(err => {
+              if (__DEV__) {
               console.error("Error fetching streak:", err);
+              }
               return null;
             }),
             withTimeout(
@@ -535,7 +559,9 @@ export const useAppStore = create<AppState>()(
               3000,
               []
             ).catch(err => {
+              if (__DEV__) {
               console.error("Error fetching login dates:", err);
+              }
               return [];
             }),
             withTimeout(
@@ -543,7 +569,9 @@ export const useAppStore = create<AppState>()(
               3000,
               []
             ).catch(err => {
+              if (__DEV__) {
               console.error("Error fetching resources:", err);
+              }
               return [];
             }),
             withTimeout(
@@ -551,25 +579,43 @@ export const useAppStore = create<AppState>()(
               3000,
               null
             ).catch(err => {
+              if (__DEV__) {
               console.error("Error fetching fast config:", err);
+              }
               return null;
             }),
           ]);
           
+          if (__DEV__) {
           console.log(`📍 Step 3: Critical data fetched (${Date.now() - fetchStartTime}ms)`);
+          }
+          if (__DEV__) {
           console.log("- Profile:", userProfile ? "✅" : "❌");
+          }
+          if (__DEV__) {
           console.log("- Streak:", streakData ? "✅" : "❌");
+          }
+          if (__DEV__) {
           console.log("- Login dates:", loginDates.length);
+          }
+          if (__DEV__) {
           console.log("- Saved resources:", savedResources.length);
+          }
+          if (__DEV__) {
           console.log("- Fast config:", fastData ? "✅" : "❌");
+          }
           
           // If profile doesn't exist yet, wait and retry once (for OAuth users)
           let finalProfile = userProfile;
           if (!userProfile) {
+            if (__DEV__) {
             console.log("📍 Step 4: Profile not found, waiting for database trigger (1000ms)...");
+            }
             await new Promise(resolve => setTimeout(resolve, 1000));
 
+            if (__DEV__) {
             console.log("📍 Step 5: Retrying profile fetch...");
+            }
             finalProfile = await withTimeout(
               UserService.fetchUserProfile(),
               2000,
@@ -577,18 +623,28 @@ export const useAppStore = create<AppState>()(
             ).catch(() => null);
 
             if (!finalProfile) {
+              if (__DEV__) {
               console.warn("Profile still not found after retry - using defaults");
+              }
             }
           }
           
           // Update local state with fetched data
+          if (__DEV__) {
           console.log("📍 Step 6: Setting state with fetched data...");
+          }
+          if (__DEV__) {
           console.log("  - Streak data from DB:", streakData);
+          }
+          if (__DEV__) {
           console.log("  - Login dates from DB:", loginDates);
+          }
 
           // Recalculate current streak from login dates (don't trust DB value)
           const calculatedStreak = calculateStreakFromDates(loginDates);
+          if (__DEV__) {
           console.log("  - Calculated streak from dates:", calculatedStreak);
+          }
 
           // Use the calculated streak if it's different from DB
           const currentStreak = calculatedStreak;
@@ -596,8 +652,12 @@ export const useAppStore = create<AppState>()(
 
           // If calculated streak differs from DB, update Supabase
           if (streakData && calculatedStreak !== streakData.currentStreak) {
+            if (__DEV__) {
             console.log(`  ⚠️ Streak mismatch! DB: ${streakData.currentStreak}, Calculated: ${calculatedStreak}`);
+            }
+            if (__DEV__) {
             console.log("  🔄 Updating Supabase with correct streak...");
+            }
             const today = getTodayLocal();
             UserService.updateStreakData({
               currentStreak: calculatedStreak,
@@ -610,7 +670,9 @@ export const useAppStore = create<AppState>()(
           // This fixes the case where the database was updated but login_dates table wasn't
           const todayStr = getTodayLocal();
           if (streakData?.lastLoginDate === todayStr && !loginDates.includes(todayStr)) {
+            if (__DEV__) {
             console.log(`  ⚠️ lastLoginDate is today but today not in loginDates - adding it now`);
+            }
             UserService.addLoginDate(todayStr).catch(err => console.error("Failed to add today's login date:", err));
           }
 
@@ -658,32 +720,48 @@ export const useAppStore = create<AppState>()(
             }),
           };
           
+          if (__DEV__) {
           console.log(`Setting new state - hasCompletedSetup: ${newState.fastConfig?.hasCompletedSetup}`);
+          }
           set(newState);
           
+          if (__DEV__) {
           console.log(`Total load time: ${Date.now() - startTime}ms`);
+          }
           
           // Load devotionals from Supabase (non-blocking, with timeout)
+          if (__DEV__) {
           console.log("📍 Step 7: Loading devotionals (non-blocking)...");
+          }
           withTimeout(
             get().loadDevotionals(),
             2000,
             undefined
           ).catch(error => {
+            if (__DEV__) {
             console.error("Error loading devotionals (non-critical):", error);
+            }
           });
           
           // Load journal entries in background (non-blocking)
+          if (__DEV__) {
           console.log("📍 Step 8: Loading journal entries (background)...");
+          }
           get().loadJournalEntries(false).catch(error => {
+            if (__DEV__) {
             console.error("Error loading journal entries (non-critical):", error);
+            }
             // App continues with empty journal entries
           });
 
+          if (__DEV__) {
           console.log(`=== END loadUserData (${Date.now() - startTime}ms total) ===`);
+          }
           set({ isLoadingUserData: false });
         } catch (error) {
+          if (__DEV__) {
           console.error("Error loading user data:", error);
+          }
           // Set default values on error so the app doesn't hang
           const { data: { user: authUser } } = await supabase.auth.getUser();
           set({
@@ -704,11 +782,15 @@ export const useAppStore = create<AppState>()(
       
       loadDevotionals: async () => {
         try {
+          if (__DEV__) {
           console.log("Loading devotionals from Supabase...");
+          }
           const devotionals = await DevotionalsService.fetchDevotionals();
 
           if (devotionals.length === 0) {
+            if (__DEV__) {
             console.warn("No devotionals found in Supabase, using fallback");
+            }
             // Fallback to mock data if database is empty
             set({
               devotionals: generateMockDevotionals(),
@@ -717,26 +799,40 @@ export const useAppStore = create<AppState>()(
             return;
           }
 
+          if (__DEV__) {
           console.log(`Loaded ${devotionals.length} devotionals from Supabase`);
+          }
 
           // Get current day devotional based on fast start date
           const state = get();
           const currentDay = getCurrentFastDay(state.fastStartDate);
+          if (__DEV__) {
           console.log(`📅 Fast start date: ${state.fastStartDate}`);
+          }
+          if (__DEV__) {
           console.log(`📅 Calculated current day: ${currentDay}`);
+          }
+          if (__DEV__) {
           console.log(`📚 Available devotional days: ${devotionals.map(d => d.day).join(', ')}`);
+          }
           const todayDevotional = devotionals.find(d => d.day === currentDay) || devotionals[0];
           if (!devotionals.find(d => d.day === currentDay)) {
+            if (__DEV__) {
             console.warn(`⚠️ No devotional found for day ${currentDay}, falling back to day ${todayDevotional?.day}`);
+            }
           }
+          if (__DEV__) {
           console.log(`📖 Selected devotional: Day ${todayDevotional?.day} - ${todayDevotional?.theme}`);
+          }
 
           set({
             devotionals,
             currentDayDevotional: todayDevotional,
           });
         } catch (error) {
+          if (__DEV__) {
           console.error("Error loading devotionals:", error);
+          }
           // Fallback to mock data on error
           set({
             devotionals: generateMockDevotionals(),
@@ -751,14 +847,18 @@ export const useAppStore = create<AppState>()(
 
           // Prevent multiple simultaneous loads
           if (state.journalLoading) {
+            if (__DEV__) {
             console.log("Journal entries already loading, skipping...");
+            }
             return;
           }
 
           set({ journalLoading: true });
 
           const cursor = loadMore ? state.journalNextCursor : undefined;
+          if (__DEV__) {
           console.log(`Loading journal entries ${loadMore ? "(load more)" : "(initial)"}...`);
+          }
 
           const result = await JournalService.fetchJournalEntries(6, cursor);
           
@@ -770,7 +870,9 @@ export const useAppStore = create<AppState>()(
               journalNextCursor: result.nextCursor,
               journalLoading: false,
             });
+            if (__DEV__) {
             console.log(`Loaded ${result.entries.length} more journal entries`);
+            }
           } else {
             // Replace entries (initial load or refresh)
             set({
@@ -779,10 +881,14 @@ export const useAppStore = create<AppState>()(
               journalNextCursor: result.nextCursor,
               journalLoading: false,
             });
+            if (__DEV__) {
             console.log(`Loaded ${result.entries.length} journal entries (initial)`);
+            }
           }
         } catch (error) {
+          if (__DEV__) {
           console.error("Error loading journal entries:", error);
+          }
           set({ journalLoading: false });
         }
       },
@@ -792,18 +898,30 @@ export const useAppStore = create<AppState>()(
           // Check if user is authenticated first
           const { data: { user: authUser } } = await supabase.auth.getUser();
           if (!authUser) {
+            if (__DEV__) {
             console.log("No authenticated user, skipping streak update");
+            }
             return;
           }
 
           const today = getTodayLocal();
           const state = get();
 
+          if (__DEV__) {
           console.log("🔥 updateLoginStreak called");
+          }
+          if (__DEV__) {
           console.log("  - Today:", today);
+          }
+          if (__DEV__) {
           console.log("  - Last login date:", state.lastLoginDate);
+          }
+          if (__DEV__) {
           console.log("  - Current login dates:", state.loginDates);
+          }
+          if (__DEV__) {
           console.log("  - Current streak:", state.currentStreak);
+          }
 
           // Only update if it's a new day
           if (state.lastLoginDate !== today) {
@@ -815,49 +933,75 @@ export const useAppStore = create<AppState>()(
             if (state.lastLoginDate === yesterdayStr) {
               // Consecutive day
               newStreak = state.currentStreak + 1;
+              if (__DEV__) {
               console.log("  ✅ Consecutive login! New streak:", newStreak);
+              }
             } else {
+              if (__DEV__) {
               console.log("  🔄 Non-consecutive login, resetting streak to 1");
+              }
             }
 
             if (!newLoginDates.includes(today)) {
               newLoginDates.push(today);
+              if (__DEV__) {
               console.log("  📅 Adding today to login dates:", today);
+              }
             } else {
+              if (__DEV__) {
               console.log("  ⏭️ Today already in login dates");
+              }
             }
 
             const newLongestStreak = Math.max(state.longestStreak, newStreak);
 
             // Update streak data in Supabase
+            if (__DEV__) {
             console.log("  💾 Updating streak data in Supabase...");
+            }
             const streakUpdateSuccess = await UserService.updateStreakData({
               currentStreak: newStreak,
               longestStreak: newLongestStreak,
               lastLoginDate: today,
             });
+            if (__DEV__) {
             console.log("  Streak update result:", streakUpdateSuccess ? "✅ Success" : "❌ Failed");
+            }
 
             // Add today's login date to Supabase
+            if (__DEV__) {
             console.log("  💾 Adding login date to Supabase...");
+            }
             const loginDateSuccess = await UserService.addLoginDate(today);
+            if (__DEV__) {
             console.log("  Login date add result:", loginDateSuccess ? "✅ Success" : "❌ Failed");
+            }
 
             // Update local state
+            if (__DEV__) {
             console.log("  📝 Updating local state...");
+            }
             set({
               currentStreak: newStreak,
               longestStreak: newLongestStreak,
               lastLoginDate: today,
               loginDates: newLoginDates,
             });
+            if (__DEV__) {
             console.log("  ✅ Local state updated successfully");
+            }
+            if (__DEV__) {
             console.log("  🔥 Final login dates:", newLoginDates);
+            }
           } else {
+            if (__DEV__) {
             console.log("  ⏭️ Already logged in today, skipping update");
+            }
           }
         } catch (error) {
+          if (__DEV__) {
           console.error("❌ Error updating login streak:", error);
+          }
           // Silently fail - don't break the app
         }
       },
@@ -886,9 +1030,15 @@ export const useAppStore = create<AppState>()(
       
       initializeFast: async (startDate, duration = 30, journeyType = 'walker', areas = [], isPreset = false) => {
         try {
+          if (__DEV__) {
           console.log("=== START initializeFast ===");
+          }
+          if (__DEV__) {
           console.log("Journey type:", journeyType);
+          }
+          if (__DEV__) {
           console.log("Start date:", startDate);
+          }
           
           const start = new Date(startDate);
           const today = new Date();
@@ -944,7 +1094,9 @@ export const useAppStore = create<AppState>()(
           };
           
           // Update local state FIRST - this ensures the button works even if Supabase fails
+          if (__DEV__) {
           console.log("Setting hasCompletedSetup to true");
+          }
           set({
             fastStartDate: startDate,
             fastDuration: duration,
@@ -954,17 +1106,23 @@ export const useAppStore = create<AppState>()(
             fastConfig: newFastConfig,
           });
           
+          if (__DEV__) {
           console.log("Local state updated, hasCompletedSetup:", get().fastConfig.hasCompletedSetup);
+          }
           
           // Try to load devotionals (non-blocking)
           try {
             await get().loadDevotionals();
           } catch (error) {
+            if (__DEV__) {
             console.error("Error loading devotionals (non-critical):", error);
+            }
           }
           
           // Save to Supabase - BLOCKING to ensure it completes before navigation
+          if (__DEV__) {
           console.log("Saving fast config to Supabase...");
+          }
           const saveSuccess = await FastService.saveFastConfig(
             newFastConfig,
             startDate,
@@ -974,15 +1132,23 @@ export const useAppStore = create<AppState>()(
           );
           
           if (saveSuccess) {
+            if (__DEV__) {
             console.log("✅ Fast config saved to Supabase successfully");
+            }
           } else {
+            if (__DEV__) {
             console.error("❌ Failed to save fast config to Supabase");
+            }
             // Still continue - local state is set
           }
           
+          if (__DEV__) {
           console.log("=== END initializeFast ===");
+          }
         } catch (error) {
+          if (__DEV__) {
           console.error("Critical error in initializeFast:", error);
+          }
           // Even on error, try to set hasCompletedSetup to true
           set((state) => ({
             fastConfig: {

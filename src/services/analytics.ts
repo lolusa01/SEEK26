@@ -11,7 +11,9 @@ class AnalyticsService {
     try {
       await posthog.identify(userId, properties);
     } catch (error) {
-      console.warn("Analytics identify error:", error);
+      if (__DEV__) {
+        console.warn("Analytics identify error:", error);
+      }
     }
   }
 
@@ -22,7 +24,9 @@ class AnalyticsService {
     try {
       await posthog.capture(eventName, properties);
     } catch (error) {
-      console.warn("Analytics track error:", error);
+      if (__DEV__) {
+        console.warn("Analytics track error:", error);
+      }
     }
   }
 
@@ -33,7 +37,9 @@ class AnalyticsService {
     try {
       await posthog.reset();
     } catch (error) {
-      console.warn("Analytics reset error:", error);
+      if (__DEV__) {
+        console.warn("Analytics reset error:", error);
+      }
     }
   }
 

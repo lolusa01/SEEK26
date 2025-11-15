@@ -23,12 +23,16 @@ export const fetchDevotionals = async (): Promise<DevotionalData[]> => {
       .order("day", { ascending: true });
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching devotionals:", error);
+      }
       return [];
     }
 
     if (!data || data.length === 0) {
+      if (__DEV__) {
       console.log("No devotionals found in database");
+      }
       return [];
     }
 
@@ -47,7 +51,9 @@ export const fetchDevotionals = async (): Promise<DevotionalData[]> => {
       videoUrl: devotional.video_url,
     }));
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in fetchDevotionals:", error);
+    }
     return [];
   }
 };
@@ -65,7 +71,9 @@ export const fetchDevotionalByDay = async (day: number): Promise<DevotionalData 
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching devotional by day:", error);
+      }
       return null;
     }
 
@@ -88,7 +96,9 @@ export const fetchDevotionalByDay = async (day: number): Promise<DevotionalData 
       videoUrl: data.video_url,
     };
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in fetchDevotionalByDay:", error);
+    }
     return null;
   }
 };
@@ -112,7 +122,9 @@ export const fetchCurrentDayDevotional = async (fastStartDate: string): Promise<
 
     return await fetchDevotionalByDay(cappedDay);
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in fetchCurrentDayDevotional:", error);
+    }
     return null;
   }
 };
@@ -128,13 +140,17 @@ export const getDevotionalsCount = async (): Promise<number> => {
       .eq("is_published", true);
 
     if (error) {
+      if (__DEV__) {
       console.error("Error getting devotionals count:", error);
+      }
       return 0;
     }
 
     return count || 0;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in getDevotionalsCount:", error);
+    }
     return 0;
   }
 };

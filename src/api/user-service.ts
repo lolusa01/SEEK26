@@ -24,7 +24,9 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return null;
     }
 
@@ -33,11 +35,15 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
     const allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
     if (!allowedExtensions.includes(fileExt)) {
+      if (__DEV__) {
       console.error("Invalid file type. Only images are allowed.");
+      }
       return null;
     }
 
+    if (__DEV__) {
     console.log("Original image URI:", imageUri);
+    }
 
     // Compress and resize image before upload
     const manipulatedImage = await ImageManipulator.manipulateAsync(
@@ -53,28 +59,36 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
       }
     );
 
-    console.log("Compressed image URI:", manipulatedImage.uri);
-    console.log("Original dimensions vs compressed:", {
-      original: imageUri,
-      compressed: manipulatedImage
-    });
+    if (__DEV__) {
+      console.log("Compressed image URI:", manipulatedImage.uri);
+      console.log("Original dimensions vs compressed:", {
+        original: imageUri,
+        compressed: manipulatedImage
+      });
+    }
 
     // Generate a unique filename with user ID prefix
     const fileName = `${user.id}/${Date.now()}.jpg`; // Always use .jpg after compression
     const filePath = fileName;
 
+    if (__DEV__) {
     console.log("Uploading image to:", filePath);
+    }
 
     // Read the compressed file as base64
     const base64 = await FileSystem.readAsStringAsync(manipulatedImage.uri, {
       encoding: FileSystem.EncodingType.Base64,
     });
 
+    if (__DEV__) {
     console.log("Compressed base64 length:", base64.length);
+    }
 
     // Basic size check (limit to ~5MB base64 = ~3.75MB actual)
     if (base64.length > 5 * 1024 * 1024) {
+      if (__DEV__) {
       console.error("Image too large even after compression. Maximum size is 5MB.");
+      }
       return null;
     }
 
@@ -85,7 +99,9 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
       bytes[i] = binaryString.charCodeAt(i);
     }
 
+    if (__DEV__) {
     console.log("Binary array size:", bytes.length, "bytes (~" + (bytes.length / 1024).toFixed(2) + " KB)");
+    }
 
     // Upload to Supabase Storage using ArrayBuffer
     const { error } = await supabase.storage
@@ -97,11 +113,15 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
       });
 
     if (error) {
+      if (__DEV__) {
       console.error("Error uploading image:", error);
+      }
       return null;
     }
 
+    if (__DEV__) {
     console.log("Upload successful, file path:", filePath);
+    }
 
     // Get public URL - bucket must be public for this to work
     const { data: publicUrlData } = supabase.storage
@@ -109,17 +129,23 @@ export const uploadProfileImage = async (imageUri: string): Promise<string | nul
       .getPublicUrl(filePath);
 
     const publicUrl = publicUrlData.publicUrl;
+    if (__DEV__) {
     console.log("Generated public URL:", publicUrl);
+    }
 
     // Verify the URL is valid
     if (!publicUrl || !publicUrl.startsWith('http')) {
+      if (__DEV__) {
       console.error("Invalid public URL generated:", publicUrl);
+      }
       return null;
     }
 
     return publicUrl;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in uploadProfileImage:", error);
+    }
     return null;
   }
 };
@@ -143,7 +169,9 @@ export const fetchUserProfile = async (): Promise<UserData | null> => {
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching user profile:", error);
+      }
       return null;
     }
 
@@ -155,7 +183,9 @@ export const fetchUserProfile = async (): Promise<UserData | null> => {
       profileImageUrl: data.profile_image_url,
     };
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in fetchUserProfile:", error);
+    }
     return null;
   }
 };
@@ -179,7 +209,9 @@ export const fetchStreakData = async (): Promise<StreakData | null> => {
       .single();
 
     if (error) {
+      if (__DEV__) {
       console.error("Error fetching streak data:", error);
+      }
       return null;
     }
 
@@ -189,7 +221,9 @@ export const fetchStreakData = async (): Promise<StreakData | null> => {
       lastLoginDate: data.last_login_date || new Date().toISOString().split("T")[0],
     };
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in fetchStreakData:", error);
+    }
     return null;
   }
 };
@@ -206,34 +240,46 @@ export const updateUserProfile = async (updates: {
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
+      if (__DEV__) {
       console.error("No authenticated user");
+      }
       return false;
     }
 
     // Input validation for security
     if (updates.firstName !== undefined) {
       if (updates.firstName.length > 100) {
+        if (__DEV__) {
         console.error("First name too long (max 100 characters)");
+        }
         return false;
       }
       if (updates.firstName.length === 0) {
+        if (__DEV__) {
         console.error("First name cannot be empty");
+        }
         return false;
       }
     }
 
     if (updates.lastName !== undefined && updates.lastName.length > 100) {
+      if (__DEV__) {
       console.error("Last name too long (max 100 characters)");
+      }
       return false;
     }
 
     if (updates.profileImageUrl !== undefined) {
       if (updates.profileImageUrl.length > 500) {
+        if (__DEV__) {
         console.error("Profile image URL too long");
+        }
         return false;
       }
       if (updates.profileImageUrl && !updates.profileImageUrl.startsWith('http')) {
+        if (__DEV__) {
         console.error("Invalid profile image URL format");
+        }
         return false;
       }
     }
@@ -252,13 +298,17 @@ export const updateUserProfile = async (updates: {
       .eq("id", user.id);
 
     if (error) {
+      if (__DEV__) {
       console.error("Error updating user profile:", error);
+      }
       return false;
     }
 
     return true;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in updateUserProfile:", error);
+    }
     return false;
   }
 };
@@ -293,13 +343,17 @@ export const updateStreakData = async (streakData: {
       .eq("user_id", user.id);
 
     if (error) {
+      if (__DEV__) {
       console.error("Error updating streak data:", error);
+      }
       return false;
     }
 
     return true;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in updateStreakData:", error);
+    }
     return false;
   }
 };
@@ -316,7 +370,9 @@ export const fetchLoginDates = async (): Promise<string[]> => {
       return [];
     }
 
+    if (__DEV__) {
     console.log(`📅 Fetching login dates for user ${user.id}...`);
+    }
     const { data, error } = await supabase
       .from("login_dates")
       .select("login_date")
@@ -324,15 +380,21 @@ export const fetchLoginDates = async (): Promise<string[]> => {
       .order("login_date", { ascending: true });
 
     if (error) {
+      if (__DEV__) {
       console.error("❌ Error fetching login dates:", error);
+      }
       return [];
     }
 
     const loginDates = data?.map(row => row.login_date) || [];
+    if (__DEV__) {
     console.log(`✅ Fetched ${loginDates.length} login dates from Supabase:`, loginDates);
+    }
     return loginDates;
   } catch (error) {
+    if (__DEV__) {
     console.error("❌ Error in fetchLoginDates:", error);
+    }
     return [];
   }
 };
@@ -351,7 +413,9 @@ export const addLoginDate = async (date: string): Promise<boolean> => {
 
     // Use upsert with onConflict to handle duplicate key constraint gracefully
     // This prevents race conditions when multiple calls happen simultaneously
+    if (__DEV__) {
     console.log(`Upserting login date ${date} for user ${user.id}`);
+    }
     const { error } = await supabase
       .from("login_dates")
       .upsert(
@@ -368,18 +432,26 @@ export const addLoginDate = async (date: string): Promise<boolean> => {
     if (error) {
       // If it's a duplicate key error, treat it as success (date already exists)
       if (error.code === '23505') {
+        if (__DEV__) {
         console.log(`Login date ${date} already exists for user ${user.id} - treating as success`);
+        }
         return true;
       }
       // Log other errors
+      if (__DEV__) {
       console.error("Error adding login date:", error);
+      }
       return false;
     }
 
+    if (__DEV__) {
     console.log(`✅ Successfully added login date ${date}`);
+    }
     return true;
   } catch (error) {
+    if (__DEV__) {
     console.error("Error in addLoginDate:", error);
+    }
     return false;
   }
 };

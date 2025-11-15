@@ -101,7 +101,9 @@ export default function HomeScreen({ navigation }: any) {
     // Fetch resources from Supabase
     const loadResources = async () => {
       try {
+        if (__DEV__) {
         console.log("📚 Fetching resources from Supabase...");
+        }
         const allResources = await fetchAllResources();
 
         // Transform API resources to component format and take only 6 most recent
@@ -118,21 +120,29 @@ export default function HomeScreen({ navigation }: any) {
         }));
 
         setResources(transformedResources);
+        if (__DEV__) {
         console.log("✅ Loaded", transformedResources.length, "resources");
+        }
       } catch (error) {
+        if (__DEV__) {
         console.error("❌ Error loading resources:", error);
+        }
       }
     };
     loadResources();
 
     // Clean up invalid profile images (local file paths)
     if (user.profileImage && !user.profileImage.startsWith('http')) {
+      if (__DEV__) {
       console.log("Cleaning up invalid profile image:", user.profileImage);
+      }
       setUser({ profileImage: undefined });
     }
 
     // Debug: Log profile image
+    if (__DEV__) {
     console.log("HomeScreen - user.profileImage:", user.profileImage);
+    }
   }, [user.profileImage, setUser]);
 
   const handleDevotionalPress = () => {
@@ -213,11 +223,15 @@ export default function HomeScreen({ navigation }: any) {
     try {
       // Sign out from Supabase - AppNavigator will detect this and clear data
       await supabase.auth.signOut();
+      if (__DEV__) {
       console.log("User logged out successfully");
+      }
       
       // Navigation will be handled by AppNavigator auth state listener
     } catch (error) {
+      if (__DEV__) {
       console.error("Logout error:", error);
+      }
     }
   };
 
@@ -272,13 +286,19 @@ export default function HomeScreen({ navigation }: any) {
                     source={{ uri: user.profileImage }} 
                     style={{ width: 48, height: 48 }}
                     onError={(error) => {
+                      if (__DEV__) {
                       console.error("Failed to load profile image:", error.nativeEvent.error);
+                      }
+                      if (__DEV__) {
                       console.log("Image URI was:", user.profileImage);
+                      }
                       // Clear invalid image from store
                       setUser({ profileImage: undefined });
                     }}
                     onLoad={() => {
+                      if (__DEV__) {
                       console.log("Profile image loaded successfully");
+                      }
                     }}
                   />
                 ) : (

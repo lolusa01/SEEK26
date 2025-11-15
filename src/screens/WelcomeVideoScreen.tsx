@@ -25,12 +25,16 @@ export default function WelcomeVideoScreen({ navigation }: any) {
         setVideoUrl(url);
       } else {
         // If no video URL found, skip to next screen
+        if (__DEV__) {
         console.log("No welcome video URL configured, skipping to Welcome screen");
+        }
         handleContinue();
       }
     } catch (error) {
       // Silently handle error - likely app_settings table doesn't exist yet
+      if (__DEV__) {
       console.log("Welcome video feature not set up yet, skipping to Welcome screen");
+      }
       handleContinue();
     } finally {
       setIsLoading(false);
@@ -55,7 +59,9 @@ export default function WelcomeVideoScreen({ navigation }: any) {
 
       // Auto-advance when video ends
       if (status.didJustFinish) {
+        if (__DEV__) {
         console.log("Video finished, auto-advancing to next screen");
+        }
         setTimeout(() => {
           handleContinue();
         }, 500); // Small delay for smooth transition

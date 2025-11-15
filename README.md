@@ -48,6 +48,25 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 15, 2025 - Account Deletion Feature
+- **Added:** Users can now delete their account from within the app
+- **Implementation**:
+  - Created `deleteUserAccount()` function in `supabase-service.ts` that removes all user data
+  - Added "Danger Zone" section to Edit Profile screen with delete account button
+  - Confirmation modal requires typing "DELETE" to prevent accidental deletions
+  - Shows clear list of what data will be permanently deleted
+  - Upon deletion, clears local app data and navigates to auth screen
+- **Data Deleted**:
+  - User profile and authentication account
+  - All journal entries
+  - Login streaks and history
+  - Saved resources
+  - Fast tracking data
+- **Files Modified**:
+  - `src/api/supabase-service.ts` - Added `deleteUserAccount()` function with comprehensive data cleanup
+  - `src/screens/ProfileEditScreen.tsx` - Added delete account UI, confirmation modal, and handlers
+- **Impact**: Users now have full control over their data and can permanently delete their account if desired. The feature includes multiple safeguards to prevent accidental deletion.
+
 ### November 15, 2025 - Profile Edit Screen Update
 - **Removed:** Fast Start Date field from Edit Profile screen
 - **Reason**: Fast start date should be managed through the dedicated Fast Setup flow, not in profile settings

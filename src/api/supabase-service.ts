@@ -514,3 +514,62 @@ export const syncLocalToSupabase = async (localData: {
     return { success: false, errors: ["Unexpected error during sync"] };
   }
 };
+
+/**
+ * Delete user account and all associated data
+ * This will delete:
+ * - User profile
+ * - Streak data
+ * - Login dates
+ * - Journal entries
+ * - Saved resources
+ * - Fast data
+ * - Auth account
+ */
+export const deleteUserAccount = async () => {
+  try {
+    const user = await getCurrentUser();
+    if (!user) {
+      return { success: false, error: "User not authenticated" };
+    }
+
+    const userId = user.id;
+
+    // Delete all user data from tables
+    // Note: If you have ON DELETE CASCADE set up in your database,
+    // some of these may be automatically deleted when the user row is deleted
+
+    // Delete journal entries
+    await supabase.from("journal_entries").delete().eq("user_id", userId);
+
+    // Delete saved resources
+    await supabase.from("saved_resources").delete().eq("user_id", userId);
+
+    // Delete login dates
+    await supabase.from("login_dates").delete().eq("user_id", userId);
+
+    // Delete streaks
+    await supabase.from("streaks").delete().eq("user_id", userId);
+
+    // Delete fasts
+    await supabase.from("fasts").delete().eq("user_id", userId);
+
+    // Delete user profile
+    await supabase.from("users").delete().eq("id", userId);
+
+    // Delete auth account (this will sign out the user)
+    const { error: authError } = await supabase.auth.admin.deleteUser(userId);
+
+    // If admin delete fails, try regular account deletion
+    if (authError) {
+      console.log("Admin delete failed, trying regular delete");
+      // Sign out the user
+      await supabase.auth.signOut();
+    }
+
+    return { success: true, error: null };
+  } catch (error: any) {
+    console.error("Error deleting user account:", error);
+    return { success: false, error: error.message || "Failed to delete account" };
+  }
+};

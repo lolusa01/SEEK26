@@ -48,6 +48,21 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 15, 2025 - Notification Settings Update
+- **Changed:** Daily reminders configuration on Notifications screen
+- **Updates**:
+  - Replaced "Daily Devotional" reminder with "Join the Prayer Call - 7:00 AM ET"
+  - Removed "Fast Day" reminder entirely
+  - Kept "Evening Reflection - 8:00 PM" reminder (updated description)
+- **Implementation Notes**:
+  - Prayer Call reminder is set for 7AM local time with "ET" label to indicate the event is in Eastern Time
+  - Users can add custom reminders if they need timezone-adjusted notifications
+  - For true timezone conversion (e.g., 7AM ET = 4AM PT automatically), push notifications from a backend service would be required
+- **Files Modified**:
+  - `src/screens/NotificationSettingsScreen.tsx` - Updated state variables, handlers, and UI components
+  - `src/utils/notifications.ts` - Added `schedulePrayerCallReminder()` function, removed old devotional/fast day functions, updated journal reminder message
+- **Impact**: Notification settings now reflect the prayer call schedule. Users receive reminders for the daily 7AM ET prayer call and 8PM evening reflections.
+
 ### November 14, 2025 - Devotional Scripture Display Fix
 - **Fixed:** Scripture displaying twice in the devotional header
 - **Issue**: When scripture text didn't contain " - " separator, it was being displayed in both the verse text and reference text fields

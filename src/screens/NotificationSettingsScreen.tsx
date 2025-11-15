@@ -7,8 +7,7 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import {
   registerForPushNotificationsAsync,
   checkNotificationPermissions,
-  scheduleDailyDevotionalReminder,
-  scheduleFastDayReminder,
+  schedulePrayerCallReminder,
   scheduleJournalReminder,
   cancelAllNotifications,
   scheduleNotification,
@@ -29,8 +28,7 @@ interface NotificationSettingsScreenProps {
 
 export default function NotificationSettingsScreen({ navigation }: NotificationSettingsScreenProps) {
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
-  const [devotionalReminder, setDevotionalReminder] = useState(true);
-  const [fastDayReminder, setFastDayReminder] = useState(true);
+  const [prayerCallReminder, setPrayerCallReminder] = useState(true);
   const [journalReminder, setJournalReminder] = useState(true);
   const [customNotifications, setCustomNotifications] = useState<CustomNotification[]>([]);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -71,29 +69,26 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
       }
       
       setNotificationsEnabled(true);
-      
+
       // Schedule default reminders
-      await scheduleDailyDevotionalReminder(8, 0); // 8:00 AM
-      await scheduleFastDayReminder(7, 0); // 7:00 AM
+      await schedulePrayerCallReminder(7, 0); // 7:00 AM ET
       await scheduleJournalReminder(20, 0); // 8:00 PM
-      
-      setDevotionalReminder(true);
-      setFastDayReminder(true);
+
+      setPrayerCallReminder(true);
       setJournalReminder(true);
-      
+
       Alert.alert(
         "Notifications Enabled",
-        "You will now receive daily reminders for devotionals, fast days, and journaling.",
+        "You will now receive daily reminders for the prayer call and evening reflections.",
         [{ text: "OK" }]
       );
     } else {
       // Disable all notifications
       await cancelAllNotifications();
       setNotificationsEnabled(false);
-      setDevotionalReminder(false);
-      setFastDayReminder(false);
+      setPrayerCallReminder(false);
       setJournalReminder(false);
-      
+
       Alert.alert(
         "Notifications Disabled",
         "All reminders have been turned off.",
@@ -102,7 +97,7 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
     }
   };
 
-  const handleDevotionalReminder = async (value: boolean) => {
+  const handlePrayerCallReminder = async (value: boolean) => {
     if (!notificationsEnabled) {
       Alert.alert(
         "Enable Notifications",
@@ -111,41 +106,16 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
       );
       return;
     }
-    
-    setDevotionalReminder(value);
-    
-    if (value) {
-      await scheduleDailyDevotionalReminder(8, 0); // 8:00 AM
-    } else {
-      // Cancel devotional notifications
-      const scheduled = await Notifications.getAllScheduledNotificationsAsync();
-      for (const notification of scheduled) {
-        if (notification.content.title === "Today's Devotional") {
-          await Notifications.cancelScheduledNotificationAsync(notification.identifier);
-        }
-      }
-    }
-  };
 
-  const handleFastDayReminder = async (value: boolean) => {
-    if (!notificationsEnabled) {
-      Alert.alert(
-        "Enable Notifications",
-        "Please enable notifications first.",
-        [{ text: "OK" }]
-      );
-      return;
-    }
-    
-    setFastDayReminder(value);
-    
+    setPrayerCallReminder(value);
+
     if (value) {
-      await scheduleFastDayReminder(7, 0); // 7:00 AM
+      await schedulePrayerCallReminder(7, 0); // 7:00 AM ET
     } else {
-      // Cancel fast day notifications
+      // Cancel prayer call notifications
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
       for (const notification of scheduled) {
-        if (notification.content.title === "Fast Day Reminder") {
+        if (notification.content.title === "Join the Prayer Call") {
           await Notifications.cancelScheduledNotificationAsync(notification.identifier);
         }
       }
@@ -170,7 +140,7 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
       // Cancel journal notifications
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
       for (const notification of scheduled) {
-        if (notification.content.title === "Reflection Time") {
+        if (notification.content.title === "Evening Reflection") {
           await Notifications.cancelScheduledNotificationAsync(notification.identifier);
         }
       }
@@ -334,7 +304,7 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
                   Enable Notifications
                 </Text>
                 <Text className="text-gray-400 text-sm">
-                  Receive reminders for devotionals, fast days, and journaling
+                  Receive reminders for prayer call and evening reflections
                 </Text>
               </View>
               <Switch
@@ -368,26 +338,26 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
               </Text>
             </View>
 
-            {/* Devotional Reminder */}
+            {/* Prayer Call Reminder */}
             <View className="px-6 mb-4">
               <View className="bg-gray-900 rounded-2xl p-5">
                 <View className="flex-row items-center justify-between">
                   <View className="flex-1 pr-4">
                     <View className="flex-row items-center mb-2">
                       <View className="w-8 h-8 rounded-full bg-[#D1FF43]/20 items-center justify-center mr-3">
-                        <Ionicons name="book" size={16} color="#D1FF43" />
+                        <Ionicons name="call" size={16} color="#D1FF43" />
                       </View>
                       <Text className="text-white text-base font-semibold">
-                        Daily Devotional
+                        Join the Prayer Call
                       </Text>
                     </View>
                     <Text className="text-gray-400 text-sm">
-                      8:00 AM - Morning devotional reminder
+                      7:00 AM ET - Daily prayer call reminder
                     </Text>
                   </View>
                   <Switch
-                    value={devotionalReminder}
-                    onValueChange={handleDevotionalReminder}
+                    value={prayerCallReminder}
+                    onValueChange={handlePrayerCallReminder}
                     trackColor={{ false: "#374151", true: "#D1FF43" }}
                     thumbColor="#FFFFFF"
                     ios_backgroundColor="#374151"
@@ -396,35 +366,7 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
               </View>
             </View>
 
-            {/* Fast Day Reminder */}
-            <View className="px-6 mb-4">
-              <View className="bg-gray-900 rounded-2xl p-5">
-                <View className="flex-row items-center justify-between">
-                  <View className="flex-1 pr-4">
-                    <View className="flex-row items-center mb-2">
-                      <View className="w-8 h-8 rounded-full bg-[#E15F24]/20 items-center justify-center mr-3">
-                        <Ionicons name="flame" size={16} color="#E15F24" />
-                      </View>
-                      <Text className="text-white text-base font-semibold">
-                        Fast Day
-                      </Text>
-                    </View>
-                    <Text className="text-gray-400 text-sm">
-                      7:00 AM - Fast day reminder
-                    </Text>
-                  </View>
-                  <Switch
-                    value={fastDayReminder}
-                    onValueChange={handleFastDayReminder}
-                    trackColor={{ false: "#374151", true: "#D1FF43" }}
-                    thumbColor="#FFFFFF"
-                    ios_backgroundColor="#374151"
-                  />
-                </View>
-              </View>
-            </View>
-
-            {/* Journal Reminder */}
+            {/* Evening Reflection Reminder */}
             <View className="px-6 mb-4">
               <View className="bg-gray-900 rounded-2xl p-5">
                 <View className="flex-row items-center justify-between">
@@ -438,7 +380,7 @@ export default function NotificationSettingsScreen({ navigation }: NotificationS
                       </Text>
                     </View>
                     <Text className="text-gray-400 text-sm">
-                      8:00 PM - Journal reminder
+                      8:00 PM - Evening reflection reminder
                     </Text>
                   </View>
                   <Switch

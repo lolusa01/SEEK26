@@ -106,12 +106,12 @@ export async function scheduleNotification(
 }
 
 /**
- * Schedule daily devotional reminder
+ * Schedule prayer call reminder
  */
-export async function scheduleDailyDevotionalReminder(hour: number = 8, minute: number = 0) {
-  // Cancel any existing devotional reminders
-  await cancelNotificationsByTag('daily-devotional');
-  
+export async function schedulePrayerCallReminder(hour: number = 7, minute: number = 0) {
+  // Cancel any existing prayer call reminders
+  await cancelNotificationsByTag('prayer-call');
+
   const trigger: Notifications.DailyTriggerInput = {
     type: Notifications.SchedulableTriggerInputTypes.DAILY,
     hour,
@@ -119,28 +119,8 @@ export async function scheduleDailyDevotionalReminder(hour: number = 8, minute: 
   };
 
   return await scheduleNotification(
-    "Today's Devotional",
-    "Your daily SEEK devotional is ready! 🙏",
-    trigger
-  );
-}
-
-/**
- * Schedule fast day reminder
- */
-export async function scheduleFastDayReminder(hour: number = 7, minute: number = 0) {
-  // Cancel any existing fast reminders
-  await cancelNotificationsByTag('fast-reminder');
-  
-  const trigger: Notifications.DailyTriggerInput = {
-    type: Notifications.SchedulableTriggerInputTypes.DAILY,
-    hour,
-    minute,
-  };
-
-  return await scheduleNotification(
-    'Fast Day Reminder',
-    "Today is a fast day. Stay strong on your journey! 💪",
+    "Join the Prayer Call",
+    "The daily prayer call starts at 7:00 AM ET 🙏",
     trigger
   );
 }
@@ -159,8 +139,8 @@ export async function scheduleJournalReminder(hour: number = 20, minute: number 
   };
 
   return await scheduleNotification(
-    'Reflection Time',
-    "Take a moment to journal about your day. 📝",
+    'Evening Reflection',
+    "Take a moment to reflect on your day 📝",
     trigger
   );
 }

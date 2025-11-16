@@ -6,3 +6,6 @@ Starting project at /home/user/workspace
 Starting Metro Bundler
 Waiting on http://localhost:8081
 Logs for your project will appear below.
+iOS ./index.ts ▓░░░░░░░░░░░░░░░ 11.1% ( 6/18)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.5% (2232/2238)
+iOS Bundled 4146ms index.ts (2238 modules)

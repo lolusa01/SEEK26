@@ -76,11 +76,13 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
   - Removed TODO comment and console.log from react-native patch file
   - Removed NSLog debug statement from iOS proxy code
   - Wrapped Sentry initialization error in `__DEV__` check
+  - Removed Sentry Babel plugin from babel.config.js (not available in current version)
 - **Files Modified**:
   - Created: `app.config.js` (replaces static app.json for dynamic config)
   - Modified: `eas.json` (added production env placeholders)
   - Modified: `patches/react-native@0.79.2.patch` (removed debug statements)
   - Modified: `index.ts` (wrapped Sentry error in __DEV__)
+  - Modified: `babel.config.js` (removed Sentry Babel plugin)
 - **Impact**: Production builds are now more secure with API keys stored as EAS secrets instead of being bundled in the app. Debug statements cleaned up for cleaner production logs.
 
 ### November 15, 2025 - Sentry Plugin Reactivation

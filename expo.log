@@ -3,53 +3,6 @@ env: load .env
 env: export EXPO_PUBLIC_VIBECODE_OPENAI_API_KEY EXPO_PUBLIC_VIBECODE_ANTHROPIC_API_KEY EXPO_PUBLIC_VIBECODE_GROK_API_KEY EXPO_PUBLIC_VIBECODE_GOOGLE_API_KEY EXPO_PUBLIC_VIBECODE_ELEVENLABS_API_KEY EXPO_PUBLIC_SUPABASE_URL EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_SENTRY_DSN EXPO_PUBLIC_SENTRY_ENABLE_IN_DEV EXPO_PUBLIC_POSTHOG_API_KEY EXPO_PUBLIC_POSTHOG_HOST
 [33m› [1m[@sentry/react-native/expo][22m Missing config for [1morganization, project[22m. Environment variables will be used as a fallback during the build. https://docs.sentry.io/platforms/react-native/manual-setup/[0m
 Starting project at /home/user/workspace
-Error: Cannot find module 'react-native/package.json'
-Require stack:
-- /home/user/workspace/node_modules/react-native-css-interop/dist/css-to-rn/feature-flags.js
-- /home/user/workspace/node_modules/react-native-css-interop/dist/css-to-rn/index.js
-- /home/user/workspace/node_modules/react-native-css-interop/dist/metro/index.js
-- /home/user/workspace/node_modules/nativewind/dist/metro/index.js
-- /home/user/workspace/metro.config.js
-- /home/user/workspace/node_modules/cosmiconfig/node_modules/import-fresh/index.js
-- /home/user/workspace/node_modules/cosmiconfig/dist/loaders.js
-- /home/user/workspace/node_modules/cosmiconfig/dist/createExplorer.js
-- /home/user/workspace/node_modules/cosmiconfig/dist/index.js
-- /home/user/workspace/node_modules/metro-config/src/loadConfig.js
-- /home/user/workspace/node_modules/metro-config/src/index.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/server/metro/instantiateMetro.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/server/metro/MetroBundlerDevServer.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/server/DevServerManager.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/startAsync.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/index.js
-- /home/user/workspace/node_modules/@expo/cli/build/bin/cli
-- /home/user/workspace/node_modules/expo/bin/cli
-Error: Cannot find module 'react-native/package.json'
-Require stack:
-- /home/user/workspace/node_modules/react-native-css-interop/dist/css-to-rn/feature-flags.js
-- /home/user/workspace/node_modules/react-native-css-interop/dist/css-to-rn/index.js
-- /home/user/workspace/node_modules/react-native-css-interop/dist/metro/index.js
-- /home/user/workspace/node_modules/nativewind/dist/metro/index.js
-- /home/user/workspace/metro.config.js
-- /home/user/workspace/node_modules/cosmiconfig/node_modules/import-fresh/index.js
-- /home/user/workspace/node_modules/cosmiconfig/dist/loaders.js
-- /home/user/workspace/node_modules/cosmiconfig/dist/createExplorer.js
-- /home/user/workspace/node_modules/cosmiconfig/dist/index.js
-- /home/user/workspace/node_modules/metro-config/src/loadConfig.js
-- /home/user/workspace/node_modules/metro-config/src/index.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/server/metro/instantiateMetro.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/server/metro/MetroBundlerDevServer.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/server/DevServerManager.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/startAsync.js
-- /home/user/workspace/node_modules/@expo/cli/build/src/start/index.js
-- /home/user/workspace/node_modules/@expo/cli/build/bin/cli
-- /home/user/workspace/node_modules/expo/bin/cli
-    at Function._resolveFilename (node:internal/modules/cjs/loader:1249:15)
-    at Function._load (node:internal/modules/cjs/loader:1075:27)
-    at TracingChannel.traceSync (node:diagnostics_channel:315:14)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:218:24)
-    at Module.require (node:internal/modules/cjs/loader:1340:12)
-    at require (node:internal/modules/helpers:141:16)
-    at Object.<anonymous> (/home/user/workspace/node_modules/react-native-css-interop/src/css-to-rn/feature-flags.ts:1:1)
-    at Module._compile (node:internal/modules/cjs/loader:1546:14)
-    at Object..js (node:internal/modules/cjs/loader:1689:10)
-    at Module.load (node:internal/modules/cjs/loader:1318:32)
+Starting Metro Bundler
+Waiting on http://localhost:8081
+Logs for your project will appear below.

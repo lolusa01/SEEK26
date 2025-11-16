@@ -67,7 +67,7 @@ export default function FastCompletionVideo({ visible, onClose }: FastCompletion
             }}
             style={{ flex: 1 }}
             resizeMode={ResizeMode.CONTAIN}
-            shouldPlay={false}
+            shouldPlay={true}
             isLooping={false}
             onPlaybackStatusUpdate={handlePlaybackStatusUpdate}
             useNativeControls={false}

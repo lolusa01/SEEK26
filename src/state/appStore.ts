@@ -1104,6 +1104,7 @@ export const useAppStore = create<AppState>()(
             fastingItems: weekItems,
             currentDayDevotional: todayDevotional,
             fastConfig: newFastConfig,
+            hasSeenCompletionVideo: false, // Reset so video plays again when new journey completes
           });
           
           if (__DEV__) {

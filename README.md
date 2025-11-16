@@ -66,6 +66,18 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 16, 2025 - Journey Completion Video & Countdown Improvements
+- **Changed:** Journey completion video now autoplays when countdown reaches zero
+- **Changed:** Countdown section is hidden after journey completion but reappears when starting a new journey
+- **Implementation**:
+  - Updated `FastCompletionVideo.tsx` to set `shouldPlay={true}` for automatic video playback
+  - Modified `initializeFast()` in `appStore.ts` to reset `hasSeenCompletionVideo` flag when user starts a new journey
+  - This ensures the celebration video plays again for each new journey completion
+- **Files Modified**:
+  - `src/components/FastCompletionVideo.tsx:70` - Changed `shouldPlay` from false to true
+  - `src/state/appStore.ts:1107` - Added `hasSeenCompletionVideo: false` to reset flag on new journey
+- **Impact**: Users get a seamless celebration experience with autoplay video at journey completion, and the countdown/video system properly resets for each new journey they start
+
 ### November 16, 2025 - EAS Secrets Configuration & Debug Cleanup
 - **Changed:** Migrated API key management to EAS secrets for production builds
 - **Changes**:

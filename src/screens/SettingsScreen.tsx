@@ -87,6 +87,10 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
     );
   };
 
+  const handleFeedback = () => {
+    Linking.openURL("https://alfredstreet.formstack.com/forms/seekapp");
+  };
+
   const handlePrivacy = () => {
     navigation.navigate("PrivacyPolicy");
   };
@@ -178,6 +182,19 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
                   <Ionicons name="help-circle-outline" size={20} color="#D1FF43" />
                 </View>
                 <Text className="text-white text-base ml-3">Help & Support</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#6b7280" />
+            </Pressable>
+
+            <Pressable
+              onPress={handleFeedback}
+              className="flex-row items-center justify-between px-4 py-4"
+            >
+              <View className="flex-row items-center">
+                <View className="w-10 h-10 rounded-full bg-gray-800 items-center justify-center">
+                  <Ionicons name="chatbox-ellipses-outline" size={20} color="#D1FF43" />
+                </View>
+                <Text className="text-white text-base ml-3">Feedback</Text>
               </View>
               <Ionicons name="chevron-forward" size={20} color="#6b7280" />
             </Pressable>

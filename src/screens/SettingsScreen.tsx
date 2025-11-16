@@ -6,6 +6,7 @@ import {
   Pressable,
   Alert,
   ActivityIndicator,
+  Linking,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -69,7 +70,20 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
     Alert.alert(
       "Help & Support",
       "Need help? Contact us at seek@alfredstreet.org or visit our website at seek.alfredstreet.org.",
-      [{ text: "OK" }]
+      [
+        {
+          text: "Email Us",
+          onPress: () => Linking.openURL("mailto:seek@alfredstreet.org"),
+        },
+        {
+          text: "Visit Website",
+          onPress: () => Linking.openURL("https://seek.alfredstreet.org"),
+        },
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+      ]
     );
   };
 

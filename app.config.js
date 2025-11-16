@@ -13,6 +13,8 @@ export default ({ config }) => {
       description: "SEEK is your spiritual companion for daily devotionals, prayer calls, and personal reflection. Join a community of faith through guided fasting programs, journaling, and live prayer sessions.",
       primaryColor: "#D1FF43",
       privacy: "public",
+      privacyPolicyUrl: "https://seek.alfredstreet.org/privacy-policy/",
+      termsOfServiceUrl: "https://seek.alfredstreet.org/terms-of-service/",
       icon: "./assets/icon.png",
       splash: {
         image: "./assets/splash.png",

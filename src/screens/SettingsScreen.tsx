@@ -74,19 +74,11 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
   };
 
   const handlePrivacy = () => {
-    Alert.alert(
-      "Privacy Policy",
-      "Your privacy is important to us. We collect and use your data only to provide and improve the SEEK experience. Your journal entries and personal data are stored securely and never shared with third parties.\n\nFor full details, visit https://seek.alfredstreet.org/privacy-policy/",
-      [{ text: "OK" }]
-    );
+    navigation.navigate("PrivacyPolicy");
   };
 
   const handleTerms = () => {
-    Alert.alert(
-      "Terms of Service",
-      "By using SEEK, you agree to our terms of service. For full terms, visit https://seek.alfredstreet.org/terms-of-service/",
-      [{ text: "OK" }]
-    );
+    navigation.navigate("TermsOfService");
   };
 
   if (loading) {

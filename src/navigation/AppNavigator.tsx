@@ -46,6 +46,8 @@ import CustomJournalingSelection from "../screens/CustomJournalingSelection";
 import CustomFastSummary from "../screens/CustomFastSummary";
 import FastEditSummaryScreen from "../screens/FastEditSummaryScreen";
 import NotificationSettingsScreen from "../screens/NotificationSettingsScreen";
+import PrivacyPolicyScreen from "../screens/PrivacyPolicyScreen";
+import TermsOfServiceScreen from "../screens/TermsOfServiceScreen";
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -377,6 +379,20 @@ function RootStackNavigator() {
       <RootStack.Screen
         name="NotificationSettings"
         component={NotificationSettingsScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="PrivacyPolicy"
+        component={PrivacyPolicyScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="TermsOfService"
+        component={TermsOfServiceScreen}
         options={{
           presentation: "card",
         }}

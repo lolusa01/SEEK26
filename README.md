@@ -27,10 +27,23 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
    - Place in root as `google-service-account.json`
 
 ### ⚠️ Optional Before Building
-1. **Review Environment Variables**:
-   - Current API keys in `.env` are set
-   - For production, consider moving to EAS secrets
-   - Verify Sentry organization slug matches: `seek-app`
+1. **Configure EAS Secrets for Production**:
+   - API keys are configured to use EAS secrets for production builds
+   - Run these commands to set your production secrets:
+   ```bash
+   eas secret:create --scope project --name VIBECODE_OPENAI_API_KEY --value "your-key-here"
+   eas secret:create --scope project --name VIBECODE_ANTHROPIC_API_KEY --value "your-key-here"
+   eas secret:create --scope project --name VIBECODE_GROK_API_KEY --value "your-key-here"
+   eas secret:create --scope project --name VIBECODE_GOOGLE_API_KEY --value "your-key-here"
+   eas secret:create --scope project --name VIBECODE_ELEVENLABS_API_KEY --value "your-key-here"
+   eas secret:create --scope project --name SUPABASE_URL --value "your-url-here"
+   eas secret:create --scope project --name SUPABASE_ANON_KEY --value "your-key-here"
+   eas secret:create --scope project --name SENTRY_DSN --value "your-dsn-here"
+   eas secret:create --scope project --name POSTHOG_API_KEY --value "your-key-here"
+   eas secret:create --scope project --name POSTHOG_HOST --value "https://app.posthog.com"
+   ```
+   - Development builds will continue to use `.env` file
+   - Production builds automatically pull from EAS secrets
 
 2. **Test Push Notifications**:
    - Complete setup in `PUSH_NOTIFICATIONS_SETUP.md`
@@ -52,6 +65,23 @@ eas build --platform android --profile preview
 See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
+
+### November 16, 2025 - EAS Secrets Configuration & Debug Cleanup
+- **Changed:** Migrated API key management to EAS secrets for production builds
+- **Changes**:
+  - Created `app.config.js` to dynamically load environment variables based on build profile
+  - Updated `eas.json` with production environment variable placeholders
+  - Development builds continue using `.env` file for convenience
+  - Production builds pull secrets from EAS (must be configured with `eas secret:create`)
+  - Removed TODO comment and console.log from react-native patch file
+  - Removed NSLog debug statement from iOS proxy code
+  - Wrapped Sentry initialization error in `__DEV__` check
+- **Files Modified**:
+  - Created: `app.config.js` (replaces static app.json for dynamic config)
+  - Modified: `eas.json` (added production env placeholders)
+  - Modified: `patches/react-native@0.79.2.patch` (removed debug statements)
+  - Modified: `index.ts` (wrapped Sentry error in __DEV__)
+- **Impact**: Production builds are now more secure with API keys stored as EAS secrets instead of being bundled in the app. Debug statements cleaned up for cleaner production logs.
 
 ### November 15, 2025 - Sentry Plugin Reactivation
 - **Activated:** Sentry Expo and Babel plugins for complete error tracking

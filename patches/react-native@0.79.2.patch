@@ -94,10 +94,8 @@ index 05160ce36285bc27cb7776bff15faf0a20e86354..413f56b2d34e9cabff083bb3121a2ce0
 @@ -104,6 +179,11 @@ function reportException(
      extraData,
    });
- 
-+  // TODO: maybe hide this behind if(__VIBECODE__)
+
 +  reportExceptionToNative(data, e);
-+  console.log(e);
 +  return;
 +
    if (reportToConsole) {
@@ -376,7 +374,6 @@ index 4a0353396d7eda980da9d4aef0ee36b557b4a911..ce7d32a885dedad3ad383c24e7b01631
 +      NSURL *modifiedURL = [components URL];
 +      if (modifiedURL) {
 +        mutableRequest.URL = modifiedURL;
-+        NSLog(@"Modified URL: %@", mutableRequest.URL.absoluteString);
 +      }
 +    }
 +  }

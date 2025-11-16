@@ -30,7 +30,9 @@ if (!__DEV__ || process.env.EXPO_PUBLIC_SENTRY_ENABLE_IN_DEV) {
       },
     });
   } catch (error) {
-    console.warn("Failed to initialize Sentry:", error);
+    if (__DEV__) {
+      console.warn("Failed to initialize Sentry:", error);
+    }
   }
 }
 

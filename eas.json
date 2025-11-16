@@ -20,6 +20,18 @@
     "production": {
       "android": {
         "buildType": "app-bundle"
+      },
+      "env": {
+        "VIBECODE_OPENAI_API_KEY": "",
+        "VIBECODE_ANTHROPIC_API_KEY": "",
+        "VIBECODE_GROK_API_KEY": "",
+        "VIBECODE_GOOGLE_API_KEY": "",
+        "VIBECODE_ELEVENLABS_API_KEY": "",
+        "SUPABASE_URL": "",
+        "SUPABASE_ANON_KEY": "",
+        "SENTRY_DSN": "",
+        "POSTHOG_API_KEY": "",
+        "POSTHOG_HOST": ""
       }
     }
   },

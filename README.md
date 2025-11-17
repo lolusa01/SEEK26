@@ -66,17 +66,18 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 - **Implementation**:
   - Added Apple Sign In button below Google Sign In on both screens
   - Uses existing `signInWithApple()` function from auth-service
-  - Checks device availability before attempting Apple authentication
+  - Button only displays on devices that support Apple Authentication (iOS)
+  - Checks availability on component mount using `AppleAuthentication.isAvailableAsync()`
   - Graceful error handling for cancelled authentication
   - Button styling matches Google Sign In with Apple logo icon
 - **Files Modified**:
-  - `src/screens/LoginScreen.tsx:17-18` - Added imports for signInWithApple and AppleAuthentication
-  - `src/screens/LoginScreen.tsx:148-175` - Added handleAppleLogin function
-  - `src/screens/LoginScreen.tsx:313-325` - Added Apple Sign In button UI
-  - `src/screens/RegisterScreen.tsx:16-17` - Added imports for signInWithApple and AppleAuthentication
-  - `src/screens/RegisterScreen.tsx:122-148` - Added handleAppleRegister function
-  - `src/screens/RegisterScreen.tsx:359-371` - Added Apple Sign In button UI
-- **Impact**: Users can now authenticate using their Apple ID on both login and registration screens. Available on iOS devices that support Apple Authentication.
+  - `src/screens/LoginScreen.tsx:33-38` - Added availability check state and useEffect
+  - `src/screens/LoginScreen.tsx:154-173` - Added handleAppleLogin function
+  - `src/screens/LoginScreen.tsx:319-333` - Added conditional Apple Sign In button UI
+  - `src/screens/RegisterScreen.tsx:34-39` - Added availability check state and useEffect
+  - `src/screens/RegisterScreen.tsx:128-146` - Added handleAppleRegister function
+  - `src/screens/RegisterScreen.tsx:365-379` - Added conditional Apple Sign In button UI
+- **Impact**: Users on iOS devices with Apple Authentication support can now authenticate using their Apple ID on both login and registration screens. The button is automatically hidden on Android and unsupported devices.
 
 ### November 17, 2025 - Mobile Number Field in Edit Profile
 - **Added:** Mobile number field to the Edit Profile screen

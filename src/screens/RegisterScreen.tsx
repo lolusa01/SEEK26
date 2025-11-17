@@ -31,6 +31,12 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [isAppleAuthAvailable, setIsAppleAuthAvailable] = React.useState(false);
+
+  // Check if Apple Authentication is available on mount
+  React.useEffect(() => {
+    AppleAuthentication.isAvailableAsync().then(setIsAppleAuthAvailable);
+  }, []);
 
   const validateForm = (): boolean => {
     if (!firstName.trim()) {
@@ -120,14 +126,6 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
   };
 
   const handleAppleRegister = async () => {
-    // Check if Apple Authentication is available on this device
-    const isAvailable = await AppleAuthentication.isAvailableAsync();
-
-    if (!isAvailable) {
-      setError("Apple Sign In is not available on this device");
-      return;
-    }
-
     setLoading(true);
     setError("");
 
@@ -347,7 +345,7 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
             <Pressable
               onPress={handleGoogleRegister}
               disabled={loading}
-              className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center mb-3"
+              className={`bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center ${isAppleAuthAvailable ? 'mb-3' : ''}`}
               style={{ opacity: loading ? 0.6 : 1 }}
             >
               <Ionicons name="logo-google" size={20} color="#EA4335" />
@@ -356,18 +354,20 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
               </Text>
             </Pressable>
 
-            {/* Apple Sign Up */}
-            <Pressable
-              onPress={handleAppleRegister}
-              disabled={loading}
-              className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center"
-              style={{ opacity: loading ? 0.6 : 1 }}
-            >
-              <Ionicons name="logo-apple" size={20} color="#FFFFFF" />
-              <Text className="text-white text-base font-semibold ml-2">
-                Continue with Apple
-              </Text>
-            </Pressable>
+            {/* Apple Sign Up - Only show on iOS devices that support it */}
+            {isAppleAuthAvailable && (
+              <Pressable
+                onPress={handleAppleRegister}
+                disabled={loading}
+                className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center"
+                style={{ opacity: loading ? 0.6 : 1 }}
+              >
+                <Ionicons name="logo-apple" size={20} color="#FFFFFF" />
+                <Text className="text-white text-base font-semibold ml-2">
+                  Continue with Apple
+                </Text>
+              </Pressable>
+            )}
           </View>
 
           {/* Terms & Privacy */}

@@ -61,6 +61,19 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 17, 2025 - Terms of Service and Privacy Policy Links
+- **Added:** Clickable links to Terms of Service and Privacy Policy on Register screen
+- **Implementation**:
+  - Terms of Service links to: https://seek.alfredstreet.org/terms-of-service/
+  - Privacy Policy links to: https://seek.alfredstreet.org/privacy-policy/
+  - Uses React Native's Linking module to open URLs in browser
+  - Text remains highlighted in brand color (#D1FF43)
+- **Files Modified**:
+  - `src/screens/RegisterScreen.tsx:13` - Added Linking import
+  - `src/screens/RegisterScreen.tsx:149-155` - Added openTermsOfService and openPrivacyPolicy handlers
+  - `src/screens/RegisterScreen.tsx:386-392` - Updated Terms & Privacy text with onPress handlers
+- **Impact**: Users can now tap on "Terms of Service" and "Privacy Policy" text to view the full documents in their browser
+
 ### November 17, 2025 - Apple Sign In Added to Auth Screens
 - **Added:** Sign in with Apple button to Login and Register screens
 - **Implementation**:

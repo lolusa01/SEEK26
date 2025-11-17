@@ -10,6 +10,7 @@ import {
   ActivityIndicator,
   Keyboard,
   Image,
+  Linking,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -143,6 +144,14 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
     } else if (data) {
       onRegisterSuccess?.();
     }
+  };
+
+  const openTermsOfService = () => {
+    Linking.openURL("https://seek.alfredstreet.org/terms-of-service/");
+  };
+
+  const openPrivacyPolicy = () => {
+    Linking.openURL("https://seek.alfredstreet.org/privacy-policy/");
   };
 
   return (
@@ -374,8 +383,13 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
           <View className="px-6 mb-6">
             <Text className="text-gray-500 text-xs text-center leading-5">
               By creating an account, you agree to our{"\n"}
-              <Text className="text-[#D1FF43]">Terms of Service</Text> and{" "}
-              <Text className="text-[#D1FF43]">Privacy Policy</Text>
+              <Text className="text-[#D1FF43]" onPress={openTermsOfService}>
+                Terms of Service
+              </Text>
+              {" and "}
+              <Text className="text-[#D1FF43]" onPress={openPrivacyPolicy}>
+                Privacy Policy
+              </Text>
             </Text>
           </View>
 

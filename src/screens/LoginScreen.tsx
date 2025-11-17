@@ -14,7 +14,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { signInWithEmail, signInWithGoogle } from "../api/auth-service";
+import { signInWithEmail, signInWithGoogle, signInWithApple } from "../api/auth-service";
+import * as AppleAuthentication from "expo-apple-authentication";
 
 interface LoginScreenProps {
   navigation: any;
@@ -65,7 +66,7 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
       if (__DEV__) {
       console.log("Step 1: Calling signInWithGoogle()");
       }
-      
+
       const { data, error: authError } = await signInWithGoogle();
 
       if (__DEV__) {
@@ -88,7 +89,7 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
           setLoading(false);
           return;
         }
-        
+
         // Actual error occurred
         if (__DEV__) {
         console.error("Google auth error:", authError);
@@ -132,15 +133,44 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
       if (__DEV__) {
       console.error("Full error object:", JSON.stringify(err, null, 2));
       }
-      
+
       setLoading(false);
       setError("Google Sign In Failed");
       setDetailedError(
-        err.message || 
-        err.toString() || 
+        err.message ||
+        err.toString() ||
         "An unexpected error occurred during Google sign in. Please try again."
       );
       setShowErrorModal(true);
+    }
+  };
+
+  const handleAppleLogin = async () => {
+    // Check if Apple Authentication is available on this device
+    const isAvailable = await AppleAuthentication.isAvailableAsync();
+
+    if (!isAvailable) {
+      setError("Apple Sign In is not available on this device");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+
+    const { data, error: authError } = await signInWithApple();
+
+    setLoading(false);
+
+    if (authError) {
+      // Check if user cancelled
+      if (authError.message.includes("cancelled")) {
+        // User cancelled - just return, no error
+        return;
+      }
+      setError(authError.message);
+    } else if (data) {
+      // Auth state change will handle navigation automatically
+      onLoginSuccess?.();
     }
   };
 
@@ -271,12 +301,25 @@ export default function LoginScreen({ navigation, onLoginSuccess }: LoginScreenP
             <Pressable
               onPress={handleGoogleLogin}
               disabled={loading}
-              className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center"
+              className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center mb-3"
               style={{ opacity: loading ? 0.6 : 1 }}
             >
               <Ionicons name="logo-google" size={20} color="#EA4335" />
               <Text className="text-white text-base font-semibold ml-2">
                 Continue with Google
+              </Text>
+            </Pressable>
+
+            {/* Apple Sign In */}
+            <Pressable
+              onPress={handleAppleLogin}
+              disabled={loading}
+              className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center"
+              style={{ opacity: loading ? 0.6 : 1 }}
+            >
+              <Ionicons name="logo-apple" size={20} color="#FFFFFF" />
+              <Text className="text-white text-base font-semibold ml-2">
+                Continue with Apple
               </Text>
             </Pressable>
           </View>

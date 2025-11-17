@@ -13,7 +13,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { signUpWithEmail, signInWithGoogle } from "../api/auth-service";
+import { signUpWithEmail, signInWithGoogle, signInWithApple } from "../api/auth-service";
+import * as AppleAuthentication from "expo-apple-authentication";
 
 interface RegisterScreenProps {
   navigation: any;
@@ -112,6 +113,34 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
         return;
       }
       // Actual error occurred
+      setError(authError.message);
+    } else if (data) {
+      onRegisterSuccess?.();
+    }
+  };
+
+  const handleAppleRegister = async () => {
+    // Check if Apple Authentication is available on this device
+    const isAvailable = await AppleAuthentication.isAvailableAsync();
+
+    if (!isAvailable) {
+      setError("Apple Sign In is not available on this device");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+
+    const { data, error: authError } = await signInWithApple();
+
+    setLoading(false);
+
+    if (authError) {
+      // Check if user cancelled
+      if (authError.message.includes("cancelled")) {
+        // User cancelled - just return, no error
+        return;
+      }
       setError(authError.message);
     } else if (data) {
       onRegisterSuccess?.();
@@ -318,12 +347,25 @@ export default function RegisterScreen({ navigation, onRegisterSuccess }: Regist
             <Pressable
               onPress={handleGoogleRegister}
               disabled={loading}
-              className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center"
+              className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center mb-3"
               style={{ opacity: loading ? 0.6 : 1 }}
             >
               <Ionicons name="logo-google" size={20} color="#EA4335" />
               <Text className="text-white text-base font-semibold ml-2">
                 Continue with Google
+              </Text>
+            </Pressable>
+
+            {/* Apple Sign Up */}
+            <Pressable
+              onPress={handleAppleRegister}
+              disabled={loading}
+              className="bg-gray-900 border border-gray-800 rounded-full py-4 flex-row items-center justify-center"
+              style={{ opacity: loading ? 0.6 : 1 }}
+            >
+              <Ionicons name="logo-apple" size={20} color="#FFFFFF" />
+              <Text className="text-white text-base font-semibold ml-2">
+                Continue with Apple
               </Text>
             </Pressable>
           </View>

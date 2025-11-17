@@ -61,6 +61,23 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 17, 2025 - Apple Sign In Added to Auth Screens
+- **Added:** Sign in with Apple button to Login and Register screens
+- **Implementation**:
+  - Added Apple Sign In button below Google Sign In on both screens
+  - Uses existing `signInWithApple()` function from auth-service
+  - Checks device availability before attempting Apple authentication
+  - Graceful error handling for cancelled authentication
+  - Button styling matches Google Sign In with Apple logo icon
+- **Files Modified**:
+  - `src/screens/LoginScreen.tsx:17-18` - Added imports for signInWithApple and AppleAuthentication
+  - `src/screens/LoginScreen.tsx:148-175` - Added handleAppleLogin function
+  - `src/screens/LoginScreen.tsx:313-325` - Added Apple Sign In button UI
+  - `src/screens/RegisterScreen.tsx:16-17` - Added imports for signInWithApple and AppleAuthentication
+  - `src/screens/RegisterScreen.tsx:122-148` - Added handleAppleRegister function
+  - `src/screens/RegisterScreen.tsx:359-371` - Added Apple Sign In button UI
+- **Impact**: Users can now authenticate using their Apple ID on both login and registration screens. Available on iOS devices that support Apple Authentication.
+
 ### November 17, 2025 - Mobile Number Field in Edit Profile
 - **Added:** Mobile number field to the Edit Profile screen
 - **Implementation**:

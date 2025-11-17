@@ -5,6 +5,8 @@ import {
   ScrollView,
   Pressable,
   TextInput,
+  Modal,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -157,19 +159,91 @@ export default function UserInfoCollectionScreen({ navigation }: any) {
   const [mobileNumber, setMobileNumber] = useState("");
   const [smsConsent, setSmsConsent] = useState(false);
   const [country, setCountry] = useState("");
+  const [tempCountry, setTempCountry] = useState("");
   const [stateProvince, setStateProvince] = useState("");
+  const [tempStateProvince, setTempStateProvince] = useState("");
   const [gender, setGender] = useState("");
+  const [tempGender, setTempGender] = useState("");
   const [ageGroup, setAgeGroup] = useState("");
+  const [tempAgeGroup, setTempAgeGroup] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+
+  // Modal states
+  const [showCountryPicker, setShowCountryPicker] = useState(false);
+  const [showStatePicker, setShowStatePicker] = useState(false);
+  const [showGenderPicker, setShowGenderPicker] = useState(false);
+  const [showAgeGroupPicker, setShowAgeGroupPicker] = useState(false);
 
   // Get states/provinces for selected country
   const availableStates = country ? STATES_BY_COUNTRY[country] || [] : [];
 
-  // Reset state/province when country changes
-  const handleCountryChange = (value: string) => {
-    setCountry(value);
-    setStateProvince(""); // Reset state when country changes
+  // Get label for selected value
+  const getCountryLabel = () => {
+    const found = COUNTRIES.find((c) => c.value === country);
+    return found ? found.label : "Select a country";
+  };
+
+  const getStateLabel = () => {
+    const found = availableStates.find((s) => s.value === stateProvince);
+    return found ? found.label : "Select a state/province";
+  };
+
+  const getGenderLabel = () => {
+    const found = GENDERS.find((g) => g.value === gender);
+    return found ? found.label : "Select gender";
+  };
+
+  const getAgeGroupLabel = () => {
+    const found = AGE_GROUPS.find((a) => a.value === ageGroup);
+    return found ? found.label : "Select age group";
+  };
+
+  // Handle country change
+  const handleOpenCountryPicker = () => {
+    setTempCountry(country);
+    setShowCountryPicker(true);
+  };
+
+  const handleConfirmCountry = () => {
+    if (tempCountry !== country) {
+      setCountry(tempCountry);
+      setStateProvince(""); // Reset state when country changes
+    }
+    setShowCountryPicker(false);
+  };
+
+  // Handle state picker
+  const handleOpenStatePicker = () => {
+    setTempStateProvince(stateProvince);
+    setShowStatePicker(true);
+  };
+
+  const handleConfirmState = () => {
+    setStateProvince(tempStateProvince);
+    setShowStatePicker(false);
+  };
+
+  // Handle gender picker
+  const handleOpenGenderPicker = () => {
+    setTempGender(gender);
+    setShowGenderPicker(true);
+  };
+
+  const handleConfirmGender = () => {
+    setGender(tempGender);
+    setShowGenderPicker(false);
+  };
+
+  // Handle age group picker
+  const handleOpenAgeGroupPicker = () => {
+    setTempAgeGroup(ageGroup);
+    setShowAgeGroupPicker(true);
+  };
+
+  const handleConfirmAgeGroup = () => {
+    setAgeGroup(tempAgeGroup);
+    setShowAgeGroupPicker(false);
   };
 
   const validateForm = () => {
@@ -243,11 +317,8 @@ export default function UserInfoCollectionScreen({ navigation }: any) {
       >
         {/* Header */}
         <View className="px-6 pt-6 pb-4">
-          <Text className="text-white text-3xl font-bold mb-2">
+          <Text className="text-white text-3xl font-bold">
             Tell Us About Yourself
-          </Text>
-          <Text className="text-gray-400 text-base">
-            Help us personalize your SEEK experience
           </Text>
         </View>
 
@@ -294,21 +365,27 @@ export default function UserInfoCollectionScreen({ navigation }: any) {
             <Text className="text-white text-base font-semibold mb-2">
               Country <Text className="text-red-500">*</Text>
             </Text>
-            <View className="bg-gray-900 rounded-xl overflow-hidden">
-              <Picker
-                selectedValue={country}
-                onValueChange={handleCountryChange}
-                style={{
-                  color: "#FFFFFF",
-                  backgroundColor: "#1F2937",
-                }}
-                dropdownIconColor="#D1FF43"
-              >
-                {COUNTRIES.map((c) => (
-                  <Picker.Item key={c.value} label={c.label} value={c.value} />
-                ))}
-              </Picker>
-            </View>
+            <Pressable
+              onPress={handleOpenCountryPicker}
+              className="bg-gray-900 rounded-xl p-4 border-2"
+              style={{
+                borderColor: country ? "#D1FF43" : "#374151",
+              }}
+            >
+              <View className="flex-row items-center justify-between">
+                <Text
+                  className="text-base"
+                  style={{ color: country ? "#FFFFFF" : "#666666" }}
+                >
+                  {getCountryLabel()}
+                </Text>
+                <Ionicons
+                  name="chevron-down"
+                  size={20}
+                  color={country ? "#D1FF43" : "#666666"}
+                />
+              </View>
+            </Pressable>
           </View>
 
           {/* State/Province */}
@@ -317,21 +394,27 @@ export default function UserInfoCollectionScreen({ navigation }: any) {
               <Text className="text-white text-base font-semibold mb-2">
                 State/Province <Text className="text-red-500">*</Text>
               </Text>
-              <View className="bg-gray-900 rounded-xl overflow-hidden">
-                <Picker
-                  selectedValue={stateProvince}
-                  onValueChange={setStateProvince}
-                  style={{
-                    color: "#FFFFFF",
-                    backgroundColor: "#1F2937",
-                  }}
-                  dropdownIconColor="#D1FF43"
-                >
-                  {availableStates.map((s) => (
-                    <Picker.Item key={s.value} label={s.label} value={s.value} />
-                  ))}
-                </Picker>
-              </View>
+              <Pressable
+                onPress={handleOpenStatePicker}
+                className="bg-gray-900 rounded-xl p-4 border-2"
+                style={{
+                  borderColor: stateProvince ? "#D1FF43" : "#374151",
+                }}
+              >
+                <View className="flex-row items-center justify-between">
+                  <Text
+                    className="text-base"
+                    style={{ color: stateProvince ? "#FFFFFF" : "#666666" }}
+                  >
+                    {getStateLabel()}
+                  </Text>
+                  <Ionicons
+                    name="chevron-down"
+                    size={20}
+                    color={stateProvince ? "#D1FF43" : "#666666"}
+                  />
+                </View>
+              </Pressable>
             </View>
           )}
 
@@ -340,21 +423,27 @@ export default function UserInfoCollectionScreen({ navigation }: any) {
             <Text className="text-white text-base font-semibold mb-2">
               Gender <Text className="text-red-500">*</Text>
             </Text>
-            <View className="bg-gray-900 rounded-xl overflow-hidden">
-              <Picker
-                selectedValue={gender}
-                onValueChange={setGender}
-                style={{
-                  color: "#FFFFFF",
-                  backgroundColor: "#1F2937",
-                }}
-                dropdownIconColor="#D1FF43"
-              >
-                {GENDERS.map((g) => (
-                  <Picker.Item key={g.value} label={g.label} value={g.value} />
-                ))}
-              </Picker>
-            </View>
+            <Pressable
+              onPress={handleOpenGenderPicker}
+              className="bg-gray-900 rounded-xl p-4 border-2"
+              style={{
+                borderColor: gender ? "#D1FF43" : "#374151",
+              }}
+            >
+              <View className="flex-row items-center justify-between">
+                <Text
+                  className="text-base"
+                  style={{ color: gender ? "#FFFFFF" : "#666666" }}
+                >
+                  {getGenderLabel()}
+                </Text>
+                <Ionicons
+                  name="chevron-down"
+                  size={20}
+                  color={gender ? "#D1FF43" : "#666666"}
+                />
+              </View>
+            </Pressable>
           </View>
 
           {/* Age Group */}
@@ -362,21 +451,27 @@ export default function UserInfoCollectionScreen({ navigation }: any) {
             <Text className="text-white text-base font-semibold mb-2">
               Age Group <Text className="text-red-500">*</Text>
             </Text>
-            <View className="bg-gray-900 rounded-xl overflow-hidden">
-              <Picker
-                selectedValue={ageGroup}
-                onValueChange={setAgeGroup}
-                style={{
-                  color: "#FFFFFF",
-                  backgroundColor: "#1F2937",
-                }}
-                dropdownIconColor="#D1FF43"
-              >
-                {AGE_GROUPS.map((a) => (
-                  <Picker.Item key={a.value} label={a.label} value={a.value} />
-                ))}
-              </Picker>
-            </View>
+            <Pressable
+              onPress={handleOpenAgeGroupPicker}
+              className="bg-gray-900 rounded-xl p-4 border-2"
+              style={{
+                borderColor: ageGroup ? "#D1FF43" : "#374151",
+              }}
+            >
+              <View className="flex-row items-center justify-between">
+                <Text
+                  className="text-base"
+                  style={{ color: ageGroup ? "#FFFFFF" : "#666666" }}
+                >
+                  {getAgeGroupLabel()}
+                </Text>
+                <Ionicons
+                  name="chevron-down"
+                  size={20}
+                  color={ageGroup ? "#D1FF43" : "#666666"}
+                />
+              </View>
+            </Pressable>
           </View>
 
           {/* Error Message */}
@@ -399,6 +494,250 @@ export default function UserInfoCollectionScreen({ navigation }: any) {
           </Pressable>
         </View>
       </ScrollView>
+
+      {/* Country Picker Modal */}
+      {Platform.OS === "ios" && (
+        <Modal
+          visible={showCountryPicker}
+          transparent={true}
+          animationType="slide"
+        >
+          <View className="flex-1 justify-end bg-black/50">
+            <View className="bg-gray-900 rounded-t-3xl">
+              <View className="flex-row justify-between items-center px-6 py-4 border-b border-gray-700">
+                <Pressable onPress={() => setShowCountryPicker(false)}>
+                  <Text className="text-gray-400 text-base">Cancel</Text>
+                </Pressable>
+                <Text className="text-white text-base font-semibold">
+                  Select Country
+                </Text>
+                <Pressable onPress={handleConfirmCountry}>
+                  <Text className="text-[#D1FF43] text-base font-semibold">
+                    Confirm
+                  </Text>
+                </Pressable>
+              </View>
+              <Picker
+                selectedValue={tempCountry}
+                onValueChange={setTempCountry}
+                style={{ backgroundColor: "#1F2937", color: "#FFFFFF" }}
+              >
+                {COUNTRIES.map((c) => (
+                  <Picker.Item key={c.value} label={c.label} value={c.value} />
+                ))}
+              </Picker>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {/* State Picker Modal */}
+      {Platform.OS === "ios" && availableStates.length > 0 && (
+        <Modal
+          visible={showStatePicker}
+          transparent={true}
+          animationType="slide"
+        >
+          <View className="flex-1 justify-end bg-black/50">
+            <View className="bg-gray-900 rounded-t-3xl">
+              <View className="flex-row justify-between items-center px-6 py-4 border-b border-gray-700">
+                <Pressable onPress={() => setShowStatePicker(false)}>
+                  <Text className="text-gray-400 text-base">Cancel</Text>
+                </Pressable>
+                <Text className="text-white text-base font-semibold">
+                  Select State/Province
+                </Text>
+                <Pressable onPress={handleConfirmState}>
+                  <Text className="text-[#D1FF43] text-base font-semibold">
+                    Confirm
+                  </Text>
+                </Pressable>
+              </View>
+              <Picker
+                selectedValue={tempStateProvince}
+                onValueChange={setTempStateProvince}
+                style={{ backgroundColor: "#1F2937", color: "#FFFFFF" }}
+              >
+                {availableStates.map((s) => (
+                  <Picker.Item key={s.value} label={s.label} value={s.value} />
+                ))}
+              </Picker>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {/* Gender Picker Modal */}
+      {Platform.OS === "ios" && (
+        <Modal
+          visible={showGenderPicker}
+          transparent={true}
+          animationType="slide"
+        >
+          <View className="flex-1 justify-end bg-black/50">
+            <View className="bg-gray-900 rounded-t-3xl">
+              <View className="flex-row justify-between items-center px-6 py-4 border-b border-gray-700">
+                <Pressable onPress={() => setShowGenderPicker(false)}>
+                  <Text className="text-gray-400 text-base">Cancel</Text>
+                </Pressable>
+                <Text className="text-white text-base font-semibold">
+                  Select Gender
+                </Text>
+                <Pressable onPress={handleConfirmGender}>
+                  <Text className="text-[#D1FF43] text-base font-semibold">
+                    Confirm
+                  </Text>
+                </Pressable>
+              </View>
+              <Picker
+                selectedValue={tempGender}
+                onValueChange={setTempGender}
+                style={{ backgroundColor: "#1F2937", color: "#FFFFFF" }}
+              >
+                {GENDERS.map((g) => (
+                  <Picker.Item key={g.value} label={g.label} value={g.value} />
+                ))}
+              </Picker>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {/* Age Group Picker Modal */}
+      {Platform.OS === "ios" && (
+        <Modal
+          visible={showAgeGroupPicker}
+          transparent={true}
+          animationType="slide"
+        >
+          <View className="flex-1 justify-end bg-black/50">
+            <View className="bg-gray-900 rounded-t-3xl">
+              <View className="flex-row justify-between items-center px-6 py-4 border-b border-gray-700">
+                <Pressable onPress={() => setShowAgeGroupPicker(false)}>
+                  <Text className="text-gray-400 text-base">Cancel</Text>
+                </Pressable>
+                <Text className="text-white text-base font-semibold">
+                  Select Age Group
+                </Text>
+                <Pressable onPress={handleConfirmAgeGroup}>
+                  <Text className="text-[#D1FF43] text-base font-semibold">
+                    Confirm
+                  </Text>
+                </Pressable>
+              </View>
+              <Picker
+                selectedValue={tempAgeGroup}
+                onValueChange={setTempAgeGroup}
+                style={{ backgroundColor: "#1F2937", color: "#FFFFFF" }}
+              >
+                {AGE_GROUPS.map((a) => (
+                  <Picker.Item key={a.value} label={a.label} value={a.value} />
+                ))}
+              </Picker>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {/* Android Pickers - use native dialog */}
+      {Platform.OS === "android" && showCountryPicker && (
+        <Modal visible={true} transparent={true} animationType="fade">
+          <View className="flex-1 justify-center items-center bg-black/70">
+            <View className="bg-gray-900 rounded-2xl p-4 w-4/5 max-w-sm">
+              <Text className="text-white text-lg font-semibold mb-4 text-center">
+                Select Country
+              </Text>
+              <Picker
+                selectedValue={tempCountry}
+                onValueChange={(value) => {
+                  setCountry(value);
+                  if (value !== country) {
+                    setStateProvince(""); // Reset state
+                  }
+                  setShowCountryPicker(false);
+                }}
+                style={{ color: "#FFFFFF" }}
+              >
+                {COUNTRIES.map((c) => (
+                  <Picker.Item key={c.value} label={c.label} value={c.value} />
+                ))}
+              </Picker>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {Platform.OS === "android" && showStatePicker && (
+        <Modal visible={true} transparent={true} animationType="fade">
+          <View className="flex-1 justify-center items-center bg-black/70">
+            <View className="bg-gray-900 rounded-2xl p-4 w-4/5 max-w-sm">
+              <Text className="text-white text-lg font-semibold mb-4 text-center">
+                Select State/Province
+              </Text>
+              <Picker
+                selectedValue={tempStateProvince}
+                onValueChange={(value) => {
+                  setStateProvince(value);
+                  setShowStatePicker(false);
+                }}
+                style={{ color: "#FFFFFF" }}
+              >
+                {availableStates.map((s) => (
+                  <Picker.Item key={s.value} label={s.label} value={s.value} />
+                ))}
+              </Picker>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {Platform.OS === "android" && showGenderPicker && (
+        <Modal visible={true} transparent={true} animationType="fade">
+          <View className="flex-1 justify-center items-center bg-black/70">
+            <View className="bg-gray-900 rounded-2xl p-4 w-4/5 max-w-sm">
+              <Text className="text-white text-lg font-semibold mb-4 text-center">
+                Select Gender
+              </Text>
+              <Picker
+                selectedValue={tempGender}
+                onValueChange={(value) => {
+                  setGender(value);
+                  setShowGenderPicker(false);
+                }}
+                style={{ color: "#FFFFFF" }}
+              >
+                {GENDERS.map((g) => (
+                  <Picker.Item key={g.value} label={g.label} value={g.value} />
+                ))}
+              </Picker>
+            </View>
+          </View>
+        </Modal>
+      )}
+
+      {Platform.OS === "android" && showAgeGroupPicker && (
+        <Modal visible={true} transparent={true} animationType="fade">
+          <View className="flex-1 justify-center items-center bg-black/70">
+            <View className="bg-gray-900 rounded-2xl p-4 w-4/5 max-w-sm">
+              <Text className="text-white text-lg font-semibold mb-4 text-center">
+                Select Age Group
+              </Text>
+              <Picker
+                selectedValue={tempAgeGroup}
+                onValueChange={(value) => {
+                  setAgeGroup(value);
+                  setShowAgeGroupPicker(false);
+                }}
+                style={{ color: "#FFFFFF" }}
+              >
+                {AGE_GROUPS.map((a) => (
+                  <Picker.Item key={a.value} label={a.label} value={a.value} />
+                ))}
+              </Picker>
+            </View>
+          </View>
+        </Modal>
+      )}
     </SafeAreaView>
   );
 }

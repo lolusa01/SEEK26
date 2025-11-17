@@ -61,6 +61,35 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 17, 2025 - Mobile Number Field in Edit Profile
+- **Added:** Mobile number field to the Edit Profile screen
+- **Implementation**:
+  - Added mobile number TextInput field between Last Name and Email
+  - Integrated with existing profile save functionality
+  - Uses `updateUserInfo()` to save mobile number changes to database
+  - Field is editable and optional
+  - Updates local state after successful save
+- **Files Modified**:
+  - `src/screens/ProfileEditScreen.tsx:20` - Added updateUserInfo import
+  - `src/screens/ProfileEditScreen.tsx:32` - Added mobileNumber state
+  - `src/screens/ProfileEditScreen.tsx:70-77` - Updated hasChanges tracking
+  - `src/screens/ProfileEditScreen.tsx:79-138` - Updated handleSave to include mobile number
+  - `src/screens/ProfileEditScreen.tsx:414-430` - Added mobile number UI field
+- **Impact**: Users can now view and edit their mobile number from the profile screen
+
+### November 17, 2025 - Improved Picker UI in User Info Collection
+- **Changed:** Replaced large inline pickers with compact modal pickers
+- **Implementation**:
+  - Country, State/Province, Gender, and Age Group fields now open modals when tapped
+  - iOS: Bottom sheet modals with Cancel/Confirm buttons
+  - Android: Centered dialog modals that auto-close on selection
+  - Removed subtitle text "Help us personalize your SEEK experience"
+  - Fields display selected value or placeholder text
+  - Visual feedback with border color changes and chevron icons
+- **Files Modified**:
+  - `src/screens/UserInfoCollectionScreen.tsx` - Complete redesign with modal pickers
+- **Impact**: Significantly reduced vertical space, eliminated scrolling issues, improved UX to match date picker pattern
+
 ### November 17, 2025 - User Information Collection in Fast Setup
 - **Added:** New demographic information collection screen in fast setup flow
 - **Implementation**:

@@ -17,6 +17,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useAppStore } from "../state/appStore";
 import { updateUserProfile, deleteUserAccount } from "../api/supabase-service";
+import { updateUserInfo } from "../api/user-service";
 import { supabase } from "../api/supabase";
 import * as ImagePicker from "expo-image-picker";
 
@@ -28,6 +29,7 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
   const { user, setUser, clearUserData } = useAppStore();
   const [firstName, setFirstName] = useState(user.firstName || "");
   const [lastName, setLastName] = useState(user.lastName || "");
+  const [mobileNumber, setMobileNumber] = useState(user.mobileNumber || "");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -69,9 +71,10 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
     // Track if there are unsaved changes
     setHasChanges(
       firstName !== user.firstName ||
-      lastName !== user.lastName
+      lastName !== user.lastName ||
+      mobileNumber !== (user.mobileNumber || "")
     );
-  }, [firstName, lastName, user.firstName, user.lastName]);
+  }, [firstName, lastName, mobileNumber, user.firstName, user.lastName, user.mobileNumber]);
 
   const handleSave = async () => {
     if (!firstName.trim()) {
@@ -88,25 +91,41 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
     setSaving(true);
 
     const { data: { user: authUser } } = await supabase.auth.getUser();
-    
+
     if (!authUser) {
       Alert.alert("Error", "User not authenticated");
       setSaving(false);
       return;
     }
 
-    const { error } = await updateUserProfile(authUser.id, {
+    // Update profile (first name, last name)
+    const { error: profileError } = await updateUserProfile(authUser.id, {
       first_name: firstName.trim(),
       last_name: lastName.trim(),
     });
 
+    // Update mobile number if changed
+    let mobileError = null;
+    if (mobileNumber !== (user.mobileNumber || "")) {
+      const success = await updateUserInfo({
+        mobileNumber: mobileNumber.trim() || null,
+      });
+      if (!success) {
+        mobileError = true;
+      }
+    }
+
     setSaving(false);
 
-    if (error) {
+    if (profileError || mobileError) {
       Alert.alert("Error", "Failed to update profile. Please try again.");
     } else {
       // Update local state
-      setUser({ firstName: firstName.trim(), lastName: lastName.trim() });
+      setUser({
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        mobileNumber: mobileNumber.trim() || undefined,
+      });
 
       setHasChanges(false);
       Alert.alert("Success", "Profile updated successfully", [
@@ -387,6 +406,24 @@ export default function ProfileEditScreen({ navigation }: ProfileEditScreenProps
                   value={lastName}
                   onChangeText={setLastName}
                   autoCapitalize="words"
+                  editable={!saving}
+                />
+              </View>
+            </View>
+
+            {/* Mobile Number */}
+            <View className="mb-6">
+              <Text className="text-gray-400 text-sm mb-2 font-medium">
+                Mobile Number
+              </Text>
+              <View className="bg-gray-900 rounded-xl border border-gray-800">
+                <TextInput
+                  className="text-white px-4 py-4 text-base"
+                  placeholder="(123) 456-7890"
+                  placeholderTextColor="#6b7280"
+                  value={mobileNumber}
+                  onChangeText={setMobileNumber}
+                  keyboardType="phone-pad"
                   editable={!saving}
                 />
               </View>

@@ -50,6 +50,16 @@ const hasFastStarted = (fastStartDate: string): boolean => {
   return startDate <= today; // Fast has started if start date is today or in the past
 };
 
+/**
+ * Check if fast has completed (end date has passed)
+ */
+const hasFastCompleted = (fastStartDate: string, duration: number): boolean => {
+  const start = parseLocalDate(fastStartDate);
+  const end = new Date(start.getTime() + duration * 24 * 60 * 60 * 1000);
+  const now = new Date();
+  return now >= end; // Fast is complete if current time is past end date
+};
+
 interface Resource {
   id: string;
   title: string;
@@ -349,7 +359,7 @@ export default function HomeScreen({ navigation }: any) {
                 </Text>
                 <PreFastCountdown startDate={fastStartDate} />
               </>
-            ) : (
+            ) : !hasFastCompleted(fastStartDate, fastDuration) ? (
               <>
                 <Text className="text-white text-center text-base font-medium mb-2 uppercase tracking-wide">
                   YOUR SEEK JOURNEY ENDS IN:
@@ -360,7 +370,7 @@ export default function HomeScreen({ navigation }: any) {
                   onComplete={handleFastCompletion}
                 />
               </>
-            )}
+            ) : null}
           </View>
         </View>
 

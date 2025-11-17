@@ -66,6 +66,17 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 17, 2025 - Hide Countdown for Completed Journeys
+- **Fixed:** Countdown timer no longer displays for users who have completed their journey
+- **Implementation**:
+  - Added `hasFastCompleted()` helper function to check if journey end date has passed
+  - Updated countdown display logic to hide both the "YOUR SEEK JOURNEY ENDS IN:" text and countdown timer when journey is complete
+  - Users with completed journeys now see only their login calendar and streak stats in the header
+- **Files Modified**:
+  - `src/screens/HomeScreen.tsx:56-61` - Added `hasFastCompleted()` helper function
+  - `src/screens/HomeScreen.tsx:355-373` - Updated conditional rendering to hide countdown for completed journeys
+- **Impact**: Users with completed journeys see a cleaner profile without the "00:00:00:00" countdown display
+
 ### November 16, 2025 - Journey Completion Video & Countdown Improvements
 - **Changed:** Journey completion video now autoplays when countdown reaches zero
 - **Changed:** Countdown section is hidden after journey completion but reappears when starting a new journey

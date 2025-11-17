@@ -61,6 +61,36 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
 
 ## Recent Updates
 
+### November 17, 2025 - User Information Collection in Fast Setup
+- **Added:** New demographic information collection screen in fast setup flow
+- **Implementation**:
+  - Created `UserInfoCollectionScreen.tsx` with form fields for:
+    - Mobile Number (optional) with SMS consent checkbox
+    - Country* (dropdown with US, Canada, UK, Australia, NZ, Ireland, South Africa, Other)
+    - State/Province* (dynamic dropdown based on selected country)
+    - Gender* (Female, Male, Non-Binary, Prefer Not to Say)
+    - Age Group* (18-35, 35-50, 51+)
+  - Added country and state/province data constants for major English-speaking countries
+  - Updated `users` table schema to include: `mobile_number`, `sms_consent`, `country`, `state_province`, `gender`, `age_group`
+  - Created `updateUserInfo()` function in user-service.ts with validation
+  - Updated UserProfile interface in appStore with new demographic fields
+  - Updated loadUserData and fetchUserProfile to load new fields from Supabase
+- **Navigation**: Screen appears between FastWelcome and FastJourneyChoice
+- **Files Created**:
+  - `src/screens/UserInfoCollectionScreen.tsx` - Demographic information collection screen
+- **Files Modified**:
+  - `src/api/user-service.ts:5-17` - Updated UserData interface with new fields
+  - `src/api/user-service.ts:322-411` - Added updateUserInfo() function
+  - `src/api/user-service.ts:184-196` - Updated fetchUserProfile() to return new fields
+  - `src/state/appStore.ts:124-134` - Updated UserProfile interface
+  - `src/state/appStore.ts:685-697` - Updated loadUserData() to load new fields
+  - `src/navigation/AppNavigator.tsx:29` - Imported UserInfoCollectionScreen
+  - `src/navigation/AppNavigator.tsx:226-232` - Added screen to main RootStack
+  - `src/navigation/AppNavigator.tsx:862-866` - Added screen to setup flow RootStack
+  - `src/screens/FastWelcomeScreen.tsx:16` - Updated navigation to UserInfoCollection
+- **Impact**: Users now provide demographic information during fast setup, enabling better event coordination and analytics. SMS consent allows for text message updates about ASBC SEEK events.
+- **Required**: Database migration needed to add new columns to users table
+
 ### November 17, 2025 - Hide Countdown for Completed Journeys
 - **Fixed:** Countdown timer no longer displays for users who have completed their journey
 - **Implementation**:

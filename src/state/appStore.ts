@@ -125,6 +125,12 @@ export interface UserProfile {
   firstName: string;
   lastName?: string;
   profileImage?: string;
+  mobileNumber?: string;
+  smsConsent?: boolean;
+  country?: string;
+  stateProvince?: string;
+  gender?: string;
+  ageGroup?: string;
 }
 
 export interface SavedResource {
@@ -682,6 +688,12 @@ export const useAppStore = create<AppState>()(
               firstName: finalProfile?.firstName || "Friend",
               lastName: finalProfile?.lastName || "",
               profileImage: finalProfile?.profileImageUrl,
+              mobileNumber: finalProfile?.mobileNumber,
+              smsConsent: finalProfile?.smsConsent,
+              country: finalProfile?.country,
+              stateProvince: finalProfile?.stateProvince,
+              gender: finalProfile?.gender,
+              ageGroup: finalProfile?.ageGroup,
             },
             currentStreak,
             longestStreak,

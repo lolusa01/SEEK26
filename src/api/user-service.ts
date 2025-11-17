@@ -8,6 +8,12 @@ export interface UserData {
   firstName: string;
   lastName?: string;
   profileImageUrl?: string;
+  mobileNumber?: string;
+  smsConsent?: boolean;
+  country?: string;
+  stateProvince?: string;
+  gender?: string;
+  ageGroup?: string;
 }
 
 export interface StreakData {
@@ -181,6 +187,12 @@ export const fetchUserProfile = async (): Promise<UserData | null> => {
       firstName: data.first_name || "",
       lastName: data.last_name || "",
       profileImageUrl: data.profile_image_url,
+      mobileNumber: data.mobile_number,
+      smsConsent: data.sms_consent,
+      country: data.country,
+      stateProvince: data.state_province,
+      gender: data.gender,
+      ageGroup: data.age_group,
     };
   } catch (error) {
     if (__DEV__) {
@@ -308,6 +320,97 @@ export const updateUserProfile = async (updates: {
   } catch (error) {
     if (__DEV__) {
     console.error("Error in updateUserProfile:", error);
+    }
+    return false;
+  }
+};
+
+/**
+ * Update user demographic information
+ */
+export const updateUserInfo = async (updates: {
+  mobileNumber?: string | null;
+  smsConsent?: boolean;
+  country?: string;
+  stateProvince?: string | null;
+  gender?: string;
+  ageGroup?: string;
+}): Promise<boolean> => {
+  try {
+    const { data: { user } } = await supabase.auth.getUser();
+
+    if (!user) {
+      if (__DEV__) {
+        console.error("No authenticated user");
+      }
+      return false;
+    }
+
+    // Validation
+    if (updates.mobileNumber !== undefined && updates.mobileNumber !== null) {
+      if (updates.mobileNumber.length > 20) {
+        if (__DEV__) {
+          console.error("Mobile number too long (max 20 characters)");
+        }
+        return false;
+      }
+    }
+
+    if (updates.country !== undefined && updates.country.length > 10) {
+      if (__DEV__) {
+        console.error("Country code too long");
+      }
+      return false;
+    }
+
+    if (updates.stateProvince !== undefined && updates.stateProvince !== null && updates.stateProvince.length > 10) {
+      if (__DEV__) {
+        console.error("State/province code too long");
+      }
+      return false;
+    }
+
+    if (updates.gender !== undefined && updates.gender.length > 50) {
+      if (__DEV__) {
+        console.error("Gender value too long");
+      }
+      return false;
+    }
+
+    if (updates.ageGroup !== undefined && updates.ageGroup.length > 20) {
+      if (__DEV__) {
+        console.error("Age group value too long");
+      }
+      return false;
+    }
+
+    const updateData: any = {
+      updated_at: new Date().toISOString(),
+    };
+
+    if (updates.mobileNumber !== undefined) updateData.mobile_number = updates.mobileNumber;
+    if (updates.smsConsent !== undefined) updateData.sms_consent = updates.smsConsent;
+    if (updates.country !== undefined) updateData.country = updates.country;
+    if (updates.stateProvince !== undefined) updateData.state_province = updates.stateProvince;
+    if (updates.gender !== undefined) updateData.gender = updates.gender;
+    if (updates.ageGroup !== undefined) updateData.age_group = updates.ageGroup;
+
+    const { error } = await supabase
+      .from("users")
+      .update(updateData)
+      .eq("id", user.id);
+
+    if (error) {
+      if (__DEV__) {
+        console.error("Error updating user info:", error);
+      }
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    if (__DEV__) {
+      console.error("Error in updateUserInfo:", error);
     }
     return false;
   }

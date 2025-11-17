@@ -26,6 +26,7 @@ import ProfileEditScreen from "../screens/ProfileEditScreen";
 import DataViewerScreen from "../screens/DataViewerScreen";
 import WelcomeVideoScreen from "../screens/WelcomeVideoScreen";
 import FastWelcomeScreen from "../screens/FastWelcomeScreen";
+import UserInfoCollectionScreen from "../screens/UserInfoCollectionScreen";
 import FastJourneyChoiceScreen from "../screens/FastJourneyChoiceScreen";
 import FastProtocolChoiceScreen from "../screens/FastProtocolChoiceScreen";
 import FastAreaSelectionScreen from "../screens/FastAreaSelectionScreen";
@@ -218,6 +219,13 @@ function RootStackNavigator() {
       <RootStack.Screen
         name="FastWelcome"
         component={FastWelcomeScreen}
+        options={{
+          presentation: "card",
+        }}
+      />
+      <RootStack.Screen
+        name="UserInfoCollection"
+        component={UserInfoCollectionScreen}
         options={{
           presentation: "card",
         }}
@@ -849,6 +857,11 @@ export default function AppNavigator() {
           <RootStack.Screen
             name="FastWelcome"
             component={FastWelcomeScreen}
+            options={{ headerShown: false }}
+          />
+          <RootStack.Screen
+            name="UserInfoCollection"
+            component={UserInfoCollectionScreen}
             options={{ headerShown: false }}
           />
           <RootStack.Screen

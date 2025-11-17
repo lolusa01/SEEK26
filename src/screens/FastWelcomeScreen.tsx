@@ -13,7 +13,7 @@ export default function FastWelcomeScreen({ navigation }: FastWelcomeScreenProps
   
   const handleBeginSetup = () => {
     markWelcomeAsSeen();
-    navigation.navigate("FastJourneyChoice");
+    navigation.navigate("UserInfoCollection");
   };
   
   return (

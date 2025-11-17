@@ -13,15 +13,10 @@ A spiritual companion app with daily devotionals, prayer calls, and journaling f
 - TypeScript type safety verified
 - **App.json metadata complete** (description, permissions, iOS infoPlist) - Nov 15, 2025
 - **App assets created** (icon.png, adaptive-icon.png, notification-icon.png, splash.png)
+- **Privacy Policy URL configured** (https://seek.alfredstreet.org/privacy-policy/) - Nov 17, 2025
 
 ### ⚠️ Required Before App Store Submission
-1. **Create Privacy Policy** ⚠️ CRITICAL:
-   - Required by Apple and Google for apps collecting user data
-   - Must be hosted on a public URL
-   - Once created, update app.json `"privacy"` field with the URL
-   - **Current status**: Field set to "public" - needs actual URL for submission
-
-2. **Google Play Service Account** (optional for auto-submission):
+1. **Google Play Service Account** (optional for auto-submission):
    - Create service account in Google Cloud Console
    - Download JSON key file
    - Place in root as `google-service-account.json`

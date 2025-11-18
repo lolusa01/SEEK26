@@ -23,6 +23,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.alfredstreet.seek",
+      "usesAppleSignIn": true,
       "associatedDomains": [
         "applinks:seekapp.com"
       ],

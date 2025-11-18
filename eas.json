@@ -12,11 +12,14 @@
       }
     },
     "preview": {
-      "distribution": "internal",
-      "android": {
-        "buildType": "apk"
-      }
-    },
+  "distribution": "internal",
+  "android": {
+    "buildType": "apk"
+  },
+  "env": {
+    "SENTRY_DISABLE_AUTO_UPLOAD": "true"
+  }
+}
     "production": {
       "android": {
         "buildType": "app-bundle"

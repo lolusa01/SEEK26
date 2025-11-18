@@ -4,8 +4,8 @@
     "appVersionSource": "remote"
   },
   "build": {
-    "development": {
-      "developmentClient": true,
+    "preview": {
+      "developmentClient": false,
       "distribution": "internal",
       "android": {
         "buildType": "apk"
@@ -27,7 +27,7 @@
     "buildType": "app-bundle"
   },
   "env": {
-    "EXPO_NO_CAPABILITY_SYNC": "1"
+    "SENTRY_DISABLE_AUTO_UPLOAD": "true"
   }
 }
 },

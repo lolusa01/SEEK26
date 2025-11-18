@@ -27,7 +27,7 @@ export default ({ config }) => {
       },
       ios: {
         supportsTablet: true,
-        bundleIdentifier: "com.seekapp.seek",
+        bundleIdentifier: "com.alfredstreet.seek",
         associatedDomains: [
           "applinks:seekapp.com"
         ],

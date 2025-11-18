@@ -41,7 +41,7 @@
     },
     "android": {
       "edgeToEdgeEnabled": true,
-      "package": "com.seekapp.seek",
+      "package": "com.alfredstreet.seek",
       "versionCode": 1,
       "permissions": [
         "NOTIFICATIONS",

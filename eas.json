@@ -9,14 +9,7 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
-      }
     },
-    "preview": {
-      "developmentClient": false,
-      "distribution": "internal",
-      "android": {
-        "buildType": "apk"
-      },
       "env": {
         "SENTRY_DISABLE_AUTO_UPLOAD": "true",
         "EXPO_NO_CAPABILITY_SYNC": "1"

@@ -21,6 +21,7 @@
       "color": "#D1FF43"
     },
     "ios": {
+      "buildNumber": "1",
       "supportsTablet": true,
       "bundleIdentifier": "com.alfredstreet.seek",
       "usesAppleSignIn": true,

@@ -212,8 +212,6 @@ See `PRODUCTION_BUILD_GUIDE.md` for complete deployment instructions.
   - iOS infoPlist usage descriptions for all permissions:
     - NSPhotoLibraryUsageDescription (profile pictures)
     - NSCameraUsageDescription (profile pictures)
-    - NSMicrophoneUsageDescription (future audio features)
-    - NSUserTrackingUsageDescription (analytics opt-in)
     - NSCalendarsUsageDescription (prayer reminders)
     - NSRemindersUsageDescription (devotional reminders)
   - Android permissions expanded: CAMERA, READ_MEDIA_IMAGES

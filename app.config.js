@@ -35,8 +35,7 @@ export default ({ config }) => {
           NSPhotoLibraryUsageDescription: "SEEK needs access to your photo library to allow you to upload and update your profile picture.",
           NSCameraUsageDescription: "SEEK needs access to your camera to allow you to take and upload profile pictures.",
           NSMicrophoneUsageDescription: "SEEK may need microphone access for future audio features in prayer sessions.",
-          NSUserTrackingUsageDescription: "This allows SEEK to provide you with personalized content and improve your experience. Your privacy is important to us.",
-          UIBackgroundModes: ["audio", "remote-notification"],
+          UIBackgroundModes: ["remote-notification"],
           NSCalendarsUsageDescription: "SEEK would like to add prayer call reminders to your calendar.",
           NSRemindersUsageDescription: "SEEK would like to create reminders for your daily devotionals and fasting schedule."
         },

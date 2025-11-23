@@ -26,7 +26,7 @@
       "bundleIdentifier": "com.alfredstreet.seek",
       "usesAppleSignIn": true,
       "associatedDomains": [
-        "applinks:seekapp.com"
+        "applinks:shnnvfvxltmameujbnam.supabase.co"
       ],
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "SEEK needs access to your photo library to allow you to upload and update your profile picture.",

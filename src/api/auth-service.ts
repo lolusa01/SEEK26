@@ -277,12 +277,36 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
  */
 export const signInWithApple = async (): Promise<AuthResult> => {
   try {
+    console.log("Starting Apple sign in...");
     const credential = await AppleAuthentication.signInAsync({
       requestedScopes: [
         AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
         AppleAuthentication.AppleAuthenticationScope.EMAIL,
       ],
     });
+
+    console.log("Got credential:", credential);
+
+    if (credential.identityToken) {
+      console.log("Sending to Supabase...");
+      const { data, error } = await supabase.auth.signInWithIdToken({
+        provider: "apple",
+        token: credential.identityToken,
+      });
+
+      console.log("Supabase response:", { data, error });
+      
+      if (error) {
+        console.error("Supabase error:", error);
+        return { error: { message: error.message } };
+      }
+      // ... rest of code
+    }
+  } catch (error: any) {
+    console.error("Apple sign in error:", error);
+    // ... rest of error handling
+  }
+};
 
     if (credential.identityToken) {
       const { data, error } = await supabase.auth.signInWithIdToken({

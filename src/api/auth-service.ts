@@ -308,33 +308,6 @@ export const signInWithApple = async (): Promise<AuthResult> => {
   }
 };
 
-    if (credential.identityToken) {
-      const { data, error } = await supabase.auth.signInWithIdToken({
-        provider: "apple",
-        token: credential.identityToken,
-      });
-
-      if (error) {
-        return { error: { message: error.message } };
-      }
-
-      // Create user profile if it doesn't exist
-      await createUserProfileIfNeeded(data.user, {
-        firstName: credential.fullName?.givenName || undefined,
-      });
-
-      return { data };
-    }
-
-    return { error: { message: "No identity token received from Apple" } };
-  } catch (error: any) {
-    if (error.code === "ERR_REQUEST_CANCELED") {
-      return { error: { message: "Apple sign in was cancelled" } };
-    }
-    return { error: { message: error.message || "An unexpected error occurred" } };
-  }
-};
-
 /**
  * Sign in with Facebook
  */
